@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report-database>
+ <description>SCN4M SUBM supplemental M4 and V3</description>
+ <original-file/>
+ <generator>drc: script='verify/top4.drc'</generator>
+ <top-cell>tm_chip</top-cell>
+ <tags>
+ </tags>
+ <categories>
+  <category>
+   <name>CTM</name>
+   <description>Unexpected capacitor top metal in this non-capacitor layout</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>22.1</name>
+   <description>Top M4 width</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>22.2</name>
+   <description>Top M4 space</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>22.3</name>
+   <description>Top M4 enclosing V3</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>22.4</name>
+   <description>Wide M4 spacing</description>
+   <categories>
+   </categories>
+  </category>
+ </categories>
+ <cells>
+  <cell>
+   <name>tm_chip</name>
+   <variant/>
+   <references>
+   </references>
+  </cell>
+ </cells>
+ <items>
+ </items>
+</report-database>

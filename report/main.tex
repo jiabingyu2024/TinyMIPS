@@ -1,0 +1,217 @@
+\documentclass[twocolumn]{IEEEtran}
+\usepackage[UTF8,fontset=windows,scheme=plain]{ctex}
+\usepackage{graphicx,booktabs,amsmath,xcolor}
+\makeatletter
+\def\abstract{\small\noindent\textbf{摘要}\quad}
+\def\endabstract{\par\vspace{4pt}\normalsize}
+\def\fnum@figure{图~\thefigure}
+\def\fnum@table{表~\thetable}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{2ex plus .4ex minus .2ex}{1.0ex plus .2ex}{\centering\sffamily\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{1.6ex plus .5ex minus .2ex}{.7ex}{\sffamily\bfseries}}
+\makeatother
+\newcommand{\hx}[1]{\texttt{0x#1}}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{9pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\title{Tiny MIPS 处理器设计与物理实现}
+\input{authors.tex}
+\markboth{芯片后端设计与实现\quad 课程大作业}{Tiny MIPS\quad 从 RTL 到带 PAD 的版图}
+\maketitle
+\begin{abstract}
+本设计以教材第十三章的 8 位 Tiny MIPS 为基础，将控制器和数据通路接入单端口 OpenRAM，执行由重复加法构成的阶乘程序。RTL、综合后网表和布线后延迟仿真均在第 932 拍完成 $5!$，从地址 \hx{FF} 读得 \hx{78}。在 10 MHz 下，程序吞吐率为 0.9335 MIPS，Innovus 估算核心功耗为 5.6605 mW。带 44 个金属焊盘的整片面积为 7.29 mm$^2$。文中分别给出功能、时序、整片几何规则及网络连通性的验证依据。
+\end{abstract}
+\noindent{\small\textbf{关键词}\quad Tiny MIPS，OpenRAM，标准单元，时钟树，版图后仿真}
+\section{从教材处理器到单端口存储系统}
+\subsection{保留教材中的指令执行路径}
+设计以 Brunvand 教材第 13 章的配套文件 \texttt{mips.v} 为起点。原件保存在 \texttt{reference}，实际综合文件位于 \texttt{rtl}。控制器产生取指、访存及写回控制信号，独立的 ALU 控制模块结合功能码选择运算。数据通路包含 8 位 PC、32 位指令寄存器和八个 8 位通用寄存器，读寄存器 0 恒为零。指令和数据共用 256 字节的地址空间。
+
+每条指令按小端顺序分四次取回。取指状态 FETCH1 至 FETCH4 分别写入指令寄存器的第 0 至第 3 字节。译码后，R 型指令使用暂存的两个源操作数，结果经 ALUOut 写回目的寄存器。LB 和 SB 以基址加低八位立即数生成字节地址。分支使用左移两位后的偏移量，地址在八位范围回绕。
+
+按教材 13.2.3 节要求补充 ADDI。该指令复用访存地址计算状态执行加法，进入新增的 ADDIWR 状态后将结果写入 rt。对有符号 SLT，异号时直接取第一个操作数的符号位，同号时使用差值的符号位。例如 $-128-1$ 在八位补码中回绕为 127，单用差值符号会误判。
+\subsection{SRAM 读等待与主机访问}
+OpenRAM 在上升沿锁存地址和控制信号，在下降沿之后给出读数据。若发起读请求时 PC 同步推进，指令寄存器就可能采到前一次的数据。顶层用 pending 记录在途读请求，以 step 同时控制状态寄存器、PC、指令字节、数据暂存器和寄存器堆写入。
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+动作 & pending & step & CPU 行为\\\midrule
+请求读 & 0 & 0 & 保持地址\\
+取回读数据 & 1 & 1 & 锁存并推进\\
+非读执行 & 0 & 1 & 正常执行\\
+主机接管 & 任意 & 0 & 暂停并取消在途读\\
+\bottomrule
+\end{tabular}
+\end{center}
+主机释放端口后，被中断的读操作重新发起。CPU 对地址 \hx{FF} 执行 SB 时，顶层锁存 done 并暂停运算。主机随后读回结果，验证路径覆盖处理器、存储器和外部接口。该结构只使用一个时钟，等待通过寄存器使能实现。
+
+\section{阶乘程序与功能验证}
+\subsection{用两层循环实现乘法}
+汇编源文件 \texttt{programs/fact.asm} 有 17 条静态指令。输入 $n$ 存在 \hx{90}，常数 1 和 2 分别存在 \hx{E0}、\hx{E1}。程序从结果 $r=1$、因子 $i=2$ 开始。外层先比较 $n<i$，若成立则存回结果。内层清空累加器，将 $r$ 加到累加器中 $i$ 次，完成一次乘法。每轮结束后将累加器赋给 $r$，因子加一。计算 $5!$ 时，内层总计做 $2+3+4+5=14$ 次累加，结果依次为 2、6、24、120。
+
+\begin{center}
+\begin{minipage}{.94\columnwidth}\small
+\begin{verbatim}
+inner_loop:
+    add  $t5, $t5, $t2
+    sub  $t4, $t4, $t1
+    beq  $t4, $zero, inner_done
+    j    inner_loop
+inner_done:
+    add  $t2, $t5, $zero
+    add  $t3, $t3, $t1
+    j    outer_test
+\end{verbatim}
+\end{minipage}
+\end{center}
+该实现可用同一份机器码测试 $0!$ 到 $5!$。当 $n=0$ 或 1 时，第一次外层比较就跳转到存回指令。$6!=720$ 超出单字节无符号数的范围，因此不把更大的阶乘作为完整精度的验证目标。
+
+\subsection{测试平台与结果判定}
+测试平台先保持复位，通过主机端口逐字节写入 256 字节镜像，再逐地址读回比较。解除复位后开始计数，若 3000 个周期内未完成或 done 出现未知值，测试失败。结果由测试平台独立计算，并用四态比较检查 \hx{FF} 处的数据。
+\begin{table}[ht]
+\caption{同一程序在不同输入下的 RTL 自检}
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+输入 & 预期十进制 & 读回十六进制 & 译码次数 & 周期数\\\midrule
+0 & 1 & 01 & 7 & 84\\
+1 & 1 & 01 & 7 & 84\\
+2 & 2 & 02 & 21 & 233\\
+3 & 6 & 06 & 39 & 424\\
+4 & 24 & 18 & 61 & 657\\
+5 & 120 & 78 & 87 & 932\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering\includegraphics[width=.93\textwidth]{fig/rtl_5.png}
+\caption{SimVision 中的 RTL 波形。done 置位后主机接管。在 170536 ns，地址为 \hx{FF}，读回值为 \hx{78}。}
+\end{figure*}
+
+为了单独覆盖新增的 ADDI，另将教材图 13.15 的 Fibonacci 程序写入同一 SRAM。RTL 与布线后仿真均在 478 个周期后读得 \hx{0D}。阶乘程序依靠 LB 装入常数，单独运行阶乘不能验证 ADDI。
+\section{综合与物理设计}
+\subsection{工艺、单元库及约束}
+本项目沿用前期工程已有的 TM4 标准单元及其表征资料、OpenRAM 宏、金属焊盘环与阶乘汇编。单元库按 SCN4M/subm 四层金属设计，$\lambda=0.2\,\mu$m，单元高度为 15 $\mu$m，放置格点宽度为 2 $\mu$m。DFF 采用传输门主从结构，上升沿采样。表中数量从本次最终 DEF 统计。
+\begin{table}[ht]
+\caption{TM4 单元功能、尺寸和实际用量}
+\centering\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+单元 & 功能 & 面积 ($\mu$m$^2$) & 实例数\\\midrule
+TM\_INV & 反相 & 150 & 229\\
+TM\_BUF & 缓冲 & 240 & 71\\
+TM\_BUF4 & 强驱动缓冲 & 450 & 0\\
+TM\_NAND2 & 二输入与非 & 240 & 870\\
+TM\_NOR2 & 二输入或非 & 240 & 262\\
+TM\_DFF & 上升沿触发 & 1080 & 125\\\bottomrule
+\end{tabular}
+\end{table}
+
+配套的 \texttt{TM4.pdf} 逐单元给出晶体管原理图、版图、面积及漏电功耗。延迟和内部能量表以 7 个输入转换时间和 8 个输出负载索引。以反相器为例，输入转换时间 0.4 ns、负载 16 fF 时，输出上升延迟约为 0.1723 ns。功耗表记录单次边沿的内部能量，单位 pJ，不能直接当作 mW。DFF 时钟端使用一维能量表，建立与保持约束使用二维表。本次复用既有 Liberty 数据，没有重新表征晶体管。
+\subsection{从网表到四层布线}
+Cadence RTL Compiler 14.25 读入两个 RTL 文件、TM4 和 SRAM 的 Liberty 模型。以 100 ns 为周期，建立和保持不确定度分别设置为 1 ns 和 0.2 ns。综合映射后共 1432 个实例，时序裕量为 30.594 ns。
+
+Innovus 19.16 将核心边界设为 $1800\times1590\ \mu$m，SRAM 左下角固定在 $(600,480)\ \mu$m，外留 60 $\mu$m 放置间隔。电源环水平方向使用 M3，垂直方向使用 M4。M4 电源条成对分布，间距周期为 140 $\mu$m，M1 为标准单元供电。为避免 SRAM 数据引脚受阻，生成电源条时在总线旁预留通道。
+
+布局优化后用 CCOpt 构建时钟树，时钟网络插入 60 个反相器。NanoRoute 在 M1 至 M4 完成布线，随后执行增量修复、寄生提取、静态时序分析和功耗估计，导出 DEF、GDS、SDF 和门级网表。时钟树反相器已计入表中总数。
+\begin{figure}[ht]
+\centering\includegraphics[width=\columnwidth]{fig/innovus.png}
+\caption{Innovus 中的布线后核心。中央为固定的 SRAM 宏，周围为标准单元布线，纵向电源条连接上下两侧的电源环。}
+\end{figure}
+
+\section{版图后仿真及性能评估}
+\subsection{回标范围与结果}
+Incisive 15.2 对布线后核心网表回标最大延迟。标准单元 DFF 和 SRAM 仿真模型补入与 SDF 匹配的路径及检查声明。回标日志显示 2697 项路径延迟与 576 项时序检查均成功标注。3 条 SDFNDP 告警源于负路径延迟，仿真器按零处理。后仿没有包含 PAD 环和外部封装寄生。
+\begin{figure*}[!t]
+\centering\includegraphics[width=.93\textwidth]{fig/post_5.png}
+\caption{SimVision 中的 SDF 后仿波形。数据总线短暂出现 X，随后稳定为 \hx{78}。平台在下降沿后 36 ns 采样。}
+\end{figure*}
+
+在 RTL 中仅当状态为 DECODE 且 step 有效时计为一次指令。$5!$ 共译码 87 次，运行 932 拍。综合后和布线后均用相同的 932 拍完成计算，外部端口读回值一致。主机装载、预读和结果读回时间均不计入程序运行时间。
+\begin{align*}
+t_{\rm run}&=932\times100\ {\rm ns}=93.2\ \mu{\rm s},\\
+{\rm CPI}&=932/87=10.713,\\
+{\rm MIPS}&=87/93.2=0.9335.
+\end{align*}
+四个取指字节各需要两个周期。仅取指就占 $87\times8=696$ 拍，即约 74.7\%。这说明进一步提升吞吐率应优先评估取指带宽，单独缩短 ALU 延迟并不会减少本程序的周期数。
+\subsection{时序、功耗与面积}
+在 5 V、25 $^\circ$C 的单一工作点下，布线后最差建立裕量为 $+27.088$ ns，最差保持裕量为 $+0.543$ ns，两类总负裕量均为零。建立检查的最差路径从主机使能到输出端口，保持检查的最差路径位于 A 暂存器反馈通路。缺少专用电容表，寄生参数来自教学工艺的低精度提取。
+\begin{table}[ht]
+\caption{布线后核心的面积及无向量功耗估计}
+\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+项目 & 数值\\\midrule
+1557 个标准单元 & 458070.00 $\mu$m$^2$\\
+OpenRAM 宏 & 487599.06 $\mu$m$^2$\\
+总单元面积 & 945669.06 $\mu$m$^2$\\
+核心边界面积 & 2862000 $\mu$m$^2$\\
+带 PAD 整片面积 & 7290000 $\mu$m$^2$\\\midrule
+内部功耗 & 2.822285 mW\\
+开关功耗 & 2.835877 mW\\
+漏电功耗 & 0.002329 mW\\
+合计 & 5.660491 mW\\\bottomrule
+\end{tabular}
+\end{table}
+
+单元面积约占核心边界面积的 33.0\%，其中 SRAM 占总单元面积的 51.6\%。整片面积还包含核心到 PAD 的引线空间。功耗按 Innovus 默认活动率估算，未使用阶乘程序的翻转活动，因而只能作为该约束下的工程估计。
+\section{芯片组装与物理验证}
+\subsection{整片几何修复}
+将核心按 $(450,555)\ \mu$m 偏移放入 $2700\times2700\ \mu$m 的焊盘环。初次整片检查发现 403 条阱宽记录和 29 条第三层过孔记录。相邻行的同类阱在单元边缘错开，形成窄颈。按行边界归并为 97 个阱带，在宏两侧分别填充。SRAM 边缘的电源接入点存在宏内与外部过孔阵列重叠。保留宏内过孔与金属落点，移除外部重复的 21 个切孔，并在下侧供电条与焊盘馈线的交接处补宽 M4。组装后重新验证全部网络。
+\begin{figure*}[!t]
+\centering\includegraphics[width=.80\textwidth]{fig/virtuoso.png}
+\caption{Virtuoso 回读最终整片 GDS 的版图窗口。外围 44 个无源金属焊盘通过引线接入核心，中部为 SRAM 阵列。}
+\end{figure*}
+
+\begin{table}[ht]
+\caption{整片修复与复查记录}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+检查内容 & 修复前记录数 & 修复后记录数\\\midrule
+N 阱宽度 & 203 & 0\\
+P 阱宽度 & 200 & 0\\
+V3 切孔宽度 & 14 & 0\\
+V3 切孔间距 & 15 & 0\\
+M4 顶层线宽（补充检查） & 2 & 0\\\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{规则范围与连通性}
+核心通过 Innovus 布线 DRC。整片使用服务器 KLayout 对 OpenRAM 附带的 SCMOS SUBM 规则进行几何检查，保留原文件默认六层金属开关。为兼容服务器 Ruby 版本，转换舍入写法，关闭分块与多线程并去掉临时对象释放操作。最终数据库记录 225 个类别，违规为零。
+
+整片版图只使用四层金属。原规则四层分支中的电容下过孔变量名不一致，因此另外检查第四层作为顶层时的线宽、间距、V3 包围、宽线间距以及电容顶板层是否为空。五项检查均为零违规。该结论只适用于上述规则组合，不代表晶圆厂签核。
+
+从最终 DEF 提取 7543 个端子，以实际金属、多晶硅、有源区与接触孔建立 GDS 连通分量。1587 个网络一一对应 1587 个分量。44 个 PAD 归属 29 个信号网以及电源、地网。158564 个切孔多边形均能找到上下导体。Innovus 提示的 268 个电源线端中，M1 有 249 个、M4 有 19 个，逐点追踪均连接到对应电源或地 PAD。这些线端保留在原始报告内。该检查未进行晶体管级 LVS。焊盘为无源金属结构，未集成 ESD 和有源驱动。
+
+\subsection{时域与几何证据的交叉核对}
+两次仿真采用相同的时钟设置。主机在 170405 ns 接管，170500 ns 出现读周期的下降沿。RTL 和综合后仿真在 170503 ns 输出完整数据。SDF 仿真中各位到达时间不同，最后一位在 170506.298 ns 到达。按 170536 ns 的采样时刻计算，本次读回在采样前已稳定 29.702 ns。这一数值描述单次读操作，不等同于全设计的最差时序裕量。
+
+\begin{table}[ht]
+\caption{从电源线端到焊盘的连通追踪}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+网络 & M1 端点 & M4 端点 & 对应 PAD 数\\\midrule
+VDD & 114 & 10 & 7\\
+GND & 135 & 9 & 8\\\bottomrule
+\end{tabular}
+\end{table}
+
+端点追踪先将核心坐标平移到整片坐标，再按金属层查找包含端点的连通分量，并与电源焊盘中心的分量比较。对恰落在多边形边界上的点，允许向相邻方向探测一个版图数据库单位。本次共检查 158564 个切孔多边形，其中 V1、V2、V3 分别有 41007、30353、18882 个。切孔上下层覆盖和端子归属分别核对，避免用几何间距检查代替网络检查。
+
+\section{资料与复现}
+教材和代码来自 E. Brunvand《数字 VLSI 芯片设计》第 13 章与犹他大学配套页面。原始 CPU、改动后的 RTL 和自检平台分别在 \texttt{reference}、\texttt{rtl}、\texttt{tb}。从工程根目录运行 \texttt{bash run.sh} 可查看各阶段入口。最终网表与整片版图位于 \texttt{results/layout}，整片检查数据库及逐端点记录位于 \texttt{results/checks}。仿真目录保留原始 SHM、VCD 和回标日志。
+\subsection{主要参考资料}
+\noindent [1] E. Brunvand, {Digital VLSI Chip Design with Cadence and Synopsys CAD Tools}, Addison-Wesley, 2009, ch. 13. 代码见犹他大学教材配套站点，\texttt{users.cs.utah.edu/}\allowbreak\texttt{\~{}elb/cadbook/}\allowbreak\texttt{Chapters/Chapter13/}。
+
+\noindent [2] OpenRAM 项目，SCN4M/subm 工艺与 SRAM 模型。随附原始几何规则为 \texttt{verify/scn4m\_subm.lydrc}。宏视图与时序模型保存在 \texttt{inputs/sram}。
+
+\noindent [3] 前期 TinyMIPS 工程，TM4 单元库、存储器、焊盘和阶乘程序。随附晶体管网表、单元图片及表征数据供复核。表中实例用量与物理指标取自本次 Cadence 运行。
+
+\section{AI 技术使用说明}
+本项目使用 AI 对照教材与既有工程，协助修改处理器、SRAM 接口和自检平台，整理汇编与单元库资料，生成并执行服务器上的综合、布局布线、组装与验证脚本。AI 还参与定位阱区和过孔问题、处理仿真回标、核算指标及撰写报告。主报告截图来自 SimVision、Innovus 和 Virtuoso。手册中的单元版图由 Virtuoso 导出，原理图用 SKILL 按所附 SPICE 网表重建，逐一核对了 42 只晶体管的 168 个端子。已有单元库、存储宏和焊盘资料的来源在正文列明。报告中的仿真值、面积、功耗与违规数可由随附工具日志和原始数据库核对。
+\end{document}

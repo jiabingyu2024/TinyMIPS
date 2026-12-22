@@ -1,0 +1,6 @@
+sim/rtl_0/run.log:PASS FF=01 cycles=84 RTL_decode_count=7
+sim/rtl_1/run.log:PASS FF=01 cycles=84 RTL_decode_count=7
+sim/rtl_2/run.log:PASS FF=02 cycles=233 RTL_decode_count=21
+sim/rtl_3/run.log:PASS FF=06 cycles=424 RTL_decode_count=39
+sim/rtl_4/run.log:PASS FF=18 cycles=657 RTL_decode_count=61
+sim/rtl_5/run.log:PASS FF=78 cycles=932 RTL_decode_count=87

@@ -1,0 +1,1181 @@
+'import site' failed; use -v for traceback
+Layers definitions
+"_input" in: compat.lydrc:410
+Elapsed: 0.020s
+"_input" in: compat.lydrc:411
+Elapsed: 0.010s
+"_input" in: compat.lydrc:412
+Elapsed: 0.010s
+"_input" in: compat.lydrc:413
+Elapsed: 0.000s
+"_input" in: compat.lydrc:414
+Elapsed: 0.010s
+"_input" in: compat.lydrc:415
+Elapsed: 0.000s
+"_input" in: compat.lydrc:416
+Elapsed: 0.010s
+"_input" in: compat.lydrc:417
+Elapsed: 0.000s
+"_input" in: compat.lydrc:418
+Elapsed: 0.010s
+"_input" in: compat.lydrc:419
+Elapsed: 0.000s
+"_input" in: compat.lydrc:420
+Elapsed: 0.000s
+"_input" in: compat.lydrc:421
+Elapsed: 0.000s
+"_input" in: compat.lydrc:422
+Elapsed: 0.000s
+"_input" in: compat.lydrc:423
+Elapsed: 0.010s
+"_input" in: compat.lydrc:424
+Elapsed: 0.000s
+"_input" in: compat.lydrc:425
+Elapsed: 0.010s
+"_input" in: compat.lydrc:426
+Elapsed: 0.000s
+"+" in: compat.lydrc:427
+Elapsed: 0.010s
+"+" in: compat.lydrc:427
+Elapsed: 0.090s
+"+" in: compat.lydrc:427
+Elapsed: 0.030s
+"_input" in: compat.lydrc:428
+Elapsed: 0.010s
+"_input" in: compat.lydrc:429
+Elapsed: 0.000s
+"_input" in: compat.lydrc:430
+Elapsed: 0.010s
+"_input" in: compat.lydrc:431
+Elapsed: 0.010s
+"_input" in: compat.lydrc:432
+Elapsed: 0.000s
+"_input" in: compat.lydrc:433
+Elapsed: 0.010s
+"_input" in: compat.lydrc:434
+Elapsed: 0.000s
+"_input" in: compat.lydrc:435
+Elapsed: 0.000s
+"_input" in: compat.lydrc:436
+Elapsed: 0.000s
+"_input" in: compat.lydrc:437
+Elapsed: 0.000s
+"_input" in: compat.lydrc:438
+Elapsed: 0.010s
+"_input" in: compat.lydrc:439
+Elapsed: 0.000s
+"_input" in: compat.lydrc:440
+Elapsed: 0.010s
+"_input" in: compat.lydrc:441
+Elapsed: 0.000s
+Layers processing
+"&" in: compat.lydrc:447
+Elapsed: 0.240s
+"&" in: compat.lydrc:448
+Elapsed: 0.210s
+"&" in: compat.lydrc:449
+Elapsed: 0.080s
+"-" in: compat.lydrc:450
+Elapsed: 0.080s
+"&" in: compat.lydrc:451
+Elapsed: 0.390s
+DRC section
+"grid_check" in: compat.lydrc:458
+Elapsed: 0.010s
+"_output" in: compat.lydrc:458
+Elapsed: 0.010s
+"with_angle" in: compat.lydrc:459
+Elapsed: 0.000s
+"_output" in: compat.lydrc:459
+Elapsed: 0.010s
+"edges" in: compat.lydrc:460
+Elapsed: 0.000s
+"&" in: compat.lydrc:460
+Elapsed: 0.010s
+"_output" in: compat.lydrc:460
+Elapsed: 0.000s
+"width_check" in: compat.lydrc:461
+Elapsed: 0.010s
+"_output" in: compat.lydrc:461
+Elapsed: 0.000s
+"isolated_check" in: compat.lydrc:462
+Elapsed: 0.000s
+"_output" in: compat.lydrc:462
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:463
+Elapsed: 0.050s
+"_output" in: compat.lydrc:463
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:464
+Elapsed: 0.010s
+"_output" in: compat.lydrc:464
+Elapsed: 0.000s
+"separation_check" in: compat.lydrc:465
+Elapsed: 0.010s
+"_output" in: compat.lydrc:465
+Elapsed: 0.000s
+"-" in: compat.lydrc:466
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:466
+Elapsed: 0.000s
+"_output" in: compat.lydrc:466
+Elapsed: 0.010s
+"separation_check" in: compat.lydrc:467
+Elapsed: 0.000s
+"_output" in: compat.lydrc:467
+Elapsed: 0.010s
+"grid_check" in: compat.lydrc:470
+Elapsed: 0.000s
+"_output" in: compat.lydrc:470
+Elapsed: 0.010s
+"with_angle" in: compat.lydrc:471
+Elapsed: 0.000s
+"_output" in: compat.lydrc:471
+Elapsed: 0.000s
+"&" in: compat.lydrc:472
+Elapsed: 0.090s
+"_output" in: compat.lydrc:472
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:473
+Elapsed: 0.000s
+"_output" in: compat.lydrc:473
+Elapsed: 0.010s
+"isolated_check" in: compat.lydrc:474
+Elapsed: 0.010s
+"_output" in: compat.lydrc:474
+Elapsed: 0.010s
+"&" in: compat.lydrc:475
+Elapsed: 0.000s
+"isolated_check" in: compat.lydrc:475
+Elapsed: 0.000s
+"_output" in: compat.lydrc:475
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:476
+Elapsed: 0.040s
+"_output" in: compat.lydrc:476
+Elapsed: 0.000s
+"isolated_check" in: compat.lydrc:477
+Elapsed: 0.010s
+"_output" in: compat.lydrc:477
+Elapsed: 0.010s
+"&" in: compat.lydrc:478
+Elapsed: 0.000s
+"isolated_check" in: compat.lydrc:478
+Elapsed: 0.010s
+"_output" in: compat.lydrc:478
+Elapsed: 0.000s
+"grid_check" in: compat.lydrc:481
+Elapsed: 0.140s
+"_output" in: compat.lydrc:481
+Elapsed: 0.010s
+"with_angle" in: compat.lydrc:482
+Elapsed: 0.010s
+"_output" in: compat.lydrc:482
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:483
+Elapsed: 0.010s
+"_output" in: compat.lydrc:483
+Elapsed: 0.000s
+"space_check" in: compat.lydrc:484
+Elapsed: 0.040s
+"_output" in: compat.lydrc:484
+Elapsed: 0.000s
+"interacting" in: compat.lydrc:485
+Elapsed: 0.070s
+"enclosing_check" in: compat.lydrc:485
+Elapsed: 0.050s
+"_output" in: compat.lydrc:485
+Elapsed: 0.010s
+"interacting" in: compat.lydrc:486
+Elapsed: 0.070s
+"enclosing_check" in: compat.lydrc:486
+Elapsed: 0.030s
+"_output" in: compat.lydrc:486
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:487
+Elapsed: 0.020s
+"_output" in: compat.lydrc:487
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:488
+Elapsed: 0.020s
+"_output" in: compat.lydrc:488
+Elapsed: 0.000s
+"separation_check" in: compat.lydrc:489
+Elapsed: 0.010s
+"polygons" in: compat.lydrc:489
+Elapsed: 0.010s
+"with_area" in: compat.lydrc:489
+Elapsed: 0.000s
+"_output" in: compat.lydrc:489
+Elapsed: 0.010s
+"grid_check" in: compat.lydrc:492
+Elapsed: 0.000s
+"_output" in: compat.lydrc:492
+Elapsed: 0.010s
+"with_angle" in: compat.lydrc:493
+Elapsed: 0.000s
+"_output" in: compat.lydrc:493
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:494
+Elapsed: 0.000s
+"_output" in: compat.lydrc:494
+Elapsed: 0.000s
+"space_check" in: compat.lydrc:495
+Elapsed: 0.010s
+"_output" in: compat.lydrc:495
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:496
+Elapsed: 0.010s
+"_output" in: compat.lydrc:496
+Elapsed: 0.000s
+"separation_check" in: compat.lydrc:497
+Elapsed: 0.010s
+"_output" in: compat.lydrc:497
+Elapsed: 0.000s
+"&" in: compat.lydrc:498
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:498
+Elapsed: 0.000s
+"_output" in: compat.lydrc:498
+Elapsed: 0.010s
+"edges" in: compat.lydrc:499
+Elapsed: 0.010s
+"&" in: compat.lydrc:499
+Elapsed: 0.000s
+"_output" in: compat.lydrc:499
+Elapsed: 0.010s
+"grid_check" in: compat.lydrc:502
+Elapsed: 0.150s
+"_output" in: compat.lydrc:502
+Elapsed: 0.010s
+"with_angle" in: compat.lydrc:503
+Elapsed: 0.010s
+"_output" in: compat.lydrc:503
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:504
+Elapsed: 0.010s
+"_output" in: compat.lydrc:504
+Elapsed: 0.000s
+"space_check" in: compat.lydrc:505
+Elapsed: 1.570s
+"_output" in: compat.lydrc:505
+Elapsed: 0.010s
+"space_check" in: compat.lydrc:506
+Elapsed: 0.020s
+"_output" in: compat.lydrc:506
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:507
+Elapsed: 3.000s
+"polygons" in: compat.lydrc:507
+Elapsed: 0.010s
+"with_area" in: compat.lydrc:507
+Elapsed: 0.010s
+"_output" in: compat.lydrc:507
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:508
+Elapsed: 0.240s
+"polygons" in: compat.lydrc:508
+Elapsed: 0.010s
+"with_area" in: compat.lydrc:508
+Elapsed: 0.010s
+"_output" in: compat.lydrc:508
+Elapsed: 0.010s
+"-" in: compat.lydrc:509
+Elapsed: 0.390s
+"separation_check" in: compat.lydrc:509
+Elapsed: 0.410s
+"polygons" in: compat.lydrc:509
+Elapsed: 0.020s
+"with_area" in: compat.lydrc:509
+Elapsed: 0.000s
+"_output" in: compat.lydrc:509
+Elapsed: 0.010s
+"grid_check" in: compat.lydrc:513
+Elapsed: 0.010s
+"_output" in: compat.lydrc:513
+Elapsed: 0.000s
+"with_angle" in: compat.lydrc:514
+Elapsed: 0.010s
+"_output" in: compat.lydrc:514
+Elapsed: 0.000s
+"width_check" in: compat.lydrc:515
+Elapsed: 0.000s
+"_output" in: compat.lydrc:515
+Elapsed: 0.010s
+"space_check" in: compat.lydrc:516
+Elapsed: 0.000s
+"_output" in: compat.lydrc:516
+Elapsed: 0.010s
+"-" in: compat.lydrc:518
+Elapsed: 0.000s
+"separation_check" in: compat.lydrc:518
+Elapsed: 0.010s
+"_output" in: compat.lydrc:518
+Elapsed: 0.000s
+"-" in: compat.lydrc:519
+Elapsed: 0.010s
+"separation_check" in: compat.lydrc:519
+Elapsed: 0.000s
+"_output" in: compat.lydrc:519
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:520
+Elapsed: 0.000s
+"_output" in: compat.lydrc:520
+Elapsed: 0.000s
+"|" in: compat.lydrc:521
+Elapsed: 0.390s
+"&" in: compat.lydrc:521
+Elapsed: 0.330s
+"separation_check" in: compat.lydrc:521
+Elapsed: 0.010s
+"_output" in: compat.lydrc:521
+Elapsed: 0.010s
+"&" in: compat.lydrc:522
+Elapsed: 0.000s
+"width_check" in: compat.lydrc:523
+Elapsed: 0.000s
+"_output" in: compat.lydrc:523
+Elapsed: 0.000s
+"space_check" in: compat.lydrc:524
+Elapsed: 0.010s
+"_output" in: compat.lydrc:524
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:525
+Elapsed: 0.030s
+"_output" in: compat.lydrc:525
+Elapsed: 0.010s
+"edges" in: compat.lydrc:526
+Elapsed: 0.000s
+"|" in: compat.lydrc:526
+Elapsed: 0.190s
+"edges" in: compat.lydrc:526
+Elapsed: 0.010s
+"separation_check" in: compat.lydrc:526
+Elapsed: 0.010s
+"_output" in: compat.lydrc:526
+Elapsed: 0.010s
+"&" in: compat.lydrc:527
+Elapsed: 0.270s
+"separation_check" in: compat.lydrc:527
+Elapsed: 0.010s
+"_output" in: compat.lydrc:527
+Elapsed: 0.010s
+"|" in: compat.lydrc:528
+Elapsed: 1.260s
+"|" in: compat.lydrc:528
+Elapsed: 0.970s
+"separation_check" in: compat.lydrc:528
+Elapsed: 0.010s
+"_output" in: compat.lydrc:528
+Elapsed: 0.000s
+"grid_check" in: compat.lydrc:531
+Elapsed: 0.010s
+"_output" in: compat.lydrc:531
+Elapsed: 0.000s
+"with_angle" in: compat.lydrc:532
+Elapsed: 0.010s
+"_output" in: compat.lydrc:532
+Elapsed: 0.000s
+"width_check" in: compat.lydrc:533
+Elapsed: 0.010s
+"_output" in: compat.lydrc:533
+Elapsed: 0.000s
+"space_check" in: compat.lydrc:534
+Elapsed: 0.010s
+"_output" in: compat.lydrc:534
+Elapsed: 0.000s
+"-" in: compat.lydrc:535
+Elapsed: 0.010s
+"separation_check" in: compat.lydrc:535
+Elapsed: 0.040s
+"_output" in: compat.lydrc:535
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:536
+Elapsed: 0.010s
+"_output" in: compat.lydrc:536
+Elapsed: 0.000s
+"&" in: compat.lydrc:537
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:538
+Elapsed: 0.000s
+"_output" in: compat.lydrc:538
+Elapsed: 0.010s
+"space_check" in: compat.lydrc:539
+Elapsed: 0.000s
+"_output" in: compat.lydrc:539
+Elapsed: 0.010s
+"&" in: compat.lydrc:540
+Elapsed: 0.290s
+"separation_check" in: compat.lydrc:540
+Elapsed: 0.000s
+"_output" in: compat.lydrc:540
+Elapsed: 0.010s
+"&" in: compat.lydrc:541
+Elapsed: 0.280s
+"separation_check" in: compat.lydrc:541
+Elapsed: 0.010s
+"_output" in: compat.lydrc:541
+Elapsed: 0.010s
+"grid_check" in: compat.lydrc:545
+Elapsed: 0.060s
+"_output" in: compat.lydrc:545
+Elapsed: 0.010s
+"grid_check" in: compat.lydrc:546
+Elapsed: 0.070s
+"_output" in: compat.lydrc:546
+Elapsed: 0.000s
+"with_angle" in: compat.lydrc:547
+Elapsed: 0.010s
+"_output" in: compat.lydrc:547
+Elapsed: 0.010s
+"with_angle" in: compat.lydrc:548
+Elapsed: 0.000s
+"_output" in: compat.lydrc:548
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:549
+Elapsed: 0.140s
+"polygons" in: compat.lydrc:549
+Elapsed: 0.010s
+"with_area" in: compat.lydrc:549
+Elapsed: 0.010s
+"_output" in: compat.lydrc:549
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:550
+Elapsed: 0.100s
+"polygons" in: compat.lydrc:550
+Elapsed: 0.010s
+"with_area" in: compat.lydrc:550
+Elapsed: 0.010s
+"_output" in: compat.lydrc:550
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:551
+Elapsed: 0.060s
+"_output" in: compat.lydrc:551
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:552
+Elapsed: 0.320s
+"_output" in: compat.lydrc:552
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:553
+Elapsed: 0.210s
+"_output" in: compat.lydrc:553
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:554
+Elapsed: 0.600s
+"_output" in: compat.lydrc:554
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:555
+Elapsed: 0.000s
+"_output" in: compat.lydrc:555
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:556
+Elapsed: 0.010s
+"_output" in: compat.lydrc:556
+Elapsed: 0.010s
+"space_check" in: compat.lydrc:557
+Elapsed: 0.020s
+"_output" in: compat.lydrc:557
+Elapsed: 0.000s
+"space_check" in: compat.lydrc:558
+Elapsed: 0.030s
+"_output" in: compat.lydrc:558
+Elapsed: 0.000s
+"&" in: compat.lydrc:559
+Elapsed: 0.120s
+"_output" in: compat.lydrc:559
+Elapsed: 0.010s
+"grid_check" in: compat.lydrc:562
+Elapsed: 0.010s
+"_output" in: compat.lydrc:562
+Elapsed: 0.010s
+"with_angle" in: compat.lydrc:563
+Elapsed: 0.000s
+"_output" in: compat.lydrc:563
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:564
+Elapsed: 0.000s
+"_output" in: compat.lydrc:564
+Elapsed: 0.000s
+"space_check" in: compat.lydrc:565
+Elapsed: 0.010s
+"_output" in: compat.lydrc:565
+Elapsed: 0.000s
+"&" in: compat.lydrc:566
+Elapsed: 0.010s
+"_output" in: compat.lydrc:566
+Elapsed: 0.000s
+"separation_check" in: compat.lydrc:567
+Elapsed: 0.010s
+"_output" in: compat.lydrc:567
+Elapsed: 0.000s
+"separation_check" in: compat.lydrc:568
+Elapsed: 0.010s
+"_output" in: compat.lydrc:568
+Elapsed: 0.000s
+"separation_check" in: compat.lydrc:569
+Elapsed: 0.010s
+"_output" in: compat.lydrc:569
+Elapsed: 0.000s
+"&" in: compat.lydrc:570
+Elapsed: 0.010s
+"&" in: compat.lydrc:570
+Elapsed: 0.000s
+"_output" in: compat.lydrc:570
+Elapsed: 0.000s
+"&" in: compat.lydrc:571
+Elapsed: 0.010s
+"|" in: compat.lydrc:571
+Elapsed: 0.070s
+"&" in: compat.lydrc:571
+Elapsed: 0.010s
+"_output" in: compat.lydrc:571
+Elapsed: 0.010s
+"&" in: compat.lydrc:572
+Elapsed: 0.000s
+"width_check" in: compat.lydrc:572
+Elapsed: 0.010s
+"_output" in: compat.lydrc:572
+Elapsed: 0.000s
+"&" in: compat.lydrc:573
+Elapsed: 0.010s
+"space_check" in: compat.lydrc:573
+Elapsed: 0.000s
+"_output" in: compat.lydrc:573
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:574
+Elapsed: 0.000s
+"_output" in: compat.lydrc:574
+Elapsed: 0.010s
+"grid_check" in: compat.lydrc:577
+Elapsed: 0.000s
+"_output" in: compat.lydrc:577
+Elapsed: 0.010s
+"with_angle" in: compat.lydrc:578
+Elapsed: 0.000s
+"_output" in: compat.lydrc:578
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:579
+Elapsed: 0.000s
+"_output" in: compat.lydrc:579
+Elapsed: 0.000s
+"space_check" in: compat.lydrc:580
+Elapsed: 0.010s
+"_output" in: compat.lydrc:580
+Elapsed: 0.000s
+"separation_check" in: compat.lydrc:581
+Elapsed: 0.010s
+"_output" in: compat.lydrc:581
+Elapsed: 0.000s
+"&" in: compat.lydrc:582
+Elapsed: 0.010s
+"_output" in: compat.lydrc:582
+Elapsed: 0.000s
+"separation_check" in: compat.lydrc:583
+Elapsed: 0.010s
+"_output" in: compat.lydrc:583
+Elapsed: 0.000s
+"separation_check" in: compat.lydrc:584
+Elapsed: 0.010s
+"_output" in: compat.lydrc:584
+Elapsed: 0.000s
+"&" in: compat.lydrc:585
+Elapsed: 0.010s
+"_output" in: compat.lydrc:585
+Elapsed: 0.000s
+"&" in: compat.lydrc:586
+Elapsed: 0.010s
+"|" in: compat.lydrc:586
+Elapsed: 0.140s
+"&" in: compat.lydrc:586
+Elapsed: 0.000s
+"_output" in: compat.lydrc:586
+Elapsed: 0.010s
+"&" in: compat.lydrc:587
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:587
+Elapsed: 0.000s
+"_output" in: compat.lydrc:587
+Elapsed: 0.010s
+"&" in: compat.lydrc:588
+Elapsed: 0.000s
+"space_check" in: compat.lydrc:588
+Elapsed: 0.010s
+"_output" in: compat.lydrc:588
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:589
+Elapsed: 0.010s
+"polygons" in: compat.lydrc:589
+Elapsed: 0.000s
+"with_area" in: compat.lydrc:589
+Elapsed: 0.010s
+"_output" in: compat.lydrc:589
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:590
+Elapsed: 0.030s
+"polygons" in: compat.lydrc:590
+Elapsed: 0.000s
+"with_area" in: compat.lydrc:590
+Elapsed: 0.010s
+"_output" in: compat.lydrc:590
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:591
+Elapsed: 0.010s
+"_output" in: compat.lydrc:591
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:592
+Elapsed: 0.030s
+"polygons" in: compat.lydrc:592
+Elapsed: 0.010s
+"with_area" in: compat.lydrc:592
+Elapsed: 0.000s
+"_output" in: compat.lydrc:592
+Elapsed: 0.010s
+"separation_check" in: compat.lydrc:593
+Elapsed: 0.000s
+"_output" in: compat.lydrc:593
+Elapsed: 0.010s
+"grid_check" in: compat.lydrc:596
+Elapsed: 0.000s
+"_output" in: compat.lydrc:596
+Elapsed: 0.010s
+"with_angle" in: compat.lydrc:597
+Elapsed: 0.040s
+"_output" in: compat.lydrc:597
+Elapsed: 0.000s
+"&" in: compat.lydrc:598
+Elapsed: 0.140s
+"_output" in: compat.lydrc:598
+Elapsed: 0.010s
+"-" in: compat.lydrc:599
+Elapsed: 0.530s
+"_output" in: compat.lydrc:599
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:601
+Elapsed: 0.020s
+"_output" in: compat.lydrc:601
+Elapsed: 0.010s
+"with_area" in: compat.lydrc:602
+Elapsed: 0.010s
+"_output" in: compat.lydrc:602
+Elapsed: 0.000s
+"space_check" in: compat.lydrc:603
+Elapsed: 0.030s
+"_output" in: compat.lydrc:603
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:604
+Elapsed: 0.270s
+"_output" in: compat.lydrc:604
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:605
+Elapsed: 0.090s
+"_output" in: compat.lydrc:605
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:606
+Elapsed: 0.000s
+"_output" in: compat.lydrc:606
+Elapsed: 0.010s
+"&" in: compat.lydrc:607
+Elapsed: 0.290s
+"separation_check" in: compat.lydrc:607
+Elapsed: 0.020s
+"_output" in: compat.lydrc:607
+Elapsed: 0.000s
+"&" in: compat.lydrc:608
+Elapsed: 0.290s
+"separation_check" in: compat.lydrc:608
+Elapsed: 1.530s
+"polygons" in: compat.lydrc:608
+Elapsed: 0.010s
+"with_area" in: compat.lydrc:608
+Elapsed: 0.010s
+"_output" in: compat.lydrc:608
+Elapsed: 0.010s
+"&" in: compat.lydrc:609
+Elapsed: 0.270s
+"separation_check" in: compat.lydrc:609
+Elapsed: 0.040s
+"_output" in: compat.lydrc:609
+Elapsed: 0.000s
+"&" in: compat.lydrc:611
+Elapsed: 0.300s
+"separation_check" in: compat.lydrc:611
+Elapsed: 0.210s
+"polygons" in: compat.lydrc:611
+Elapsed: 0.010s
+"with_area" in: compat.lydrc:611
+Elapsed: 0.010s
+"_output" in: compat.lydrc:611
+Elapsed: 0.000s
+"&" in: compat.lydrc:612
+Elapsed: 0.300s
+"separation_check" in: compat.lydrc:612
+Elapsed: 0.070s
+"_output" in: compat.lydrc:612
+Elapsed: 0.010s
+"&" in: compat.lydrc:613
+Elapsed: 0.310s
+"&" in: compat.lydrc:613
+Elapsed: 0.290s
+"separation_check" in: compat.lydrc:613
+Elapsed: 0.020s
+"_output" in: compat.lydrc:613
+Elapsed: 0.000s
+"&" in: compat.lydrc:615
+Elapsed: 0.010s
+"separation_check" in: compat.lydrc:615
+Elapsed: 0.010s
+"_output" in: compat.lydrc:615
+Elapsed: 0.000s
+"&" in: compat.lydrc:616
+Elapsed: 0.010s
+"separation_check" in: compat.lydrc:616
+Elapsed: 0.000s
+"_output" in: compat.lydrc:616
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:617
+Elapsed: 23.520s
+"_output" in: compat.lydrc:617
+Elapsed: 0.010s
+"grid_check" in: compat.lydrc:620
+Elapsed: 0.010s
+"_output" in: compat.lydrc:620
+Elapsed: 0.010s
+"with_angle" in: compat.lydrc:621
+Elapsed: 0.020s
+"_output" in: compat.lydrc:621
+Elapsed: 0.000s
+"holes" in: compat.lydrc:622
+Elapsed: 0.010s
+"with_area" in: compat.lydrc:622
+Elapsed: 0.000s
+"_output" in: compat.lydrc:622
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:623
+Elapsed: 0.040s
+"_output" in: compat.lydrc:623
+Elapsed: 0.010s
+"space_check" in: compat.lydrc:624
+Elapsed: 9.020s
+"_output" in: compat.lydrc:624
+Elapsed: 0.010s
+"sized" in: compat.lydrc:625
+Elapsed: 0.690s
+"sized" in: compat.lydrc:625
+Elapsed: 0.010s
+"separation_check" in: compat.lydrc:625
+Elapsed: 0.070s
+"polygons" in: compat.lydrc:625
+Elapsed: 0.010s
+"with_area" in: compat.lydrc:625
+Elapsed: 0.010s
+"_output" in: compat.lydrc:625
+Elapsed: 0.000s
+"grid_check" in: compat.lydrc:628
+Elapsed: 0.120s
+"_output" in: compat.lydrc:628
+Elapsed: 0.000s
+"-" in: compat.lydrc:629
+Elapsed: 0.520s
+"_output" in: compat.lydrc:629
+Elapsed: 0.010s
+"-" in: compat.lydrc:630
+Elapsed: 0.430s
+"_output" in: compat.lydrc:630
+Elapsed: 0.010s
+"with_angle" in: compat.lydrc:631
+Elapsed: 0.020s
+"_output" in: compat.lydrc:631
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:632
+Elapsed: 0.010s
+"_output" in: compat.lydrc:632
+Elapsed: 0.000s
+"with_area" in: compat.lydrc:633
+Elapsed: 0.010s
+"_output" in: compat.lydrc:633
+Elapsed: 0.010s
+"space_check" in: compat.lydrc:634
+Elapsed: 0.030s
+"_output" in: compat.lydrc:634
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:635
+Elapsed: 7.110s
+"_output" in: compat.lydrc:635
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:636
+Elapsed: 0.530s
+"_output" in: compat.lydrc:636
+Elapsed: 0.010s
+"grid_check" in: compat.lydrc:646
+Elapsed: 0.010s
+"_output" in: compat.lydrc:646
+Elapsed: 0.010s
+"with_angle" in: compat.lydrc:647
+Elapsed: 0.010s
+"_output" in: compat.lydrc:647
+Elapsed: 0.000s
+"width_check" in: compat.lydrc:648
+Elapsed: 0.020s
+"_output" in: compat.lydrc:648
+Elapsed: 0.000s
+"space_check" in: compat.lydrc:649
+Elapsed: 0.070s
+"_output" in: compat.lydrc:649
+Elapsed: 0.010s
+"sized" in: compat.lydrc:650
+Elapsed: 0.430s
+"sized" in: compat.lydrc:650
+Elapsed: 0.010s
+"separation_check" in: compat.lydrc:650
+Elapsed: 0.040s
+"polygons" in: compat.lydrc:650
+Elapsed: 0.010s
+"with_area" in: compat.lydrc:650
+Elapsed: 0.000s
+"_output" in: compat.lydrc:650
+Elapsed: 0.010s
+"grid_check" in: compat.lydrc:653
+Elapsed: 0.090s
+"_output" in: compat.lydrc:653
+Elapsed: 0.010s
+"-" in: compat.lydrc:654
+Elapsed: 0.170s
+"_output" in: compat.lydrc:654
+Elapsed: 0.000s
+"-" in: compat.lydrc:655
+Elapsed: 0.400s
+"_output" in: compat.lydrc:655
+Elapsed: 0.010s
+"with_angle" in: compat.lydrc:656
+Elapsed: 0.020s
+"_output" in: compat.lydrc:656
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:657
+Elapsed: 0.010s
+"_output" in: compat.lydrc:657
+Elapsed: 0.010s
+"with_area" in: compat.lydrc:658
+Elapsed: 0.000s
+"_output" in: compat.lydrc:658
+Elapsed: 0.010s
+"space_check" in: compat.lydrc:659
+Elapsed: 0.030s
+"_output" in: compat.lydrc:659
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:660
+Elapsed: 0.100s
+"_output" in: compat.lydrc:660
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:661
+Elapsed: 0.150s
+"_output" in: compat.lydrc:661
+Elapsed: 0.000s
+"grid_check" in: compat.lydrc:670
+Elapsed: 0.010s
+"_output" in: compat.lydrc:670
+Elapsed: 0.010s
+"with_angle" in: compat.lydrc:671
+Elapsed: 0.000s
+"_output" in: compat.lydrc:671
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:672
+Elapsed: 0.010s
+"_output" in: compat.lydrc:672
+Elapsed: 0.000s
+"space_check" in: compat.lydrc:673
+Elapsed: 0.030s
+"_output" in: compat.lydrc:673
+Elapsed: 0.010s
+"sized" in: compat.lydrc:674
+Elapsed: 0.140s
+"sized" in: compat.lydrc:674
+Elapsed: 0.000s
+"separation_check" in: compat.lydrc:674
+Elapsed: 0.030s
+"polygons" in: compat.lydrc:674
+Elapsed: 0.000s
+"with_area" in: compat.lydrc:674
+Elapsed: 0.010s
+"_output" in: compat.lydrc:674
+Elapsed: 0.000s
+"grid_check" in: compat.lydrc:678
+Elapsed: 0.010s
+"_output" in: compat.lydrc:678
+Elapsed: 0.000s
+"with_angle" in: compat.lydrc:679
+Elapsed: 0.010s
+"_output" in: compat.lydrc:679
+Elapsed: 0.000s
+"width_check" in: compat.lydrc:680
+Elapsed: 0.010s
+"_output" in: compat.lydrc:680
+Elapsed: 0.000s
+"space_check" in: compat.lydrc:681
+Elapsed: 0.000s
+"_output" in: compat.lydrc:681
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:697
+Elapsed: 0.000s
+"_output" in: compat.lydrc:697
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:698
+Elapsed: 0.000s
+"_output" in: compat.lydrc:698
+Elapsed: 0.010s
+"separation_check" in: compat.lydrc:699
+Elapsed: 0.000s
+"_output" in: compat.lydrc:699
+Elapsed: 0.010s
+"separation_check" in: compat.lydrc:700
+Elapsed: 0.000s
+"_output" in: compat.lydrc:700
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:701
+Elapsed: 0.000s
+"_output" in: compat.lydrc:701
+Elapsed: 0.010s
+"not_interacting" in: compat.lydrc:703
+Elapsed: 0.000s
+"width_check" in: compat.lydrc:703
+Elapsed: 0.000s
+"_output" in: compat.lydrc:703
+Elapsed: 0.010s
+"interacting" in: compat.lydrc:704
+Elapsed: 0.000s
+"space_check" in: compat.lydrc:704
+Elapsed: 0.010s
+"_output" in: compat.lydrc:704
+Elapsed: 0.000s
+"interacting" in: compat.lydrc:705
+Elapsed: 0.010s
+"space_check" in: compat.lydrc:705
+Elapsed: 0.000s
+"_output" in: compat.lydrc:705
+Elapsed: 0.010s
+"interacting" in: compat.lydrc:706
+Elapsed: 0.000s
+"interacting" in: compat.lydrc:706
+Elapsed: 0.010s
+"space_check" in: compat.lydrc:706
+Elapsed: 0.000s
+"_output" in: compat.lydrc:706
+Elapsed: 0.010s
+"sized" in: compat.lydrc:707
+Elapsed: 0.000s
+"sized" in: compat.lydrc:707
+Elapsed: 0.010s
+"_output" in: compat.lydrc:707
+Elapsed: 0.000s
+"interacting" in: compat.lydrc:708
+Elapsed: 0.000s
+"sized" in: compat.lydrc:708
+Elapsed: 0.010s
+"sized" in: compat.lydrc:708
+Elapsed: 0.000s
+"_output" in: compat.lydrc:708
+Elapsed: 0.010s
+"&" in: compat.lydrc:709
+Elapsed: 0.000s
+"_output" in: compat.lydrc:709
+Elapsed: 0.010s
+"|" in: compat.lydrc:710
+Elapsed: 0.390s
+"&" in: compat.lydrc:710
+Elapsed: 0.010s
+"_output" in: compat.lydrc:710
+Elapsed: 0.010s
+"grid_check" in: compat.lydrc:715
+Elapsed: 0.050s
+"_output" in: compat.lydrc:715
+Elapsed: 0.010s
+"-" in: compat.lydrc:716
+Elapsed: 0.130s
+"_output" in: compat.lydrc:716
+Elapsed: 0.000s
+"-" in: compat.lydrc:717
+Elapsed: 0.090s
+"_output" in: compat.lydrc:717
+Elapsed: 0.010s
+"with_angle" in: compat.lydrc:718
+Elapsed: 0.020s
+"_output" in: compat.lydrc:718
+Elapsed: 0.000s
+"width_check" in: compat.lydrc:719
+Elapsed: 0.010s
+"_output" in: compat.lydrc:719
+Elapsed: 0.010s
+"with_area" in: compat.lydrc:720
+Elapsed: 0.000s
+"_output" in: compat.lydrc:720
+Elapsed: 0.010s
+"space_check" in: compat.lydrc:721
+Elapsed: 0.020s
+"_output" in: compat.lydrc:721
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:722
+Elapsed: 0.050s
+"_output" in: compat.lydrc:722
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:723
+Elapsed: 0.080s
+"_output" in: compat.lydrc:723
+Elapsed: 0.000s
+"grid_check" in: compat.lydrc:729
+Elapsed: 0.010s
+"_output" in: compat.lydrc:729
+Elapsed: 0.010s
+"with_angle" in: compat.lydrc:730
+Elapsed: 0.000s
+"_output" in: compat.lydrc:730
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:731
+Elapsed: 0.000s
+"_output" in: compat.lydrc:731
+Elapsed: 0.010s
+"space_check" in: compat.lydrc:732
+Elapsed: 0.010s
+"_output" in: compat.lydrc:732
+Elapsed: 0.000s
+"sized" in: compat.lydrc:733
+Elapsed: 0.050s
+"sized" in: compat.lydrc:733
+Elapsed: 0.010s
+"separation_check" in: compat.lydrc:733
+Elapsed: 0.010s
+"polygons" in: compat.lydrc:733
+Elapsed: 0.010s
+"with_area" in: compat.lydrc:733
+Elapsed: 0.000s
+"_output" in: compat.lydrc:733
+Elapsed: 0.010s
+"grid_check" in: compat.lydrc:737
+Elapsed: 0.000s
+"_output" in: compat.lydrc:737
+Elapsed: 0.000s
+"-" in: compat.lydrc:738
+Elapsed: 0.010s
+"_output" in: compat.lydrc:738
+Elapsed: 0.000s
+"-" in: compat.lydrc:739
+Elapsed: 0.010s
+"_output" in: compat.lydrc:739
+Elapsed: 0.000s
+"with_angle" in: compat.lydrc:740
+Elapsed: 0.010s
+"_output" in: compat.lydrc:740
+Elapsed: 0.000s
+"width_check" in: compat.lydrc:741
+Elapsed: 0.010s
+"_output" in: compat.lydrc:741
+Elapsed: 0.000s
+"with_area" in: compat.lydrc:742
+Elapsed: 0.010s
+"_output" in: compat.lydrc:742
+Elapsed: 0.000s
+"space_check" in: compat.lydrc:743
+Elapsed: 0.000s
+"_output" in: compat.lydrc:743
+Elapsed: 0.010s
+"enclosing_check" in: compat.lydrc:744
+Elapsed: 0.010s
+"_output" in: compat.lydrc:744
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:745
+Elapsed: 0.010s
+"_output" in: compat.lydrc:745
+Elapsed: 0.000s
+"grid_check" in: compat.lydrc:751
+Elapsed: 0.010s
+"_output" in: compat.lydrc:751
+Elapsed: 0.000s
+"with_angle" in: compat.lydrc:752
+Elapsed: 0.010s
+"_output" in: compat.lydrc:752
+Elapsed: 0.000s
+"width_check" in: compat.lydrc:753
+Elapsed: 0.000s
+"_output" in: compat.lydrc:753
+Elapsed: 0.010s
+"space_check" in: compat.lydrc:754
+Elapsed: 0.000s
+"_output" in: compat.lydrc:754
+Elapsed: 0.010s
+"sized" in: compat.lydrc:755
+Elapsed: 0.000s
+"sized" in: compat.lydrc:755
+Elapsed: 0.010s
+"separation_check" in: compat.lydrc:755
+Elapsed: 0.000s
+"polygons" in: compat.lydrc:755
+Elapsed: 0.010s
+"with_area" in: compat.lydrc:755
+Elapsed: 0.000s
+"_output" in: compat.lydrc:755
+Elapsed: 0.000s
+"grid_check" in: compat.lydrc:759
+Elapsed: 0.010s
+"_output" in: compat.lydrc:759
+Elapsed: 0.000s
+"-" in: compat.lydrc:760
+Elapsed: 0.010s
+"_output" in: compat.lydrc:760
+Elapsed: 0.000s
+"-" in: compat.lydrc:761
+Elapsed: 0.010s
+"_output" in: compat.lydrc:761
+Elapsed: 0.000s
+"with_angle" in: compat.lydrc:762
+Elapsed: 0.010s
+"_output" in: compat.lydrc:762
+Elapsed: 0.000s
+"width_check" in: compat.lydrc:763
+Elapsed: 0.010s
+"_output" in: compat.lydrc:763
+Elapsed: 0.000s
+"with_area" in: compat.lydrc:764
+Elapsed: 0.000s
+"_output" in: compat.lydrc:764
+Elapsed: 0.000s
+"space_check" in: compat.lydrc:765
+Elapsed: 0.010s
+"_output" in: compat.lydrc:765
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:766
+Elapsed: 0.010s
+"_output" in: compat.lydrc:766
+Elapsed: 0.000s
+"enclosing_check" in: compat.lydrc:767
+Elapsed: 0.000s
+"_output" in: compat.lydrc:767
+Elapsed: 0.010s
+"grid_check" in: compat.lydrc:773
+Elapsed: 0.000s
+"_output" in: compat.lydrc:773
+Elapsed: 0.010s
+"with_angle" in: compat.lydrc:774
+Elapsed: 0.000s
+"_output" in: compat.lydrc:774
+Elapsed: 0.010s
+"width_check" in: compat.lydrc:775
+Elapsed: 0.000s
+"_output" in: compat.lydrc:775
+Elapsed: 0.010s
+"space_check" in: compat.lydrc:776
+Elapsed: 0.000s
+"_output" in: compat.lydrc:776
+Elapsed: 0.000s
+"sized" in: compat.lydrc:777
+Elapsed: 0.010s
+"sized" in: compat.lydrc:777
+Elapsed: 0.000s
+"separation_check" in: compat.lydrc:777
+Elapsed: 0.010s
+"polygons" in: compat.lydrc:777
+Elapsed: 0.000s
+"with_area" in: compat.lydrc:777
+Elapsed: 0.010s
+"_output" in: compat.lydrc:777
+Elapsed: 0.000s
+DRC finished at : 17:3:53  -  DRC duration =  0 hrs. 1 min. 6 sec.
+Writing report database: /home/student/IC_CAD/TinyMIPS/checks/compat.lydrc.lyrdb ..
+Total run time: 66.160s

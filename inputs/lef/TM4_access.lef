@@ -1,0 +1,676 @@
+# M1 shapes physically continuous with each power rail belong to that PG pin.
+VERSION 5.8 ;
+UNITS
+  DATABASE MICRONS 2000 ;
+END UNITS
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+
+SITE TM_SITE
+  CLASS CORE ;
+  SYMMETRY X Y ;
+  SIZE 2.0 BY 15.0 ;
+END TM_SITE
+
+MACRO TM_INV
+  CLASS CORE ;
+  FOREIGN TM_INV 0 0 ;
+  ORIGIN 0 0 ;
+  SIZE 10 BY 15 ;
+  SYMMETRY X Y ;
+  SITE TM_SITE ;
+  PIN A
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal1 ;
+      RECT 3.6 7.3 5.4 8.1 ;
+    END
+    PORT
+      LAYER metal2 ;
+      RECT 4.6 7.3 5.4 8.1 ;
+    END
+  END A
+  PIN Y
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal1 ;
+      RECT 5 3 5.8 5.6 ;
+      RECT 5 9.6 5.8 13.2 ;
+      RECT 5.4 4.8 6.8 5.6 ;
+      RECT 5.4 12.4 6.8 13.2 ;
+    END
+    PORT
+      LAYER metal2 ;
+      RECT 6 4.8 6.8 13.2 ;
+    END
+  END Y
+  PIN vdd
+    DIRECTION INOUT ;
+    USE POWER ;
+    SHAPE ABUTMENT ;
+    PORT
+      LAYER metal1 ;
+      RECT 0 14.2 10 15 ;
+      RECT 0.8 12.8 1.6 14.4 ;
+      RECT 8.4 12.8 9.2 14.4 ;
+      RECT 2.2 13.2 3 15 ;
+      RECT 2.2 9.6 3 13.2 ;
+    END
+  END vdd
+  PIN gnd
+    DIRECTION INOUT ;
+    USE GROUND ;
+    SHAPE ABUTMENT ;
+    PORT
+      LAYER metal1 ;
+      RECT 0 0 10 0.8 ;
+      RECT 0.8 0.6 1.6 2.2 ;
+      RECT 8.4 0.6 9.2 2.2 ;
+      RECT 2.2 0 3 3 ;
+      RECT 2.2 3 3 5.6 ;
+    END
+  END gnd
+END TM_INV
+
+MACRO TM_BUF
+  CLASS CORE ;
+  FOREIGN TM_BUF 0 0 ;
+  ORIGIN 0 0 ;
+  SIZE 16 BY 15 ;
+  SYMMETRY X Y ;
+  SITE TM_SITE ;
+  PIN A
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal1 ;
+      RECT 3.6 7.3 5.4 8.1 ;
+    END
+    PORT
+      LAYER metal2 ;
+      RECT 4.6 7.3 5.4 8.1 ;
+    END
+  END A
+  PIN Y
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal1 ;
+      RECT 10.2 3 11 5.6 ;
+      RECT 10.2 9.6 11 13.2 ;
+      RECT 10.6 4.8 12 5.6 ;
+      RECT 10.6 12.4 12 13.2 ;
+    END
+    PORT
+      LAYER metal2 ;
+      RECT 11.2 4.8 12 13.2 ;
+    END
+  END Y
+  PIN vdd
+    DIRECTION INOUT ;
+    USE POWER ;
+    SHAPE ABUTMENT ;
+    PORT
+      LAYER metal1 ;
+      RECT 0 14.2 16 15 ;
+      RECT 0.8 12.8 1.6 14.4 ;
+      RECT 14.4 12.8 15.2 14.4 ;
+      RECT 2.2 13.2 3 15 ;
+      RECT 7.4 13.2 8.2 15 ;
+      RECT 7.4 9.6 8.2 13.2 ;
+      RECT 2.2 9.6 3 13.2 ;
+    END
+  END vdd
+  PIN gnd
+    DIRECTION INOUT ;
+    USE GROUND ;
+    SHAPE ABUTMENT ;
+    PORT
+      LAYER metal1 ;
+      RECT 0 0 16 0.8 ;
+      RECT 0.8 0.6 1.6 2.2 ;
+      RECT 14.4 0.6 15.2 2.2 ;
+      RECT 2.2 0 3 3 ;
+      RECT 7.4 0 8.2 3 ;
+      RECT 7.4 3 8.2 5.6 ;
+      RECT 2.2 3 3 5.6 ;
+    END
+  END gnd
+  OBS
+    LAYER metal1 ;
+      RECT 5 3 5.8 5.6 ;
+      RECT 5.4 4.8 6.8 5.6 ;
+      RECT 5 9.6 5.8 13.2 ;
+      RECT 5.4 12.4 6.8 13.2 ;
+      RECT 8.8 7.3 10.6 8.1 ;
+    LAYER metal2 ;
+      RECT 6 0.4 6.8 13.2 ;
+      RECT 9.8 0.4 10.6 8.1 ;
+    LAYER metal3 ;
+      RECT 6 0.4 10.6 1.2 ;
+  END
+END TM_BUF
+
+MACRO TM_NAND2
+  CLASS CORE ;
+  FOREIGN TM_NAND2 0 0 ;
+  ORIGIN 0 0 ;
+  SIZE 16 BY 15 ;
+  SYMMETRY X Y ;
+  SITE TM_SITE ;
+  PIN A
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal1 ;
+      RECT 3.6 7.3 5.4 8.1 ;
+    END
+    PORT
+      LAYER metal2 ;
+      RECT 4.6 7.3 5.4 8.1 ;
+    END
+  END A
+  PIN B
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal1 ;
+      RECT 8.8 7.3 10.6 8.1 ;
+    END
+    PORT
+      LAYER metal2 ;
+      RECT 9.8 7.3 10.6 8.1 ;
+    END
+  END B
+  PIN Y
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal1 ;
+      RECT 5 3 5.8 5.6 ;
+      RECT 5 9.6 5.8 13.2 ;
+      RECT 5.4 4.8 6.8 5.6 ;
+      RECT 5.4 12.4 6.8 13.2 ;
+      RECT 10.2 9.6 11 13.2 ;
+      RECT 10.6 12.4 12 13.2 ;
+    END
+    PORT
+      LAYER metal2 ;
+      RECT 6 0.4 6.8 13.2 ;
+      RECT 11.2 0.4 12 13.2 ;
+    END
+    PORT
+      LAYER metal3 ;
+      RECT 6 0.4 12 1.2 ;
+    END
+  END Y
+  PIN vdd
+    DIRECTION INOUT ;
+    USE POWER ;
+    SHAPE ABUTMENT ;
+    PORT
+      LAYER metal1 ;
+      RECT 0 14.2 16 15 ;
+      RECT 0.8 12.8 1.6 14.4 ;
+      RECT 14.4 12.8 15.2 14.4 ;
+      RECT 2.2 13.2 3 15 ;
+      RECT 7.4 13.2 8.2 15 ;
+      RECT 7.4 9.6 8.2 13.2 ;
+      RECT 2.2 9.6 3 13.2 ;
+    END
+  END vdd
+  PIN gnd
+    DIRECTION INOUT ;
+    USE GROUND ;
+    SHAPE ABUTMENT ;
+    PORT
+      LAYER metal1 ;
+      RECT 0 0 16 0.8 ;
+      RECT 0.8 0.6 1.6 2.2 ;
+      RECT 14.4 0.6 15.2 2.2 ;
+      RECT 10.6 0 12 4.8 ;
+      RECT 10.2 3 11 5.6 ;
+      RECT 10.6 4.8 12 5.6 ;
+    END
+  END gnd
+  OBS
+    LAYER metal1 ;
+      RECT 2.2 3 3 5.6 ;
+      RECT 7.4 3 8.2 5.6 ;
+    LAYER metal2 ;
+      RECT 2.2 1.8 3 5.6 ;
+      RECT 7.4 1.8 8.2 5.6 ;
+    LAYER metal3 ;
+      RECT 2.2 1.8 8.2 2.6 ;
+  END
+END TM_NAND2
+
+MACRO TM_NOR2
+  CLASS CORE ;
+  FOREIGN TM_NOR2 0 0 ;
+  ORIGIN 0 0 ;
+  SIZE 16 BY 15 ;
+  SYMMETRY X Y ;
+  SITE TM_SITE ;
+  PIN A
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal1 ;
+      RECT 3.6 7.3 5.4 8.1 ;
+    END
+    PORT
+      LAYER metal2 ;
+      RECT 4.6 7.3 5.4 8.1 ;
+    END
+  END A
+  PIN B
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal1 ;
+      RECT 8.8 7.3 10.6 8.1 ;
+    END
+    PORT
+      LAYER metal2 ;
+      RECT 9.8 7.3 10.6 8.1 ;
+    END
+  END B
+  PIN Y
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal1 ;
+      RECT 2.2 3 3 5.6 ;
+      RECT 10.2 3 11 5.6 ;
+      RECT 10.2 9.6 11 13.2 ;
+      RECT 10.6 4.8 12 5.6 ;
+      RECT 10.6 12.4 12 13.2 ;
+    END
+    PORT
+      LAYER metal2 ;
+      RECT 2.2 0.4 3 5.6 ;
+      RECT 11.2 0.4 12 13.2 ;
+    END
+    PORT
+      LAYER metal3 ;
+      RECT 2.2 0.4 12 1.2 ;
+    END
+  END Y
+  PIN vdd
+    DIRECTION INOUT ;
+    USE POWER ;
+    SHAPE ABUTMENT ;
+    PORT
+      LAYER metal1 ;
+      RECT 0 14.2 16 15 ;
+      RECT 0.8 12.8 1.6 14.4 ;
+      RECT 14.4 12.8 15.2 14.4 ;
+      RECT 2.2 13.2 3 15 ;
+      RECT 2.2 9.6 3 13.2 ;
+    END
+  END vdd
+  PIN gnd
+    DIRECTION INOUT ;
+    USE GROUND ;
+    SHAPE ABUTMENT ;
+    PORT
+      LAYER metal1 ;
+      RECT 0 0 16 0.8 ;
+      RECT 0.8 0.6 1.6 2.2 ;
+      RECT 14.4 0.6 15.2 2.2 ;
+      RECT 5.4 0 6.8 4.8 ;
+      RECT 7.4 0 8.2 3 ;
+      RECT 7.4 3 8.2 5.6 ;
+      RECT 5 3 5.8 5.6 ;
+      RECT 5.4 4.8 6.8 5.6 ;
+    END
+  END gnd
+  OBS
+    LAYER metal1 ;
+      RECT 5 9.6 5.8 13.2 ;
+      RECT 5.4 12.4 6.8 13.2 ;
+      RECT 7.4 9.6 8.2 13.2 ;
+    LAYER metal2 ;
+      RECT 6 1.8 6.8 13.2 ;
+      RECT 7.4 1.8 8.2 13.2 ;
+    LAYER metal3 ;
+      RECT 6 1.8 8.2 2.6 ;
+  END
+END TM_NOR2
+
+MACRO TM_BUF4
+  CLASS CORE ;
+  FOREIGN TM_BUF4 0 0 ;
+  ORIGIN 0 0 ;
+  SIZE 30 BY 15 ;
+  SYMMETRY X Y ;
+  SITE TM_SITE ;
+  PIN A
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal1 ;
+      RECT 3.6 7.3 5.4 8.1 ;
+    END
+    PORT
+      LAYER metal2 ;
+      RECT 4.6 7.3 5.4 8.1 ;
+    END
+  END A
+  PIN Y
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal1 ;
+      RECT 10.2 3 11 5.6 ;
+      RECT 10.2 9.6 11 13.2 ;
+      RECT 10.6 4.8 12 5.6 ;
+      RECT 10.6 12.4 12 13.2 ;
+      RECT 15.4 3 16.2 5.6 ;
+      RECT 15.4 9.6 16.2 13.2 ;
+      RECT 15.8 4.8 17.2 5.6 ;
+      RECT 15.8 12.4 17.2 13.2 ;
+      RECT 20.6 3 21.4 5.6 ;
+      RECT 20.6 9.6 21.4 13.2 ;
+      RECT 21 4.8 22.4 5.6 ;
+      RECT 21 12.4 22.4 13.2 ;
+      RECT 25.8 3 26.6 5.6 ;
+      RECT 25.8 9.6 26.6 13.2 ;
+      RECT 26.2 4.8 27.6 5.6 ;
+      RECT 26.2 12.4 27.6 13.2 ;
+    END
+    PORT
+      LAYER metal2 ;
+      RECT 11.2 1.8 12 13.2 ;
+      RECT 16.4 1.8 17.2 13.2 ;
+      RECT 21.6 1.8 22.4 13.2 ;
+      RECT 26.8 1.8 27.6 13.2 ;
+    END
+    PORT
+      LAYER metal3 ;
+      RECT 11.2 1.8 17.2 2.6 ;
+      RECT 16.4 1.8 22.4 2.6 ;
+      RECT 16.4 1.8 27.6 2.6 ;
+    END
+  END Y
+  PIN vdd
+    DIRECTION INOUT ;
+    USE POWER ;
+    SHAPE ABUTMENT ;
+    PORT
+      LAYER metal1 ;
+      RECT 0 14.2 30 15 ;
+      RECT 0.8 12.8 1.6 14.4 ;
+      RECT 28.4 12.8 29.2 14.4 ;
+      RECT 2.2 13.2 3 15 ;
+      RECT 7.4 13.2 8.2 15 ;
+      RECT 12.6 13.2 13.4 15 ;
+      RECT 17.8 13.2 18.6 15 ;
+      RECT 23 13.2 23.8 15 ;
+      RECT 23 9.6 23.8 13.2 ;
+      RECT 17.8 9.6 18.6 13.2 ;
+      RECT 12.6 9.6 13.4 13.2 ;
+      RECT 7.4 9.6 8.2 13.2 ;
+      RECT 2.2 9.6 3 13.2 ;
+    END
+  END vdd
+  PIN gnd
+    DIRECTION INOUT ;
+    USE GROUND ;
+    SHAPE ABUTMENT ;
+    PORT
+      LAYER metal1 ;
+      RECT 0 0 30 0.8 ;
+      RECT 0.8 0.6 1.6 2.2 ;
+      RECT 28.4 0.6 29.2 2.2 ;
+      RECT 2.2 0 3 3 ;
+      RECT 7.4 0 8.2 3 ;
+      RECT 12.6 0 13.4 3 ;
+      RECT 17.8 0 18.6 3 ;
+      RECT 23 0 23.8 3 ;
+      RECT 23 3 23.8 5.6 ;
+      RECT 17.8 3 18.6 5.6 ;
+      RECT 12.6 3 13.4 5.6 ;
+      RECT 7.4 3 8.2 5.6 ;
+      RECT 2.2 3 3 5.6 ;
+    END
+  END gnd
+  OBS
+    LAYER metal1 ;
+      RECT 5 3 5.8 5.6 ;
+      RECT 5.4 4.8 6.8 5.6 ;
+      RECT 5 9.6 5.8 13.2 ;
+      RECT 5.4 12.4 6.8 13.2 ;
+      RECT 8.8 7.3 10.6 8.1 ;
+      RECT 14 7.3 15.8 8.1 ;
+      RECT 19.2 7.3 21 8.1 ;
+      RECT 24.4 7.3 26.2 8.1 ;
+    LAYER metal2 ;
+      RECT 6 0.4 6.8 13.2 ;
+      RECT 9.8 0.4 10.6 8.1 ;
+      RECT 15 0.4 15.8 8.1 ;
+      RECT 20.2 0.4 21 8.1 ;
+      RECT 25.4 0.4 26.2 8.1 ;
+    LAYER metal3 ;
+      RECT 6 0.4 26.2 1.2 ;
+      RECT 6 0.4 21 1.2 ;
+      RECT 6 0.4 15.8 1.2 ;
+      RECT 6 0.4 10.6 1.2 ;
+  END
+END TM_BUF4
+
+MACRO TM_DFF
+  CLASS CORE ;
+  FOREIGN TM_DFF 0 0 ;
+  ORIGIN 0 0 ;
+  SIZE 72 BY 15 ;
+  SYMMETRY X Y ;
+  SITE TM_SITE ;
+  PIN D
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal1 ;
+      RECT 28.2 3 29 5.6 ;
+      RECT 33.4 9.6 34.2 13.2 ;
+    END
+    PORT
+      LAYER metal2 ;
+      RECT 28.2 4.8 29 9.6 ;
+      RECT 33.4 8.8 34.2 13.2 ;
+    END
+    PORT
+      LAYER metal3 ;
+      RECT 28.2 8.8 34.2 9.6 ;
+    END
+  END D
+  PIN CLK
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal1 ;
+      RECT 3.6 7.3 5.4 8.1 ;
+      RECT 34.8 7.3 36.6 8.1 ;
+      RECT 40 7.3 41.8 8.1 ;
+      RECT 50.4 7.3 52.2 8.1 ;
+      RECT 66 7.3 67.8 8.1 ;
+    END
+    PORT
+      LAYER metal2 ;
+      RECT 4.6 0.4 5.4 8.1 ;
+      RECT 35.8 0.4 36.6 8.1 ;
+      RECT 41 0.4 41.8 8.1 ;
+      RECT 51.4 0.4 52.2 8.1 ;
+      RECT 67 0.4 67.8 8.1 ;
+    END
+    PORT
+      LAYER metal3 ;
+      RECT 4.6 0.4 41.8 1.2 ;
+      RECT 35.8 0.4 41.8 1.2 ;
+      RECT 41 0.4 52.2 1.2 ;
+      RECT 41 0.4 67.8 1.2 ;
+    END
+  END CLK
+  PIN Q
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal1 ;
+      RECT 20.6 3 21.4 5.6 ;
+      RECT 20.6 9.6 21.4 13.2 ;
+      RECT 21 4.8 22.4 5.6 ;
+      RECT 21 12.4 22.4 13.2 ;
+      RECT 24.4 7.3 26.2 8.1 ;
+    END
+    PORT
+      LAYER metal2 ;
+      RECT 21.6 4.8 22.4 13.2 ;
+      RECT 25.4 7.3 26.2 9.6 ;
+    END
+    PORT
+      LAYER metal3 ;
+      RECT 21.6 8.8 26.2 9.6 ;
+    END
+  END Q
+  PIN vdd
+    DIRECTION INOUT ;
+    USE POWER ;
+    SHAPE ABUTMENT ;
+    PORT
+      LAYER metal1 ;
+      RECT 0 14.2 72 15 ;
+      RECT 0.8 12.8 1.6 14.4 ;
+      RECT 70.4 12.8 71.2 14.4 ;
+      RECT 2.2 13.2 3 15 ;
+      RECT 7.4 13.2 8.2 15 ;
+      RECT 12.6 13.2 13.4 15 ;
+      RECT 17.8 13.2 18.6 15 ;
+      RECT 23 13.2 23.8 15 ;
+      RECT 23 9.6 23.8 13.2 ;
+      RECT 17.8 9.6 18.6 13.2 ;
+      RECT 12.6 9.6 13.4 13.2 ;
+      RECT 7.4 9.6 8.2 13.2 ;
+      RECT 2.2 9.6 3 13.2 ;
+    END
+  END vdd
+  PIN gnd
+    DIRECTION INOUT ;
+    USE GROUND ;
+    SHAPE ABUTMENT ;
+    PORT
+      LAYER metal1 ;
+      RECT 0 0 72 0.8 ;
+      RECT 0.8 0.6 1.6 2.2 ;
+      RECT 70.4 0.6 71.2 2.2 ;
+      RECT 2.2 0 3 3 ;
+      RECT 7.4 0 8.2 3 ;
+      RECT 12.6 0 13.4 3 ;
+      RECT 17.8 0 18.6 3 ;
+      RECT 23 0 23.8 3 ;
+      RECT 23 3 23.8 5.6 ;
+      RECT 17.8 3 18.6 5.6 ;
+      RECT 12.6 3 13.4 5.6 ;
+      RECT 7.4 3 8.2 5.6 ;
+      RECT 2.2 3 3 5.6 ;
+    END
+  END gnd
+  OBS
+    LAYER metal1 ;
+      RECT 5 3 5.8 5.6 ;
+      RECT 5.4 4.8 6.8 5.6 ;
+      RECT 5 9.6 5.8 13.2 ;
+      RECT 5.4 12.4 6.8 13.2 ;
+      RECT 10.2 3 11 5.6 ;
+      RECT 10.6 4.8 12 5.6 ;
+      RECT 10.2 9.6 11 13.2 ;
+      RECT 10.6 12.4 12 13.2 ;
+      RECT 8.8 7.3 10.6 8.1 ;
+      RECT 15.4 3 16.2 5.6 ;
+      RECT 15.8 4.8 17.2 5.6 ;
+      RECT 15.4 9.6 16.2 13.2 ;
+      RECT 15.8 12.4 17.2 13.2 ;
+      RECT 14 7.3 15.8 8.1 ;
+      RECT 19.2 7.3 21 8.1 ;
+      RECT 25.8 3 26.6 5.6 ;
+      RECT 26.2 4.8 27.6 5.6 ;
+      RECT 25.8 9.6 26.6 13.2 ;
+      RECT 26.2 12.4 27.6 13.2 ;
+      RECT 31 3 31.8 5.6 ;
+      RECT 31.4 4.8 32.8 5.6 ;
+      RECT 29.6 7.3 31.4 8.1 ;
+      RECT 36.2 9.6 37 13.2 ;
+      RECT 36.6 12.4 38 13.2 ;
+      RECT 38.6 3 39.4 5.6 ;
+      RECT 41.4 3 42.2 5.6 ;
+      RECT 41.8 4.8 43.2 5.6 ;
+      RECT 43.8 9.6 44.6 13.2 ;
+      RECT 46.6 9.6 47.4 13.2 ;
+      RECT 47 12.4 48.4 13.2 ;
+      RECT 45.2 7.3 47 8.1 ;
+      RECT 49 3 49.8 5.6 ;
+      RECT 51.8 3 52.6 5.6 ;
+      RECT 52.2 4.8 53.6 5.6 ;
+      RECT 54.2 9.6 55 13.2 ;
+      RECT 57 9.6 57.8 13.2 ;
+      RECT 57.4 12.4 58.8 13.2 ;
+      RECT 55.6 7.3 57.4 8.1 ;
+      RECT 59.4 3 60.2 5.6 ;
+      RECT 62.2 3 63 5.6 ;
+      RECT 62.6 4.8 64 5.6 ;
+      RECT 60.8 7.3 62.6 8.1 ;
+      RECT 64.6 9.6 65.4 13.2 ;
+      RECT 67.4 9.6 68.2 13.2 ;
+      RECT 67.8 12.4 69.2 13.2 ;
+    LAYER metal2 ;
+      RECT 6 1.8 6.8 13.2 ;
+      RECT 30.6 1.8 31.4 8.1 ;
+      RECT 46.2 1.8 47 8.1 ;
+      RECT 56.6 1.8 57.4 8.1 ;
+      RECT 61.8 1.8 62.6 8.1 ;
+      RECT 9.8 6 10.6 8.1 ;
+      RECT 32 4.8 32.8 6.8 ;
+      RECT 37.2 6 38 13.2 ;
+      RECT 42.4 4.8 43.2 6.8 ;
+      RECT 47.6 6 48.4 13.2 ;
+      RECT 11.2 4.8 12 13.2 ;
+      RECT 15 7.3 15.8 9.6 ;
+      RECT 49 4.8 49.8 8.2 ;
+      RECT 54.2 7.4 55 13.2 ;
+      RECT 16.4 4.8 17.2 13.2 ;
+      RECT 38.6 4.8 39.4 12.4 ;
+      RECT 43.8 11.6 44.6 13.2 ;
+      RECT 20.2 3.2 21 8.1 ;
+      RECT 52.8 3.2 53.6 5.6 ;
+      RECT 58 3.2 58.8 13.2 ;
+      RECT 63.2 3.2 64 5.6 ;
+      RECT 68.4 3.2 69.2 13.2 ;
+      RECT 26.8 4.8 27.6 13.2 ;
+      RECT 59.4 4.8 60.2 11 ;
+      RECT 64.6 10.2 65.4 13.2 ;
+    LAYER metal3 ;
+      RECT 6 1.8 62.6 2.6 ;
+      RECT 6 1.8 57.4 2.6 ;
+      RECT 6 1.8 47 2.6 ;
+      RECT 6 1.8 31.4 2.6 ;
+      RECT 20.2 3.2 53.6 4 ;
+      RECT 52.8 3.2 69.2 4 ;
+      RECT 52.8 3.2 64 4 ;
+      RECT 52.8 3.2 58.8 4 ;
+      RECT 9.8 6 32.8 6.8 ;
+      RECT 32 6 48.4 6.8 ;
+      RECT 32 6 43.2 6.8 ;
+      RECT 32 6 38 6.8 ;
+      RECT 11.2 7.4 55 8.2 ;
+      RECT 11.2 7.4 49.8 8.2 ;
+      RECT 11.2 8.8 15.8 9.6 ;
+      RECT 26.8 10.2 65.4 11 ;
+      RECT 26.8 10.2 60.2 11 ;
+      RECT 16.4 11.6 44.6 12.4 ;
+      RECT 16.4 11.6 39.4 12.4 ;
+  END
+END TM_DFF
+
+END LIBRARY

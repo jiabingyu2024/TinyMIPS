@@ -1,0 +1,16 @@
+======================================================================
+
+Annotating SDF timing data:
+  Compiled SDF file:     tm_soc_final.sdf.X
+  Log file:              annotation.log
+  Backannotation scope:  tb.dut
+  Configuration file:    
+  MTM control:           MAXIMUM
+  Scale factors:         
+  Scale type:            
+
+Time units: 1ns
+
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/student/IC_CAD/TinyMIPS/gds/tm_soc_final.sdf, line 9409>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/student/IC_CAD/TinyMIPS/gds/tm_soc_final.sdf, line 12495>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/student/IC_CAD/TinyMIPS/gds/tm_soc_final.sdf, line 12517>.

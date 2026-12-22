@@ -1,0 +1,10 @@
+# Supplemental top-metal limits from SUBM branch for four physical metals.
+source($input,"tm_chip")
+report("SCN4M SUBM supplemental M4 and V3", $output)
+m4=input(31,0)
+v3=input(30,0)
+input(35,0).output("CTM","Unexpected capacitor top metal in this non-capacitor layout")
+m4.width(1.2,euclidian).output("22.1","Top M4 width")
+m4.space(1.2,euclidian).output("22.2","Top M4 space")
+m4.enclosing(v3,0.4,euclidian).output("22.3","Top M4 enclosing V3")
+m4.sized(-2.0).sized(2.0).separation(m4,2.4,euclidian).polygons.without_area(0).output("22.4","Wide M4 spacing")

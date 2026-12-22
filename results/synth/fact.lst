@@ -1,0 +1,49 @@
+Tiny MIPS listing: fact.asm
+# image bytes emitted: 0xe2 (0..0xe1); instructions: 17
+Addr  Bytes        Source
+----  -----------  ------------------------------------------------------------
+                 .equ INPUT_N, 0x90 ; INPUT_N = 0x90
+                 .org 0x00
+0000               start:
+0000  90 00 01 80  lb   $t0, INPUT_N($zero)    # n = mem[0x90] ; 0x80010090 ; addr=0x90
+0004  e0 00 02 80  lb   $t1, k_one($zero)      # 1 ; 0x800200e0 ; addr=0xe0
+0008  e0 00 03 80  lb   $t2, k_one($zero)      # result = 1 ; 0x800300e0 ; addr=0xe0
+000c  e1 00 04 80  lb   $t3, k_two($zero)      # i = 2 ; 0x800400e1 ; addr=0xe1
+0010               outer_test:
+0010  2a 38 24 00  slt  $t6, $t0, $t3          # temp = (n < i)  (small positive operands) ; 0x0024382a
+0014  09 00 e2 10  beq  $t6, $t1, finish       # n < i  -> finish ; 0x10e20009 ; target=0x3c
+0018  20 30 00 00  add  $t5, $zero, $zero      # acc = 0 ; 0x00003020
+001c  20 28 80 00  add  $t4, $t3, $zero        # j = i ; 0x00802820
+0020               inner_loop:
+0020  20 30 c3 00  add  $t5, $t5, $t2          # acc += result   (repeated addition instead of mul) ; 0x00c33020
+0024  22 28 a2 00  sub  $t4, $t4, $t1          # j-- ; 0x00a22822
+0028  01 00 a0 10  beq  $t4, $zero, inner_done # j == 0 -> inner done ; 0x10a00001 ; target=0x30
+002c  08 00 00 08  j    inner_loop             # backward loop (8-bit wrap branch offset) ; 0x08000008 ; target=0x20
+0030               inner_done:
+0030  20 18 c0 00  add  $t2, $t5, $zero        # result = acc ; 0x00c01820
+0034  20 20 82 00  add  $t3, $t3, $t1          # i++ ; 0x00822020
+0038  04 00 00 08  j    outer_test             # backward outer loop ; 0x08000004 ; target=0x10
+003c               finish:
+003c  ff 00 03 a0  sb   $t2, 0xff($zero)       # mem[0xFF] = result (5! = 0x78); done triggers here ; 0xa00300ff ; addr=0xff
+0040               spin:
+0040  10 00 00 08  j    spin                   # never executes while done latches ; 0x08000010 ; target=0x40
+                 .org 0xE0
+00e0               k_one:
+00e0  01           .byte 0x01
+00e1               k_two:
+00e1  02           .byte 0x02
+                 .org 0x90
+0090               input_n:
+0090  05           .byte 5
+
+Symbols:
+  start              = 0x00 (0)
+  outer_test         = 0x10 (16)
+  inner_loop         = 0x20 (32)
+  inner_done         = 0x30 (48)
+  finish             = 0x3c (60)
+  spin               = 0x40 (64)
+  INPUT_N            = 0x90 (144)
+  input_n            = 0x90 (144)
+  k_one              = 0xe0 (224)
+  k_two              = 0xe1 (225)

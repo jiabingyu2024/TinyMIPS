@@ -1,0 +1,11 @@
+# Innovus GDSII layer map for TM4/scn4m_subm four-metal stack
+metal1 ALL 49 0
+via1 ALL 50 0
+metal2 ALL 51 0
+via2 ALL 61 0
+metal3 ALL 62 0
+via3 ALL 30 0
+metal4 ALL 31 0
+NAME metal4/PIN 63 0
+NAME metal4/NET 63 0
+NAME metal4/SPNET 63 0

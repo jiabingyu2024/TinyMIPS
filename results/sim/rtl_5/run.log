@@ -1,0 +1,20 @@
+irun(64): 15.20-p001: (c) Copyright 1995-2016 Cadence Design Systems, Inc.
+Loading snapshot worklib.tb:v .................... Done
+ncsim> source /opt/EDA/cadence/INCISIVE152/tools/inca/files/ncsimrc
+ncsim> database -open waves -shm -default
+Created default SHM database waves
+ncsim> probe -create tb -depth 1 -all
+Created probe 1
+ncsim> probe -create tb.dut -depth 1 -all
+Created probe 2
+ncsim> if {[file exists ../../rtl/mips.v]} {catch {probe -create tb.dut.u_cpu -depth all -all}}
+0
+ncsim> database -open bus -vcd -into bus.vcd
+Created VCD database bus
+ncsim> probe -create -database bus tb.clk tb.reset tb.host_en tb.host_we tb.host_addr tb.host_dout tb.done
+Created probe 4
+ncsim> run
+PASS FF=78 cycles=932 RTL_decode_count=87
+Simulation complete via $finish(1) at time 170636 NS + 0
+/home/student/IC_CAD/TinyMIPS/tb/tb.v:66     #100; $finish;
+ncsim> exit
