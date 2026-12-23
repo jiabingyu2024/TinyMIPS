@@ -9,8 +9,8 @@
 *	Design: tm_soc
 *
 *	Liberty Libraries used: 
-*	        VIEW_TYP: /home/student/IC_CAD/TinyMIPS/inputs/lib/TM4_cad.lib
-*	        VIEW_TYP: /home/student/IC_CAD/TinyMIPS/inputs/sram/tm_sram_TT_5p0V_25C.lib
+*	        VIEW_TYP: /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/lib/TM4_cad.lib
+*	        VIEW_TYP: /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/sram/tm_sram_TT_5p0V_25C.lib
 *
 *	Power Domain used: 
 *              Rail:        vdd      Voltage:          5 
@@ -37,7 +37,7 @@
 *
 *	Time Units = 1e-09 secs 
 *
-*       report_power -outfile /home/student/IC_CAD/TinyMIPS/pnr/reports/final_power.rpt
+*       report_power -outfile /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/reports/final_power.rpt
 *
 -----------------------------------------------------------------------------------------
 

@@ -1177,5 +1177,5 @@ Elapsed: 0.010s
 "_output" in: compat.lydrc:777
 Elapsed: 0.000s
 DRC finished at : 17:3:53  -  DRC duration =  0 hrs. 1 min. 6 sec.
-Writing report database: /home/student/IC_CAD/TinyMIPS/checks/compat.lydrc.lyrdb ..
+Writing report database: /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/checks/compat.lydrc.lyrdb ..
 Total run time: 66.160s

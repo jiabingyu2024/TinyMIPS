@@ -3,33 +3,33 @@ Cadence Innovus(TM) Implementation System.
 Copyright 2019 Cadence Design Systems, Inc. All rights reserved worldwide.
 
 Version:	v19.16-s053_1, built Mon Aug 31 13:16:01 PDT 2020
-Options:	-nowin -init /home/student/IC_CAD/TinyMIPS/scripts/flow.tcl -log flow.log 
+Options:	-nowin -init /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/scripts/flow.tcl -log flow.log 
 Date:		Tue Dec 22 16:40:22 2026
-Host:		cad-host (x86_64 w/Linux 2.6.32-754.el6.x86_64) (16cores*64cpus*Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz 22528KB)
+Host:		edu-srv (x86_64 w/Linux 2.6.32-754.el6.x86_64) (16cores*64cpus*Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz 22528KB)
 OS:		#CentOS release 6.10 (Final)
 
 License:
 		invs	Innovus Implementation System	19.1	checkout succeeded
 		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
-Create and set the environment variable TMPDIR to /tmp/innovus_temp_37053_cad-host_student_1etIvU.
+Create and set the environment variable TMPDIR to /tmp/innovus_temp_37053_edu-srv_u24_yujiabing_1etIvU.
 
 Change the soft stacksize limit to 0.2%RAM (645 mbytes). Set global soft_stack_size_limit to change the value.
 
 **INFO:  MMMC transition support version v31-84 
 
-Sourcing file "/home/student/IC_CAD/TinyMIPS/scripts/flow.tcl" ...
+Sourcing file "/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/scripts/flow.tcl" ...
 BEGIN_STAGE 01_init
 #% Begin Load MMMC data ... (date=12/22 16:40:37, mem=478.8M)
 #% End Load MMMC data ... (date=12/22 16:40:37, total cpu=0:00:00.0, real=0:00:00.0, peak res=479.0M, current mem=479.0M)
 
-Loading LEF file /home/student/IC_CAD/TinyMIPS/inputs/lef/tech_cad.lef ...
+Loading LEF file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/lef/tech_cad.lef ...
 
-Loading LEF file /home/student/IC_CAD/TinyMIPS/inputs/lef/TM4_access.lef ...
+Loading LEF file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/lef/TM4_access.lef ...
 **WARN: (IMPLF-108):	There is no overlap layer defined in any LEF file
 so you are unable to create rectilinear partition in a hierarchical flow.
 Set DBUPerIGU to M2 pitch 2400.
 
-Loading LEF file /home/student/IC_CAD/TinyMIPS/inputs/sram/tm_sram.lef ...
+Loading LEF file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/sram/tm_sram.lef ...
 
 viaInitial starts at Tue Dec 22 16:40:37 2026
 viaInitial ends at Tue Dec 22 16:40:37 2026
@@ -37,10 +37,10 @@ viaInitial ends at Tue Dec 22 16:40:37 2026
 ##  Check design process and node:  
 ##  Both design process and tech node are not set.
 
-Loading view definition file from /home/student/IC_CAD/TinyMIPS/scripts/mmmc.tcl
-Reading LIB_TM4_SRAM timing library '/home/student/IC_CAD/TinyMIPS/inputs/lib/TM4_cad.lib' ...
+Loading view definition file from /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/scripts/mmmc.tcl
+Reading LIB_TM4_SRAM timing library '/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/lib/TM4_cad.lib' ...
 Read 6 cells in library 'TM4' 
-Reading LIB_TM4_SRAM timing library '/home/student/IC_CAD/TinyMIPS/inputs/sram/tm_sram_TT_5p0V_25C.lib' ...
+Reading LIB_TM4_SRAM timing library '/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/sram/tm_sram_TT_5p0V_25C.lib' ...
 Read 1 cells in library 'tm_sram_TT_5p0V_25C_lib' 
 *** End library_loading (cpu=0.00min, real=0.00min, mem=19.0M, fe_cpu=0.25min, fe_real=0.25min, fe_mem=648.1M) ***
 #% Begin Load netlist data ... (date=12/22 16:40:37, mem=490.8M)
@@ -48,7 +48,7 @@ Read 1 cells in library 'tm_sram_TT_5p0V_25C_lib'
 Created 7 new cells from 2 timing libraries.
 Reading netlist ...
 Backslashed names will retain backslash and a trailing blank character.
-Reading verilog netlist '/home/student/IC_CAD/TinyMIPS/syn/tm_soc.v'
+Reading verilog netlist '/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/syn/tm_soc.v'
 
 *** Memory Usage v#1 (Current mem = 649.125M, initial mem = 296.402M) ***
 *** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=649.1M) ***
@@ -101,7 +101,7 @@ Summary of Active RC-Corners :
 Updating RC grid for preRoute extraction ...
 Initializing multi-corner resistance tables ...
 *Info: initialize multi-corner CTS.
-Reading timing constraints file '/home/student/IC_CAD/TinyMIPS/inputs/constraints/tm_soc.sdc' ...
+Reading timing constraints file '/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/constraints/tm_soc.sdc' ...
 Current (total cpu=0:00:15.2, real=0:00:15.0, peak res=681.0M, current mem=681.0M)
 INFO (CTE): Constraints read successfully.
 Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=700.2M, current mem=700.2M)
@@ -145,15 +145,15 @@ NUM_TERMS=29
 % Begin Save ccopt configuration ... (date=12/22 16:40:37, mem=721.6M)
 % End Save ccopt configuration ... (date=12/22 16:40:37, total cpu=0:00:00.0, real=0:00:00.0, peak res=722.5M, current mem=722.5M)
 % Begin Save netlist data ... (date=12/22 16:40:37, mem=722.5M)
-Writing Binary DB to /home/student/IC_CAD/TinyMIPS/pnr/db/00_init.enc.dat/tm_soc.v.bin in single-threaded mode...
+Writing Binary DB to /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/00_init.enc.dat/tm_soc.v.bin in single-threaded mode...
 % End Save netlist data ... (date=12/22 16:40:37, total cpu=0:00:00.0, real=0:00:00.0, peak res=725.0M, current mem=722.9M)
-Saving congestion map file /home/student/IC_CAD/TinyMIPS/pnr/db/00_init.enc.dat/tm_soc.route.congmap.gz ...
+Saving congestion map file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/00_init.enc.dat/tm_soc.route.congmap.gz ...
 % Begin Save AAE data ... (date=12/22 16:40:37, mem=723.5M)
 Saving AAE Data ...
 % End Save AAE data ... (date=12/22 16:40:37, total cpu=0:00:00.0, real=0:00:00.0, peak res=723.6M, current mem=723.6M)
 % Begin Save clock tree data ... (date=12/22 16:40:37, mem=724.1M)
 % End Save clock tree data ... (date=12/22 16:40:37, total cpu=0:00:00.0, real=0:00:00.0, peak res=724.1M, current mem=724.1M)
-Saving preference file /home/student/IC_CAD/TinyMIPS/pnr/db/00_init.enc.dat/gui.pref.tcl ...
+Saving preference file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/00_init.enc.dat/gui.pref.tcl ...
 Saving mode setting ...
 Saving global file ...
 % Begin Save floorplan data ... (date=12/22 16:40:37, mem=724.8M)
@@ -169,7 +169,7 @@ Save Adaptive View Pruing View Names to Binary file
 Saving route file ...
 *** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=919.8M) ***
 % End Save routing data ... (date=12/22 16:40:37, total cpu=0:00:00.0, real=0:00:00.0, peak res=730.8M, current mem=729.8M)
-Saving property file /home/student/IC_CAD/TinyMIPS/pnr/db/00_init.enc.dat/tm_soc.prop
+Saving property file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/00_init.enc.dat/tm_soc.prop
 *** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=922.8M) ***
 % Begin Save power constraints data ... (date=12/22 16:40:38, mem=730.3M)
 % End Save power constraints data ... (date=12/22 16:40:38, total cpu=0:00:00.0, real=0:00:00.0, peak res=730.4M, current mem=730.4M)
@@ -272,21 +272,21 @@ FP_PG_NETS=vdd gnd
 % Begin Save ccopt configuration ... (date=12/22 16:40:39, mem=800.1M)
 % End Save ccopt configuration ... (date=12/22 16:40:39, total cpu=0:00:00.0, real=0:00:00.0, peak res=800.2M, current mem=800.2M)
 % Begin Save netlist data ... (date=12/22 16:40:39, mem=800.2M)
-Writing Binary DB to /home/student/IC_CAD/TinyMIPS/pnr/db/01_floorplan.enc.dat/tm_soc.v.bin in single-threaded mode...
+Writing Binary DB to /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/01_floorplan.enc.dat/tm_soc.v.bin in single-threaded mode...
 % End Save netlist data ... (date=12/22 16:40:39, total cpu=0:00:00.0, real=0:00:00.0, peak res=804.4M, current mem=800.3M)
-Saving congestion map file /home/student/IC_CAD/TinyMIPS/pnr/db/01_floorplan.enc.dat/tm_soc.route.congmap.gz ...
+Saving congestion map file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/01_floorplan.enc.dat/tm_soc.route.congmap.gz ...
 % Begin Save AAE data ... (date=12/22 16:40:40, mem=800.9M)
 Saving AAE Data ...
 % End Save AAE data ... (date=12/22 16:40:40, total cpu=0:00:00.0, real=0:00:00.0, peak res=800.9M, current mem=800.9M)
 % Begin Save clock tree data ... (date=12/22 16:40:40, mem=801.0M)
 % End Save clock tree data ... (date=12/22 16:40:40, total cpu=0:00:00.0, real=0:00:00.0, peak res=801.0M, current mem=801.0M)
-Saving preference file /home/student/IC_CAD/TinyMIPS/pnr/db/01_floorplan.enc.dat/gui.pref.tcl ...
+Saving preference file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/01_floorplan.enc.dat/gui.pref.tcl ...
 Saving mode setting ...
 Saving global file ...
 % Begin Save floorplan data ... (date=12/22 16:40:40, mem=801.2M)
 Saving floorplan file ...
 % End Save floorplan data ... (date=12/22 16:40:40, total cpu=0:00:00.0, real=0:00:00.0, peak res=801.2M, current mem=801.2M)
-Saving PG file /home/student/IC_CAD/TinyMIPS/pnr/db/01_floorplan.enc.dat/tm_soc.pg.gz
+Saving PG file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/01_floorplan.enc.dat/tm_soc.pg.gz
 *** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=1028.3M) ***
 Saving Drc markers ...
 ... No Drc file written since there is no markers found.
@@ -298,7 +298,7 @@ Save Adaptive View Pruing View Names to Binary file
 Saving route file ...
 *** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=1028.3M) ***
 % End Save routing data ... (date=12/22 16:40:40, total cpu=0:00:00.0, real=0:00:00.0, peak res=801.3M, current mem=801.3M)
-Saving property file /home/student/IC_CAD/TinyMIPS/pnr/db/01_floorplan.enc.dat/tm_soc.prop
+Saving property file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/01_floorplan.enc.dat/tm_soc.prop
 *** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1031.3M) ***
 % Begin Save power constraints data ... (date=12/22 16:40:40, mem=801.3M)
 % End Save power constraints data ... (date=12/22 16:40:40, total cpu=0:00:00.0, real=0:00:00.0, peak res=801.3M, current mem=801.3M)
@@ -357,8 +357,8 @@ innovus 1> #% End addStripe (date=12/22 16:40:41, total cpu=0:00:00.0, real=0:00
 STRIPE_DONE
 #% Begin sroute (date=12/22 16:40:41, mem=804.2M)
 *** Begin SPECIAL ROUTE on Tue Dec 22 16:40:41 2026 ***
-SPECIAL ROUTE ran on directory: /home/student/IC_CAD/TinyMIPS/logs
-SPECIAL ROUTE ran on machine: cad-host (Linux 2.6.32-754.el6.x86_64 Xeon 2.29Ghz)
+SPECIAL ROUTE ran on directory: /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/logs
+SPECIAL ROUTE ran on machine: edu-srv (Linux 2.6.32-754.el6.x86_64 Xeon 2.29Ghz)
 
 Begin option processing ...
 srouteConnectPowerBump set to false
@@ -439,8 +439,8 @@ innovus 1> #% End sroute (date=12/22 16:40:42, total cpu=0:00:01.2, real=0:00:01
 SROUTE_CORE_DONE
 #% Begin sroute (date=12/22 16:40:42, mem=811.1M)
 *** Begin SPECIAL ROUTE on Tue Dec 22 16:40:42 2026 ***
-SPECIAL ROUTE ran on directory: /home/student/IC_CAD/TinyMIPS/logs
-SPECIAL ROUTE ran on machine: cad-host (Linux 2.6.32-754.el6.x86_64 Xeon 2.29Ghz)
+SPECIAL ROUTE ran on directory: /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/logs
+SPECIAL ROUTE ran on machine: edu-srv (Linux 2.6.32-754.el6.x86_64 Xeon 2.29Ghz)
 
 Begin option processing ...
 srouteConnectPowerBump set to false
@@ -496,28 +496,28 @@ sroute created 0 wire.
 ViaGen created 0 via, deleted 0 via to avoid violation.
 innovus 1> #% End sroute (date=12/22 16:40:42, total cpu=0:00:00.0, real=0:00:00.0, peak res=811.1M, current mem=809.2M)
 SROUTE_BLOCK_DONE
-Reading DEF file '/home/student/IC_CAD/TinyMIPS/pnr/gnd.def', current time is Tue Dec 22 16:40:42 2026 ...
+Reading DEF file '/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/gnd.def', current time is Tue Dec 22 16:40:42 2026 ...
 --- UnitsPerDBU = 1.0000
-DEF file '/home/student/IC_CAD/TinyMIPS/pnr/gnd.def' is parsed, current time is Tue Dec 22 16:40:42 2026.
+DEF file '/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/gnd.def' is parsed, current time is Tue Dec 22 16:40:42 2026.
 #% Begin save design ... (date=12/22 16:40:42, mem=809.6M)
 % Begin Save ccopt configuration ... (date=12/22 16:40:42, mem=809.6M)
 % End Save ccopt configuration ... (date=12/22 16:40:42, total cpu=0:00:00.0, real=0:00:00.0, peak res=809.9M, current mem=809.9M)
 % Begin Save netlist data ... (date=12/22 16:40:42, mem=809.9M)
-Writing Binary DB to /home/student/IC_CAD/TinyMIPS/pnr/db/03_pdn.enc.dat/tm_soc.v.bin in single-threaded mode...
+Writing Binary DB to /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/03_pdn.enc.dat/tm_soc.v.bin in single-threaded mode...
 % End Save netlist data ... (date=12/22 16:40:42, total cpu=0:00:00.0, real=0:00:00.0, peak res=809.9M, current mem=809.9M)
-Saving congestion map file /home/student/IC_CAD/TinyMIPS/pnr/db/03_pdn.enc.dat/tm_soc.route.congmap.gz ...
+Saving congestion map file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/03_pdn.enc.dat/tm_soc.route.congmap.gz ...
 % Begin Save AAE data ... (date=12/22 16:40:42, mem=809.9M)
 Saving AAE Data ...
 % End Save AAE data ... (date=12/22 16:40:42, total cpu=0:00:00.0, real=0:00:00.0, peak res=809.9M, current mem=809.9M)
 % Begin Save clock tree data ... (date=12/22 16:40:42, mem=809.9M)
 % End Save clock tree data ... (date=12/22 16:40:42, total cpu=0:00:00.0, real=0:00:00.0, peak res=809.9M, current mem=809.9M)
-Saving preference file /home/student/IC_CAD/TinyMIPS/pnr/db/03_pdn.enc.dat/gui.pref.tcl ...
+Saving preference file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/03_pdn.enc.dat/gui.pref.tcl ...
 Saving mode setting ...
 Saving global file ...
 % Begin Save floorplan data ... (date=12/22 16:40:42, mem=809.9M)
 Saving floorplan file ...
 % End Save floorplan data ... (date=12/22 16:40:42, total cpu=0:00:00.0, real=0:00:00.0, peak res=810.0M, current mem=810.0M)
-Saving PG file /home/student/IC_CAD/TinyMIPS/pnr/db/03_pdn.enc.dat/tm_soc.pg.gz
+Saving PG file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/03_pdn.enc.dat/tm_soc.pg.gz
 *** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=1039.2M) ***
 Saving Drc markers ...
 ... 258 markers are saved ...
@@ -531,7 +531,7 @@ Save Adaptive View Pruing View Names to Binary file
 Saving route file ...
 *** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=1040.2M) ***
 % End Save routing data ... (date=12/22 16:40:42, total cpu=0:00:00.0, real=0:00:00.0, peak res=810.0M, current mem=810.0M)
-Saving property file /home/student/IC_CAD/TinyMIPS/pnr/db/03_pdn.enc.dat/tm_soc.prop
+Saving property file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/03_pdn.enc.dat/tm_soc.prop
 *** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1043.2M) ***
 % Begin Save power constraints data ... (date=12/22 16:40:42, mem=810.0M)
 % End Save power constraints data ... (date=12/22 16:40:42, total cpu=0:00:00.0, real=0:00:00.0, peak res=810.0M, current mem=810.0M)
@@ -570,7 +570,7 @@ Time Elapsed: 0:00:00.0
 
 VERIFY_CONN: 
 #-limit 20000                            # int, default=20000, user setting
-#-report /home/student/IC_CAD/TinyMIPS/pnr/reports/03_pdn_drc.rpt # string, default="", user setting
+#-report /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/reports/03_pdn_drc.rpt # string, default="", user setting
  *** Starting Verify DRC (MEM: 1040.3) ***
 
   VERIFY DRC ...... Starting Verification
@@ -1485,7 +1485,7 @@ Setup views included:
 Density: 24.343%
 Routing Overflow: 2.30% H and 0.34% V
 ------------------------------------------------------------
-Reported timing to dir /home/student/IC_CAD/TinyMIPS/pnr/reports/04_timing
+Reported timing to dir /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/reports/04_timing
 Total CPU time: 0.75 sec
 Total Real time: 1.0 sec
 Total Memory Usage: 1119.132812 Mbytes
@@ -1495,21 +1495,21 @@ Gate area 90.0000 um^2
 % Begin Save ccopt configuration ... (date=12/22 16:40:59, mem=879.5M)
 % End Save ccopt configuration ... (date=12/22 16:40:59, total cpu=0:00:00.0, real=0:00:00.0, peak res=879.7M, current mem=879.7M)
 % Begin Save netlist data ... (date=12/22 16:40:59, mem=879.7M)
-Writing Binary DB to /home/student/IC_CAD/TinyMIPS/pnr/db/04_place.enc.dat/tm_soc.v.bin in single-threaded mode...
+Writing Binary DB to /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/04_place.enc.dat/tm_soc.v.bin in single-threaded mode...
 % End Save netlist data ... (date=12/22 16:40:59, total cpu=0:00:00.0, real=0:00:00.0, peak res=879.7M, current mem=879.7M)
-Saving congestion map file /home/student/IC_CAD/TinyMIPS/pnr/db/04_place.enc.dat/tm_soc.route.congmap.gz ...
+Saving congestion map file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/04_place.enc.dat/tm_soc.route.congmap.gz ...
 % Begin Save AAE data ... (date=12/22 16:40:59, mem=880.0M)
 Saving AAE Data ...
 % End Save AAE data ... (date=12/22 16:40:59, total cpu=0:00:00.0, real=0:00:00.0, peak res=880.0M, current mem=880.0M)
 % Begin Save clock tree data ... (date=12/22 16:40:59, mem=880.0M)
 % End Save clock tree data ... (date=12/22 16:40:59, total cpu=0:00:00.0, real=0:00:00.0, peak res=880.0M, current mem=880.0M)
-Saving preference file /home/student/IC_CAD/TinyMIPS/pnr/db/04_place.enc.dat/gui.pref.tcl ...
+Saving preference file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/04_place.enc.dat/gui.pref.tcl ...
 Saving mode setting ...
 Saving global file ...
 % Begin Save floorplan data ... (date=12/22 16:40:59, mem=880.1M)
 Saving floorplan file ...
 % End Save floorplan data ... (date=12/22 16:40:59, total cpu=0:00:00.0, real=0:00:00.0, peak res=880.1M, current mem=880.1M)
-Saving PG file /home/student/IC_CAD/TinyMIPS/pnr/db/04_place.enc.dat/tm_soc.pg.gz
+Saving PG file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/04_place.enc.dat/tm_soc.pg.gz
 *** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=1120.1M) ***
 Saving Drc markers ...
 ... 365 markers are saved ...
@@ -1523,9 +1523,9 @@ Save Adaptive View Pruing View Names to Binary file
 Saving route file ...
 *** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=1120.1M) ***
 % End Save routing data ... (date=12/22 16:40:59, total cpu=0:00:00.0, real=0:00:00.0, peak res=880.2M, current mem=880.2M)
-Saving property file /home/student/IC_CAD/TinyMIPS/pnr/db/04_place.enc.dat/tm_soc.prop
+Saving property file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/04_place.enc.dat/tm_soc.prop
 *** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1123.1M) ***
-Saving rc congestion map /home/student/IC_CAD/TinyMIPS/pnr/db/04_place.enc.dat/tm_soc.congmap.gz ...
+Saving rc congestion map /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/04_place.enc.dat/tm_soc.congmap.gz ...
 % Begin Save power constraints data ... (date=12/22 16:41:00, mem=880.2M)
 % End Save power constraints data ... (date=12/22 16:41:00, total cpu=0:00:00.0, real=0:00:00.0, peak res=880.2M, current mem=880.2M)
 Generated self-contained design 04_place.enc.dat
@@ -1547,7 +1547,7 @@ Analyzing clock structure done.
 Reset timing graph...
 Ignoring AAE DB Resetting ...
 Reset timing graph done.
-Wrote: /home/student/IC_CAD/TinyMIPS/pnr/reports/05_ccopt_clock_tree_spec.tcl
+Wrote: /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/reports/05_ccopt_clock_tree_spec.tcl
 Extracting original clock gating for clk...
   clock_tree clk contains 126 sinks and 0 clock gates.
   Extraction for clk complete.
@@ -2024,7 +2024,7 @@ Net route status summary:
 [NR-eGR] Total routed clock nets wire length: 1.591730e+04um, number of vias: 433
 [NR-eGR] --------------------------------------------------------------------------
 [NR-eGR] Finished Early Global Route kernel ( CPU: 0.03 sec, Real: 0.04 sec, Curr Mem: 1151.67 MB )
-Generated NR early global route guides for clocks to: /tmp/innovus_temp_37053_cad-host_student_1etIvU/.rgfOfkETI
+Generated NR early global route guides for clocks to: /tmp/innovus_temp_37053_edu-srv_u24_yujiabing_1etIvU/.rgfOfkETI
       Early Global Route - eGR->NR step done. (took cpu=0:00:00.1 real=0:00:00.1)
     Routing using eGR only done.
 Net route status summary:
@@ -2874,7 +2874,7 @@ Net route status summary:
 [NR-eGR] Total routed clock nets wire length: 1.614740e+04um, number of vias: 432
 [NR-eGR] --------------------------------------------------------------------------
 [NR-eGR] Finished Early Global Route kernel ( CPU: 0.03 sec, Real: 0.04 sec, Curr Mem: 1152.06 MB )
-Generated NR early global route guides for clocks to: /tmp/innovus_temp_37053_cad-host_student_1etIvU/.rgfD7vQJF
+Generated NR early global route guides for clocks to: /tmp/innovus_temp_37053_edu-srv_u24_yujiabing_1etIvU/.rgfD7vQJF
         Early Global Route - eGR->NR step done. (took cpu=0:00:00.1 real=0:00:00.1)
 Set FIXED routing status on 61 net(s)
       Routing using eGR only done.
@@ -3150,7 +3150,7 @@ Net route status summary:
 [NR-eGR] Total routed clock nets wire length: 1.611370e+04um, number of vias: 434
 [NR-eGR] --------------------------------------------------------------------------
 [NR-eGR] Finished Early Global Route kernel ( CPU: 0.04 sec, Real: 0.04 sec, Curr Mem: 1152.06 MB )
-Generated NR early global route guides for clocks to: /tmp/innovus_temp_37053_cad-host_student_1etIvU/.rgfGyS7aD
+Generated NR early global route guides for clocks to: /tmp/innovus_temp_37053_edu-srv_u24_yujiabing_1etIvU/.rgfGyS7aD
       Early Global Route - eGR->NR step done. (took cpu=0:00:00.1 real=0:00:00.1)
     Routing using eGR in eGR->NR Step done.
     Routing using NR in eGR->NR Step...
@@ -4519,7 +4519,7 @@ Setup views included:
 Density: 24.858%
 Routing Overflow: 2.36% H and 0.62% V
 ------------------------------------------------------------
-Reported timing to dir /home/student/IC_CAD/TinyMIPS/pnr/reports/05_timing_setup
+Reported timing to dir /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/reports/05_timing_setup
 Total CPU time: 0.61 sec
 Total Real time: 1.0 sec
 Total Memory Usage: 1153.222656 Mbytes
@@ -4563,7 +4563,7 @@ Hold  views included:
 Density: 24.858%
 Routing Overflow: 2.36% H and 0.62% V
 ------------------------------------------------------------
-Reported timing to dir /home/student/IC_CAD/TinyMIPS/pnr/reports/05_timing_hold
+Reported timing to dir /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/reports/05_timing_hold
 Total CPU time: 0.71 sec
 Total Real time: 0.0 sec
 Total Memory Usage: 1113.945312 Mbytes
@@ -4571,21 +4571,21 @@ Total Memory Usage: 1113.945312 Mbytes
 % Begin Save ccopt configuration ... (date=12/22 16:41:12, mem=891.6M)
 % End Save ccopt configuration ... (date=12/22 16:41:12, total cpu=0:00:00.0, real=0:00:00.0, peak res=892.6M, current mem=892.6M)
 % Begin Save netlist data ... (date=12/22 16:41:12, mem=892.6M)
-Writing Binary DB to /home/student/IC_CAD/TinyMIPS/pnr/db/05_cts.enc.dat/tm_soc.v.bin in single-threaded mode...
+Writing Binary DB to /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/05_cts.enc.dat/tm_soc.v.bin in single-threaded mode...
 % End Save netlist data ... (date=12/22 16:41:12, total cpu=0:00:00.0, real=0:00:00.0, peak res=892.7M, current mem=892.7M)
-Saving congestion map file /home/student/IC_CAD/TinyMIPS/pnr/db/05_cts.enc.dat/tm_soc.route.congmap.gz ...
+Saving congestion map file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/05_cts.enc.dat/tm_soc.route.congmap.gz ...
 % Begin Save AAE data ... (date=12/22 16:41:13, mem=892.9M)
 Saving AAE Data ...
 % End Save AAE data ... (date=12/22 16:41:13, total cpu=0:00:00.0, real=0:00:00.0, peak res=892.9M, current mem=892.9M)
 % Begin Save clock tree data ... (date=12/22 16:41:13, mem=893.1M)
 % End Save clock tree data ... (date=12/22 16:41:13, total cpu=0:00:00.0, real=0:00:00.0, peak res=893.1M, current mem=893.1M)
-Saving preference file /home/student/IC_CAD/TinyMIPS/pnr/db/05_cts.enc.dat/gui.pref.tcl ...
+Saving preference file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/05_cts.enc.dat/gui.pref.tcl ...
 Saving mode setting ...
 Saving global file ...
 % Begin Save floorplan data ... (date=12/22 16:41:13, mem=893.3M)
 Saving floorplan file ...
 % End Save floorplan data ... (date=12/22 16:41:13, total cpu=0:00:00.0, real=0:00:00.0, peak res=893.3M, current mem=893.3M)
-Saving PG file /home/student/IC_CAD/TinyMIPS/pnr/db/05_cts.enc.dat/tm_soc.pg.gz
+Saving PG file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/05_cts.enc.dat/tm_soc.pg.gz
 *** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=1114.0M) ***
 Saving Drc markers ...
 ... 277 markers are saved ...
@@ -4599,11 +4599,11 @@ Save Adaptive View Pruing View Names to Binary file
 Saving route file ...
 *** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=1114.0M) ***
 % End Save routing data ... (date=12/22 16:41:13, total cpu=0:00:00.0, real=0:00:00.0, peak res=893.3M, current mem=893.3M)
-Saving property file /home/student/IC_CAD/TinyMIPS/pnr/db/05_cts.enc.dat/tm_soc.prop
+Saving property file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/05_cts.enc.dat/tm_soc.prop
 *** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1117.0M) ***
-#Saving pin access data to file /home/student/IC_CAD/TinyMIPS/pnr/db/05_cts.enc.dat/tm_soc.apa ...
+#Saving pin access data to file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/05_cts.enc.dat/tm_soc.apa ...
 #
-Saving rc congestion map /home/student/IC_CAD/TinyMIPS/pnr/db/05_cts.enc.dat/tm_soc.congmap.gz ...
+Saving rc congestion map /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/05_cts.enc.dat/tm_soc.congmap.gz ...
 % Begin Save power constraints data ... (date=12/22 16:41:13, mem=893.3M)
 % End Save power constraints data ... (date=12/22 16:41:13, total cpu=0:00:00.0, real=0:00:00.0, peak res=893.3M, current mem=893.3M)
 Generated self-contained design 05_cts.enc.dat
@@ -5260,22 +5260,22 @@ ROUTE_DESIGN_DONE
 % Begin Save ccopt configuration ... (date=12/22 16:41:27, mem=908.6M)
 % End Save ccopt configuration ... (date=12/22 16:41:27, total cpu=0:00:00.0, real=0:00:00.0, peak res=908.6M, current mem=907.2M)
 % Begin Save netlist data ... (date=12/22 16:41:27, mem=907.2M)
-Writing Binary DB to /home/student/IC_CAD/TinyMIPS/pnr/db/06_routed_raw.enc.dat/tm_soc.v.bin in single-threaded mode...
+Writing Binary DB to /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/06_routed_raw.enc.dat/tm_soc.v.bin in single-threaded mode...
 % End Save netlist data ... (date=12/22 16:41:27, total cpu=0:00:00.0, real=0:00:00.0, peak res=907.2M, current mem=907.2M)
-Saving congestion map file /home/student/IC_CAD/TinyMIPS/pnr/db/06_routed_raw.enc.dat/tm_soc.route.congmap.gz ...
+Saving congestion map file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/06_routed_raw.enc.dat/tm_soc.route.congmap.gz ...
 % Begin Save AAE data ... (date=12/22 16:41:27, mem=907.8M)
 Saving AAE Data ...
 AAE DB initialization (MEM=1155.64 CPU=0:00:00.2 REAL=0:00:00.0) 
 % End Save AAE data ... (date=12/22 16:41:27, total cpu=0:00:00.2, real=0:00:00.0, peak res=910.0M, current mem=910.0M)
 % Begin Save clock tree data ... (date=12/22 16:41:27, mem=910.1M)
 % End Save clock tree data ... (date=12/22 16:41:27, total cpu=0:00:00.0, real=0:00:00.0, peak res=910.1M, current mem=910.1M)
-Saving preference file /home/student/IC_CAD/TinyMIPS/pnr/db/06_routed_raw.enc.dat/gui.pref.tcl ...
+Saving preference file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/06_routed_raw.enc.dat/gui.pref.tcl ...
 Saving mode setting ...
 Saving global file ...
 % Begin Save floorplan data ... (date=12/22 16:41:27, mem=910.3M)
 Saving floorplan file ...
 % End Save floorplan data ... (date=12/22 16:41:27, total cpu=0:00:00.0, real=0:00:00.0, peak res=910.3M, current mem=910.3M)
-Saving PG file /home/student/IC_CAD/TinyMIPS/pnr/db/06_routed_raw.enc.dat/tm_soc.pg.gz
+Saving PG file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/06_routed_raw.enc.dat/tm_soc.pg.gz
 *** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=1155.6M) ***
 Saving Drc markers ...
 ... 283 markers are saved ...
@@ -5289,9 +5289,9 @@ Save Adaptive View Pruing View Names to Binary file
 Saving route file ...
 *** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=1155.6M) ***
 % End Save routing data ... (date=12/22 16:41:27, total cpu=0:00:00.0, real=0:00:00.0, peak res=910.3M, current mem=910.3M)
-Saving property file /home/student/IC_CAD/TinyMIPS/pnr/db/06_routed_raw.enc.dat/tm_soc.prop
+Saving property file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/06_routed_raw.enc.dat/tm_soc.prop
 *** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1158.6M) ***
-#Saving pin access data to file /home/student/IC_CAD/TinyMIPS/pnr/db/06_routed_raw.enc.dat/tm_soc.apa ...
+#Saving pin access data to file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/06_routed_raw.enc.dat/tm_soc.apa ...
 #
 % Begin Save power constraints data ... (date=12/22 16:41:27, mem=910.3M)
 % End Save power constraints data ... (date=12/22 16:41:27, total cpu=0:00:00.0, real=0:00:00.0, peak res=910.3M, current mem=910.3M)
@@ -5324,7 +5324,7 @@ Type 'man IMPEXT-6197' for more detail.
       Thickness        : 1
       Min Width        : 1.2
       Layer Dielectric : 4.1
-extractDetailRC Option : -outfile /tmp/innovus_temp_37053_cad-host_student_1etIvU/tm_soc_37053_fZjIM1.rcdb.d  -basic
+extractDetailRC Option : -outfile /tmp/innovus_temp_37053_edu-srv_u24_yujiabing_1etIvU/tm_soc_37053_fZjIM1.rcdb.d  -basic
 RC Mode: PostRoute -effortLevel low [Basic CapTable, LEF Resistances]
       RC Corner Indexes            0   
 Capacitance Scaling Factor   : 1.00000 
@@ -5379,7 +5379,7 @@ Type 'man IMPEXT-6197' for more detail.
       Thickness        : 1
       Min Width        : 1.2
       Layer Dielectric : 4.1
-extractDetailRC Option : -outfile /tmp/innovus_temp_37053_cad-host_student_1etIvU/tm_soc_37053_fZjIM1.rcdb.d -maxResLength 200  -basic
+extractDetailRC Option : -outfile /tmp/innovus_temp_37053_edu-srv_u24_yujiabing_1etIvU/tm_soc_37053_fZjIM1.rcdb.d -maxResLength 200  -basic
 RC Mode: PostRoute -effortLevel low [Basic CapTable, LEF Resistances]
       RC Corner Indexes            0   
 Capacitance Scaling Factor   : 1.00000 
@@ -5472,7 +5472,7 @@ Setup views included:
 Density: 24.858%
 Total number of glitch violations: 0
 ------------------------------------------------------------
-Reported timing to dir /home/student/IC_CAD/TinyMIPS/pnr/reports/06_timing_setup
+Reported timing to dir /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/reports/06_timing_setup
 Total CPU time: 1.85 sec
 Total Real time: 2.0 sec
 Total Memory Usage: 1187.496094 Mbytes
@@ -5503,7 +5503,7 @@ Type 'man IMPEXT-6197' for more detail.
       Thickness        : 1
       Min Width        : 1.2
       Layer Dielectric : 4.1
-extractDetailRC Option : -outfile /tmp/innovus_temp_37053_cad-host_student_1etIvU/tm_soc_37053_fZjIM1.rcdb.d -maxResLength 200  -basic
+extractDetailRC Option : -outfile /tmp/innovus_temp_37053_edu-srv_u24_yujiabing_1etIvU/tm_soc_37053_fZjIM1.rcdb.d -maxResLength 200  -basic
 RC Mode: PostRoute -effortLevel low [Basic CapTable, LEF Resistances]
       RC Corner Indexes            0   
 Capacitance Scaling Factor   : 1.00000 
@@ -5584,13 +5584,13 @@ Hold  views included:
 
 Density: 24.858%
 ------------------------------------------------------------
-Reported timing to dir /home/student/IC_CAD/TinyMIPS/pnr/reports/06_timing_hold
+Reported timing to dir /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/reports/06_timing_hold
 Total CPU time: 1.73 sec
 Total Real time: 2.0 sec
 Total Memory Usage: 1142.640625 Mbytes
 Reset AAE Options
 #-limit 20000                            # int, default=20000, user setting
-#-report /home/student/IC_CAD/TinyMIPS/pnr/reports/06_route_drc.rpt # string, default="", user setting
+#-report /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/reports/06_route_drc.rpt # string, default="", user setting
  *** Starting Verify DRC (MEM: 1142.6) ***
 
   VERIFY DRC ...... Starting Verification
@@ -5667,21 +5667,21 @@ so it should only be saved when it is really desired.
 % Begin Save ccopt configuration ... (date=12/22 16:41:34, mem=927.6M)
 % End Save ccopt configuration ... (date=12/22 16:41:34, total cpu=0:00:00.0, real=0:00:00.0, peak res=927.8M, current mem=927.8M)
 % Begin Save netlist data ... (date=12/22 16:41:34, mem=927.8M)
-Writing Binary DB to /home/student/IC_CAD/TinyMIPS/pnr/db/06_routed.enc.dat/tm_soc.v.bin in single-threaded mode...
+Writing Binary DB to /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/06_routed.enc.dat/tm_soc.v.bin in single-threaded mode...
 % End Save netlist data ... (date=12/22 16:41:34, total cpu=0:00:00.0, real=0:00:00.0, peak res=927.8M, current mem=927.8M)
-Saving congestion map file /home/student/IC_CAD/TinyMIPS/pnr/db/06_routed.enc.dat/tm_soc.route.congmap.gz ...
+Saving congestion map file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/06_routed.enc.dat/tm_soc.route.congmap.gz ...
 % Begin Save AAE data ... (date=12/22 16:41:34, mem=927.8M)
 Saving AAE Data ...
 % End Save AAE data ... (date=12/22 16:41:34, total cpu=0:00:00.0, real=0:00:00.0, peak res=927.8M, current mem=927.8M)
 % Begin Save clock tree data ... (date=12/22 16:41:34, mem=927.9M)
 % End Save clock tree data ... (date=12/22 16:41:34, total cpu=0:00:00.0, real=0:00:00.0, peak res=927.9M, current mem=927.9M)
-Saving preference file /home/student/IC_CAD/TinyMIPS/pnr/db/06_routed.enc.dat/gui.pref.tcl ...
+Saving preference file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/06_routed.enc.dat/gui.pref.tcl ...
 Saving mode setting ...
 Saving global file ...
 % Begin Save floorplan data ... (date=12/22 16:41:34, mem=927.9M)
 Saving floorplan file ...
 % End Save floorplan data ... (date=12/22 16:41:34, total cpu=0:00:00.0, real=0:00:00.0, peak res=927.9M, current mem=927.9M)
-Saving PG file /home/student/IC_CAD/TinyMIPS/pnr/db/06_routed.enc.dat/tm_soc.pg.gz
+Saving PG file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/06_routed.enc.dat/tm_soc.pg.gz
 *** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=1142.6M) ***
 Saving Drc markers ...
 ... 280 markers are saved ...
@@ -5695,9 +5695,9 @@ Save Adaptive View Pruing View Names to Binary file
 Saving route file ...
 *** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=1142.6M) ***
 % End Save routing data ... (date=12/22 16:41:34, total cpu=0:00:00.0, real=0:00:00.0, peak res=927.9M, current mem=927.9M)
-Saving property file /home/student/IC_CAD/TinyMIPS/pnr/db/06_routed.enc.dat/tm_soc.prop
+Saving property file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/06_routed.enc.dat/tm_soc.prop
 *** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1145.6M) ***
-#Saving pin access data to file /home/student/IC_CAD/TinyMIPS/pnr/db/06_routed.enc.dat/tm_soc.apa ...
+#Saving pin access data to file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/06_routed.enc.dat/tm_soc.apa ...
 #
 % Begin Save power constraints data ... (date=12/22 16:41:34, mem=927.9M)
 % End Save power constraints data ... (date=12/22 16:41:34, total cpu=0:00:00.0, real=0:00:00.0, peak res=927.9M, current mem=927.9M)
@@ -5829,7 +5829,7 @@ Initializing multi-corner resistance tables ...
 #% End detailRoute (date=12/22 16:41:35, total cpu=0:00:00.2, real=0:00:00.0, peak res=927.9M, current mem=925.0M)
 ECOROUTE_MSG 
 #-limit 20000                            # int, default=20000, user setting
-#-report /home/student/IC_CAD/TinyMIPS/pnr/reports/07_eco_drc.rpt # string, default="", user setting
+#-report /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/reports/07_eco_drc.rpt # string, default="", user setting
  *** Starting Verify DRC (MEM: 1153.4) ***
 
   VERIFY DRC ...... Starting Verification
@@ -5904,21 +5904,21 @@ ECO_DRC_DONE
 % Begin Save ccopt configuration ... (date=12/22 16:41:36, mem=927.8M)
 % End Save ccopt configuration ... (date=12/22 16:41:36, total cpu=0:00:00.0, real=0:00:00.0, peak res=927.9M, current mem=927.9M)
 % Begin Save netlist data ... (date=12/22 16:41:36, mem=927.9M)
-Writing Binary DB to /home/student/IC_CAD/TinyMIPS/pnr/db/07_eco.enc.dat/tm_soc.v.bin in single-threaded mode...
+Writing Binary DB to /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/07_eco.enc.dat/tm_soc.v.bin in single-threaded mode...
 % End Save netlist data ... (date=12/22 16:41:36, total cpu=0:00:00.0, real=0:00:00.0, peak res=927.9M, current mem=927.9M)
-Saving congestion map file /home/student/IC_CAD/TinyMIPS/pnr/db/07_eco.enc.dat/tm_soc.route.congmap.gz ...
+Saving congestion map file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/07_eco.enc.dat/tm_soc.route.congmap.gz ...
 % Begin Save AAE data ... (date=12/22 16:41:36, mem=928.2M)
 Saving AAE Data ...
 % End Save AAE data ... (date=12/22 16:41:36, total cpu=0:00:00.0, real=0:00:00.0, peak res=928.2M, current mem=928.2M)
 % Begin Save clock tree data ... (date=12/22 16:41:36, mem=928.2M)
 % End Save clock tree data ... (date=12/22 16:41:36, total cpu=0:00:00.0, real=0:00:00.0, peak res=928.2M, current mem=928.2M)
-Saving preference file /home/student/IC_CAD/TinyMIPS/pnr/db/07_eco.enc.dat/gui.pref.tcl ...
+Saving preference file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/07_eco.enc.dat/gui.pref.tcl ...
 Saving mode setting ...
 Saving global file ...
 % Begin Save floorplan data ... (date=12/22 16:41:36, mem=928.3M)
 Saving floorplan file ...
 % End Save floorplan data ... (date=12/22 16:41:36, total cpu=0:00:00.0, real=0:00:00.0, peak res=928.3M, current mem=928.3M)
-Saving PG file /home/student/IC_CAD/TinyMIPS/pnr/db/07_eco.enc.dat/tm_soc.pg.gz
+Saving PG file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/07_eco.enc.dat/tm_soc.pg.gz
 *** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=1153.4M) ***
 Saving Drc markers ...
 ... 268 markers are saved ...
@@ -5932,9 +5932,9 @@ Save Adaptive View Pruing View Names to Binary file
 Saving route file ...
 *** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=1153.4M) ***
 % End Save routing data ... (date=12/22 16:41:36, total cpu=0:00:00.0, real=0:00:00.0, peak res=928.3M, current mem=928.3M)
-Saving property file /home/student/IC_CAD/TinyMIPS/pnr/db/07_eco.enc.dat/tm_soc.prop
+Saving property file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/07_eco.enc.dat/tm_soc.prop
 *** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1156.4M) ***
-#Saving pin access data to file /home/student/IC_CAD/TinyMIPS/pnr/db/07_eco.enc.dat/tm_soc.apa ...
+#Saving pin access data to file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/07_eco.enc.dat/tm_soc.apa ...
 #
 % Begin Save power constraints data ... (date=12/22 16:41:36, mem=928.3M)
 % End Save power constraints data ... (date=12/22 16:41:36, total cpu=0:00:00.0, real=0:00:00.0, peak res=928.3M, current mem=928.3M)
@@ -5945,8 +5945,8 @@ Generated self-contained design 07_eco.enc.dat
 ECO_SAVE_DONE
 BEGIN_STAGE 09_streamout_final
 Finding the highest version number among the merge files
-Merge file: /home/student/IC_CAD/TinyMIPS/inputs/gds/TM4.gds has version number: 600
-Merge file: /home/student/IC_CAD/TinyMIPS/inputs/sram/tm_sram.gds has version number: 600
+Merge file: /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/gds/TM4.gds has version number: 600
+Merge file: /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/sram/tm_sram.gds has version number: 600
 
 Parse map file...
 Writing GDSII file ...
@@ -6029,23 +6029,23 @@ Custom Box                             0
 Trim Metal                             0
 
 Merging with GDS libraries
-Scanning GDS file /home/student/IC_CAD/TinyMIPS/inputs/gds/TM4.gds to register cell name ......
-Scanning GDS file /home/student/IC_CAD/TinyMIPS/inputs/sram/tm_sram.gds to register cell name ......
-Merging GDS file /home/student/IC_CAD/TinyMIPS/inputs/gds/TM4.gds ......
-	****** Merge file: /home/student/IC_CAD/TinyMIPS/inputs/gds/TM4.gds has version number: 600.
-	****** Merge file: /home/student/IC_CAD/TinyMIPS/inputs/gds/TM4.gds has units: 1000 per micron.
+Scanning GDS file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/gds/TM4.gds to register cell name ......
+Scanning GDS file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/sram/tm_sram.gds to register cell name ......
+Merging GDS file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/gds/TM4.gds ......
+	****** Merge file: /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/gds/TM4.gds has version number: 600.
+	****** Merge file: /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/gds/TM4.gds has units: 1000 per micron.
 	****** unit scaling factor = 1 ******
-Merging GDS file /home/student/IC_CAD/TinyMIPS/inputs/sram/tm_sram.gds ......
-	****** Merge file: /home/student/IC_CAD/TinyMIPS/inputs/sram/tm_sram.gds has version number: 600.
-	****** Merge file: /home/student/IC_CAD/TinyMIPS/inputs/sram/tm_sram.gds has units: 1000 per micron.
+Merging GDS file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/sram/tm_sram.gds ......
+	****** Merge file: /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/sram/tm_sram.gds has version number: 600.
+	****** Merge file: /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/sram/tm_sram.gds has units: 1000 per micron.
 	****** unit scaling factor = 1 ******
 ######Streamout is finished!
 STREAMOUT_DONE
-Writing Netlist "/home/student/IC_CAD/TinyMIPS/gds/tm_soc_routed.v" ...
+Writing Netlist "/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/gds/tm_soc_routed.v" ...
 SAVENETLIST_DONE
-Writing DEF file '/home/student/IC_CAD/TinyMIPS/gds/tm_soc_routed.def', current time is Tue Dec 22 16:41:37 2026 ...
+Writing DEF file '/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/gds/tm_soc_routed.def', current time is Tue Dec 22 16:41:37 2026 ...
 unitPerMicron=2000, dbgMicronPerDBU=0.000500, unitPerDBU=1.000000
-DEF file '/home/student/IC_CAD/TinyMIPS/gds/tm_soc_routed.def' is written, current time is Tue Dec 22 16:41:37 2026 ...
+DEF file '/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/gds/tm_soc_routed.def' is written, current time is Tue Dec 22 16:41:37 2026 ...
 DEFOUT_DONE
 Starting SI iteration 1 using Infinite Timing Windows
 #################################################################################
@@ -6080,7 +6080,7 @@ Type 'man IMPEXT-6197' for more detail.
       Thickness        : 1
       Min Width        : 1.2
       Layer Dielectric : 4.1
-extractDetailRC Option : -outfile /tmp/innovus_temp_37053_cad-host_student_1etIvU/tm_soc_37053_fZjIM1.rcdb.d -maxResLength 200  -basic
+extractDetailRC Option : -outfile /tmp/innovus_temp_37053_edu-srv_u24_yujiabing_1etIvU/tm_soc_37053_fZjIM1.rcdb.d -maxResLength 200  -basic
 RC Mode: PostRoute -effortLevel low [Basic CapTable, LEF Resistances]
       RC Corner Indexes            0   
 Capacitance Scaling Factor   : 1.00000 
@@ -6155,7 +6155,7 @@ Type 'man IMPEXT-6197' for more detail.
       Thickness        : 1
       Min Width        : 1.2
       Layer Dielectric : 4.1
-extractDetailRC Option : -outfile /tmp/innovus_temp_37053_cad-host_student_1etIvU/tm_soc_37053_fZjIM1.rcdb.d -maxResLength 200  -basic
+extractDetailRC Option : -outfile /tmp/innovus_temp_37053_edu-srv_u24_yujiabing_1etIvU/tm_soc_37053_fZjIM1.rcdb.d -maxResLength 200  -basic
 RC Mode: PostRoute -effortLevel low [Basic CapTable, LEF Resistances]
       RC Corner Indexes            0   
 Capacitance Scaling Factor   : 1.00000 
@@ -6209,7 +6209,7 @@ Type 'man IMPEXT-6197' for more detail.
       Thickness        : 1
       Min Width        : 1.2
       Layer Dielectric : 4.1
-extractDetailRC Option : -outfile /tmp/innovus_temp_37053_cad-host_student_1etIvU/tm_soc_37053_fZjIM1.rcdb.d -maxResLength 200  -basic
+extractDetailRC Option : -outfile /tmp/innovus_temp_37053_edu-srv_u24_yujiabing_1etIvU/tm_soc_37053_fZjIM1.rcdb.d -maxResLength 200  -basic
 RC Mode: PostRoute -effortLevel low [Basic CapTable, LEF Resistances]
       RC Corner Indexes            0   
 Capacitance Scaling Factor   : 1.00000 
@@ -6302,7 +6302,7 @@ Setup views included:
 Density: 24.858%
 Total number of glitch violations: 0
 ------------------------------------------------------------
-Reported timing to dir /home/student/IC_CAD/TinyMIPS/pnr/reports/final_setup
+Reported timing to dir /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/reports/final_setup
 Total CPU time: 1.81 sec
 Total Real time: 2.0 sec
 Total Memory Usage: 1200.441406 Mbytes
@@ -6333,7 +6333,7 @@ Type 'man IMPEXT-6197' for more detail.
       Thickness        : 1
       Min Width        : 1.2
       Layer Dielectric : 4.1
-extractDetailRC Option : -outfile /tmp/innovus_temp_37053_cad-host_student_1etIvU/tm_soc_37053_fZjIM1.rcdb.d -maxResLength 200  -basic
+extractDetailRC Option : -outfile /tmp/innovus_temp_37053_edu-srv_u24_yujiabing_1etIvU/tm_soc_37053_fZjIM1.rcdb.d -maxResLength 200  -basic
 RC Mode: PostRoute -effortLevel low [Basic CapTable, LEF Resistances]
       RC Corner Indexes            0   
 Capacitance Scaling Factor   : 1.00000 
@@ -6414,7 +6414,7 @@ Hold  views included:
 
 Density: 24.858%
 ------------------------------------------------------------
-Reported timing to dir /home/student/IC_CAD/TinyMIPS/pnr/reports/final_hold
+Reported timing to dir /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/reports/final_hold
 Total CPU time: 1.69 sec
 Total Real time: 2.0 sec
 Total Memory Usage: 1155.078125 Mbytes
@@ -6633,7 +6633,7 @@ Ended Static Power Report Generation: (cpu=0:00:00, real=0:00:00,
 mem(process/total/peak)=989.70MB/2122.75MB/989.70MB)
 
 
-Output file is /home/student/IC_CAD/TinyMIPS/pnr/reports/final_power.rpt
+Output file is /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/reports/final_power.rpt
 POWER_MSG 1
 POWER_VIEW_MSG 1
 RC Out has the following PVT Info:
@@ -6703,7 +6703,7 @@ Clock tree timing engine global stage delay update for DELAY_TYP:hold.early done
 Clock tree timing engine global stage delay update for DELAY_TYP:hold.late...
 Clock tree timing engine global stage delay update for DELAY_TYP:hold.late done. (took cpu=0:00:00.0 real=0:00:00.0)
 CCOPT_SKEW_MSG 
-Writing Netlist "/home/student/IC_CAD/TinyMIPS/gds/tm_soc_final.v" ...
+Writing Netlist "/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/gds/tm_soc_final.v" ...
 Starting SI iteration 1 using Infinite Timing Windows
 #################################################################################
 # Design Stage: PostRoute
@@ -6732,9 +6732,9 @@ AAE_INFO: Total number of nets for which stage creation was skipped for all view
 AAE_INFO-618: Total number of nets in the design is 1608,  0.2 percent of the nets selected for SI analysis
 End delay calculation. (MEM=1220.85 CPU=0:00:00.0 REAL=0:00:01.0)
 End delay calculation (fullDC). (MEM=1220.85 CPU=0:00:00.1 REAL=0:00:01.0)
-Writing DEF file '/home/student/IC_CAD/TinyMIPS/gds/tm_soc_final.def', current time is Tue Dec 22 16:41:51 2026 ...
+Writing DEF file '/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/gds/tm_soc_final.def', current time is Tue Dec 22 16:41:51 2026 ...
 unitPerMicron=2000, dbgMicronPerDBU=0.000500, unitPerDBU=1.000000
-DEF file '/home/student/IC_CAD/TinyMIPS/gds/tm_soc_final.def' is written, current time is Tue Dec 22 16:41:51 2026 ...
+DEF file '/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/gds/tm_soc_final.def' is written, current time is Tue Dec 22 16:41:51 2026 ...
 The in-memory database contained RC information but was not saved. To save 
 the RC information, use saveDesign's -rc option. Note: Saving RC information can be quite large, 
 so it should only be saved when it is really desired.
@@ -6742,21 +6742,21 @@ so it should only be saved when it is really desired.
 % Begin Save ccopt configuration ... (date=12/22 16:41:51, mem=956.0M)
 % End Save ccopt configuration ... (date=12/22 16:41:51, total cpu=0:00:00.0, real=0:00:00.0, peak res=956.3M, current mem=956.3M)
 % Begin Save netlist data ... (date=12/22 16:41:51, mem=956.3M)
-Writing Binary DB to /home/student/IC_CAD/TinyMIPS/pnr/db/08_final_signoff.enc.dat/tm_soc.v.bin in single-threaded mode...
+Writing Binary DB to /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/08_final_signoff.enc.dat/tm_soc.v.bin in single-threaded mode...
 % End Save netlist data ... (date=12/22 16:41:51, total cpu=0:00:00.0, real=0:00:00.0, peak res=956.3M, current mem=956.3M)
-Saving congestion map file /home/student/IC_CAD/TinyMIPS/pnr/db/08_final_signoff.enc.dat/tm_soc.route.congmap.gz ...
+Saving congestion map file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/08_final_signoff.enc.dat/tm_soc.route.congmap.gz ...
 % Begin Save AAE data ... (date=12/22 16:41:51, mem=956.3M)
 Saving AAE Data ...
 % End Save AAE data ... (date=12/22 16:41:51, total cpu=0:00:00.0, real=0:00:00.0, peak res=956.3M, current mem=956.3M)
 % Begin Save clock tree data ... (date=12/22 16:41:51, mem=956.3M)
 % End Save clock tree data ... (date=12/22 16:41:51, total cpu=0:00:00.0, real=0:00:00.0, peak res=956.3M, current mem=956.3M)
-Saving preference file /home/student/IC_CAD/TinyMIPS/pnr/db/08_final_signoff.enc.dat/gui.pref.tcl ...
+Saving preference file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/08_final_signoff.enc.dat/gui.pref.tcl ...
 Saving mode setting ...
 Saving global file ...
 % Begin Save floorplan data ... (date=12/22 16:41:51, mem=956.3M)
 Saving floorplan file ...
 % End Save floorplan data ... (date=12/22 16:41:51, total cpu=0:00:00.0, real=0:00:00.0, peak res=956.3M, current mem=956.3M)
-Saving PG file /home/student/IC_CAD/TinyMIPS/pnr/db/08_final_signoff.enc.dat/tm_soc.pg.gz
+Saving PG file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/08_final_signoff.enc.dat/tm_soc.pg.gz
 *** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=1168.6M) ***
 Saving Drc markers ...
 ... 268 markers are saved ...
@@ -6770,9 +6770,9 @@ Save Adaptive View Pruing View Names to Binary file
 Saving route file ...
 *** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=1168.6M) ***
 % End Save routing data ... (date=12/22 16:41:51, total cpu=0:00:00.0, real=0:00:00.0, peak res=956.3M, current mem=956.3M)
-Saving property file /home/student/IC_CAD/TinyMIPS/pnr/db/08_final_signoff.enc.dat/tm_soc.prop
+Saving property file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/08_final_signoff.enc.dat/tm_soc.prop
 *** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=1171.6M) ***
-#Saving pin access data to file /home/student/IC_CAD/TinyMIPS/pnr/db/08_final_signoff.enc.dat/tm_soc.apa ...
+#Saving pin access data to file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/pnr/db/08_final_signoff.enc.dat/tm_soc.apa ...
 #
 % Begin Save power constraints data ... (date=12/22 16:41:51, mem=956.3M)
 % End Save power constraints data ... (date=12/22 16:41:51, total cpu=0:00:00.0, real=0:00:00.0, peak res=956.3M, current mem=956.3M)

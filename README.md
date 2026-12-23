@@ -2,8 +2,6 @@
 
 [技术报告](report/main.pdf)　[TM4 单元手册](report/TM4.pdf)　[最终版图](results/layout/tm_chip.gds)　[整片验证摘要](results/checks/summary.txt)
 
-> GitHub 公开版已隐去服务器路径与账号。仿真数据以 bus.vcd 提供，原始 SHM 仅保留在本地。教材与第三方库的来源见下文，未授予额外许可。
-
 ## Cadence 原图
 
 - SimVision 的 5! 波形见下表。Fibonacci 的 [RTL](results/sim/rtl_fib/readback.png) 和 [后仿](results/sim/post_fib/readback.png) 在 125136 ns 读回 0x0D。
@@ -21,7 +19,7 @@
 | 5. 指标与单元库 | [面积](results/physical/final_area.rpt)、[功耗](results/physical/final_power.rpt)、[TM4 手册](report/TM4.pdf)、[LUT 明细](inputs/lib/TM4_tables.csv)、[Liberty](inputs/lib/TM4_cad.lib)、[网表与单元图](inputs/cells) |
 | 6. IEEE 技术报告 | [PDF](report/main.pdf)、[LaTeX 源码](report/main.tex)、[组员署名](report/authors.tex)，最后一节为 AI 使用说明 |
 
-图中时间以 ns 计。done 置位后，主机读 0xFF，5! 返回 0x78。每次仿真均保留 bus.vcd、读回图及日志。readback.png 是 SimVision 直接打开对应 waves.shm 后截取的窗口。signals.svwf 保留信号配置。主报告使用课程原版 IEEEtran.cls。用 Windows 中文字体和 Tectonic 在 report 目录编译 main.tex。只需填写 authors.tex 中的组号、姓名、学号，然后重新编译和打包。
+图中时间以 ns 计。done 置位后，主机读 0xFF，5! 返回 0x78。每次仿真均保留 bus.vcd、waves.shm、读回图及日志。readback.png 是 SimVision 直接打开对应 waves.shm 后截取的窗口。signals.svwf 保留信号配置。主报告使用课程原版 IEEEtran.cls。用 Windows 中文字体和 Tectonic 在 report 目录编译 main.tex。只需填写 authors.tex 中的组号、姓名、学号，然后重新编译和打包。
 
 ## 来源和实现范围
 
@@ -32,7 +30,7 @@
 
 ## 物理检查
 
-设计、仿真、综合、布局布线、版图回读均在 cad-host 上使用 Cadence 工具。仅对整片使用服务器 KLayout 验证。原始 OpenRAM SCMOS SUBM 规则在 verify/scn4m_subm.lydrc。兼容脚本转换 Ruby 1.8 舍入语法、取消分块与多线程、删除两个临时对象释放调用，保持阈值与检查表达式。原始规则默认 NBR_OF_METALS=6，四层分支写入 TB 而后续引用 VB。此处保留原默认分支，对实际四层版图额外执行 top4.drc 中 M4 线宽、间距、V3 包围、宽线间距和 CTM 为空检查。两库分别为 225 和 5 个类别，均无违规。此结论限于上述规则组合。
+设计、仿真、综合、布局布线、版图回读均在 edu-srv 上使用 Cadence 工具。仅对整片使用服务器 KLayout 验证。原始 OpenRAM SCMOS SUBM 规则在 verify/scn4m_subm.lydrc。兼容脚本转换 Ruby 1.8 舍入语法、取消分块与多线程、删除两个临时对象释放调用，保持阈值与检查表达式。原始规则默认 NBR_OF_METALS=6，四层分支写入 TB 而后续引用 VB。此处保留原默认分支，对实际四层版图额外执行 top4.drc 中 M4 线宽、间距、V3 包围、宽线间距和 CTM 为空检查。两库分别为 225 和 5 个类别，均无违规。此结论限于上述规则组合。
 
 [Innovus 核心检查](results/physical/07_eco_drc.rpt) 无违规。[连通报告](results/physical/07_connectivity.rpt) 的 268 条电源线端已按坐标逐条检查，全部归入相应 PAD 的网络，详情见 connectivity.json 的 extra_anchors。锚点取自 DEF 放置坐标、LEF 端口与物理端口约束。7543 个端子、1587 个网络与整片 GDS 分量比对通过。报告中的相对路径 gds/tm_chip.gds 对应压缩包的 results/layout/tm_chip.gds。
 
@@ -56,4 +54,4 @@ bash run.sh export
 
 使用 Incisive 15.2、RC 14.25、Innovus 19.16、Virtuoso IC618 和服务器 Python 3。K 指向服务器验证工具目录，默认 $HOME/IC_CAD/tm_verify，包含 KLayout 0.26.9 批处理程序、Ruby 1.8 库和 py/klayout 0.26.12 Python 绑定。安装文件不随作业分发。verify 检查前后核对版图 SHA-256。日志开头的 Python 2 site 加载提示来自旧版可执行程序，规则由 Ruby 解释执行，另以 Python 3 执行网络检查。
 
-在本次工程 ~/IC_CAD/TinyMIPS/oa 启动 virtuoso，选择 TM_CHIP → tm_chip → layout。import 拒绝覆盖已有库。重新仿真生成 SHM 后，在有图形显示的服务器工程根目录执行 `STAGE=post_5 /opt/EDA/cadence/INCISIVE152/tools/bin/simvision -input scripts/simvision.tcl` 可打开后仿读回窗口。可将 STAGE 改为 rtl_5、gate_5、rtl_fib 或 post_fib。重跑后需重新截图。解压后可在工程根目录用 sha256sum -c SHA256SUMS 核对全部原件。
+在本次工程 ~/IC_CAD/TinyMIPS/oa 启动 virtuoso，选择 TM_CHIP → tm_chip → layout。import 拒绝覆盖已有库。在有图形显示的服务器工程根目录执行 `STAGE=post_5 /opt/EDA/cadence/INCISIVE152/tools/bin/simvision -input scripts/simvision.tcl` 可打开后仿读回窗口。脚本优先读取 sim 目录，解压版从 results/sim 读取。可将 STAGE 改为 rtl_5、gate_5、rtl_fib 或 post_fib。重跑后需重新截图。解压后可在工程根目录用 sha256sum -c SHA256SUMS 核对全部原件。

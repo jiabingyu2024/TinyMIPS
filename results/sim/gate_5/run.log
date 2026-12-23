@@ -16,5 +16,5 @@ Created probe 3
 ncsim> run
 PASS FF=78 cycles=932
 Simulation complete via $finish(1) at time 170636 NS + 0
-/home/student/IC_CAD/TinyMIPS/tb/tb.v:66     #100; $finish;
+/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/tb/tb.v:66     #100; $finish;
 ncsim> exit

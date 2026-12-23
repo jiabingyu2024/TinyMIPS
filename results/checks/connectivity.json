@@ -1,5 +1,5 @@
 {
-  "gds": "/home/student/IC_CAD/TinyMIPS/gds/tm_chip.gds",
+  "gds": "/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/gds/tm_chip.gds",
   "top": "tm_chip",
   "scope": "chip",
   "dbu_um": 0.0009999999999999998,

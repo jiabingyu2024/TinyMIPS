@@ -129,14 +129,14 @@ Send us feedback at rc_feedback@cadence.com.
 
 Sourcing '../scripts/synth.tcl' (Tue Dec 22 16:32:17 +0000 2026)...
 
-  Message Summary for Library /home/student/IC_CAD/TinyMIPS/inputs/lib/TM4_cad.lib:
+  Message Summary for Library /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/lib/TM4_cad.lib:
   ***************************************************************************************************
   Could not find an attribute in the library. [LBR-436]: 15
   Missing library level attribute. [LBR-516]: 1
   ***************************************************************************************************
  
 
-  Message Summary for Library /home/student/IC_CAD/TinyMIPS/inputs/sram/tm_sram_TT_5p0V_25C.lib:
+  Message Summary for Library /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/sram/tm_sram_TT_5p0V_25C.lib:
   ****************************************************************************************************************
   Missing library level attribute. [LBR-516]: 1
   An unsupported construct was detected in this library. [LBR-40]: 2
@@ -147,13 +147,13 @@ Info    : Created nominal operating condition. [LBR-412]
         : The nominal operating condition represents either the nominal PVT values if specified in the library source, or the default PVT values (1.0, 1.0, 1.0).
 Info    : Created nominal operating condition. [LBR-412]
         : Operating condition '_nominal_' was created for the PVT values (1.000000, 5.000000, 25.000000) in library 'tm_sram_TT_5p0V_25C.lib'.
-  Setting attribute of root '/': 'library' = /home/student/IC_CAD/TinyMIPS/inputs/lib/TM4_cad.lib /home/student/IC_CAD/TinyMIPS/inputs/sram/tm_sram_TT_5p0V_25C.lib
+  Setting attribute of root '/': 'library' = /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/lib/TM4_cad.lib /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/inputs/sram/tm_sram_TT_5p0V_25C.lib
 Info    : Found unusable library cells. [LBR-415]
         : Library: 'tm_sram_TT_5p0V_25C.lib', Total cells: 1, Unusable cells: 1.
 	List of unusable cells: 'tm_sram .'
         : For more information, refer to 'Cells Identified as Unusable' in the RC User Guide. The number of unusable cells that is listed depends on the setting of the 'information_level' root attribute. If set to a value less than 6, the list is limited to 10 unusable cells. If set to a value equal to or higher than 6, all unusable cells are listed.
 Info    : Elaborating Design. [ELAB-1]
-        : Elaborating top-level block 'tm_soc' from file '/home/student/IC_CAD/TinyMIPS/rtl/tm_soc.v'.
+        : Elaborating top-level block 'tm_soc' from file '/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/rtl/tm_soc.v'.
 Warning : Using default parameter value for module elaboration. [CDFG-818]
         : Elaborating block 'mips' with default parameters value.
 Warning : Using default parameter value for module elaboration. [CDFG-818]
