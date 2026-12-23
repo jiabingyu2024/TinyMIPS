@@ -1,4 +1,4 @@
-# TinyMIPS top-level timing constraints, SCMOS4M / TM4 / tm_sram (5V, 25C).
+# TinyMIPS top-level timing constraints, AMI06 / TM4 / tm_sram (5V, 27C).
 # Primary working point: 100 ns period = 10 MHz, 50% duty.
 create_clock -name clk -period 100.0 -waveform {0.0 50.0} [get_ports clk]
 set_clock_uncertainty -setup 1.0 [get_clocks clk]

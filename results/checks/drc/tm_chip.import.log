@@ -1,0 +1,55 @@
+********************************************************************************
+Product   : Virtuoso(R) XStream In
+Program   : @(#)$CDS: strmin version 6.1.8-64b 10/01/2018 19:51 (ip-172-18-22-57) $
+          : sub-version  IC6.1.8-64b.83 
+Started at: 23-Dec-2026  22:56:21
+User Name : u24_yujiabing
+Host Name : edu-srv
+Directory : /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/drc.tm_chip.S6dDRU
+CADENCE Design Systems, Inc.
+********************************************************************************
+Info: Cellview Rev Num:99,  Tech Rev Num:59
+
+WARNING (XSTRM-75): Target library 'CHECK' is attached to the technology library 'UofU_TechLib_ami06'. Therefore, the technology file is opened in read-only mode. All the undefined layer-purpose pairs will be dropped.
+INFO (XSTRM-217): Reading the layer map file, /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/ami06/in.map
+INFO (XSTRM-163): You have not used the viaMap option. If a viaMap file, corresponding techfile or technology library exist, then use the -viaMap option for creating oaVia instances in the Streamed-In library. Using the -viaMap option improves performance and VM usage of applications using the Streamed-In design. For details on the viaMap option, refer to the "Design Data Translator's Reference" guide for XStream.
+
+Summary of Options:
+	library				CHECK
+	strmFile			/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/gds/tm_chip.gds
+	logFile				import.log
+	view				layout
+	case				Preserve
+	layerMap			/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/ami06/in.map
+	propSeparator			,
+	attachTechFileOfLib				UofU_TechLib_ami06
+
+INFO (XSTRM-220): 1. Translating STRUCTURE tm_padframe as cellView CHECK/tm_padframe/layout.
+INFO (XSTRM-220): 2. Translating STRUCTURE TM_BUF as cellView CHECK/TM_BUF/layout.
+INFO (XSTRM-220): 3. Translating STRUCTURE TM_INV as cellView CHECK/TM_INV/layout.
+INFO (XSTRM-220): 4. Translating STRUCTURE TM_BUF4 as cellView CHECK/TM_BUF4/layout.
+INFO (XSTRM-220): 5. Translating STRUCTURE TM_BIT as cellView CHECK/TM_BIT/layout.
+INFO (XSTRM-220): 6. Translating STRUCTURE TM_BANK as cellView CHECK/TM_BANK/layout.
+INFO (XSTRM-220): 7. Translating STRUCTURE TM_NOR2 as cellView CHECK/TM_NOR2/layout.
+INFO (XSTRM-220): 8. Translating STRUCTURE TM_NAND2 as cellView CHECK/TM_NAND2/layout.
+INFO (XSTRM-220): 9. Translating STRUCTURE TM_DFF as cellView CHECK/TM_DFF/layout.
+INFO (XSTRM-220): 10. Translating STRUCTURE tm_soc as cellView CHECK/tm_soc/layout.
+INFO (XSTRM-220): 11. Translating STRUCTURE tm_chip as cellView CHECK/tm_chip/layout.
+
+Summary of Objects Translated:
+	Instances:                              6083
+	CustomVias:                             0
+	StandardVias:                           23799
+	CdsGenVias:                             0
+	Arrays:                                 0
+	Polygons:                               0
+	Paths:                                  70821
+	PathSegs:                               0
+	Rectangles:                             2076
+	Text:                                   0
+	Node:                                   0
+	Line:                                   0
+	Cells:                                  11
+
+Elapsed Time: 0.2s   User Time: 0.2s   CPU Time: 0.1s   Peak VM: 83136KB
+INFO (XSTRM-234): Translation completed. '0' error(s) and '1' warning(s) found.

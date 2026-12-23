@@ -1,0 +1,16 @@
+# Cadence run directories at the root. The reviewed snapshot lives in results/.
+/work/
+/syn/
+/pnr/
+/gds/
+/checks/
+/sim/
+/logs/
+/capture/
+/lib/tech.lef
+**/__pycache__/
+*.pyc
+/report/*.aux
+/report/*.log
+/report/*.xdv
+/report/*.synctex.gz

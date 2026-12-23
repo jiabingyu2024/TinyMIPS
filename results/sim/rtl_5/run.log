@@ -1,4 +1,99 @@
 irun(64): 15.20-p001: (c) Copyright 1995-2016 Cadence Design Systems, Inc.
+irun: *N,CLEAN: Removing existing directory ./INCA_libs.
+file: ../../rtl/mips.v
+	module worklib.mips:v
+		errors: 0, warnings: 0
+	module worklib.controller:v
+		errors: 0, warnings: 0
+	module worklib.alucontrol:v
+		errors: 0, warnings: 0
+	module worklib.datapath:v
+		errors: 0, warnings: 0
+	module worklib.alu:v
+		errors: 0, warnings: 0
+	module worklib.regfile:v
+		errors: 0, warnings: 0
+	module worklib.zerodetect:v
+		errors: 0, warnings: 0
+	module worklib.flop:v
+		errors: 0, warnings: 0
+	module worklib.flopen:v
+		errors: 0, warnings: 0
+	module worklib.flopenr:v
+		errors: 0, warnings: 0
+	module worklib.mux2:v
+		errors: 0, warnings: 0
+	module worklib.mux4:v
+		errors: 0, warnings: 0
+file: ../../rtl/tm_soc.v
+	module worklib.tm_soc:v
+		errors: 0, warnings: 0
+file: ../../lib/tm_sram.v
+	module worklib.tm_sram:v
+		errors: 0, warnings: 0
+file: ../../lib/TM_BANK.v
+	module worklib.TM_BANK:v
+		errors: 0, warnings: 0
+file: ../../tb/tb.v
+	module worklib.tb:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.TM_BANK:v <0x5e90bf23>
+			streams: 193, words: 43076
+		worklib.alu:v <0x5079dc2a>
+			streams:   5, words:  1590
+		worklib.alucontrol:v <0x4c1419a7>
+			streams:   2, words:  1332
+		worklib.controller:v <0x4513e01c>
+			streams:  19, words: 11326
+		worklib.datapath:v <0x5e257479>
+			streams:  11, words:  1813
+		worklib.flopen:v <0x32c1b58f>
+			streams:   2, words:   504
+		worklib.flopen:v <0x78123b00>
+			streams:   2, words:   426
+		worklib.flopenr:v <0x3513d9e8>
+			streams:   2, words:   577
+		worklib.mux2:v <0x05b10610>
+			streams:   1, words:   208
+		worklib.mux2:v <0x62b1fca3>
+			streams:   1, words:   322
+		worklib.mux4:v <0x49d01887>
+			streams:   2, words:   819
+		worklib.mux4:v <0x6998ef9c>
+			streams:   2, words:   764
+		worklib.regfile:v <0x4fbb4de8>
+			streams:   4, words:  1708
+		worklib.tb:v <0x1fa03288>
+			streams:  11, words: 18995
+		worklib.tm_soc:v <0x589515a9>
+			streams:   9, words:  2218
+		worklib.tm_sram:v <0x211be499>
+			streams: 326, words: 48222
+		worklib.zerodetect:v <0x12dd0e3c>
+			streams:   1, words:   160
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                29      15
+		Resolved nets:           3       1
+		Timing outputs:         32       8
+		Registers:             309     109
+		Scalar wires:          634       -
+		Expanded wires:        352       9
+		Vectored wires:        297       -
+		Always blocks:         277      77
+		Initial blocks:          7       7
+		Cont. assignments:     283      92
+		Pseudo assignments:    329     329
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb:v
 Loading snapshot worklib.tb:v .................... Done
 ncsim> source /opt/EDA/cadence/INCISIVE152/tools/inca/files/ncsimrc
 ncsim> database -open waves -shm -default
@@ -15,6 +110,6 @@ ncsim> probe -create -database bus tb.clk tb.reset tb.host_en tb.host_we tb.host
 Created probe 4
 ncsim> run
 PASS FF=78 cycles=932 RTL_decode_count=87
-Simulation complete via $finish(1) at time 170636 NS + 0
-/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/tb/tb.v:66     #100; $finish;
+Simulation complete via $finish(1) at time 196336 NS + 0
+/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/tb/tb.v:73     #100; $finish;
 ncsim> exit

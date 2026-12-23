@@ -1,9 +1,0 @@
-Tiny MIPS | assembled tm_chip | GDSII
-475424c599541b118ea8378ba4dce937f6de30ff3d033ecae55df4210a9f492e  gds/tm_chip.gds
-compat.lydrc categories 225 violations 0
-top4.drc categories 5 violations 0
-SCMOS SUBM default 6-metal switches plus separate M4/V3 checks. No CTM.
-PADs 44 components 31 cut polygons 158564
-DEF compared with GDS {'terminal_count': 7543, 'net_count': 1587, 'components': 1587}
-PG stub ends traced to corresponding PAD {('vdd', 'm1'): 114, ('vdd', 'm4'): 10, ('gnd', 'm1'): 135, ('gnd', 'm4'): 9}
-PASS. Geometric checks only. Not transistor LVS or foundry signoff.

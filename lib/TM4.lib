@@ -1,0 +1,164 @@
+library (TM4_A06) {
+ technology(cmos);
+ delay_model : table_lookup;
+ pulling_resistance_unit : "1kohm";
+ voltage_map(vdd,5.0);
+ voltage_map(gnd,0.0);
+ time_unit : "1ns";
+ voltage_unit : "1V";
+ current_unit : "1mA";
+ leakage_power_unit : "1nW";
+ capacitive_load_unit (1,pf);
+ nom_voltage : 5.0;
+ nom_temperature : 27;
+ nom_process : 1;
+ operating_conditions (ami06_typ) { process : 1.0; voltage : 5; temperature : 27; }
+ default_operating_conditions : ami06_typ;
+ default_max_transition : 2.4;
+ input_threshold_pct_rise : 50;
+ input_threshold_pct_fall : 50;
+ output_threshold_pct_rise : 50;
+ output_threshold_pct_fall : 50;
+ slew_lower_threshold_pct_rise : 20;
+ slew_upper_threshold_pct_rise : 80;
+ slew_lower_threshold_pct_fall : 20;
+ slew_upper_threshold_pct_fall : 80;
+lu_table_template (delay) { variable_1 : input_net_transition; variable_2 : total_output_net_capacitance; index_1 ("0.1,0.6,2.4"); index_2 ("0.01,0.08,0.5"); }
+lu_table_template (constraints) { variable_1 : related_pin_transition; variable_2 : constrained_pin_transition; index_1 ("0.1,0.6,2.4"); index_2 ("0.1,0.6,2.4"); }
+power_lut_template (energy) { variable_1 : input_transition_time; variable_2 : total_output_net_capacitance; index_1 ("0.1,0.6,2.4"); index_2 ("0.01,0.08,0.5"); }
+cell (TM_INV) { area : 351.3600; cell_leakage_power : 0.02507317;
+pg_pin(vdd) { pg_type : primary_power; voltage_name : vdd; }
+pg_pin(gnd) { pg_type : primary_ground; voltage_name : gnd; }
+pin(A) { direction : input; capacitance : 0.012;  }
+pin(Y) { direction : output; function : "!A"; max_capacitance : 0.5;
+timing() { related_pin : "A"; timing_type : combinational; timing_sense : negative_unate;
+cell_rise(delay) { values("0.08021094,0.3441147,1.925741","0.1249667,0.4788499,2.04585","0.1197079,0.7377893,2.528987"); }
+cell_fall(delay) { values("0.1050428,0.4885482,2.771336","0.204813,0.6259597,2.890643","0.4113124,1.075336,3.38326"); }
+rise_transition(delay) { values("0.07548759,0.4633431,2.848227","0.1877419,0.518484,2.848248","0.4670777,0.9582655,2.952314"); }
+fall_transition(delay) { values("0.08746741,0.6065862,3.738796","0.1893534,0.6289778,3.738796","0.4673843,1.003514,3.754844"); }
+}
+internal_power() { related_pin : "A";
+rise_power(energy) { values("0.1466219,0.1471802,0.1476544","0.304786,0.2242572,0.169853","0.9887515,0.7588077,0.4255381"); }
+fall_power(energy) { values("-0.06198919,-0.05413604,-0.05118242","0.07678011,-0.001088964,-0.03878512","0.743793,0.4632185,0.1495764"); }
+}
+}
+}
+cell (TM_BUF) { area : 702.7200; cell_leakage_power : 0.051066598;
+pg_pin(vdd) { pg_type : primary_power; voltage_name : vdd; }
+pg_pin(gnd) { pg_type : primary_ground; voltage_name : gnd; }
+pin(A) { direction : input; capacitance : 0.012;  }
+pin(Y) { direction : output; function : "A"; max_capacitance : 0.5;
+timing() { related_pin : "A"; timing_type : combinational; timing_sense : positive_unate;
+cell_rise(delay) { values("0.1530368,0.4211072,2.003185","0.2511552,0.5215322,2.102568","0.4623205,0.7620361,2.363771"); }
+cell_fall(delay) { values("0.1601767,0.5465503,2.82938","0.2072041,0.5948939,2.877567","0.2246303,0.6404774,2.93743"); }
+rise_transition(delay) { values("0.07374708,0.4661053,2.850954","0.08863124,0.468939,2.850954","0.1385038,0.5102208,2.855569"); }
+fall_transition(delay) { values("0.08875477,0.608862,3.741088","0.1012907,0.6114474,3.74107","0.1395381,0.6543204,3.743302"); }
+}
+internal_power() { related_pin : "A";
+rise_power(energy) { values("0.07802806,0.08355763,0.08488057","0.2574383,0.2466544,0.2457119","1.019737,0.9599299,0.9353991"); }
+fall_power(energy) { values("0.2550908,0.2661395,0.2687314","0.4383141,0.4368024,0.4403652","1.192234,1.147227,1.135962"); }
+}
+}
+}
+cell (TM_BUF4) { area : 1756.8000; cell_leakage_power : 0.12904693;
+pg_pin(vdd) { pg_type : primary_power; voltage_name : vdd; }
+pg_pin(gnd) { pg_type : primary_ground; voltage_name : gnd; }
+pin(A) { direction : input; capacitance : 0.012;  }
+pin(Y) { direction : output; function : "A"; max_capacitance : 0.5;
+timing() { related_pin : "A"; timing_type : combinational; timing_sense : positive_unate;
+cell_rise(delay) { values("0.2282039,0.3236347,0.7328109","0.3686349,0.4649655,0.8707949","0.6785204,0.7993613,1.22239"); }
+cell_fall(delay) { values("0.2078028,0.3249865,0.9019442","0.3159222,0.4319533,1.003269","0.4507725,0.5839462,1.163721"); }
+rise_transition(delay) { values("0.06651838,0.1605861,0.7328887","0.08264177,0.1714686,0.7340906","0.1492775,0.239213,0.7632641"); }
+fall_transition(delay) { values("0.06015116,0.1818492,0.9515174","0.07504889,0.1923595,0.9519104","0.1343884,0.247282,0.9749378"); }
+}
+internal_power() { related_pin : "A";
+rise_power(energy) { values("0.720594,0.5919408,0.5475223","0.9941554,0.8016065,0.6872509","2.228729,1.879421,1.501838"); }
+fall_power(energy) { values("0.6932565,0.6191397,0.6271175","0.9814349,0.8218994,0.76743","2.189864,1.832057,1.543109"); }
+}
+}
+}
+cell (TM_NAND2) { area : 527.0400; cell_leakage_power : 1.4821152;
+pg_pin(vdd) { pg_type : primary_power; voltage_name : vdd; }
+pg_pin(gnd) { pg_type : primary_ground; voltage_name : gnd; }
+pin(A) { direction : input; capacitance : 0.012;  }
+pin(B) { direction : input; capacitance : 0.012;  }
+pin(Y) { direction : output; function : "!(A & B)"; max_capacitance : 0.5;
+timing() { related_pin : "A"; timing_type : combinational; timing_sense : negative_unate;
+cell_rise(delay) { values("0.0904321,0.3539993,1.934198","0.1339078,0.4841116,2.052856","0.10378,0.7073258,2.519084"); }
+cell_fall(delay) { values("0.1607136,0.8220131,4.735976","0.239371,0.8724047,4.763445","0.4725797,1.213583,4.956647"); }
+rise_transition(delay) { values("0.08709606,0.4770087,2.862105","0.2244367,0.534294,2.862095","0.6352835,1.047398,2.97288"); }
+fall_transition(delay) { values("0.1673437,1.099813,6.69459","0.2405426,1.103897,6.694592","0.5543929,1.303211,6.694588"); }
+}
+internal_power() { related_pin : "A";
+rise_power(energy) { values("0.1464785,0.1451036,0.1402365","0.2792497,0.204966,0.1572411","0.9084826,0.6664831,0.35312"); }
+fall_power(energy) { values("-0.01287327,-1.721101e-05,0.003904001","0.1037863,0.04070404,0.01275426","0.7198782,0.4610902,0.1780905"); }
+}
+timing() { related_pin : "B"; timing_type : combinational; timing_sense : negative_unate;
+cell_rise(delay) { values("0.08496482,0.3491848,1.929641","0.1050033,0.4764858,2.047994","-0.0309753,0.6490424,2.508477"); }
+cell_fall(delay) { values("0.1640772,0.8243302,4.738194","0.3009608,0.9452602,4.839066","0.6799172,1.502865,5.282539"); }
+rise_transition(delay) { values("0.07809275,0.4676948,2.852686","0.2020244,0.5256655,2.85269","0.5358005,1.016249,2.965517"); }
+fall_transition(delay) { values("0.167288,1.099791,6.694588","0.2434075,1.1006,6.694592","0.5159523,1.340949,6.694589"); }
+}
+internal_power() { related_pin : "B";
+rise_power(energy) { values("0.1521735,0.1549453,0.151114","0.2624316,0.2062505,0.1670441","0.7878511,0.5894308,0.3429517"); }
+fall_power(energy) { values("-0.04708439,-0.03568875,-0.03190219","0.05121186,-0.002112683,-0.02516431","0.5574013,0.3438701,0.1072831"); }
+}
+}
+}
+cell (TM_NOR2) { area : 527.0400; cell_leakage_power : 0.050146415;
+pg_pin(vdd) { pg_type : primary_power; voltage_name : vdd; }
+pg_pin(gnd) { pg_type : primary_ground; voltage_name : gnd; }
+pin(A) { direction : input; capacitance : 0.012;  }
+pin(B) { direction : input; capacitance : 0.012;  }
+pin(Y) { direction : output; function : "!(A | B)"; max_capacitance : 0.5;
+timing() { related_pin : "A"; timing_type : combinational; timing_sense : negative_unate;
+cell_rise(delay) { values("0.1311024,0.6311022,3.610643","0.1762954,0.6854857,3.644589","0.2296969,0.9248678,3.842936"); }
+cell_fall(delay) { values("0.1276477,0.5103135,2.792418","0.2295246,0.6432691,2.910496","0.41709,1.06167,3.384978"); }
+rise_transition(delay) { values("0.1415833,0.8958189,5.434644","0.2347698,0.9088218,5.434648","0.5472831,1.195245,5.443764"); }
+fall_transition(delay) { values("0.1145784,0.6366916,3.769548","0.2348175,0.658842,3.769528","0.6234186,1.093389,3.787469"); }
+}
+internal_power() { related_pin : "A";
+rise_power(energy) { values("0.2246256,0.2308452,0.2286693","0.3471673,0.2849642,0.2409293","0.9604469,0.7469533,0.424305"); }
+fall_power(energy) { values("-0.05856153,-0.05758394,-0.05724861","0.05218202,-0.01506767,-0.04775456","0.6491784,0.3870256,0.09768469"); }
+}
+timing() { related_pin : "B"; timing_type : combinational; timing_sense : negative_unate;
+cell_rise(delay) { values("0.1267328,0.6261225,3.605703","0.2227376,0.7437675,3.701192","0.4091213,1.175523,4.120449"); }
+cell_fall(delay) { values("0.1117723,0.4967745,2.779618","0.1855275,0.6262092,2.897287","0.2543556,0.9960747,3.365997"); }
+rise_transition(delay) { values("0.1411078,0.8957944,5.434648","0.2348483,0.9089117,5.434644","0.5146951,1.237974,5.436117"); }
+fall_transition(delay) { values("0.08812633,0.6086974,3.741028","0.2004851,0.6314452,3.741002","0.5234613,1.062055,3.759408"); }
+}
+internal_power() { related_pin : "B";
+rise_power(energy) { values("0.1477923,0.1528655,0.1508989","0.2707551,0.2065433,0.1620889","0.8242811,0.6281718,0.3189395"); }
+fall_power(energy) { values("-0.04978781,-0.03862617,-0.03561105","0.04986995,-0.004263078,-0.02697445","0.5888905,0.3438391,0.1050207"); }
+}
+}
+}
+cell (TM_DFF) { area : 3513.6000; cell_leakage_power : 3897.9311;
+pg_pin(vdd) { pg_type : primary_power; voltage_name : vdd; }
+pg_pin(gnd) { pg_type : primary_ground; voltage_name : gnd; }
+ff(IQ,IQN) { clocked_on : "CLK"; next_state : "D"; }
+pin(D) { direction : input; capacitance : 0.01;
+timing() { related_pin : "CLK"; timing_type : setup_rising;
+fall_constraint(constraints) { values("0.05615234,0.1635742,0.2612305","0.004882812,0.1049805,0.2270508","-0.1196289,0.05615234,0.2001953"); }
+rise_constraint(constraints) { values("0.09765625,0.1953125,0.3710938","0.1196289,0.3271484,0.4907227","0.02197266,0.3613281,1.069336"); }
+}
+timing() { related_pin : "CLK"; timing_type : hold_rising;
+fall_constraint(constraints) { values("-0.05371094,-0.1611328,-0.2587891","-0.002441406,-0.1025391,-0.2246094","0.1220703,-0.05371094,-0.1977539"); }
+rise_constraint(constraints) { values("-0.09521484,-0.1928711,-0.3686523","-0.1171875,-0.324707,-0.4882812","-0.01953125,-0.3588867,-1.066895"); }
+}
+}
+pin(CLK) { direction : input; capacitance : 0.05; clock : true; }
+pin(Q) { direction : output; function : "IQ"; max_capacitance : 0.5;
+timing() { related_pin : "CLK"; timing_type : rising_edge; timing_sense : non_unate;
+cell_rise(delay) { values("0.2205559,0.5018868,2.085264","0.3278077,0.6099093,2.191895","0.5753995,0.8750787,2.484665"); }
+cell_fall(delay) { values("0.3171164,0.7094035,2.996785","0.4410865,0.831874,3.119875","0.6898379,1.094184,3.385291"); }
+rise_transition(delay) { values("0.1369897,0.5203207,2.898636","0.1487915,0.525658,2.898636","0.1939907,0.55723,2.905971"); }
+fall_transition(delay) { values("0.1680537,0.6722967,3.802145","0.166285,0.6724147,3.802135","0.172545,0.6857685,3.801286"); }
+}
+internal_power() { related_pin : "CLK";
+rise_power(energy) { values("0.9306644,1.072222,1.982422","1.560242,1.680714,2.585728","2.823736,2.955408,3.883554"); }
+fall_power(energy) { values("0.8122413,0.9950092,2.148258","1.190884,1.373948,2.528636","2.803769,3.018788,4.190671"); }
+}
+}
+}
+}

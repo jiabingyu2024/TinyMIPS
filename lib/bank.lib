@@ -1,0 +1,824 @@
+library (BANK_A06) {
+ technology(cmos);
+ delay_model : table_lookup;
+ pulling_resistance_unit : "1kohm";
+ voltage_map(vdd,5.0);
+ voltage_map(gnd,0.0);
+ time_unit : "1ns";
+ voltage_unit : "1V";
+ current_unit : "1mA";
+ leakage_power_unit : "1nW";
+ capacitive_load_unit (1,pf);
+ nom_voltage : 5.0;
+ nom_temperature : 27;
+ nom_process : 1;
+ operating_conditions (ami06_typ) { process : 1.0; voltage : 5; temperature : 27; }
+ default_operating_conditions : ami06_typ;
+ default_max_transition : 2.4;
+ input_threshold_pct_rise : 50;
+ input_threshold_pct_fall : 50;
+ output_threshold_pct_rise : 50;
+ output_threshold_pct_fall : 50;
+ slew_lower_threshold_pct_rise : 20;
+ slew_upper_threshold_pct_rise : 80;
+ slew_lower_threshold_pct_fall : 20;
+ slew_upper_threshold_pct_fall : 80;
+lu_table_template (delay) { variable_1 : input_net_transition; variable_2 : total_output_net_capacitance; index_1 ("0.1,0.6,2.4"); index_2 ("0.01,0.08,0.5"); }
+lu_table_template (constraints) { variable_1 : related_pin_transition; variable_2 : constrained_pin_transition; index_1 ("0.1,0.6,2.4"); index_2 ("0.1,0.6,2.4"); }
+power_lut_template (energy) { variable_1 : input_transition_time; variable_2 : total_output_net_capacitance; index_1 ("0.1,0.6,2.4"); index_2 ("0.01,0.08,0.5"); }
+cell(TM_BANK) { area : 1214300.16; dont_use : true;
+pg_pin(vdd) { pg_type : primary_power; voltage_name : vdd; }
+pg_pin(gnd) { pg_type : primary_ground; voltage_name : gnd; }
+pin(D0) { direction : input; capacitance : 0.9; }
+pin(D1) { direction : input; capacitance : 0.9; }
+pin(D2) { direction : input; capacitance : 0.9; }
+pin(D3) { direction : input; capacitance : 0.9; }
+pin(D4) { direction : input; capacitance : 0.9; }
+pin(D5) { direction : input; capacitance : 0.9; }
+pin(D6) { direction : input; capacitance : 0.9; }
+pin(D7) { direction : input; capacitance : 0.9; }
+pin(W0) { direction : input; capacitance : 0.16; }
+pin(WB0) { direction : input; capacitance : 0.16; }
+pin(R0) { direction : input; capacitance : 0.16; }
+pin(RB0) { direction : input; capacitance : 0.16; }
+pin(W1) { direction : input; capacitance : 0.16; }
+pin(WB1) { direction : input; capacitance : 0.16; }
+pin(R1) { direction : input; capacitance : 0.16; }
+pin(RB1) { direction : input; capacitance : 0.16; }
+pin(W2) { direction : input; capacitance : 0.16; }
+pin(WB2) { direction : input; capacitance : 0.16; }
+pin(R2) { direction : input; capacitance : 0.16; }
+pin(RB2) { direction : input; capacitance : 0.16; }
+pin(W3) { direction : input; capacitance : 0.16; }
+pin(WB3) { direction : input; capacitance : 0.16; }
+pin(R3) { direction : input; capacitance : 0.16; }
+pin(RB3) { direction : input; capacitance : 0.16; }
+pin(W4) { direction : input; capacitance : 0.16; }
+pin(WB4) { direction : input; capacitance : 0.16; }
+pin(R4) { direction : input; capacitance : 0.16; }
+pin(RB4) { direction : input; capacitance : 0.16; }
+pin(W5) { direction : input; capacitance : 0.16; }
+pin(WB5) { direction : input; capacitance : 0.16; }
+pin(R5) { direction : input; capacitance : 0.16; }
+pin(RB5) { direction : input; capacitance : 0.16; }
+pin(W6) { direction : input; capacitance : 0.16; }
+pin(WB6) { direction : input; capacitance : 0.16; }
+pin(R6) { direction : input; capacitance : 0.16; }
+pin(RB6) { direction : input; capacitance : 0.16; }
+pin(W7) { direction : input; capacitance : 0.16; }
+pin(WB7) { direction : input; capacitance : 0.16; }
+pin(R7) { direction : input; capacitance : 0.16; }
+pin(RB7) { direction : input; capacitance : 0.16; }
+pin(W8) { direction : input; capacitance : 0.16; }
+pin(WB8) { direction : input; capacitance : 0.16; }
+pin(R8) { direction : input; capacitance : 0.16; }
+pin(RB8) { direction : input; capacitance : 0.16; }
+pin(W9) { direction : input; capacitance : 0.16; }
+pin(WB9) { direction : input; capacitance : 0.16; }
+pin(R9) { direction : input; capacitance : 0.16; }
+pin(RB9) { direction : input; capacitance : 0.16; }
+pin(W10) { direction : input; capacitance : 0.16; }
+pin(WB10) { direction : input; capacitance : 0.16; }
+pin(R10) { direction : input; capacitance : 0.16; }
+pin(RB10) { direction : input; capacitance : 0.16; }
+pin(W11) { direction : input; capacitance : 0.16; }
+pin(WB11) { direction : input; capacitance : 0.16; }
+pin(R11) { direction : input; capacitance : 0.16; }
+pin(RB11) { direction : input; capacitance : 0.16; }
+pin(W12) { direction : input; capacitance : 0.16; }
+pin(WB12) { direction : input; capacitance : 0.16; }
+pin(R12) { direction : input; capacitance : 0.16; }
+pin(RB12) { direction : input; capacitance : 0.16; }
+pin(W13) { direction : input; capacitance : 0.16; }
+pin(WB13) { direction : input; capacitance : 0.16; }
+pin(R13) { direction : input; capacitance : 0.16; }
+pin(RB13) { direction : input; capacitance : 0.16; }
+pin(W14) { direction : input; capacitance : 0.16; }
+pin(WB14) { direction : input; capacitance : 0.16; }
+pin(R14) { direction : input; capacitance : 0.16; }
+pin(RB14) { direction : input; capacitance : 0.16; }
+pin(W15) { direction : input; capacitance : 0.16; }
+pin(WB15) { direction : input; capacitance : 0.16; }
+pin(R15) { direction : input; capacitance : 0.16; }
+pin(RB15) { direction : input; capacitance : 0.16; }
+pin(W16) { direction : input; capacitance : 0.16; }
+pin(WB16) { direction : input; capacitance : 0.16; }
+pin(R16) { direction : input; capacitance : 0.16; }
+pin(RB16) { direction : input; capacitance : 0.16; }
+pin(W17) { direction : input; capacitance : 0.16; }
+pin(WB17) { direction : input; capacitance : 0.16; }
+pin(R17) { direction : input; capacitance : 0.16; }
+pin(RB17) { direction : input; capacitance : 0.16; }
+pin(W18) { direction : input; capacitance : 0.16; }
+pin(WB18) { direction : input; capacitance : 0.16; }
+pin(R18) { direction : input; capacitance : 0.16; }
+pin(RB18) { direction : input; capacitance : 0.16; }
+pin(W19) { direction : input; capacitance : 0.16; }
+pin(WB19) { direction : input; capacitance : 0.16; }
+pin(R19) { direction : input; capacitance : 0.16; }
+pin(RB19) { direction : input; capacitance : 0.16; }
+pin(W20) { direction : input; capacitance : 0.16; }
+pin(WB20) { direction : input; capacitance : 0.16; }
+pin(R20) { direction : input; capacitance : 0.16; }
+pin(RB20) { direction : input; capacitance : 0.16; }
+pin(W21) { direction : input; capacitance : 0.16; }
+pin(WB21) { direction : input; capacitance : 0.16; }
+pin(R21) { direction : input; capacitance : 0.16; }
+pin(RB21) { direction : input; capacitance : 0.16; }
+pin(W22) { direction : input; capacitance : 0.16; }
+pin(WB22) { direction : input; capacitance : 0.16; }
+pin(R22) { direction : input; capacitance : 0.16; }
+pin(RB22) { direction : input; capacitance : 0.16; }
+pin(W23) { direction : input; capacitance : 0.16; }
+pin(WB23) { direction : input; capacitance : 0.16; }
+pin(R23) { direction : input; capacitance : 0.16; }
+pin(RB23) { direction : input; capacitance : 0.16; }
+pin(W24) { direction : input; capacitance : 0.16; }
+pin(WB24) { direction : input; capacitance : 0.16; }
+pin(R24) { direction : input; capacitance : 0.16; }
+pin(RB24) { direction : input; capacitance : 0.16; }
+pin(W25) { direction : input; capacitance : 0.16; }
+pin(WB25) { direction : input; capacitance : 0.16; }
+pin(R25) { direction : input; capacitance : 0.16; }
+pin(RB25) { direction : input; capacitance : 0.16; }
+pin(W26) { direction : input; capacitance : 0.16; }
+pin(WB26) { direction : input; capacitance : 0.16; }
+pin(R26) { direction : input; capacitance : 0.16; }
+pin(RB26) { direction : input; capacitance : 0.16; }
+pin(W27) { direction : input; capacitance : 0.16; }
+pin(WB27) { direction : input; capacitance : 0.16; }
+pin(R27) { direction : input; capacitance : 0.16; }
+pin(RB27) { direction : input; capacitance : 0.16; }
+pin(W28) { direction : input; capacitance : 0.16; }
+pin(WB28) { direction : input; capacitance : 0.16; }
+pin(R28) { direction : input; capacitance : 0.16; }
+pin(RB28) { direction : input; capacitance : 0.16; }
+pin(W29) { direction : input; capacitance : 0.16; }
+pin(WB29) { direction : input; capacitance : 0.16; }
+pin(R29) { direction : input; capacitance : 0.16; }
+pin(RB29) { direction : input; capacitance : 0.16; }
+pin(W30) { direction : input; capacitance : 0.16; }
+pin(WB30) { direction : input; capacitance : 0.16; }
+pin(R30) { direction : input; capacitance : 0.16; }
+pin(RB30) { direction : input; capacitance : 0.16; }
+pin(W31) { direction : input; capacitance : 0.16; }
+pin(WB31) { direction : input; capacitance : 0.16; }
+pin(R31) { direction : input; capacitance : 0.16; }
+pin(RB31) { direction : input; capacitance : 0.16; }
+pin(W32) { direction : input; capacitance : 0.16; }
+pin(WB32) { direction : input; capacitance : 0.16; }
+pin(R32) { direction : input; capacitance : 0.16; }
+pin(RB32) { direction : input; capacitance : 0.16; }
+pin(W33) { direction : input; capacitance : 0.16; }
+pin(WB33) { direction : input; capacitance : 0.16; }
+pin(R33) { direction : input; capacitance : 0.16; }
+pin(RB33) { direction : input; capacitance : 0.16; }
+pin(W34) { direction : input; capacitance : 0.16; }
+pin(WB34) { direction : input; capacitance : 0.16; }
+pin(R34) { direction : input; capacitance : 0.16; }
+pin(RB34) { direction : input; capacitance : 0.16; }
+pin(W35) { direction : input; capacitance : 0.16; }
+pin(WB35) { direction : input; capacitance : 0.16; }
+pin(R35) { direction : input; capacitance : 0.16; }
+pin(RB35) { direction : input; capacitance : 0.16; }
+pin(W36) { direction : input; capacitance : 0.16; }
+pin(WB36) { direction : input; capacitance : 0.16; }
+pin(R36) { direction : input; capacitance : 0.16; }
+pin(RB36) { direction : input; capacitance : 0.16; }
+pin(W37) { direction : input; capacitance : 0.16; }
+pin(WB37) { direction : input; capacitance : 0.16; }
+pin(R37) { direction : input; capacitance : 0.16; }
+pin(RB37) { direction : input; capacitance : 0.16; }
+pin(W38) { direction : input; capacitance : 0.16; }
+pin(WB38) { direction : input; capacitance : 0.16; }
+pin(R38) { direction : input; capacitance : 0.16; }
+pin(RB38) { direction : input; capacitance : 0.16; }
+pin(W39) { direction : input; capacitance : 0.16; }
+pin(WB39) { direction : input; capacitance : 0.16; }
+pin(R39) { direction : input; capacitance : 0.16; }
+pin(RB39) { direction : input; capacitance : 0.16; }
+pin(W40) { direction : input; capacitance : 0.16; }
+pin(WB40) { direction : input; capacitance : 0.16; }
+pin(R40) { direction : input; capacitance : 0.16; }
+pin(RB40) { direction : input; capacitance : 0.16; }
+pin(W41) { direction : input; capacitance : 0.16; }
+pin(WB41) { direction : input; capacitance : 0.16; }
+pin(R41) { direction : input; capacitance : 0.16; }
+pin(RB41) { direction : input; capacitance : 0.16; }
+pin(W42) { direction : input; capacitance : 0.16; }
+pin(WB42) { direction : input; capacitance : 0.16; }
+pin(R42) { direction : input; capacitance : 0.16; }
+pin(RB42) { direction : input; capacitance : 0.16; }
+pin(W43) { direction : input; capacitance : 0.16; }
+pin(WB43) { direction : input; capacitance : 0.16; }
+pin(R43) { direction : input; capacitance : 0.16; }
+pin(RB43) { direction : input; capacitance : 0.16; }
+pin(W44) { direction : input; capacitance : 0.16; }
+pin(WB44) { direction : input; capacitance : 0.16; }
+pin(R44) { direction : input; capacitance : 0.16; }
+pin(RB44) { direction : input; capacitance : 0.16; }
+pin(W45) { direction : input; capacitance : 0.16; }
+pin(WB45) { direction : input; capacitance : 0.16; }
+pin(R45) { direction : input; capacitance : 0.16; }
+pin(RB45) { direction : input; capacitance : 0.16; }
+pin(W46) { direction : input; capacitance : 0.16; }
+pin(WB46) { direction : input; capacitance : 0.16; }
+pin(R46) { direction : input; capacitance : 0.16; }
+pin(RB46) { direction : input; capacitance : 0.16; }
+pin(W47) { direction : input; capacitance : 0.16; }
+pin(WB47) { direction : input; capacitance : 0.16; }
+pin(R47) { direction : input; capacitance : 0.16; }
+pin(RB47) { direction : input; capacitance : 0.16; }
+pin(W48) { direction : input; capacitance : 0.16; }
+pin(WB48) { direction : input; capacitance : 0.16; }
+pin(R48) { direction : input; capacitance : 0.16; }
+pin(RB48) { direction : input; capacitance : 0.16; }
+pin(W49) { direction : input; capacitance : 0.16; }
+pin(WB49) { direction : input; capacitance : 0.16; }
+pin(R49) { direction : input; capacitance : 0.16; }
+pin(RB49) { direction : input; capacitance : 0.16; }
+pin(W50) { direction : input; capacitance : 0.16; }
+pin(WB50) { direction : input; capacitance : 0.16; }
+pin(R50) { direction : input; capacitance : 0.16; }
+pin(RB50) { direction : input; capacitance : 0.16; }
+pin(W51) { direction : input; capacitance : 0.16; }
+pin(WB51) { direction : input; capacitance : 0.16; }
+pin(R51) { direction : input; capacitance : 0.16; }
+pin(RB51) { direction : input; capacitance : 0.16; }
+pin(W52) { direction : input; capacitance : 0.16; }
+pin(WB52) { direction : input; capacitance : 0.16; }
+pin(R52) { direction : input; capacitance : 0.16; }
+pin(RB52) { direction : input; capacitance : 0.16; }
+pin(W53) { direction : input; capacitance : 0.16; }
+pin(WB53) { direction : input; capacitance : 0.16; }
+pin(R53) { direction : input; capacitance : 0.16; }
+pin(RB53) { direction : input; capacitance : 0.16; }
+pin(W54) { direction : input; capacitance : 0.16; }
+pin(WB54) { direction : input; capacitance : 0.16; }
+pin(R54) { direction : input; capacitance : 0.16; }
+pin(RB54) { direction : input; capacitance : 0.16; }
+pin(W55) { direction : input; capacitance : 0.16; }
+pin(WB55) { direction : input; capacitance : 0.16; }
+pin(R55) { direction : input; capacitance : 0.16; }
+pin(RB55) { direction : input; capacitance : 0.16; }
+pin(W56) { direction : input; capacitance : 0.16; }
+pin(WB56) { direction : input; capacitance : 0.16; }
+pin(R56) { direction : input; capacitance : 0.16; }
+pin(RB56) { direction : input; capacitance : 0.16; }
+pin(W57) { direction : input; capacitance : 0.16; }
+pin(WB57) { direction : input; capacitance : 0.16; }
+pin(R57) { direction : input; capacitance : 0.16; }
+pin(RB57) { direction : input; capacitance : 0.16; }
+pin(W58) { direction : input; capacitance : 0.16; }
+pin(WB58) { direction : input; capacitance : 0.16; }
+pin(R58) { direction : input; capacitance : 0.16; }
+pin(RB58) { direction : input; capacitance : 0.16; }
+pin(W59) { direction : input; capacitance : 0.16; }
+pin(WB59) { direction : input; capacitance : 0.16; }
+pin(R59) { direction : input; capacitance : 0.16; }
+pin(RB59) { direction : input; capacitance : 0.16; }
+pin(W60) { direction : input; capacitance : 0.16; }
+pin(WB60) { direction : input; capacitance : 0.16; }
+pin(R60) { direction : input; capacitance : 0.16; }
+pin(RB60) { direction : input; capacitance : 0.16; }
+pin(W61) { direction : input; capacitance : 0.16; }
+pin(WB61) { direction : input; capacitance : 0.16; }
+pin(R61) { direction : input; capacitance : 0.16; }
+pin(RB61) { direction : input; capacitance : 0.16; }
+pin(W62) { direction : input; capacitance : 0.16; }
+pin(WB62) { direction : input; capacitance : 0.16; }
+pin(R62) { direction : input; capacitance : 0.16; }
+pin(RB62) { direction : input; capacitance : 0.16; }
+pin(W63) { direction : input; capacitance : 0.16; }
+pin(WB63) { direction : input; capacitance : 0.16; }
+pin(R63) { direction : input; capacitance : 0.16; }
+pin(RB63) { direction : input; capacitance : 0.16; }
+pin(Q0) { direction : output; max_capacitance : 0.5;
+timing() { related_pin : "R0"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R1"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R2"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R3"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R4"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R5"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R6"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R7"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R8"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R9"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R10"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R11"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R12"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R13"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R14"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R15"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R16"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R17"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R18"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R19"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R20"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R21"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R22"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R23"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R24"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R25"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R26"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R27"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R28"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R29"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R30"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R31"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R32"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R33"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R34"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R35"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R36"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R37"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R38"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R39"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R40"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R41"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R42"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R43"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R44"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R45"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R46"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R47"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R48"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R49"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R50"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R51"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R52"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R53"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R54"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R55"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R56"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R57"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R58"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R59"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R60"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R61"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R62"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R63"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+}
+pin(Q1) { direction : output; max_capacitance : 0.5;
+timing() { related_pin : "R0"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R1"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R2"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R3"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R4"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R5"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R6"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R7"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R8"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R9"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R10"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R11"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R12"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R13"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R14"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R15"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R16"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R17"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R18"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R19"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R20"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R21"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R22"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R23"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R24"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R25"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R26"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R27"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R28"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R29"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R30"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R31"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R32"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R33"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R34"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R35"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R36"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R37"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R38"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R39"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R40"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R41"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R42"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R43"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R44"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R45"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R46"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R47"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R48"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R49"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R50"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R51"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R52"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R53"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R54"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R55"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R56"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R57"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R58"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R59"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R60"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R61"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R62"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R63"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+}
+pin(Q2) { direction : output; max_capacitance : 0.5;
+timing() { related_pin : "R0"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R1"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R2"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R3"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R4"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R5"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R6"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R7"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R8"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R9"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R10"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R11"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R12"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R13"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R14"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R15"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R16"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R17"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R18"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R19"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R20"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R21"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R22"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R23"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R24"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R25"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R26"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R27"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R28"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R29"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R30"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R31"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R32"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R33"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R34"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R35"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R36"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R37"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R38"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R39"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R40"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R41"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R42"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R43"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R44"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R45"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R46"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R47"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R48"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R49"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R50"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R51"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R52"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R53"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R54"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R55"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R56"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R57"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R58"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R59"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R60"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R61"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R62"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R63"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+}
+pin(Q3) { direction : output; max_capacitance : 0.5;
+timing() { related_pin : "R0"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R1"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R2"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R3"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R4"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R5"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R6"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R7"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R8"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R9"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R10"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R11"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R12"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R13"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R14"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R15"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R16"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R17"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R18"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R19"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R20"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R21"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R22"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R23"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R24"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R25"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R26"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R27"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R28"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R29"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R30"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R31"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R32"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R33"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R34"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R35"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R36"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R37"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R38"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R39"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R40"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R41"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R42"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R43"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R44"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R45"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R46"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R47"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R48"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R49"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R50"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R51"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R52"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R53"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R54"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R55"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R56"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R57"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R58"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R59"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R60"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R61"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R62"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R63"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+}
+pin(Q4) { direction : output; max_capacitance : 0.5;
+timing() { related_pin : "R0"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R1"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R2"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R3"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R4"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R5"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R6"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R7"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R8"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R9"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R10"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R11"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R12"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R13"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R14"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R15"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R16"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R17"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R18"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R19"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R20"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R21"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R22"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R23"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R24"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R25"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R26"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R27"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R28"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R29"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R30"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R31"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R32"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R33"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R34"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R35"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R36"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R37"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R38"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R39"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R40"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R41"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R42"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R43"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R44"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R45"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R46"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R47"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R48"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R49"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R50"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R51"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R52"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R53"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R54"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R55"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R56"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R57"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R58"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R59"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R60"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R61"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R62"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R63"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+}
+pin(Q5) { direction : output; max_capacitance : 0.5;
+timing() { related_pin : "R0"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R1"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R2"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R3"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R4"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R5"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R6"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R7"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R8"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R9"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R10"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R11"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R12"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R13"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R14"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R15"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R16"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R17"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R18"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R19"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R20"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R21"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R22"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R23"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R24"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R25"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R26"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R27"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R28"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R29"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R30"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R31"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R32"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R33"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R34"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R35"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R36"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R37"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R38"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R39"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R40"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R41"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R42"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R43"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R44"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R45"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R46"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R47"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R48"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R49"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R50"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R51"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R52"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R53"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R54"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R55"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R56"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R57"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R58"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R59"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R60"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R61"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R62"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R63"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+}
+pin(Q6) { direction : output; max_capacitance : 0.5;
+timing() { related_pin : "R0"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R1"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R2"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R3"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R4"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R5"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R6"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R7"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R8"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R9"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R10"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R11"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R12"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R13"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R14"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R15"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R16"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R17"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R18"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R19"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R20"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R21"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R22"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R23"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R24"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R25"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R26"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R27"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R28"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R29"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R30"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R31"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R32"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R33"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R34"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R35"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R36"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R37"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R38"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R39"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R40"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R41"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R42"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R43"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R44"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R45"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R46"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R47"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R48"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R49"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R50"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R51"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R52"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R53"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R54"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R55"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R56"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R57"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R58"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R59"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R60"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R61"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R62"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R63"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+}
+pin(Q7) { direction : output; max_capacitance : 0.5;
+timing() { related_pin : "R0"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R1"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R2"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R3"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R4"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R5"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R6"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R7"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R8"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R9"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R10"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R11"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R12"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R13"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R14"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R15"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R16"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R17"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R18"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R19"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R20"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R21"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R22"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R23"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R24"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R25"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R26"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R27"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R28"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R29"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R30"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R31"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R32"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R33"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R34"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R35"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R36"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R37"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R38"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R39"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R40"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R41"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R42"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R43"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R44"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R45"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R46"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R47"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R48"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R49"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R50"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R51"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R52"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R53"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R54"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R55"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R56"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R57"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R58"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R59"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R60"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R61"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R62"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+timing() { related_pin : "R63"; timing_sense : non_unate; timing_type : combinational; cell_rise(scalar) { values("18"); } cell_fall(scalar) { values("18"); } rise_transition(scalar) { values("2"); } fall_transition(scalar) { values("2"); } }
+}
+}}

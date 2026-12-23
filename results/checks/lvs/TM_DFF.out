@@ -1,0 +1,90 @@
+@(#)$CDS: LVS version 6.1.8-64b 10/01/2018 19:50 (ip-172-18-22-57) $
+
+Command line: /opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/LVS -dir /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_DFF -l -x/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_DFF/xref.out -t /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_DFF/layout /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_DFF/schematic
+Like matching is enabled.
+Creating cross reference file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_DFF/xref.out.
+Using terminal names as correspondence points.
+Compiling Diva LVS rules...
+
+    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_DFF/layout/netlist
+       count
+        11              nets
+        5               terminals
+        9               pmos
+        9               nmos
+
+    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_DFF/schematic/netlist
+       count
+        11              nets
+        5               terminals
+        9               pmos
+        9               nmos
+
+
+    Terminal correspondence points
+    N8        N3        CLK
+    N9        N4        D
+    N7        N2        Q
+    N6        N1        gnd!
+    N10       N0        vdd!
+
+Devices in the rules but not in the netlist:
+        cap nfet pfet nmos4 pmos4
+
+The net-lists match.
+
+                             layout  schematic
+                                instances
+        un-matched              0       0      
+        rewired                 0       0      
+        size errors             0       0      
+        pruned                  0       0      
+        active                  18      18     
+        total                   18      18     
+
+                                  nets
+        un-matched              0       0      
+        merged                  0       0      
+        pruned                  0       0      
+        active                  11      11     
+        total                   11      11     
+
+                                terminals
+        un-matched              0       0      
+        matched but
+        different type          0       0      
+        total                   5       5      
+
+
+Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_DFF/schematic
+
+devbad.out:
+
+netbad.out:
+
+mergenet.out:
+
+termbad.out:
+
+prunenet.out:
+
+prunedev.out:
+
+audit.out:
+
+
+Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_DFF/layout
+
+devbad.out:
+
+netbad.out:
+
+mergenet.out:
+
+termbad.out:
+
+prunenet.out:
+
+prunedev.out:
+
+audit.out:

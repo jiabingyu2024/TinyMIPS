@@ -20,7 +20,7 @@ for raw in Path("bus.vcd").read_text().splitlines():
         events[names[key]].append((now,bits))
 if "host_dout[0]" in events:
     bits=["x"]*8
-    changes=sorted((t,i,b) for i in range(8) for t,b in events["host_dout[%d]"%i])
+    changes=sorted(((t,i,b) for i in range(8) for t,b in events["host_dout[%d]"%i]),key=lambda event:event[0])
     bus={}
     for t,i,b in changes:
         bits[7-i]=b

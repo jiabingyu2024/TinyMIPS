@@ -1,0 +1,300 @@
+\# Program start time:     UTC 2026.12.23 22:33:32.498
+\# Local time: CST (UTC+08:00) 2026.12.23 22:33:32.498
+\o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/01/2018 20:02 (ip-172-18-22-57) $
+\o Hierarchy:		/opt/EDA/cadence/IC618/tools.lnx86/dfII/
+\o Sub version:		sub-version  IC6.1.8-64b.83  (64-bit addresses)
+\# Command line:	/opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/virtuoso -restore /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/ami06/drc.il -log check.log
+\# Host name (type):	edu-srv (x86_64)
+\# Operating system:	Linux 2.6.32-754.el6.x86_64 #1 SMP Tue Jun 19 21:26:04 UTC 2018
+\# Linux /etc/issue:	CentOS release 6.10 (Final)
+\# Linux /etc/issue:	Kernel \r on an \m
+\# X display name (WxH):	:49 (1600x1200)
+\# Available geometry:			TL(0:0) BR(1599:1199)
+\# X server:			The X.Org Foundation
+\# Depth of Visual (Root):	24 (24)
+\# Number of Planes Used:	24
+\# X version:		11.0 (vendor release 11704000)
+\# X resource pool:	base 0x800000, mask 0x1fffff (2097151), shift 0
+\# 			current id 0x0, current max 0x1ffffa (2097146)
+\# Max data seg size:	     unlimited
+\# Max process size:	     unlimited
+\# Initial sbrk value:	        492 MB
+\# Available memory:	    310,008 MB
+\# System memory:	    326,715 MB
+\# Maximum memory size:	    326,528 MB
+\# Max mem available:	    310,313 MB
+\# Initial memory used:	        305 MB
+\#        process size:	      1,467 MB
+\# Thread usage limits (effective/default):	maxthreads 1024/1024 maxload 64.00/64.00
+\# Qt version:		5.9.1
+\# Window Manager:	other
+\# User Name:		u24_yujiabing
+\o Working Directory:	edu-srv:/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/drc.TM4.prJMNR
+\# Process Id:		87706
+\o 
+\o COPYRIGHT (C) 1992-2018  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
+\o           (C) 1992-2018  UNIX SYSTEMS Laboratories INC.,
+\o                          Reproduced with permission.
+\o 
+\o This Cadence Design Systems program and online documentation are
+\o proprietary/confidential information and may be disclosed/used only
+\o as authorized in a license agreement controlling such use and disclosure.
+\o 
+\o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
+\o Use/reproduction/disclosure is subject to restriction
+\o set forth at FAR 1252.227-19 or its equivalent.
+\o Loading geView.cxt 
+\o Loading menuBuilder.cxt 
+\o Loading schView.cxt 
+\o Loading selectSv.cxt 
+\o Loading wireEdit.cxt 
+\o Loading pte2.cxt 
+\o Loading xlUI.cxt 
+\o Loading auCore.cxt 
+\o Loading vhdl.cxt 
+\o Loading seismic.cxt 
+\o Loading ci.cxt 
+\o Loading layers.cxt 
+\o Loading ams.cxt 
+\o Loading cli.cxt 
+\o Loading cle.cxt 
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.03s.
+\# Memory report: using         479 MB, process size 1,655 MB at UTC 2026.12.23 22:33:34.113
+\o Loading NCSU CDK 1.6beta.utah customizations...
+\o setting graphic drfPath to /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/display.drf
+\o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool adle
+\o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool asimenv
+\w *WARNING* envSetVal: Can't set the value of variable 'width',
+\w 	in tool[.partition] 'asimenv.plotting' - it has not been registered.
+\w *WARNING* envSetVal: Can't set the value of variable 'height',
+\w 	in tool[.partition] 'asimenv.plotting' - it has not been registered.
+\o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool ddserv
+\o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool layout
+\o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool schematic
+\o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool ui
+\o checking for LOCAL_CADSETUP cdsenv
+\o Loading /opt/EDA/setup/IC_Design_F26/cadence/.cdsenv env file.
+\o loading vars from /opt/EDA/setup/IC_Design_F26/cadence/.cdsenv for tool license
+\o loading vars from /opt/EDA/setup/IC_Design_F26/cadence/.cdsenv for tool asimenv
+\o loading vars from /opt/EDA/setup/IC_Design_F26/cadence/.cdsenv for tool ddserv
+\o loading vars from /opt/EDA/setup/IC_Design_F26/cadence/.cdsenv for tool layout
+\o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool spectre
+\o loading vars from /opt/EDA/setup/IC_Design_F26/cadence/.cdsenv for tool spectre
+\o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool spectreVerilog
+\o loading vars from /opt/EDA/setup/IC_Design_F26/cadence/.cdsenv for tool spectreVerilog
+\o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool conn2sch
+\o loading vars from /opt/EDA/setup/IC_Design_F26/cadence/.cdsenv for tool conn2sch
+\o loading vars from /opt/EDA/setup/IC_Design_F26/cadence/.cdsenv for tool ui
+\o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool iccTranslator
+\o loading vars from /opt/EDA/setup/IC_Design_F26/cadence/.cdsenv for tool iccTranslator
+\o Loading dal.cxt 
+\o Loading awv.cxt 
+\o Loading oasis.cxt 
+\o Loading socket.cxt 
+\o Loading analog.cxt 
+\o Loading par.cxt 
+\o Loading asimenv.cxt 
+\o Loading alvs.cxt 
+\o Loading caa.cxt 
+\o Loading amps.cxt 
+\o Loading adexlCore.cxt 
+\o Loading adexl.cxt 
+\o Loading lx.cxt 
+\o Loading lce.cxt 
+\o Loading le.cxt 
+\o Loading rte.cxt 
+\o Loading te.cxt 
+\o Loading schHDL.cxt 
+\o Loading vdsil.cxt 
+\o *Warning* hcDisplay: invalid option
+\o Loading NCSU SKILL routines...
+\w *WARNING* (def): redefining function cd from a lambda to be a nlambda
+\w *WARNING* (def): redefining function ls from a lambda to be a nlambda
+\o function pwd redefined
+\o setting graphic drfPath to /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/display.drf
+\o checking for LOCAL_CADSETUP cdsinit
+\o Loading /opt/EDA/setup/IC_Design_F26/cadence/.cdsinit init file.
+\w *WARNING* The backingStore property is read only
+\o checking for LOCAL_CADSETUP (pipo)
+\o ************************************************
+\o Welcome, u24_yujiabing, to NCSU CDK1.6beta and UofU-enhanced Cadence... 
+\o Finished with initialization for VLSI, F26.
+\o ************************************************
+\p ->
+\o Loading pe.cxt 
+\a _treeSetOpcGUI(t)
+\r t
+\o BEGIN_DRC TM_INV
+\o Loading drdEdit.cxt 
+\o Loading soi.cxt 
+\o Getting layout propert bagLoading wsp.cxt 
+\o Loading mpt.cxt 
+\o Loading vb.cxt 
+\o Loading see.cxt 
+\o Loading oi.cxt 
+\o Loading treeAssistant.cxt 
+\o Loading asst.cxt 
+\o Loading simui.cxt 
+\o Loading hsm.cxt 
+\o DRC started at Wed Dec 23 22:33:40 2026
+\o 
+\o Validating hierarchy instantiation for:
+\o library: CHECK
+\o cell:    TM_INV
+\o view:    layout
+\o Rules source is a simple file.
+\o Rules path is /opt/PDK/ncsu-cdk-1.6.0.beta/lib/UofU_TechLib_ami06/divaDRC.rul.
+\o Inclusion limit is set to 1000.
+\o Parsing drcExtractRules of "/opt/PDK/ncsu-cdk-1.6.0.beta/lib/UofU_TechLib_ami06/divaDRC.rul"...
+\o Using UofU enhancements to Diva derived layer definitions
+\o Optimizing rules...
+\o removing unused task: nwellResEdge = geomGetEdge(nwellRes coincident nwell)
+\o removing unused task: polyResEdge = geomGetEdge(polyRes coincident poly)
+\o removing unused task: elecEdge = geomGetEdge(elec)
+\o removing unused task: padEdge = geomGetEdge(pad)
+\o removing unused task: ccEdge = geomGetEdge(cc)
+\o removing unused task: gselectEdge = geomGetEdge(gselect)
+\o removing unused task: gwellEdge = geomGetEdge(gwell)
+\o removing unused task: nwellRes = geomButting(geomAnd(res_id nwell) nBulk (keep == 2))
+\o removing unused task: polyRes = geomButting(geomAnd(res_id poly) fieldPoly (keep == 2))
+\o removing unused task: NwPdiode = geomAnd(dio_id geomOutside(nwell pNotOhmic))
+\o removing unused task: PNdiode = geomAnd(dio_id geomOutside(pNotOhmic poly))
+\o removing unused task: NPdiode = geomAnd(dio_id geomOutside(nNotOhmic poly))
+\o removing unused task: m3m2Cap = geomAnd(geomAnd(metal2 metal3) cap_id)
+\o removing unused task: m2m1Cap = geomAnd(geomAnd(metal1 metal2) cap_id)
+\o removing unused task: m1sCap = geomAnd(geomAndNot(metal1 poly) cap_id)
+\o removing unused task: m1pCap = geomAnd(geomAnd(poly metal1) cap_id)
+\o removing unused task: pChannelCap = geomButting(pChannel pDiff (keep == 1))
+\o removing unused task: nChannelCap = geomButting(nChannel nDiff (keep == 1))
+\o removing unused task: pChannelTran = geomButting(pChannel pDiff (keep == 2))
+\o removing unused task: nChannelTran = geomButting(nChannel nDiff (keep == 2))
+\o removing unused task: Space = geomNot(geomOr(active poly elec))
+\o removing unused task: pElecChannelCap = geomButting(pElecChannel pDiff (keep == 1))
+\o removing unused task: nElecChannelCap = geomButting(nElecChannel nDiff (keep == 1))
+\o removing unused task: pElecChannelTran = geomButting(pElecChannel pDiff (keep == 2))
+\o removing unused task: nElecChannelTran = geomButting(nElecChannel nDiff (keep == 2))
+\o removing unused task: pElecChannel = geomOutside(geomAnd(pNotOhmic elec) poly)
+\o removing unused task: nElecChannel = geomOutside(geomAnd(nNotOhmic elec) poly)
+\o removing unused task: pChannel = geomOutside(geomAnd(pNotOhmic poly) elec)
+\o removing unused task: nChannel = geomOutside(geomAnd(nNotOhmic poly) elec)
+\o removing unused task: dio_id = geomOr("dio_id")
+\o removing unused task: cap_id = geomOr("cap_id")
+\o removing unused task: nolpe = geomOr("nolpe")
+\o removing unused task: bkgnd = geomBkgnd()
+\o Running layout DRC analysis
+\o Flat mode
+\o Full checking.
+\o DRC started.......Wed Dec 23 22:33:40 2026
+\o     completed ....Wed Dec 23 22:33:40 2026
+\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:00
+\o *********   Summary of rule violations for cell "TM_INV layout"   *********
+\o    Total errors found: 0
+\o 
+\o Getting layout propert bagGetting layout propert bagEND_DRC TM_INV markerShapes=0
+\o Getting layout propert bagBEGIN_DRC TM_BUF
+\# Memory report: using         590 MB, process size 1,857 MB at UTC 2026.12.23 22:33:41.803
+\o Getting layout propert bagDRC started at Wed Dec 23 22:33:41 2026
+\o 
+\o Validating hierarchy instantiation for:
+\o library: CHECK
+\o cell:    TM_BUF
+\o view:    layout
+\o Rules source is a simple file.
+\o Rules path is /opt/PDK/ncsu-cdk-1.6.0.beta/lib/UofU_TechLib_ami06/divaDRC.rul.
+\o Inclusion limit is set to 1000.
+\o Running layout DRC analysis
+\o Flat mode
+\o Full checking.
+\o DRC started.......Wed Dec 23 22:33:41 2026
+\o     completed ....Wed Dec 23 22:33:41 2026
+\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:00
+\o *********   Summary of rule violations for cell "TM_BUF layout"   *********
+\o    Total errors found: 0
+\o 
+\o Getting layout propert bagGetting layout propert bagEND_DRC TM_BUF markerShapes=0
+\o Getting layout propert bagBEGIN_DRC TM_BUF4
+\o Getting layout propert bagDRC started at Wed Dec 23 22:33:42 2026
+\o 
+\o Validating hierarchy instantiation for:
+\o library: CHECK
+\o cell:    TM_BUF4
+\o view:    layout
+\o Rules source is a simple file.
+\o Rules path is /opt/PDK/ncsu-cdk-1.6.0.beta/lib/UofU_TechLib_ami06/divaDRC.rul.
+\o Inclusion limit is set to 1000.
+\o Running layout DRC analysis
+\o Flat mode
+\o Full checking.
+\o DRC started.......Wed Dec 23 22:33:42 2026
+\o     completed ....Wed Dec 23 22:33:42 2026
+\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:00
+\o *********   Summary of rule violations for cell "TM_BUF4 layout"   *********
+\o    Total errors found: 0
+\o 
+\o Getting layout propert bagGetting layout propert bagEND_DRC TM_BUF4 markerShapes=0
+\o Getting layout propert bagBEGIN_DRC TM_NAND2
+\o Getting layout propert bagDRC started at Wed Dec 23 22:33:42 2026
+\o 
+\o Validating hierarchy instantiation for:
+\o library: CHECK
+\o cell:    TM_NAND2
+\o view:    layout
+\o Rules source is a simple file.
+\o Rules path is /opt/PDK/ncsu-cdk-1.6.0.beta/lib/UofU_TechLib_ami06/divaDRC.rul.
+\o Inclusion limit is set to 1000.
+\o Running layout DRC analysis
+\o Flat mode
+\o Full checking.
+\o DRC started.......Wed Dec 23 22:33:42 2026
+\o     completed ....Wed Dec 23 22:33:42 2026
+\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:00
+\o *********   Summary of rule violations for cell "TM_NAND2 layout"   *********
+\o    Total errors found: 0
+\o 
+\o Getting layout propert bagGetting layout propert bagEND_DRC TM_NAND2 markerShapes=0
+\o Getting layout propert bagBEGIN_DRC TM_NOR2
+\o Getting layout propert bagDRC started at Wed Dec 23 22:33:42 2026
+\o 
+\o Validating hierarchy instantiation for:
+\o library: CHECK
+\o cell:    TM_NOR2
+\o view:    layout
+\o Rules source is a simple file.
+\o Rules path is /opt/PDK/ncsu-cdk-1.6.0.beta/lib/UofU_TechLib_ami06/divaDRC.rul.
+\o Inclusion limit is set to 1000.
+\o Running layout DRC analysis
+\o Flat mode
+\o Full checking.
+\o DRC started.......Wed Dec 23 22:33:42 2026
+\o     completed ....Wed Dec 23 22:33:42 2026
+\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:00
+\o *********   Summary of rule violations for cell "TM_NOR2 layout"   *********
+\o    Total errors found: 0
+\o 
+\o Getting layout propert bagGetting layout propert bagEND_DRC TM_NOR2 markerShapes=0
+\o Getting layout propert bagBEGIN_DRC TM_DFF
+\# Available memory:        309,527 MB at UTC 2026.12.23 22:33:43.258
+\# Memory report: Maximum memory size now 310,121 MB at UTC 2026.12.23 22:33:43.258
+\# Thread usage report: 65 active threads, active load 1.00 at UTC 2026.12.23 22:33:43.258
+\o Getting layout propert bagDRC started at Wed Dec 23 22:33:43 2026
+\o 
+\o Validating hierarchy instantiation for:
+\o library: CHECK
+\o cell:    TM_DFF
+\o view:    layout
+\o Rules source is a simple file.
+\o Rules path is /opt/PDK/ncsu-cdk-1.6.0.beta/lib/UofU_TechLib_ami06/divaDRC.rul.
+\o Inclusion limit is set to 1000.
+\o Running layout DRC analysis
+\o Flat mode
+\o Full checking.
+\o DRC started.......Wed Dec 23 22:33:43 2026
+\o     completed ....Wed Dec 23 22:33:43 2026
+\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:00
+\o *********   Summary of rule violations for cell "TM_DFF layout"   *********
+\o    Total errors found: 0
+\o 
+\o Getting layout propert bagGetting layout propert bagEND_DRC TM_DFF markerShapes=0
+\o Getting layout propert bag
+\# Memory report: on exit            594 MB, process size 1,863 MB at UTC 2026.12.23 22:33:45.386
+\# Memory report: peak usage         594 MB, process size 1,863 MB

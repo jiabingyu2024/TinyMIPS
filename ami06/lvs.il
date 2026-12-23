@@ -1,0 +1,7 @@
+procedure(tmCompareCells()
+ let((cell w)
+ cell=getShellEnvVar("CELL")
+ w=deOpenCellView("CHECK" cell "schematic" "schematic" nil "r") hiSetCurrentWindow(w)
+ printf("LVS_RETURN %s %L\n" cell ivLVS(strcat(getWorkingDir() "/LVS_" cell) "CHECK" cell "extracted" t "CHECK" cell "schematic" t nil t t nil "" t 0 t "" "/opt/PDK/ncsu-cdk-1.6.0.beta/lib/UofU_TechLib_ami06/divaLVS.rul" nil "" t))))
+hiRegTimer("errset(tmCompareCells() t)" 10)
+hiRegTimer("exit()" 115)

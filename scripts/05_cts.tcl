@@ -7,6 +7,9 @@ set_ccopt_property inverter_cells {TM_INV}
 set_ccopt_property target_max_trans 0.8
 set_ccopt_property target_skew 0.20
 set_ccopt_property use_inverters true
+foreach kind {leaf nonleaf} {create_route_type -name default_route_type_$kind -top_preferred_layer metal3 -bottom_preferred_layer metal2}
+create_route_type -name a06_clock -top_preferred_layer metal3 -bottom_preferred_layer metal2
+foreach branch {leaf trunk top} {set_ccopt_property route_type -net_type $branch a06_clock}
 create_ccopt_clock_tree_spec -file $OUT/reports/05_ccopt_clock_tree_spec.tcl
 source $OUT/reports/05_ccopt_clock_tree_spec.tcl
 ccopt_design

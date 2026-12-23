@@ -1,0 +1,76 @@
+simulator lang=spectre
+include "/opt/PDK/ncsu-cdk-1.6.0.beta/models/spectre/standalone/ami06N.m"
+include "/opt/PDK/ncsu-cdk-1.6.0.beta/models/spectre/standalone/ami06P.m"
+include "../../lib/TM4.sp"
+options1 options temp=27 reltol=1e-4
+Vdd (v 0) vsource dc=5
+Vd (d 0) vsource type=pulse val0=0 val1=5 delay=36n rise=0.3n fall=0.3n width=33n period=90n
+Vw (w 0) vsource type=pulse val0=0 val1=5 delay=4n rise=0.2n fall=0.2n width=12n period=36n
+Vb (b 0) vsource type=pulse val0=5 val1=0 delay=4n rise=0.2n fall=0.2n width=12n period=36n
+X0 (d q w b v 0 v 0) TM_BIT
+Cq (q 0) capacitor c=1p
+X1 (d q 0 v 0 v v 0) TM_BIT
+X2 (d q 0 v 0 v v 0) TM_BIT
+X3 (d q 0 v 0 v v 0) TM_BIT
+X4 (d q 0 v 0 v v 0) TM_BIT
+X5 (d q 0 v 0 v v 0) TM_BIT
+X6 (d q 0 v 0 v v 0) TM_BIT
+X7 (d q 0 v 0 v v 0) TM_BIT
+X8 (d q 0 v 0 v v 0) TM_BIT
+X9 (d q 0 v 0 v v 0) TM_BIT
+X10 (d q 0 v 0 v v 0) TM_BIT
+X11 (d q 0 v 0 v v 0) TM_BIT
+X12 (d q 0 v 0 v v 0) TM_BIT
+X13 (d q 0 v 0 v v 0) TM_BIT
+X14 (d q 0 v 0 v v 0) TM_BIT
+X15 (d q 0 v 0 v v 0) TM_BIT
+X16 (d q 0 v 0 v v 0) TM_BIT
+X17 (d q 0 v 0 v v 0) TM_BIT
+X18 (d q 0 v 0 v v 0) TM_BIT
+X19 (d q 0 v 0 v v 0) TM_BIT
+X20 (d q 0 v 0 v v 0) TM_BIT
+X21 (d q 0 v 0 v v 0) TM_BIT
+X22 (d q 0 v 0 v v 0) TM_BIT
+X23 (d q 0 v 0 v v 0) TM_BIT
+X24 (d q 0 v 0 v v 0) TM_BIT
+X25 (d q 0 v 0 v v 0) TM_BIT
+X26 (d q 0 v 0 v v 0) TM_BIT
+X27 (d q 0 v 0 v v 0) TM_BIT
+X28 (d q 0 v 0 v v 0) TM_BIT
+X29 (d q 0 v 0 v v 0) TM_BIT
+X30 (d q 0 v 0 v v 0) TM_BIT
+X31 (d q 0 v 0 v v 0) TM_BIT
+X32 (d q 0 v 0 v v 0) TM_BIT
+X33 (d q 0 v 0 v v 0) TM_BIT
+X34 (d q 0 v 0 v v 0) TM_BIT
+X35 (d q 0 v 0 v v 0) TM_BIT
+X36 (d q 0 v 0 v v 0) TM_BIT
+X37 (d q 0 v 0 v v 0) TM_BIT
+X38 (d q 0 v 0 v v 0) TM_BIT
+X39 (d q 0 v 0 v v 0) TM_BIT
+X40 (d q 0 v 0 v v 0) TM_BIT
+X41 (d q 0 v 0 v v 0) TM_BIT
+X42 (d q 0 v 0 v v 0) TM_BIT
+X43 (d q 0 v 0 v v 0) TM_BIT
+X44 (d q 0 v 0 v v 0) TM_BIT
+X45 (d q 0 v 0 v v 0) TM_BIT
+X46 (d q 0 v 0 v v 0) TM_BIT
+X47 (d q 0 v 0 v v 0) TM_BIT
+X48 (d q 0 v 0 v v 0) TM_BIT
+X49 (d q 0 v 0 v v 0) TM_BIT
+X50 (d q 0 v 0 v v 0) TM_BIT
+X51 (d q 0 v 0 v v 0) TM_BIT
+X52 (d q 0 v 0 v v 0) TM_BIT
+X53 (d q 0 v 0 v v 0) TM_BIT
+X54 (d q 0 v 0 v v 0) TM_BIT
+X55 (d q 0 v 0 v v 0) TM_BIT
+X56 (d q 0 v 0 v v 0) TM_BIT
+X57 (d q 0 v 0 v v 0) TM_BIT
+X58 (d q 0 v 0 v v 0) TM_BIT
+X59 (d q 0 v 0 v v 0) TM_BIT
+X60 (d q 0 v 0 v v 0) TM_BIT
+X61 (d q 0 v 0 v v 0) TM_BIT
+X62 (d q 0 v 0 v v 0) TM_BIT
+X63 (d q 0 v 0 v v 0) TM_BIT
+save d q w
+tr tran stop=118n maxstep=25p

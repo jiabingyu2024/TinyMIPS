@@ -2,13 +2,13 @@
 """Geometric connectivity verification for TinyMIPS PAD assembly.
 
 Builds connected components from actual GDS shapes (klayout.db Regions) across
-the 4-metal + FEOL stack:
-  conductors: active(43/0), poly(46/0), m1(49/0), m2(51/0), m3(62/0), m4(31/0)
-  cuts: active_contact(48/0): active-M1, poly_contact(47/0): poly-M1,
-        via1(50/0): M1-M2, via2(61/0): M2-M3, via3(30/0): M3-M4
+the 3-metal + FEOL stack:
+  conductors: active(43/0), poly(46/0), m1(49/0), m2(51/0), m3(62/0)
+  cuts: cc(25/0): active or poly to M1,
+        via1(50/0): M1-M2, via2(61/0): M2-M3
 Transistor poly-over-active is NOT treated as a short (only contacts connect).
 Then verifies:
-  * every PAD metal (M4 at pad centre) is in the same component as its target
+  * every PAD metal (M3 at pad centre) is in the same component as its target
     block-pin anchor point (anchor_x, anchor_y from padframe metadata);
   * no short between different nets / anchor groups (scope dependent);
   * every cut polygon has both lower and upper conducting layers (no dangling
@@ -39,14 +39,13 @@ CONDUCTORS = [
     ("m1", 49, 0),
     ("m2", 51, 0),
     ("m3", 62, 0),
-    ("m4", 31, 0),
+
 ]
 CUTS = [
-    ("active_contact", 48, 0, "active", "m1"),
-    ("poly_contact", 47, 0, "poly", "m1"),
+    ("cc", 25, 0, "active", "m1"),
     ("via1", 50, 0, "m1", "m2"),
     ("via2", 61, 0, "m2", "m3"),
-    ("via3", 30, 0, "m3", "m4"),
+
 ]
 # process layers that are intentionally non-conducting for connectivity
 OTHER_PROCESS_LAYERS = {
@@ -188,6 +187,8 @@ def verify(gds_path: str, top_name: str, pins_json: str, scope: str,
                         cut_bad.append({"cut": cname, "bbox_um": [bb.left*dbu, bb.bottom*dbu, bb.right*dbu, bb.top*dbu], "reason": "no interior point"})
                     continue
                 c_lo = lookup(lower, ip[0], ip[1])
+                if cname=="cc" and c_lo is None:
+                    c_lo=lookup("poly",ip[0],ip[1])
                 c_hi = lookup(upper, ip[0], ip[1])
                 if c_lo is None or c_hi is None:
                     stats["dangling_or_incomplete"] += 1
@@ -211,12 +212,12 @@ def verify(gds_path: str, top_name: str, pins_json: str, scope: str,
     for p in pads:
         cx, cy = I(p["cx"]), I(p["cy"])
         ax, ay = I(p["anchor_x"]), I(p["anchor_y"])
-        cid = lookup("m4", cx, cy)
-        aid = lookup("m4", ax, ay)
+        cid = lookup("m3", cx, cy)
+        aid = lookup("m3", ax, ay)
         if cid is None:
-            errors.append(f"PAD {p['name']} centre not inside M4 metal in GDS")
+            errors.append(f"PAD {p['name']} centre not inside M3 metal in GDS")
         if aid is None:
-            errors.append(f"anchor for PAD {p['name']} at ({p['anchor_x']},{p['anchor_y']}) not inside M4")
+            errors.append(f"anchor for PAD {p['name']} at ({p['anchor_x']},{p['anchor_y']}) not inside M3")
         pr = dsu.find(cid) if cid is not None else None
         ar = dsu.find(aid) if aid is not None else None
         ok = (pr is not None and ar is not None and pr == ar)
@@ -285,7 +286,7 @@ def verify(gds_path: str, top_name: str, pins_json: str, scope: str,
         with open(extra_anchors, encoding="utf-8") as f:
             ex = json.load(f)
         for a in ex if isinstance(ex, list) else ex.get("anchors", []):
-            net = a["net"]; layer = a.get("layer", "m4")
+            net = a["net"]; layer = a.get("layer", "m3")
             x, y = I(float(a["x"])), I(float(a["y"]))
             cid = lookup(layer, x, y)
             # DEF reports centre-line endpoints exactly on a rectangular edge.
@@ -340,7 +341,7 @@ def verify(gds_path: str, top_name: str, pins_json: str, scope: str,
     total_bad_cut = sum(v["dangling_or_incomplete"] for v in cut_stats.values())
     if total_bad_cut:
         errors.append(f"{total_bad_cut} cut polygons lack lower/upper conducting layer (dangling/incomplete)")
-    # Pad metal must be in M4; ensure every pad component is in M4
+    # Pad metal must be in M3; ensure every pad component is in M3
     pad_component_count = len({r["pad_component"] for r in pad_rows if r["pad_component"] is not None})
     report = {
         "gds": os.path.abspath(gds_path), "top": top_name, "scope": scope,

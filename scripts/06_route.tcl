@@ -2,9 +2,7 @@
 setMultiCpuUsage -localCpu 1
 set BASE $::env(TM_ROOT)
 set OUT $BASE/pnr
-# Keep M4 signal routing clear of the legacy pad-frame PG feed bars on the east boundary
-createRouteBlk -layer metal4 -box {1760.0 140.0 1797.5 380.0} -name tm_padframe_east_pg_clearance
-setNanoRouteMode -routeWithTimingDriven true -routeWithSiDriven true -drouteFixAntenna true -drouteUseMultiCutViaEffort medium -routeTopRoutingLayer 4 -routeBottomRoutingLayer 1
+setNanoRouteMode -routeWithTimingDriven true -routeWithSiDriven true -drouteFixAntenna true -drouteUseMultiCutViaEffort medium -routeTopRoutingLayer 3 -routeBottomRoutingLayer 1
 routeDesign
 puts "ROUTE_DESIGN_DONE"
 saveDesign $OUT/db/06_routed_raw.enc

@@ -1,0 +1,148 @@
+\documentclass[10pt,a4paper,onecolumn]{IEEEtran}
+\usepackage[UTF8,fontset=windows,scheme=plain]{ctex}
+\usepackage{graphicx,booktabs,xcolor}
+\setlength{\tabcolsep}{4pt}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\definecolor{blueink}{HTML}{144A6D}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.17}
+\newcommand{\head}[2]{{\color{blueink}\sffamily\small TINY MIPS\quad / \quad TM4 \hfill NCSU AMI06 \quad 5 V \quad 27\,\textdegree C}\par
+\medskip\hrule\bigskip{\sffamily\Large\bfseries #1}\hfill #2\par\medskip}
+\begin{document}
+\head{TM4 标准单元库使用说明}{课程版 \quad AMI06}
+本库供 Tiny MIPS 在三层金属的 AMI06 教学工艺中使用。六种逻辑单元共用高 36.6\,μm、水平步距 2.4\,μm 的 TM\_SITE。各管沟道长 0.6\,μm，NMOS 宽 1.5\,μm，PMOS 宽 3\,μm。供电轨使用 metal1，顶边为 vdd，底边为 gnd，邻行上下镜像。版图和原理图均由 Virtuoso 导出，原理图使用同名网络标号连接。每种单元均通过 Diva DRC 与提取后的 LVS。
+\section*{工具如何使用各个文件}
+\begin{tabular}{ll}
+\toprule
+文件 & 作用\\\midrule
+\texttt{lib/TM4.sp} & Spectre 晶体管网表，另含 SRAM 位单元 TM\_BIT\\
+\texttt{lib/TM4.gds} & 六种逻辑单元的版图，用于合并最终 GDS\\
+\texttt{lib/TM4.lef} & 单元尺寸、端口与禁止布线区域\\
+\texttt{lib/TM4.lib} & 综合与时序分析所用的典型角 Liberty 表\\
+\texttt{inputs/cells/TM4.v} & 门级逻辑模型与 SDF 回标接口\\
+\texttt{lib/lut.csv} & 未舍入的延迟、转换时间、内部能量及漏电样本\\
+\texttt{lib/constraints.json} & 上升沿触发器的采样边界\\\bottomrule
+\end{tabular}
+\section*{查表方法}
+每条输入至输出的弧分输出上升和下降两种方向。每个表格的行表示输入转换时间，三列负载分别为 10、80、500\,fF。延迟取输入和输出越过 2.5\,V 的时刻之差，转换时间取 1\,V 至 4\,V 之间的时间。对与非门保持另一输入为高，对或非门保持另一输入为低。触发器的延迟参考 CLK 上升沿。表中数值保留四位小数。\par\medskip
+内部能量来自指定窗口供电电流积分，输出上升时扣除负载充电能量 C·V²。表中保留负残差，不能将单个负值解释为器件产生能量。漏电只在给定刺激结束时取样。Liberty 输入电容为估值。超出表格范围时工具可能外推，不能据此保证极限负载下的功能。功耗和时序仅供单工艺角的教学设计比较。\par
+\section*{触发器的约束表}
+下表单位均为 ns。行是 CLK 转换时间，列是 D 转换时间。80\,fF 负载下以 12 轮二分扫描捕获边界，按最终 Q 的逻辑值判定，未做亚稳态持续时间分析。\par\medskip
+
+\begin{minipage}{.49\linewidth}\centering\textbf{setup / D 上升}\par\smallskip\begin{tabular}{rrrr}\toprule CLK / D &0.1 &0.6 &2.4\\\midrule
+0.1 & 0.0977 & 0.1953 & 0.3711\\
+0.6 & 0.1196 & 0.3271 & 0.4907\\
+2.4 & 0.0220 & 0.3613 & 1.0693\\
+\bottomrule\end{tabular}\end{minipage}%
+\begin{minipage}{.49\linewidth}\centering\textbf{setup / D 下降}\par\smallskip\begin{tabular}{rrrr}\toprule CLK / D &0.1 &0.6 &2.4\\\midrule
+0.1 & 0.0562 & 0.1636 & 0.2612\\
+0.6 & 0.0049 & 0.1050 & 0.2271\\
+2.4 & -0.1196 & 0.0562 & 0.2002\\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+\begin{minipage}{.49\linewidth}\centering\textbf{hold / D 上升}\par\smallskip\begin{tabular}{rrrr}\toprule CLK / D &0.1 &0.6 &2.4\\\midrule
+0.1 & -0.0952 & -0.1929 & -0.3687\\
+0.6 & -0.1172 & -0.3247 & -0.4883\\
+2.4 & -0.0195 & -0.3589 & -1.0669\\
+\bottomrule\end{tabular}\end{minipage}%
+\begin{minipage}{.49\linewidth}\centering\textbf{hold / D 下降}\par\smallskip\begin{tabular}{rrrr}\toprule CLK / D &0.1 &0.6 &2.4\\\midrule
+0.1 & -0.0537 & -0.1611 & -0.2588\\
+0.6 & -0.0024 & -0.1025 & -0.2246\\
+2.4 & 0.1221 & -0.0537 & -0.1978\\
+\bottomrule\end{tabular}\end{minipage}\par\medskip
+\newpage\head{TM\_INV}{宽 9.6\,μm}\textbf{反相器，Y 为 A 的反相。}\hfill 漏电样本 0.0251 nW\par\medskip
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=56mm,keepaspectratio]{fig/schematic_TM_INV.png}\par 原理图\end{minipage}%
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=56mm,keepaspectratio]{fig/layout_TM_INV.png}\par 版图\end{minipage}%
+\par\bigskip\small\centering\begin{tabular}{llr rrr rrr rrr}\toprule 输入 & 输出 & 斜率 & \multicolumn{3}{c}{延迟 (ns)} & \multicolumn{3}{c}{输出转换 (ns)} & \multicolumn{3}{c}{内部能量 (pJ)}\\ & & ns & 10 & 80 & 500 & 10 & 80 & 500 & 10 & 80 & 500\\
+\midrule
+A & 上升 & 0.1 & 0.0802 & 0.3441 & 1.9257 & 0.0755 & 0.4633 & 2.8482 & 0.1466 & 0.1472 & 0.1477\\
+A & 上升 & 0.6 & 0.1250 & 0.4788 & 2.0458 & 0.1877 & 0.5185 & 2.8482 & 0.3048 & 0.2243 & 0.1699\\
+A & 上升 & 2.4 & 0.1197 & 0.7378 & 2.5290 & 0.4671 & 0.9583 & 2.9523 & 0.9888 & 0.7588 & 0.4255\\
+\midrule
+A & 下降 & 0.1 & 0.1050 & 0.4885 & 2.7713 & 0.0875 & 0.6066 & 3.7388 & -0.0620 & -0.0541 & -0.0512\\
+A & 下降 & 0.6 & 0.2048 & 0.6260 & 2.8906 & 0.1894 & 0.6290 & 3.7388 & 0.0768 & -0.0011 & -0.0388\\
+A & 下降 & 2.4 & 0.4113 & 1.0753 & 3.3833 & 0.4674 & 1.0035 & 3.7548 & 0.7438 & 0.4632 & 0.1496\\
+\bottomrule\end{tabular}\par\bigskip\raggedright\normalsize 完整数据见 \texttt{lib/lut.csv}。在 Virtuoso 中放大原图可检查器件端口标号，具体连接另见 \texttt{lib/TM4.sp}。\par
+\newpage\head{TM\_BUF}{宽 19.2\,μm}\textbf{两级反相器，Y 跟随 A。}\hfill 漏电样本 0.0511 nW\par\medskip
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=56mm,keepaspectratio]{fig/schematic_TM_BUF.png}\par 原理图\end{minipage}%
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=56mm,keepaspectratio]{fig/layout_TM_BUF.png}\par 版图\end{minipage}%
+\par\bigskip\small\centering\begin{tabular}{llr rrr rrr rrr}\toprule 输入 & 输出 & 斜率 & \multicolumn{3}{c}{延迟 (ns)} & \multicolumn{3}{c}{输出转换 (ns)} & \multicolumn{3}{c}{内部能量 (pJ)}\\ & & ns & 10 & 80 & 500 & 10 & 80 & 500 & 10 & 80 & 500\\
+\midrule
+A & 上升 & 0.1 & 0.1530 & 0.4211 & 2.0032 & 0.0737 & 0.4661 & 2.8510 & 0.0780 & 0.0836 & 0.0849\\
+A & 上升 & 0.6 & 0.2512 & 0.5215 & 2.1026 & 0.0886 & 0.4689 & 2.8510 & 0.2574 & 0.2467 & 0.2457\\
+A & 上升 & 2.4 & 0.4623 & 0.7620 & 2.3638 & 0.1385 & 0.5102 & 2.8556 & 1.0197 & 0.9599 & 0.9354\\
+\midrule
+A & 下降 & 0.1 & 0.1602 & 0.5466 & 2.8294 & 0.0888 & 0.6089 & 3.7411 & 0.2551 & 0.2661 & 0.2687\\
+A & 下降 & 0.6 & 0.2072 & 0.5949 & 2.8776 & 0.1013 & 0.6114 & 3.7411 & 0.4383 & 0.4368 & 0.4404\\
+A & 下降 & 2.4 & 0.2246 & 0.6405 & 2.9374 & 0.1395 & 0.6543 & 3.7433 & 1.1922 & 1.1472 & 1.1360\\
+\bottomrule\end{tabular}\par\bigskip\raggedright\normalsize 完整数据见 \texttt{lib/lut.csv}。在 Virtuoso 中放大原图可检查器件端口标号，具体连接另见 \texttt{lib/TM4.sp}。\par
+\newpage\head{TM\_BUF4}{宽 48\,μm}\textbf{末级并联四组反相器，供高负载网络使用。}\hfill 漏电样本 0.1290 nW\par\medskip
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=56mm,keepaspectratio]{fig/schematic_TM_BUF4.png}\par 原理图\end{minipage}%
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=56mm,keepaspectratio]{fig/layout_TM_BUF4.png}\par 版图\end{minipage}%
+\par\bigskip\small\centering\begin{tabular}{llr rrr rrr rrr}\toprule 输入 & 输出 & 斜率 & \multicolumn{3}{c}{延迟 (ns)} & \multicolumn{3}{c}{输出转换 (ns)} & \multicolumn{3}{c}{内部能量 (pJ)}\\ & & ns & 10 & 80 & 500 & 10 & 80 & 500 & 10 & 80 & 500\\
+\midrule
+A & 上升 & 0.1 & 0.2282 & 0.3236 & 0.7328 & 0.0665 & 0.1606 & 0.7329 & 0.7206 & 0.5919 & 0.5475\\
+A & 上升 & 0.6 & 0.3686 & 0.4650 & 0.8708 & 0.0826 & 0.1715 & 0.7341 & 0.9942 & 0.8016 & 0.6873\\
+A & 上升 & 2.4 & 0.6785 & 0.7994 & 1.2224 & 0.1493 & 0.2392 & 0.7633 & 2.2287 & 1.8794 & 1.5018\\
+\midrule
+A & 下降 & 0.1 & 0.2078 & 0.3250 & 0.9019 & 0.0602 & 0.1818 & 0.9515 & 0.6933 & 0.6191 & 0.6271\\
+A & 下降 & 0.6 & 0.3159 & 0.4320 & 1.0033 & 0.0750 & 0.1924 & 0.9519 & 0.9814 & 0.8219 & 0.7674\\
+A & 下降 & 2.4 & 0.4508 & 0.5839 & 1.1637 & 0.1344 & 0.2473 & 0.9749 & 2.1899 & 1.8321 & 1.5431\\
+\bottomrule\end{tabular}\par\bigskip\raggedright\normalsize 完整数据见 \texttt{lib/lut.csv}。在 Virtuoso 中放大原图可检查器件端口标号，具体连接另见 \texttt{lib/TM4.sp}。\par
+\newpage\head{TM\_NAND2}{宽 14.4\,μm}\textbf{双输入与非门，仅 A、B 均为高时 Y 为低。}\hfill 漏电样本 1.4821 nW\par\medskip
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=56mm,keepaspectratio]{fig/schematic_TM_NAND2.png}\par 原理图\end{minipage}%
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=56mm,keepaspectratio]{fig/layout_TM_NAND2.png}\par 版图\end{minipage}%
+\par\bigskip\small\centering\begin{tabular}{llr rrr rrr rrr}\toprule 输入 & 输出 & 斜率 & \multicolumn{3}{c}{延迟 (ns)} & \multicolumn{3}{c}{输出转换 (ns)} & \multicolumn{3}{c}{内部能量 (pJ)}\\ & & ns & 10 & 80 & 500 & 10 & 80 & 500 & 10 & 80 & 500\\
+\midrule
+A & 上升 & 0.1 & 0.0904 & 0.3540 & 1.9342 & 0.0871 & 0.4770 & 2.8621 & 0.1465 & 0.1451 & 0.1402\\
+A & 上升 & 0.6 & 0.1339 & 0.4841 & 2.0529 & 0.2244 & 0.5343 & 2.8621 & 0.2792 & 0.2050 & 0.1572\\
+A & 上升 & 2.4 & 0.1038 & 0.7073 & 2.5191 & 0.6353 & 1.0474 & 2.9729 & 0.9085 & 0.6665 & 0.3531\\
+\midrule
+A & 下降 & 0.1 & 0.1607 & 0.8220 & 4.7360 & 0.1673 & 1.0998 & 6.6946 & -0.0129 & -0.0000 & 0.0039\\
+A & 下降 & 0.6 & 0.2394 & 0.8724 & 4.7634 & 0.2405 & 1.1039 & 6.6946 & 0.1038 & 0.0407 & 0.0128\\
+A & 下降 & 2.4 & 0.4726 & 1.2136 & 4.9566 & 0.5544 & 1.3032 & 6.6946 & 0.7199 & 0.4611 & 0.1781\\
+\midrule
+B & 上升 & 0.1 & 0.0850 & 0.3492 & 1.9296 & 0.0781 & 0.4677 & 2.8527 & 0.1522 & 0.1549 & 0.1511\\
+B & 上升 & 0.6 & 0.1050 & 0.4765 & 2.0480 & 0.2020 & 0.5257 & 2.8527 & 0.2624 & 0.2063 & 0.1670\\
+B & 上升 & 2.4 & -0.0310 & 0.6490 & 2.5085 & 0.5358 & 1.0162 & 2.9655 & 0.7879 & 0.5894 & 0.3430\\
+\midrule
+B & 下降 & 0.1 & 0.1641 & 0.8243 & 4.7382 & 0.1673 & 1.0998 & 6.6946 & -0.0471 & -0.0357 & -0.0319\\
+B & 下降 & 0.6 & 0.3010 & 0.9453 & 4.8391 & 0.2434 & 1.1006 & 6.6946 & 0.0512 & -0.0021 & -0.0252\\
+B & 下降 & 2.4 & 0.6799 & 1.5029 & 5.2825 & 0.5160 & 1.3409 & 6.6946 & 0.5574 & 0.3439 & 0.1073\\
+\bottomrule\end{tabular}\par\bigskip\raggedright\normalsize 完整数据见 \texttt{lib/lut.csv}。在 Virtuoso 中放大原图可检查器件端口标号，具体连接另见 \texttt{lib/TM4.sp}。\par
+\newpage\head{TM\_NOR2}{宽 14.4\,μm}\textbf{双输入或非门，仅 A、B 均为低时 Y 为高。}\hfill 漏电样本 0.0501 nW\par\medskip
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=56mm,keepaspectratio]{fig/schematic_TM_NOR2.png}\par 原理图\end{minipage}%
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=56mm,keepaspectratio]{fig/layout_TM_NOR2.png}\par 版图\end{minipage}%
+\par\bigskip\small\centering\begin{tabular}{llr rrr rrr rrr}\toprule 输入 & 输出 & 斜率 & \multicolumn{3}{c}{延迟 (ns)} & \multicolumn{3}{c}{输出转换 (ns)} & \multicolumn{3}{c}{内部能量 (pJ)}\\ & & ns & 10 & 80 & 500 & 10 & 80 & 500 & 10 & 80 & 500\\
+\midrule
+A & 上升 & 0.1 & 0.1311 & 0.6311 & 3.6106 & 0.1416 & 0.8958 & 5.4346 & 0.2246 & 0.2308 & 0.2287\\
+A & 上升 & 0.6 & 0.1763 & 0.6855 & 3.6446 & 0.2348 & 0.9088 & 5.4346 & 0.3472 & 0.2850 & 0.2409\\
+A & 上升 & 2.4 & 0.2297 & 0.9249 & 3.8429 & 0.5473 & 1.1952 & 5.4438 & 0.9604 & 0.7470 & 0.4243\\
+\midrule
+A & 下降 & 0.1 & 0.1276 & 0.5103 & 2.7924 & 0.1146 & 0.6367 & 3.7695 & -0.0586 & -0.0576 & -0.0572\\
+A & 下降 & 0.6 & 0.2295 & 0.6433 & 2.9105 & 0.2348 & 0.6588 & 3.7695 & 0.0522 & -0.0151 & -0.0478\\
+A & 下降 & 2.4 & 0.4171 & 1.0617 & 3.3850 & 0.6234 & 1.0934 & 3.7875 & 0.6492 & 0.3870 & 0.0977\\
+\midrule
+B & 上升 & 0.1 & 0.1267 & 0.6261 & 3.6057 & 0.1411 & 0.8958 & 5.4346 & 0.1478 & 0.1529 & 0.1509\\
+B & 上升 & 0.6 & 0.2227 & 0.7438 & 3.7012 & 0.2348 & 0.9089 & 5.4346 & 0.2708 & 0.2065 & 0.1621\\
+B & 上升 & 2.4 & 0.4091 & 1.1755 & 4.1204 & 0.5147 & 1.2380 & 5.4361 & 0.8243 & 0.6282 & 0.3189\\
+\midrule
+B & 下降 & 0.1 & 0.1118 & 0.4968 & 2.7796 & 0.0881 & 0.6087 & 3.7410 & -0.0498 & -0.0386 & -0.0356\\
+B & 下降 & 0.6 & 0.1855 & 0.6262 & 2.8973 & 0.2005 & 0.6314 & 3.7410 & 0.0499 & -0.0043 & -0.0270\\
+B & 下降 & 2.4 & 0.2544 & 0.9961 & 3.3660 & 0.5235 & 1.0621 & 3.7594 & 0.5889 & 0.3438 & 0.1050\\
+\bottomrule\end{tabular}\par\bigskip\raggedright\normalsize 完整数据见 \texttt{lib/lut.csv}。在 Virtuoso 中放大原图可检查器件端口标号，具体连接另见 \texttt{lib/TM4.sp}。\par
+\newpage\head{TM\_DFF}{宽 96\,μm}\textbf{传输门主从触发器，CLK 上升沿采样 D，无独立复位端。}\hfill 漏电样本 3897.9311 nW\par\medskip
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=56mm,keepaspectratio]{fig/schematic_TM_DFF.png}\par 原理图\end{minipage}%
+\begin{minipage}{.49\linewidth}\centering\includegraphics[width=\linewidth,height=56mm,keepaspectratio]{fig/layout_TM_DFF.png}\par 版图\end{minipage}%
+\par\bigskip\small\centering\begin{tabular}{llr rrr rrr rrr}\toprule 输入 & 输出 & 斜率 & \multicolumn{3}{c}{延迟 (ns)} & \multicolumn{3}{c}{输出转换 (ns)} & \multicolumn{3}{c}{内部能量 (pJ)}\\ & & ns & 10 & 80 & 500 & 10 & 80 & 500 & 10 & 80 & 500\\
+\midrule
+CLK & 上升 & 0.1 & 0.2206 & 0.5019 & 2.0853 & 0.1370 & 0.5203 & 2.8986 & 0.9307 & 1.0722 & 1.9824\\
+CLK & 上升 & 0.6 & 0.3278 & 0.6099 & 2.1919 & 0.1488 & 0.5257 & 2.8986 & 1.5602 & 1.6807 & 2.5857\\
+CLK & 上升 & 2.4 & 0.5754 & 0.8751 & 2.4847 & 0.1940 & 0.5572 & 2.9060 & 2.8237 & 2.9554 & 3.8836\\
+\midrule
+CLK & 下降 & 0.1 & 0.3171 & 0.7094 & 2.9968 & 0.1681 & 0.6723 & 3.8021 & 0.8122 & 0.9950 & 2.1483\\
+CLK & 下降 & 0.6 & 0.4411 & 0.8319 & 3.1199 & 0.1663 & 0.6724 & 3.8021 & 1.1909 & 1.3739 & 2.5286\\
+CLK & 下降 & 2.4 & 0.6898 & 1.0942 & 3.3853 & 0.1725 & 0.6858 & 3.8013 & 2.8038 & 3.0188 & 4.1907\\
+\bottomrule\end{tabular}\par\bigskip\raggedright\normalsize 完整数据见 \texttt{lib/lut.csv}。在 Virtuoso 中放大原图可检查器件端口标号，具体连接另见 \texttt{lib/TM4.sp}。\par
+\end{document}

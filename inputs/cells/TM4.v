@@ -1,5 +1,5 @@
 // TM4 self-designed standard-cell functional/timing Verilog
-// Process: SCN4M / scn4m_subm, lambda=0.2um, 5V, 25C
+// Process: NCSU AMI06, 5V, 27C
 // Pin order and names match LEF/GDS/SCH. Power pins vdd/gnd are implicit in logic Verilog.
 `timescale 1ns/1ps
 

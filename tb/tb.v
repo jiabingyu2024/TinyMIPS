@@ -44,7 +44,12 @@ module tb;
       for(i=2;i<=n;i=i+1) expected=expected*i;
     end
     repeat(3) @(posedge clk);
-    for(i=0;i<256;i=i+1) drive(1,i,image[i]);
+    // The AMI06 write latch must close before a different data word launches.
+    // Insert an inactive SRAM cycle while the CPU remains in reset.
+    for(i=0;i<256;i=i+1) begin
+      drive(1,i,image[i]);
+      @(negedge clk); #5; host_en=0; host_we=0;
+    end
     for(i=0;i<256;i=i+1) begin
       drive(0,i,0);
       @(negedge clk); #36;
@@ -55,6 +60,8 @@ module tb;
       @(negedge clk); cycles=cycles+1;
     end
     if(done!==1) begin $display("FAIL timeout or unknown done"); $finish; end
+    // Allow the last write window to close before handing the bus back.
+    @(negedge clk);
     drive(0,255,0);
     @(negedge clk); #36;
     if(host_dout!==expected) $display("FAIL FF=%h expected=%h",host_dout,expected);

@@ -1,4 +1,69 @@
 irun(64): 15.20-p001: (c) Copyright 1995-2016 Cadence Design Systems, Inc.
+irun: *N,CLEAN: Removing existing directory ./INCA_libs.
+file: ../../inputs/cells/TM4.v
+	module worklib.TM_INV:v
+		errors: 0, warnings: 0
+	module worklib.TM_BUF:v
+		errors: 0, warnings: 0
+	module worklib.TM_BUF4:v
+		errors: 0, warnings: 0
+	module worklib.TM_NAND2:v
+		errors: 0, warnings: 0
+	module worklib.TM_NOR2:v
+		errors: 0, warnings: 0
+	module worklib.TM_DFF:v
+		errors: 0, warnings: 0
+file: ../../syn/tm_soc.v
+	module worklib.tm_soc:v
+		errors: 0, warnings: 0
+file: ../../lib/TM_BANK.v
+	module worklib.TM_BANK:v
+		errors: 0, warnings: 0
+file: ../../tb/tb.v
+	module worklib.tb:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.TM_BANK:v <0x5e90bf23>
+			streams: 193, words: 43076
+		worklib.TM_BUF4:v <0x4a5cb85a>
+			streams:   0, words:     0
+		worklib.TM_BUF:v <0x571feda4>
+			streams:   0, words:     0
+		worklib.TM_DFF:v <0x5c2f6103>
+			streams:   2, words:   302
+		worklib.TM_INV:v <0x52b83d51>
+			streams:   0, words:     0
+		worklib.TM_NAND2:v <0x1e8f60c9>
+			streams:   0, words:     0
+		worklib.TM_NOR2:v <0x02d46678>
+			streams:   0, words:     0
+		worklib.TM_NOR2:v <0x74212011>
+			streams:   0, words:     0
+		worklib.tb:v <0x4b484062>
+			streams:  10, words: 18878
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                  Instances  Unique
+		Modules:               2724       9
+		Resolved nets:            3       1
+		Timing outputs:        2750      13
+		Registers:              417      84
+		Scalar wires:          5505       -
+		Expanded wires:          16       2
+		Vectored wires:         264       -
+		Always blocks:          399      66
+		Initial blocks:           7       7
+		Cont. assignments:      260      71
+		Pseudo assignments:       1       1
+		Timing checks:          568       -
+		Simulation timescale:   1ps
+	Writing initial simulation snapshot: worklib.tb:v
 Loading snapshot worklib.tb:v .................... Done
 ncsim> source /opt/EDA/cadence/INCISIVE152/tools/inca/files/ncsimrc
 ncsim> database -open waves -shm -default
@@ -15,6 +80,6 @@ ncsim> probe -create -database bus tb.clk tb.reset tb.host_en tb.host_we tb.host
 Created probe 3
 ncsim> run
 PASS FF=78 cycles=932
-Simulation complete via $finish(1) at time 170636 NS + 0
-/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS/tb/tb.v:66     #100; $finish;
+Simulation complete via $finish(1) at time 196336 NS + 0
+/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/tb/tb.v:73     #100; $finish;
 ncsim> exit

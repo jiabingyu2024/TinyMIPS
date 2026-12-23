@@ -1,0 +1,2207 @@
+MACRO TM_BANK
+  CLASS BLOCK ;
+  ORIGIN 0 0 ;
+  SIZE 518.4 BY 2342.4 ;
+  SYMMETRY X Y ;
+  PIN D0
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 1.8 0 3 3 ;
+    END
+  END D0
+  PIN Q0
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 61.8 0 63 3 ;
+    END
+  END Q0
+  PIN D1
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 66.6 0 67.8 3 ;
+    END
+  END D1
+  PIN Q1
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 126.6 0 127.8 3 ;
+    END
+  END Q1
+  PIN D2
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 131.4 0 132.6 3 ;
+    END
+  END D2
+  PIN Q2
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 191.4 0 192.6 3 ;
+    END
+  END Q2
+  PIN D3
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 196.2 0 197.4 3 ;
+    END
+  END D3
+  PIN Q3
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 256.2 0 257.4 3 ;
+    END
+  END Q3
+  PIN D4
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 261 0 262.2 3 ;
+    END
+  END D4
+  PIN Q4
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 321 0 322.2 3 ;
+    END
+  END Q4
+  PIN D5
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 325.8 0 327 3 ;
+    END
+  END D5
+  PIN Q5
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 385.8 0 387 3 ;
+    END
+  END Q5
+  PIN D6
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 390.6 0 391.8 3 ;
+    END
+  END D6
+  PIN Q6
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 450.6 0 451.8 3 ;
+    END
+  END Q6
+  PIN D7
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 455.4 0 456.6 3 ;
+    END
+  END D7
+  PIN Q7
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 515.4 0 516.6 3 ;
+    END
+  END Q7
+  PIN W0
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 4.5 3 6.3 ;
+    END
+  END W0
+  PIN WB0
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 7.5 3 9.3 ;
+    END
+  END WB0
+  PIN R0
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 25.2 3 27 ;
+    END
+  END R0
+  PIN RB0
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 28.5 3 30.3 ;
+    END
+  END RB0
+  PIN W1
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 66.9 3 68.7 ;
+    END
+  END W1
+  PIN WB1
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 63.9 3 65.7 ;
+    END
+  END WB1
+  PIN R1
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 46.2 3 48 ;
+    END
+  END R1
+  PIN RB1
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 42.9 3 44.7 ;
+    END
+  END RB1
+  PIN W2
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 77.7 3 79.5 ;
+    END
+  END W2
+  PIN WB2
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 80.7 3 82.5 ;
+    END
+  END WB2
+  PIN R2
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 98.4 3 100.2 ;
+    END
+  END R2
+  PIN RB2
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 101.7 3 103.5 ;
+    END
+  END RB2
+  PIN W3
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 140.1 3 141.9 ;
+    END
+  END W3
+  PIN WB3
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 137.1 3 138.9 ;
+    END
+  END WB3
+  PIN R3
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 119.4 3 121.2 ;
+    END
+  END R3
+  PIN RB3
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 116.1 3 117.9 ;
+    END
+  END RB3
+  PIN W4
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 150.9 3 152.7 ;
+    END
+  END W4
+  PIN WB4
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 153.9 3 155.7 ;
+    END
+  END WB4
+  PIN R4
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 171.6 3 173.4 ;
+    END
+  END R4
+  PIN RB4
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 174.9 3 176.7 ;
+    END
+  END RB4
+  PIN W5
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 213.3 3 215.1 ;
+    END
+  END W5
+  PIN WB5
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 210.3 3 212.1 ;
+    END
+  END WB5
+  PIN R5
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 192.6 3 194.4 ;
+    END
+  END R5
+  PIN RB5
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 189.3 3 191.1 ;
+    END
+  END RB5
+  PIN W6
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 224.1 3 225.9 ;
+    END
+  END W6
+  PIN WB6
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 227.1 3 228.9 ;
+    END
+  END WB6
+  PIN R6
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 244.8 3 246.6 ;
+    END
+  END R6
+  PIN RB6
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 248.1 3 249.9 ;
+    END
+  END RB6
+  PIN W7
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 286.5 3 288.3 ;
+    END
+  END W7
+  PIN WB7
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 283.5 3 285.3 ;
+    END
+  END WB7
+  PIN R7
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 265.8 3 267.6 ;
+    END
+  END R7
+  PIN RB7
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 262.5 3 264.3 ;
+    END
+  END RB7
+  PIN W8
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 297.3 3 299.1 ;
+    END
+  END W8
+  PIN WB8
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 300.3 3 302.1 ;
+    END
+  END WB8
+  PIN R8
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 318 3 319.8 ;
+    END
+  END R8
+  PIN RB8
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 321.3 3 323.1 ;
+    END
+  END RB8
+  PIN W9
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 359.7 3 361.5 ;
+    END
+  END W9
+  PIN WB9
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 356.7 3 358.5 ;
+    END
+  END WB9
+  PIN R9
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 339 3 340.8 ;
+    END
+  END R9
+  PIN RB9
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 335.7 3 337.5 ;
+    END
+  END RB9
+  PIN W10
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 370.5 3 372.3 ;
+    END
+  END W10
+  PIN WB10
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 373.5 3 375.3 ;
+    END
+  END WB10
+  PIN R10
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 391.2 3 393 ;
+    END
+  END R10
+  PIN RB10
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 394.5 3 396.3 ;
+    END
+  END RB10
+  PIN W11
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 432.9 3 434.7 ;
+    END
+  END W11
+  PIN WB11
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 429.9 3 431.7 ;
+    END
+  END WB11
+  PIN R11
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 412.2 3 414 ;
+    END
+  END R11
+  PIN RB11
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 408.9 3 410.7 ;
+    END
+  END RB11
+  PIN W12
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 443.7 3 445.5 ;
+    END
+  END W12
+  PIN WB12
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 446.7 3 448.5 ;
+    END
+  END WB12
+  PIN R12
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 464.4 3 466.2 ;
+    END
+  END R12
+  PIN RB12
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 467.7 3 469.5 ;
+    END
+  END RB12
+  PIN W13
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 506.1 3 507.9 ;
+    END
+  END W13
+  PIN WB13
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 503.1 3 504.9 ;
+    END
+  END WB13
+  PIN R13
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 485.4 3 487.2 ;
+    END
+  END R13
+  PIN RB13
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 482.1 3 483.9 ;
+    END
+  END RB13
+  PIN W14
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 516.9 3 518.7 ;
+    END
+  END W14
+  PIN WB14
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 519.9 3 521.7 ;
+    END
+  END WB14
+  PIN R14
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 537.6 3 539.4 ;
+    END
+  END R14
+  PIN RB14
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 540.9 3 542.7 ;
+    END
+  END RB14
+  PIN W15
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 579.3 3 581.1 ;
+    END
+  END W15
+  PIN WB15
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 576.3 3 578.1 ;
+    END
+  END WB15
+  PIN R15
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 558.6 3 560.4 ;
+    END
+  END R15
+  PIN RB15
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 555.3 3 557.1 ;
+    END
+  END RB15
+  PIN W16
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 590.1 3 591.9 ;
+    END
+  END W16
+  PIN WB16
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 593.1 3 594.9 ;
+    END
+  END WB16
+  PIN R16
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 610.8 3 612.6 ;
+    END
+  END R16
+  PIN RB16
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 614.1 3 615.9 ;
+    END
+  END RB16
+  PIN W17
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 652.5 3 654.3 ;
+    END
+  END W17
+  PIN WB17
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 649.5 3 651.3 ;
+    END
+  END WB17
+  PIN R17
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 631.8 3 633.6 ;
+    END
+  END R17
+  PIN RB17
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 628.5 3 630.3 ;
+    END
+  END RB17
+  PIN W18
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 663.3 3 665.1 ;
+    END
+  END W18
+  PIN WB18
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 666.3 3 668.1 ;
+    END
+  END WB18
+  PIN R18
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 684 3 685.8 ;
+    END
+  END R18
+  PIN RB18
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 687.3 3 689.1 ;
+    END
+  END RB18
+  PIN W19
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 725.7 3 727.5 ;
+    END
+  END W19
+  PIN WB19
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 722.7 3 724.5 ;
+    END
+  END WB19
+  PIN R19
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 705 3 706.8 ;
+    END
+  END R19
+  PIN RB19
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 701.7 3 703.5 ;
+    END
+  END RB19
+  PIN W20
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 736.5 3 738.3 ;
+    END
+  END W20
+  PIN WB20
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 739.5 3 741.3 ;
+    END
+  END WB20
+  PIN R20
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 757.2 3 759 ;
+    END
+  END R20
+  PIN RB20
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 760.5 3 762.3 ;
+    END
+  END RB20
+  PIN W21
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 798.9 3 800.7 ;
+    END
+  END W21
+  PIN WB21
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 795.9 3 797.7 ;
+    END
+  END WB21
+  PIN R21
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 778.2 3 780 ;
+    END
+  END R21
+  PIN RB21
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 774.9 3 776.7 ;
+    END
+  END RB21
+  PIN W22
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 809.7 3 811.5 ;
+    END
+  END W22
+  PIN WB22
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 812.7 3 814.5 ;
+    END
+  END WB22
+  PIN R22
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 830.4 3 832.2 ;
+    END
+  END R22
+  PIN RB22
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 833.7 3 835.5 ;
+    END
+  END RB22
+  PIN W23
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 872.1 3 873.9 ;
+    END
+  END W23
+  PIN WB23
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 869.1 3 870.9 ;
+    END
+  END WB23
+  PIN R23
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 851.4 3 853.2 ;
+    END
+  END R23
+  PIN RB23
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 848.1 3 849.9 ;
+    END
+  END RB23
+  PIN W24
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 882.9 3 884.7 ;
+    END
+  END W24
+  PIN WB24
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 885.9 3 887.7 ;
+    END
+  END WB24
+  PIN R24
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 903.6 3 905.4 ;
+    END
+  END R24
+  PIN RB24
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 906.9 3 908.7 ;
+    END
+  END RB24
+  PIN W25
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 945.3 3 947.1 ;
+    END
+  END W25
+  PIN WB25
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 942.3 3 944.1 ;
+    END
+  END WB25
+  PIN R25
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 924.6 3 926.4 ;
+    END
+  END R25
+  PIN RB25
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 921.3 3 923.1 ;
+    END
+  END RB25
+  PIN W26
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 956.1 3 957.9 ;
+    END
+  END W26
+  PIN WB26
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 959.1 3 960.9 ;
+    END
+  END WB26
+  PIN R26
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 976.8 3 978.6 ;
+    END
+  END R26
+  PIN RB26
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 980.1 3 981.9 ;
+    END
+  END RB26
+  PIN W27
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1018.5 3 1020.3 ;
+    END
+  END W27
+  PIN WB27
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1015.5 3 1017.3 ;
+    END
+  END WB27
+  PIN R27
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 997.8 3 999.6 ;
+    END
+  END R27
+  PIN RB27
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 994.5 3 996.3 ;
+    END
+  END RB27
+  PIN W28
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1029.3 3 1031.1 ;
+    END
+  END W28
+  PIN WB28
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1032.3 3 1034.1 ;
+    END
+  END WB28
+  PIN R28
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1050 3 1051.8 ;
+    END
+  END R28
+  PIN RB28
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1053.3 3 1055.1 ;
+    END
+  END RB28
+  PIN W29
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1091.7 3 1093.5 ;
+    END
+  END W29
+  PIN WB29
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1088.7 3 1090.5 ;
+    END
+  END WB29
+  PIN R29
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1071 3 1072.8 ;
+    END
+  END R29
+  PIN RB29
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1067.7 3 1069.5 ;
+    END
+  END RB29
+  PIN W30
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1102.5 3 1104.3 ;
+    END
+  END W30
+  PIN WB30
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1105.5 3 1107.3 ;
+    END
+  END WB30
+  PIN R30
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1123.2 3 1125 ;
+    END
+  END R30
+  PIN RB30
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1126.5 3 1128.3 ;
+    END
+  END RB30
+  PIN W31
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1164.9 3 1166.7 ;
+    END
+  END W31
+  PIN WB31
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1161.9 3 1163.7 ;
+    END
+  END WB31
+  PIN R31
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1144.2 3 1146 ;
+    END
+  END R31
+  PIN RB31
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1140.9 3 1142.7 ;
+    END
+  END RB31
+  PIN W32
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1175.7 3 1177.5 ;
+    END
+  END W32
+  PIN WB32
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1178.7 3 1180.5 ;
+    END
+  END WB32
+  PIN R32
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1196.4 3 1198.2 ;
+    END
+  END R32
+  PIN RB32
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1199.7 3 1201.5 ;
+    END
+  END RB32
+  PIN W33
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1238.1 3 1239.9 ;
+    END
+  END W33
+  PIN WB33
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1235.1 3 1236.9 ;
+    END
+  END WB33
+  PIN R33
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1217.4 3 1219.2 ;
+    END
+  END R33
+  PIN RB33
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1214.1 3 1215.9 ;
+    END
+  END RB33
+  PIN W34
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1248.9 3 1250.7 ;
+    END
+  END W34
+  PIN WB34
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1251.9 3 1253.7 ;
+    END
+  END WB34
+  PIN R34
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1269.6 3 1271.4 ;
+    END
+  END R34
+  PIN RB34
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1272.9 3 1274.7 ;
+    END
+  END RB34
+  PIN W35
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1311.3 3 1313.1 ;
+    END
+  END W35
+  PIN WB35
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1308.3 3 1310.1 ;
+    END
+  END WB35
+  PIN R35
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1290.6 3 1292.4 ;
+    END
+  END R35
+  PIN RB35
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1287.3 3 1289.1 ;
+    END
+  END RB35
+  PIN W36
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1322.1 3 1323.9 ;
+    END
+  END W36
+  PIN WB36
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1325.1 3 1326.9 ;
+    END
+  END WB36
+  PIN R36
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1342.8 3 1344.6 ;
+    END
+  END R36
+  PIN RB36
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1346.1 3 1347.9 ;
+    END
+  END RB36
+  PIN W37
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1384.5 3 1386.3 ;
+    END
+  END W37
+  PIN WB37
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1381.5 3 1383.3 ;
+    END
+  END WB37
+  PIN R37
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1363.8 3 1365.6 ;
+    END
+  END R37
+  PIN RB37
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1360.5 3 1362.3 ;
+    END
+  END RB37
+  PIN W38
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1395.3 3 1397.1 ;
+    END
+  END W38
+  PIN WB38
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1398.3 3 1400.1 ;
+    END
+  END WB38
+  PIN R38
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1416 3 1417.8 ;
+    END
+  END R38
+  PIN RB38
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1419.3 3 1421.1 ;
+    END
+  END RB38
+  PIN W39
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1457.7 3 1459.5 ;
+    END
+  END W39
+  PIN WB39
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1454.7 3 1456.5 ;
+    END
+  END WB39
+  PIN R39
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1437 3 1438.8 ;
+    END
+  END R39
+  PIN RB39
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1433.7 3 1435.5 ;
+    END
+  END RB39
+  PIN W40
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1468.5 3 1470.3 ;
+    END
+  END W40
+  PIN WB40
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1471.5 3 1473.3 ;
+    END
+  END WB40
+  PIN R40
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1489.2 3 1491 ;
+    END
+  END R40
+  PIN RB40
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1492.5 3 1494.3 ;
+    END
+  END RB40
+  PIN W41
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1530.9 3 1532.7 ;
+    END
+  END W41
+  PIN WB41
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1527.9 3 1529.7 ;
+    END
+  END WB41
+  PIN R41
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1510.2 3 1512 ;
+    END
+  END R41
+  PIN RB41
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1506.9 3 1508.7 ;
+    END
+  END RB41
+  PIN W42
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1541.7 3 1543.5 ;
+    END
+  END W42
+  PIN WB42
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1544.7 3 1546.5 ;
+    END
+  END WB42
+  PIN R42
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1562.4 3 1564.2 ;
+    END
+  END R42
+  PIN RB42
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1565.7 3 1567.5 ;
+    END
+  END RB42
+  PIN W43
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1604.1 3 1605.9 ;
+    END
+  END W43
+  PIN WB43
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1601.1 3 1602.9 ;
+    END
+  END WB43
+  PIN R43
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1583.4 3 1585.2 ;
+    END
+  END R43
+  PIN RB43
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1580.1 3 1581.9 ;
+    END
+  END RB43
+  PIN W44
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1614.9 3 1616.7 ;
+    END
+  END W44
+  PIN WB44
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1617.9 3 1619.7 ;
+    END
+  END WB44
+  PIN R44
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1635.6 3 1637.4 ;
+    END
+  END R44
+  PIN RB44
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1638.9 3 1640.7 ;
+    END
+  END RB44
+  PIN W45
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1677.3 3 1679.1 ;
+    END
+  END W45
+  PIN WB45
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1674.3 3 1676.1 ;
+    END
+  END WB45
+  PIN R45
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1656.6 3 1658.4 ;
+    END
+  END R45
+  PIN RB45
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1653.3 3 1655.1 ;
+    END
+  END RB45
+  PIN W46
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1688.1 3 1689.9 ;
+    END
+  END W46
+  PIN WB46
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1691.1 3 1692.9 ;
+    END
+  END WB46
+  PIN R46
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1708.8 3 1710.6 ;
+    END
+  END R46
+  PIN RB46
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1712.1 3 1713.9 ;
+    END
+  END RB46
+  PIN W47
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1750.5 3 1752.3 ;
+    END
+  END W47
+  PIN WB47
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1747.5 3 1749.3 ;
+    END
+  END WB47
+  PIN R47
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1729.8 3 1731.6 ;
+    END
+  END R47
+  PIN RB47
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1726.5 3 1728.3 ;
+    END
+  END RB47
+  PIN W48
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1761.3 3 1763.1 ;
+    END
+  END W48
+  PIN WB48
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1764.3 3 1766.1 ;
+    END
+  END WB48
+  PIN R48
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1782 3 1783.8 ;
+    END
+  END R48
+  PIN RB48
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1785.3 3 1787.1 ;
+    END
+  END RB48
+  PIN W49
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1823.7 3 1825.5 ;
+    END
+  END W49
+  PIN WB49
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1820.7 3 1822.5 ;
+    END
+  END WB49
+  PIN R49
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1803 3 1804.8 ;
+    END
+  END R49
+  PIN RB49
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1799.7 3 1801.5 ;
+    END
+  END RB49
+  PIN W50
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1834.5 3 1836.3 ;
+    END
+  END W50
+  PIN WB50
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1837.5 3 1839.3 ;
+    END
+  END WB50
+  PIN R50
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1855.2 3 1857 ;
+    END
+  END R50
+  PIN RB50
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1858.5 3 1860.3 ;
+    END
+  END RB50
+  PIN W51
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1896.9 3 1898.7 ;
+    END
+  END W51
+  PIN WB51
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1893.9 3 1895.7 ;
+    END
+  END WB51
+  PIN R51
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1876.2 3 1878 ;
+    END
+  END R51
+  PIN RB51
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1872.9 3 1874.7 ;
+    END
+  END RB51
+  PIN W52
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1907.7 3 1909.5 ;
+    END
+  END W52
+  PIN WB52
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1910.7 3 1912.5 ;
+    END
+  END WB52
+  PIN R52
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1928.4 3 1930.2 ;
+    END
+  END R52
+  PIN RB52
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1931.7 3 1933.5 ;
+    END
+  END RB52
+  PIN W53
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1970.1 3 1971.9 ;
+    END
+  END W53
+  PIN WB53
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1967.1 3 1968.9 ;
+    END
+  END WB53
+  PIN R53
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1949.4 3 1951.2 ;
+    END
+  END R53
+  PIN RB53
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1946.1 3 1947.9 ;
+    END
+  END RB53
+  PIN W54
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1980.9 3 1982.7 ;
+    END
+  END W54
+  PIN WB54
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 1983.9 3 1985.7 ;
+    END
+  END WB54
+  PIN R54
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2001.6 3 2003.4 ;
+    END
+  END R54
+  PIN RB54
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2004.9 3 2006.7 ;
+    END
+  END RB54
+  PIN W55
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2043.3 3 2045.1 ;
+    END
+  END W55
+  PIN WB55
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2040.3 3 2042.1 ;
+    END
+  END WB55
+  PIN R55
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2022.6 3 2024.4 ;
+    END
+  END R55
+  PIN RB55
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2019.3 3 2021.1 ;
+    END
+  END RB55
+  PIN W56
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2054.1 3 2055.9 ;
+    END
+  END W56
+  PIN WB56
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2057.1 3 2058.9 ;
+    END
+  END WB56
+  PIN R56
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2074.8 3 2076.6 ;
+    END
+  END R56
+  PIN RB56
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2078.1 3 2079.9 ;
+    END
+  END RB56
+  PIN W57
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2116.5 3 2118.3 ;
+    END
+  END W57
+  PIN WB57
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2113.5 3 2115.3 ;
+    END
+  END WB57
+  PIN R57
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2095.8 3 2097.6 ;
+    END
+  END R57
+  PIN RB57
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2092.5 3 2094.3 ;
+    END
+  END RB57
+  PIN W58
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2127.3 3 2129.1 ;
+    END
+  END W58
+  PIN WB58
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2130.3 3 2132.1 ;
+    END
+  END WB58
+  PIN R58
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2148 3 2149.8 ;
+    END
+  END R58
+  PIN RB58
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2151.3 3 2153.1 ;
+    END
+  END RB58
+  PIN W59
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2189.7 3 2191.5 ;
+    END
+  END W59
+  PIN WB59
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2186.7 3 2188.5 ;
+    END
+  END WB59
+  PIN R59
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2169 3 2170.8 ;
+    END
+  END R59
+  PIN RB59
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2165.7 3 2167.5 ;
+    END
+  END RB59
+  PIN W60
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2200.5 3 2202.3 ;
+    END
+  END W60
+  PIN WB60
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2203.5 3 2205.3 ;
+    END
+  END WB60
+  PIN R60
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2221.2 3 2223 ;
+    END
+  END R60
+  PIN RB60
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2224.5 3 2226.3 ;
+    END
+  END RB60
+  PIN W61
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2262.9 3 2264.7 ;
+    END
+  END W61
+  PIN WB61
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2259.9 3 2261.7 ;
+    END
+  END WB61
+  PIN R61
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2242.2 3 2244 ;
+    END
+  END R61
+  PIN RB61
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2238.9 3 2240.7 ;
+    END
+  END RB61
+  PIN W62
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2273.7 3 2275.5 ;
+    END
+  END W62
+  PIN WB62
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2276.7 3 2278.5 ;
+    END
+  END WB62
+  PIN R62
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2294.4 3 2296.2 ;
+    END
+  END R62
+  PIN RB62
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2297.7 3 2299.5 ;
+    END
+  END RB62
+  PIN W63
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2336.1 3 2337.9 ;
+    END
+  END W63
+  PIN WB63
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2333.1 3 2334.9 ;
+    END
+  END WB63
+  PIN R63
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2315.4 3 2317.2 ;
+    END
+  END R63
+  PIN RB63
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal3 ;
+      RECT 0 2312.1 3 2313.9 ;
+    END
+  END RB63
+  PIN gnd
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER metal2 ;
+      RECT 11.4 0 12.6 3 ;
+    END
+  END gnd
+  PIN vdd
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER metal2 ;
+      RECT 21 0 22.2 3 ;
+    END
+  END vdd
+  OBS
+      LAYER metal1 ;
+      RECT 0 0 518.4 2342.4 ;
+      LAYER metal2 ;
+      RECT 0 3 518.4 2342.4 ;
+      LAYER metal3 ;
+      RECT 3 0 518.4 2342.4 ;
+  END
+END TM_BANK
+END LIBRARY
