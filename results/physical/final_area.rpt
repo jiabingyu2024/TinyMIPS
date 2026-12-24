@@ -1,3 +1,4 @@
-    Hinst Name       Module Name          Inst Count           Total Area
-----------------------------------------------------------------------
-tm_soc                                          5569          7909464.960
+    Hinst Name       Module Name              Inst Count           Total Area
+--------------------------------------------------------------------------
+tm_soc                                              3457          4255551.360
+ u_sram_sll_10_25    shift_left_vlog_unsigned        560           282844.800

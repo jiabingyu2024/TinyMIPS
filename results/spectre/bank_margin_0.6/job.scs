@@ -1,0 +1,512 @@
+simulator lang=spectre
+include "/opt/PDK/ncsu-cdk-1.6.0.beta/models/spectre/standalone/ami06N.m"
+include "/opt/PDK/ncsu-cdk-1.6.0.beta/models/spectre/standalone/ami06P.m"
+include "../../lib/TM4.sp"
+options1 options temp=27 reltol=2e-5 iabstol=1e-14
+VDD (v 0) vsource dc=5
+Vd0 (d0 0) vsource type=pwl wave=[0 5 56.5n 5 57.5n 0]
+Vw0 (w0 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio0 (d0 b0 a0 y0 q0 v 0) TM_IO
+Xa0 (a0 b0 q0 w0 0 v v 0) TM_BIT
+Xr0 (a0 b0 q0 0 0 v v 0) TM_BIT m=63
+ic Xa0.S=5 Xa0.SN=0 Xr0.S=0 Xr0.SN=5 q0=0
+Ca0 (a0 0) capacitor c=0.224502p
+Cb0 (b0 0) capacitor c=0.224502p
+Cq0 (q0 0) capacitor c=0.224502p
+Vd1 (d1 0) vsource type=pwl wave=[0 5 54.5n 5 55.5n 0]
+Vw1 (w1 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio1 (d1 b1 a1 y1 q1 v 0) TM_IO
+Xa1 (a1 b1 q1 w1 0 v v 0) TM_BIT
+Xr1 (a1 b1 q1 0 0 v v 0) TM_BIT m=63
+ic Xa1.S=5 Xa1.SN=0 Xr1.S=0 Xr1.SN=5 q1=0
+Ca1 (a1 0) capacitor c=0.224502p
+Cb1 (b1 0) capacitor c=0.224502p
+Cq1 (q1 0) capacitor c=0.224502p
+Vd2 (d2 0) vsource type=pwl wave=[0 5 53.5n 5 54.5n 0]
+Vw2 (w2 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio2 (d2 b2 a2 y2 q2 v 0) TM_IO
+Xa2 (a2 b2 q2 w2 0 v v 0) TM_BIT
+Xr2 (a2 b2 q2 0 0 v v 0) TM_BIT m=63
+ic Xa2.S=5 Xa2.SN=0 Xr2.S=0 Xr2.SN=5 q2=0
+Ca2 (a2 0) capacitor c=0.224502p
+Cb2 (b2 0) capacitor c=0.224502p
+Cq2 (q2 0) capacitor c=0.224502p
+Vd3 (d3 0) vsource type=pwl wave=[0 5 52.5n 5 53.5n 0]
+Vw3 (w3 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio3 (d3 b3 a3 y3 q3 v 0) TM_IO
+Xa3 (a3 b3 q3 w3 0 v v 0) TM_BIT
+Xr3 (a3 b3 q3 0 0 v v 0) TM_BIT m=63
+ic Xa3.S=5 Xa3.SN=0 Xr3.S=0 Xr3.SN=5 q3=0
+Ca3 (a3 0) capacitor c=0.224502p
+Cb3 (b3 0) capacitor c=0.224502p
+Cq3 (q3 0) capacitor c=0.224502p
+Vd4 (d4 0) vsource type=pwl wave=[0 5 51.5n 5 52.5n 0]
+Vw4 (w4 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio4 (d4 b4 a4 y4 q4 v 0) TM_IO
+Xa4 (a4 b4 q4 w4 0 v v 0) TM_BIT
+Xr4 (a4 b4 q4 0 0 v v 0) TM_BIT m=63
+ic Xa4.S=5 Xa4.SN=0 Xr4.S=0 Xr4.SN=5 q4=0
+Ca4 (a4 0) capacitor c=0.224502p
+Cb4 (b4 0) capacitor c=0.224502p
+Cq4 (q4 0) capacitor c=0.224502p
+Vd5 (d5 0) vsource type=pwl wave=[0 5 50.5n 5 51.5n 0]
+Vw5 (w5 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio5 (d5 b5 a5 y5 q5 v 0) TM_IO
+Xa5 (a5 b5 q5 w5 0 v v 0) TM_BIT
+Xr5 (a5 b5 q5 0 0 v v 0) TM_BIT m=63
+ic Xa5.S=5 Xa5.SN=0 Xr5.S=0 Xr5.SN=5 q5=0
+Ca5 (a5 0) capacitor c=0.224502p
+Cb5 (b5 0) capacitor c=0.224502p
+Cq5 (q5 0) capacitor c=0.224502p
+Vd6 (d6 0) vsource type=pwl wave=[0 5 49.5n 5 50.5n 0]
+Vw6 (w6 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio6 (d6 b6 a6 y6 q6 v 0) TM_IO
+Xa6 (a6 b6 q6 w6 0 v v 0) TM_BIT
+Xr6 (a6 b6 q6 0 0 v v 0) TM_BIT m=63
+ic Xa6.S=5 Xa6.SN=0 Xr6.S=0 Xr6.SN=5 q6=0
+Ca6 (a6 0) capacitor c=0.224502p
+Cb6 (b6 0) capacitor c=0.224502p
+Cq6 (q6 0) capacitor c=0.224502p
+Vd7 (d7 0) vsource type=pwl wave=[0 5 48.5n 5 49.5n 0]
+Vw7 (w7 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio7 (d7 b7 a7 y7 q7 v 0) TM_IO
+Xa7 (a7 b7 q7 w7 0 v v 0) TM_BIT
+Xr7 (a7 b7 q7 0 0 v v 0) TM_BIT m=63
+ic Xa7.S=5 Xa7.SN=0 Xr7.S=0 Xr7.SN=5 q7=0
+Ca7 (a7 0) capacitor c=0.224502p
+Cb7 (b7 0) capacitor c=0.224502p
+Cq7 (q7 0) capacitor c=0.224502p
+Vd8 (d8 0) vsource type=pwl wave=[0 5 47.5n 5 48.5n 0]
+Vw8 (w8 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio8 (d8 b8 a8 y8 q8 v 0) TM_IO
+Xa8 (a8 b8 q8 w8 0 v v 0) TM_BIT
+Xr8 (a8 b8 q8 0 0 v v 0) TM_BIT m=63
+ic Xa8.S=5 Xa8.SN=0 Xr8.S=0 Xr8.SN=5 q8=0
+Ca8 (a8 0) capacitor c=0.224502p
+Cb8 (b8 0) capacitor c=0.224502p
+Cq8 (q8 0) capacitor c=0.224502p
+Vd9 (d9 0) vsource type=pwl wave=[0 5 46.5n 5 47.5n 0]
+Vw9 (w9 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio9 (d9 b9 a9 y9 q9 v 0) TM_IO
+Xa9 (a9 b9 q9 w9 0 v v 0) TM_BIT
+Xr9 (a9 b9 q9 0 0 v v 0) TM_BIT m=63
+ic Xa9.S=5 Xa9.SN=0 Xr9.S=0 Xr9.SN=5 q9=0
+Ca9 (a9 0) capacitor c=0.224502p
+Cb9 (b9 0) capacitor c=0.224502p
+Cq9 (q9 0) capacitor c=0.224502p
+Vd10 (d10 0) vsource type=pwl wave=[0 5 45.5n 5 46.5n 0]
+Vw10 (w10 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio10 (d10 b10 a10 y10 q10 v 0) TM_IO
+Xa10 (a10 b10 q10 w10 0 v v 0) TM_BIT
+Xr10 (a10 b10 q10 0 0 v v 0) TM_BIT m=63
+ic Xa10.S=5 Xa10.SN=0 Xr10.S=0 Xr10.SN=5 q10=0
+Ca10 (a10 0) capacitor c=0.224502p
+Cb10 (b10 0) capacitor c=0.224502p
+Cq10 (q10 0) capacitor c=0.224502p
+Vd11 (d11 0) vsource type=pwl wave=[0 5 44.5n 5 45.5n 0]
+Vw11 (w11 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio11 (d11 b11 a11 y11 q11 v 0) TM_IO
+Xa11 (a11 b11 q11 w11 0 v v 0) TM_BIT
+Xr11 (a11 b11 q11 0 0 v v 0) TM_BIT m=63
+ic Xa11.S=5 Xa11.SN=0 Xr11.S=0 Xr11.SN=5 q11=0
+Ca11 (a11 0) capacitor c=0.224502p
+Cb11 (b11 0) capacitor c=0.224502p
+Cq11 (q11 0) capacitor c=0.224502p
+Vd12 (d12 0) vsource type=pwl wave=[0 5 44n 5 45n 0]
+Vw12 (w12 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio12 (d12 b12 a12 y12 q12 v 0) TM_IO
+Xa12 (a12 b12 q12 w12 0 v v 0) TM_BIT
+Xr12 (a12 b12 q12 0 0 v v 0) TM_BIT m=63
+ic Xa12.S=5 Xa12.SN=0 Xr12.S=0 Xr12.SN=5 q12=0
+Ca12 (a12 0) capacitor c=0.224502p
+Cb12 (b12 0) capacitor c=0.224502p
+Cq12 (q12 0) capacitor c=0.224502p
+Vd13 (d13 0) vsource type=pwl wave=[0 5 43.5n 5 44.5n 0]
+Vw13 (w13 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio13 (d13 b13 a13 y13 q13 v 0) TM_IO
+Xa13 (a13 b13 q13 w13 0 v v 0) TM_BIT
+Xr13 (a13 b13 q13 0 0 v v 0) TM_BIT m=63
+ic Xa13.S=5 Xa13.SN=0 Xr13.S=0 Xr13.SN=5 q13=0
+Ca13 (a13 0) capacitor c=0.224502p
+Cb13 (b13 0) capacitor c=0.224502p
+Cq13 (q13 0) capacitor c=0.224502p
+Vd14 (d14 0) vsource type=pwl wave=[0 5 43n 5 44n 0]
+Vw14 (w14 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio14 (d14 b14 a14 y14 q14 v 0) TM_IO
+Xa14 (a14 b14 q14 w14 0 v v 0) TM_BIT
+Xr14 (a14 b14 q14 0 0 v v 0) TM_BIT m=63
+ic Xa14.S=5 Xa14.SN=0 Xr14.S=0 Xr14.SN=5 q14=0
+Ca14 (a14 0) capacitor c=0.224502p
+Cb14 (b14 0) capacitor c=0.224502p
+Cq14 (q14 0) capacitor c=0.224502p
+Vd15 (d15 0) vsource type=pwl wave=[0 5 42.5n 5 43.5n 0]
+Vw15 (w15 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio15 (d15 b15 a15 y15 q15 v 0) TM_IO
+Xa15 (a15 b15 q15 w15 0 v v 0) TM_BIT
+Xr15 (a15 b15 q15 0 0 v v 0) TM_BIT m=63
+ic Xa15.S=5 Xa15.SN=0 Xr15.S=0 Xr15.SN=5 q15=0
+Ca15 (a15 0) capacitor c=0.224502p
+Cb15 (b15 0) capacitor c=0.224502p
+Cq15 (q15 0) capacitor c=0.224502p
+Vd16 (d16 0) vsource type=pwl wave=[0 5 39.5n 5 40.5n 0]
+Vw16 (w16 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio16 (d16 b16 a16 y16 q16 v 0) TM_IO
+Xa16 (a16 b16 q16 w16 0 v v 0) TM_BIT
+Xr16 (a16 b16 q16 0 0 v v 0) TM_BIT m=63
+ic Xa16.S=5 Xa16.SN=0 Xr16.S=0 Xr16.SN=5 q16=0
+Ca16 (a16 0) capacitor c=0.224502p
+Cb16 (b16 0) capacitor c=0.224502p
+Cq16 (q16 0) capacitor c=0.224502p
+Vd17 (d17 0) vsource type=pwl wave=[0 5 34.5n 5 35.5n 0]
+Vw17 (w17 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio17 (d17 b17 a17 y17 q17 v 0) TM_IO
+Xa17 (a17 b17 q17 w17 0 v v 0) TM_BIT
+Xr17 (a17 b17 q17 0 0 v v 0) TM_BIT m=63
+ic Xa17.S=5 Xa17.SN=0 Xr17.S=0 Xr17.SN=5 q17=0
+Ca17 (a17 0) capacitor c=0.224502p
+Cb17 (b17 0) capacitor c=0.224502p
+Cq17 (q17 0) capacitor c=0.224502p
+Vd18 (d18 0) vsource type=pwl wave=[0 5 30.5n 5 31.5n 0]
+Vw18 (w18 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio18 (d18 b18 a18 y18 q18 v 0) TM_IO
+Xa18 (a18 b18 q18 w18 0 v v 0) TM_BIT
+Xr18 (a18 b18 q18 0 0 v v 0) TM_BIT m=63
+ic Xa18.S=5 Xa18.SN=0 Xr18.S=0 Xr18.SN=5 q18=0
+Ca18 (a18 0) capacitor c=0.224502p
+Cb18 (b18 0) capacitor c=0.224502p
+Cq18 (q18 0) capacitor c=0.224502p
+Vd19 (d19 0) vsource type=pwl wave=[0 5 14.5n 5 15.5n 0]
+Vw19 (w19 0) vsource type=pwl wave=[0 0 53.49n 0 54.49n 5 54.5n 5 55.5n 0]
+Xio19 (d19 b19 a19 y19 q19 v 0) TM_IO
+Xa19 (a19 b19 q19 w19 0 v v 0) TM_BIT
+Xr19 (a19 b19 q19 0 0 v v 0) TM_BIT m=63
+ic Xa19.S=5 Xa19.SN=0 Xr19.S=0 Xr19.SN=5 q19=0
+Ca19 (a19 0) capacitor c=0.224502p
+Cb19 (b19 0) capacitor c=0.224502p
+Cq19 (q19 0) capacitor c=0.224502p
+Vd20 (d20 0) vsource type=pwl wave=[0 5 14.5n 5 15.5n 0]
+Vw20 (w20 0) vsource type=pwl wave=[0 0 53.35n 0 54.35n 5 54.5n 5 55.5n 0]
+Xio20 (d20 b20 a20 y20 q20 v 0) TM_IO
+Xa20 (a20 b20 q20 w20 0 v v 0) TM_BIT
+Xr20 (a20 b20 q20 0 0 v v 0) TM_BIT m=63
+ic Xa20.S=5 Xa20.SN=0 Xr20.S=0 Xr20.SN=5 q20=0
+Ca20 (a20 0) capacitor c=0.224502p
+Cb20 (b20 0) capacitor c=0.224502p
+Cq20 (q20 0) capacitor c=0.224502p
+Vd21 (d21 0) vsource type=pwl wave=[0 5 14.5n 5 15.5n 0]
+Vw21 (w21 0) vsource type=pwl wave=[0 0 53.15n 0 54.15n 5 54.5n 5 55.5n 0]
+Xio21 (d21 b21 a21 y21 q21 v 0) TM_IO
+Xa21 (a21 b21 q21 w21 0 v v 0) TM_BIT
+Xr21 (a21 b21 q21 0 0 v v 0) TM_BIT m=63
+ic Xa21.S=5 Xa21.SN=0 Xr21.S=0 Xr21.SN=5 q21=0
+Ca21 (a21 0) capacitor c=0.224502p
+Cb21 (b21 0) capacitor c=0.224502p
+Cq21 (q21 0) capacitor c=0.224502p
+Vd22 (d22 0) vsource type=pwl wave=[0 5 14.5n 5 15.5n 0]
+Vw22 (w22 0) vsource type=pwl wave=[0 0 52.9n 0 53.9n 5 54.5n 5 55.5n 0]
+Xio22 (d22 b22 a22 y22 q22 v 0) TM_IO
+Xa22 (a22 b22 q22 w22 0 v v 0) TM_BIT
+Xr22 (a22 b22 q22 0 0 v v 0) TM_BIT m=63
+ic Xa22.S=5 Xa22.SN=0 Xr22.S=0 Xr22.SN=5 q22=0
+Ca22 (a22 0) capacitor c=0.224502p
+Cb22 (b22 0) capacitor c=0.224502p
+Cq22 (q22 0) capacitor c=0.224502p
+Vd23 (d23 0) vsource type=pwl wave=[0 5 14.5n 5 15.5n 0]
+Vw23 (w23 0) vsource type=pwl wave=[0 0 52.5n 0 53.5n 5 54.5n 5 55.5n 0]
+Xio23 (d23 b23 a23 y23 q23 v 0) TM_IO
+Xa23 (a23 b23 q23 w23 0 v v 0) TM_BIT
+Xr23 (a23 b23 q23 0 0 v v 0) TM_BIT m=63
+ic Xa23.S=5 Xa23.SN=0 Xr23.S=0 Xr23.SN=5 q23=0
+Ca23 (a23 0) capacitor c=0.224502p
+Cb23 (b23 0) capacitor c=0.224502p
+Cq23 (q23 0) capacitor c=0.224502p
+Vd24 (d24 0) vsource type=pwl wave=[0 5 14.5n 5 15.5n 0]
+Vw24 (w24 0) vsource type=pwl wave=[0 0 51.5n 0 52.5n 5 54.5n 5 55.5n 0]
+Xio24 (d24 b24 a24 y24 q24 v 0) TM_IO
+Xa24 (a24 b24 q24 w24 0 v v 0) TM_BIT
+Xr24 (a24 b24 q24 0 0 v v 0) TM_BIT m=63
+ic Xa24.S=5 Xa24.SN=0 Xr24.S=0 Xr24.SN=5 q24=0
+Ca24 (a24 0) capacitor c=0.224502p
+Cb24 (b24 0) capacitor c=0.224502p
+Cq24 (q24 0) capacitor c=0.224502p
+Vd25 (d25 0) vsource type=pwl wave=[0 5 14.5n 5 15.5n 0]
+Vw25 (w25 0) vsource type=pwl wave=[0 0 49.5n 0 50.5n 5 54.5n 5 55.5n 0]
+Xio25 (d25 b25 a25 y25 q25 v 0) TM_IO
+Xa25 (a25 b25 q25 w25 0 v v 0) TM_BIT
+Xr25 (a25 b25 q25 0 0 v v 0) TM_BIT m=63
+ic Xa25.S=5 Xa25.SN=0 Xr25.S=0 Xr25.SN=5 q25=0
+Ca25 (a25 0) capacitor c=0.224502p
+Cb25 (b25 0) capacitor c=0.224502p
+Cq25 (q25 0) capacitor c=0.224502p
+Vd26 (d26 0) vsource type=pwl wave=[0 5 14.5n 5 15.5n 0]
+Vw26 (w26 0) vsource type=pwl wave=[0 0 47.5n 0 48.5n 5 54.5n 5 55.5n 0]
+Xio26 (d26 b26 a26 y26 q26 v 0) TM_IO
+Xa26 (a26 b26 q26 w26 0 v v 0) TM_BIT
+Xr26 (a26 b26 q26 0 0 v v 0) TM_BIT m=63
+ic Xa26.S=5 Xa26.SN=0 Xr26.S=0 Xr26.SN=5 q26=0
+Ca26 (a26 0) capacitor c=0.224502p
+Cb26 (b26 0) capacitor c=0.224502p
+Cq26 (q26 0) capacitor c=0.224502p
+Vd27 (d27 0) vsource type=pwl wave=[0 5 14.5n 5 15.5n 0]
+Vw27 (w27 0) vsource type=pwl wave=[0 0 43.5n 0 44.5n 5 54.5n 5 55.5n 0]
+Xio27 (d27 b27 a27 y27 q27 v 0) TM_IO
+Xa27 (a27 b27 q27 w27 0 v v 0) TM_BIT
+Xr27 (a27 b27 q27 0 0 v v 0) TM_BIT m=63
+ic Xa27.S=5 Xa27.SN=0 Xr27.S=0 Xr27.SN=5 q27=0
+Ca27 (a27 0) capacitor c=0.224502p
+Cb27 (b27 0) capacitor c=0.224502p
+Cq27 (q27 0) capacitor c=0.224502p
+Vd28 (d28 0) vsource type=pwl wave=[0 0 56.5n 0 57.5n 5]
+Vw28 (w28 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio28 (d28 b28 a28 y28 q28 v 0) TM_IO
+Xa28 (a28 b28 q28 w28 0 v v 0) TM_BIT
+Xr28 (a28 b28 q28 0 0 v v 0) TM_BIT m=63
+ic Xa28.S=0 Xa28.SN=5 Xr28.S=0 Xr28.SN=5 q28=0
+Ca28 (a28 0) capacitor c=0.224502p
+Cb28 (b28 0) capacitor c=0.224502p
+Cq28 (q28 0) capacitor c=0.224502p
+Vd29 (d29 0) vsource type=pwl wave=[0 0 54.5n 0 55.5n 5]
+Vw29 (w29 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio29 (d29 b29 a29 y29 q29 v 0) TM_IO
+Xa29 (a29 b29 q29 w29 0 v v 0) TM_BIT
+Xr29 (a29 b29 q29 0 0 v v 0) TM_BIT m=63
+ic Xa29.S=0 Xa29.SN=5 Xr29.S=0 Xr29.SN=5 q29=0
+Ca29 (a29 0) capacitor c=0.224502p
+Cb29 (b29 0) capacitor c=0.224502p
+Cq29 (q29 0) capacitor c=0.224502p
+Vd30 (d30 0) vsource type=pwl wave=[0 0 53.5n 0 54.5n 5]
+Vw30 (w30 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio30 (d30 b30 a30 y30 q30 v 0) TM_IO
+Xa30 (a30 b30 q30 w30 0 v v 0) TM_BIT
+Xr30 (a30 b30 q30 0 0 v v 0) TM_BIT m=63
+ic Xa30.S=0 Xa30.SN=5 Xr30.S=0 Xr30.SN=5 q30=0
+Ca30 (a30 0) capacitor c=0.224502p
+Cb30 (b30 0) capacitor c=0.224502p
+Cq30 (q30 0) capacitor c=0.224502p
+Vd31 (d31 0) vsource type=pwl wave=[0 0 52.5n 0 53.5n 5]
+Vw31 (w31 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio31 (d31 b31 a31 y31 q31 v 0) TM_IO
+Xa31 (a31 b31 q31 w31 0 v v 0) TM_BIT
+Xr31 (a31 b31 q31 0 0 v v 0) TM_BIT m=63
+ic Xa31.S=0 Xa31.SN=5 Xr31.S=0 Xr31.SN=5 q31=0
+Ca31 (a31 0) capacitor c=0.224502p
+Cb31 (b31 0) capacitor c=0.224502p
+Cq31 (q31 0) capacitor c=0.224502p
+Vd32 (d32 0) vsource type=pwl wave=[0 0 51.5n 0 52.5n 5]
+Vw32 (w32 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio32 (d32 b32 a32 y32 q32 v 0) TM_IO
+Xa32 (a32 b32 q32 w32 0 v v 0) TM_BIT
+Xr32 (a32 b32 q32 0 0 v v 0) TM_BIT m=63
+ic Xa32.S=0 Xa32.SN=5 Xr32.S=0 Xr32.SN=5 q32=0
+Ca32 (a32 0) capacitor c=0.224502p
+Cb32 (b32 0) capacitor c=0.224502p
+Cq32 (q32 0) capacitor c=0.224502p
+Vd33 (d33 0) vsource type=pwl wave=[0 0 50.5n 0 51.5n 5]
+Vw33 (w33 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio33 (d33 b33 a33 y33 q33 v 0) TM_IO
+Xa33 (a33 b33 q33 w33 0 v v 0) TM_BIT
+Xr33 (a33 b33 q33 0 0 v v 0) TM_BIT m=63
+ic Xa33.S=0 Xa33.SN=5 Xr33.S=0 Xr33.SN=5 q33=0
+Ca33 (a33 0) capacitor c=0.224502p
+Cb33 (b33 0) capacitor c=0.224502p
+Cq33 (q33 0) capacitor c=0.224502p
+Vd34 (d34 0) vsource type=pwl wave=[0 0 49.5n 0 50.5n 5]
+Vw34 (w34 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio34 (d34 b34 a34 y34 q34 v 0) TM_IO
+Xa34 (a34 b34 q34 w34 0 v v 0) TM_BIT
+Xr34 (a34 b34 q34 0 0 v v 0) TM_BIT m=63
+ic Xa34.S=0 Xa34.SN=5 Xr34.S=0 Xr34.SN=5 q34=0
+Ca34 (a34 0) capacitor c=0.224502p
+Cb34 (b34 0) capacitor c=0.224502p
+Cq34 (q34 0) capacitor c=0.224502p
+Vd35 (d35 0) vsource type=pwl wave=[0 0 48.5n 0 49.5n 5]
+Vw35 (w35 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio35 (d35 b35 a35 y35 q35 v 0) TM_IO
+Xa35 (a35 b35 q35 w35 0 v v 0) TM_BIT
+Xr35 (a35 b35 q35 0 0 v v 0) TM_BIT m=63
+ic Xa35.S=0 Xa35.SN=5 Xr35.S=0 Xr35.SN=5 q35=0
+Ca35 (a35 0) capacitor c=0.224502p
+Cb35 (b35 0) capacitor c=0.224502p
+Cq35 (q35 0) capacitor c=0.224502p
+Vd36 (d36 0) vsource type=pwl wave=[0 0 47.5n 0 48.5n 5]
+Vw36 (w36 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio36 (d36 b36 a36 y36 q36 v 0) TM_IO
+Xa36 (a36 b36 q36 w36 0 v v 0) TM_BIT
+Xr36 (a36 b36 q36 0 0 v v 0) TM_BIT m=63
+ic Xa36.S=0 Xa36.SN=5 Xr36.S=0 Xr36.SN=5 q36=0
+Ca36 (a36 0) capacitor c=0.224502p
+Cb36 (b36 0) capacitor c=0.224502p
+Cq36 (q36 0) capacitor c=0.224502p
+Vd37 (d37 0) vsource type=pwl wave=[0 0 46.5n 0 47.5n 5]
+Vw37 (w37 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio37 (d37 b37 a37 y37 q37 v 0) TM_IO
+Xa37 (a37 b37 q37 w37 0 v v 0) TM_BIT
+Xr37 (a37 b37 q37 0 0 v v 0) TM_BIT m=63
+ic Xa37.S=0 Xa37.SN=5 Xr37.S=0 Xr37.SN=5 q37=0
+Ca37 (a37 0) capacitor c=0.224502p
+Cb37 (b37 0) capacitor c=0.224502p
+Cq37 (q37 0) capacitor c=0.224502p
+Vd38 (d38 0) vsource type=pwl wave=[0 0 45.5n 0 46.5n 5]
+Vw38 (w38 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio38 (d38 b38 a38 y38 q38 v 0) TM_IO
+Xa38 (a38 b38 q38 w38 0 v v 0) TM_BIT
+Xr38 (a38 b38 q38 0 0 v v 0) TM_BIT m=63
+ic Xa38.S=0 Xa38.SN=5 Xr38.S=0 Xr38.SN=5 q38=0
+Ca38 (a38 0) capacitor c=0.224502p
+Cb38 (b38 0) capacitor c=0.224502p
+Cq38 (q38 0) capacitor c=0.224502p
+Vd39 (d39 0) vsource type=pwl wave=[0 0 44.5n 0 45.5n 5]
+Vw39 (w39 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio39 (d39 b39 a39 y39 q39 v 0) TM_IO
+Xa39 (a39 b39 q39 w39 0 v v 0) TM_BIT
+Xr39 (a39 b39 q39 0 0 v v 0) TM_BIT m=63
+ic Xa39.S=0 Xa39.SN=5 Xr39.S=0 Xr39.SN=5 q39=0
+Ca39 (a39 0) capacitor c=0.224502p
+Cb39 (b39 0) capacitor c=0.224502p
+Cq39 (q39 0) capacitor c=0.224502p
+Vd40 (d40 0) vsource type=pwl wave=[0 0 44n 0 45n 5]
+Vw40 (w40 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio40 (d40 b40 a40 y40 q40 v 0) TM_IO
+Xa40 (a40 b40 q40 w40 0 v v 0) TM_BIT
+Xr40 (a40 b40 q40 0 0 v v 0) TM_BIT m=63
+ic Xa40.S=0 Xa40.SN=5 Xr40.S=0 Xr40.SN=5 q40=0
+Ca40 (a40 0) capacitor c=0.224502p
+Cb40 (b40 0) capacitor c=0.224502p
+Cq40 (q40 0) capacitor c=0.224502p
+Vd41 (d41 0) vsource type=pwl wave=[0 0 43.5n 0 44.5n 5]
+Vw41 (w41 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio41 (d41 b41 a41 y41 q41 v 0) TM_IO
+Xa41 (a41 b41 q41 w41 0 v v 0) TM_BIT
+Xr41 (a41 b41 q41 0 0 v v 0) TM_BIT m=63
+ic Xa41.S=0 Xa41.SN=5 Xr41.S=0 Xr41.SN=5 q41=0
+Ca41 (a41 0) capacitor c=0.224502p
+Cb41 (b41 0) capacitor c=0.224502p
+Cq41 (q41 0) capacitor c=0.224502p
+Vd42 (d42 0) vsource type=pwl wave=[0 0 43n 0 44n 5]
+Vw42 (w42 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio42 (d42 b42 a42 y42 q42 v 0) TM_IO
+Xa42 (a42 b42 q42 w42 0 v v 0) TM_BIT
+Xr42 (a42 b42 q42 0 0 v v 0) TM_BIT m=63
+ic Xa42.S=0 Xa42.SN=5 Xr42.S=0 Xr42.SN=5 q42=0
+Ca42 (a42 0) capacitor c=0.224502p
+Cb42 (b42 0) capacitor c=0.224502p
+Cq42 (q42 0) capacitor c=0.224502p
+Vd43 (d43 0) vsource type=pwl wave=[0 0 42.5n 0 43.5n 5]
+Vw43 (w43 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio43 (d43 b43 a43 y43 q43 v 0) TM_IO
+Xa43 (a43 b43 q43 w43 0 v v 0) TM_BIT
+Xr43 (a43 b43 q43 0 0 v v 0) TM_BIT m=63
+ic Xa43.S=0 Xa43.SN=5 Xr43.S=0 Xr43.SN=5 q43=0
+Ca43 (a43 0) capacitor c=0.224502p
+Cb43 (b43 0) capacitor c=0.224502p
+Cq43 (q43 0) capacitor c=0.224502p
+Vd44 (d44 0) vsource type=pwl wave=[0 0 39.5n 0 40.5n 5]
+Vw44 (w44 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio44 (d44 b44 a44 y44 q44 v 0) TM_IO
+Xa44 (a44 b44 q44 w44 0 v v 0) TM_BIT
+Xr44 (a44 b44 q44 0 0 v v 0) TM_BIT m=63
+ic Xa44.S=0 Xa44.SN=5 Xr44.S=0 Xr44.SN=5 q44=0
+Ca44 (a44 0) capacitor c=0.224502p
+Cb44 (b44 0) capacitor c=0.224502p
+Cq44 (q44 0) capacitor c=0.224502p
+Vd45 (d45 0) vsource type=pwl wave=[0 0 34.5n 0 35.5n 5]
+Vw45 (w45 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio45 (d45 b45 a45 y45 q45 v 0) TM_IO
+Xa45 (a45 b45 q45 w45 0 v v 0) TM_BIT
+Xr45 (a45 b45 q45 0 0 v v 0) TM_BIT m=63
+ic Xa45.S=0 Xa45.SN=5 Xr45.S=0 Xr45.SN=5 q45=0
+Ca45 (a45 0) capacitor c=0.224502p
+Cb45 (b45 0) capacitor c=0.224502p
+Cq45 (q45 0) capacitor c=0.224502p
+Vd46 (d46 0) vsource type=pwl wave=[0 0 30.5n 0 31.5n 5]
+Vw46 (w46 0) vsource type=pwl wave=[0 0 26.5n 0 27.5n 5 54.5n 5 55.5n 0]
+Xio46 (d46 b46 a46 y46 q46 v 0) TM_IO
+Xa46 (a46 b46 q46 w46 0 v v 0) TM_BIT
+Xr46 (a46 b46 q46 0 0 v v 0) TM_BIT m=63
+ic Xa46.S=0 Xa46.SN=5 Xr46.S=0 Xr46.SN=5 q46=0
+Ca46 (a46 0) capacitor c=0.224502p
+Cb46 (b46 0) capacitor c=0.224502p
+Cq46 (q46 0) capacitor c=0.224502p
+Vd47 (d47 0) vsource type=pwl wave=[0 0 14.5n 0 15.5n 5]
+Vw47 (w47 0) vsource type=pwl wave=[0 0 53.49n 0 54.49n 5 54.5n 5 55.5n 0]
+Xio47 (d47 b47 a47 y47 q47 v 0) TM_IO
+Xa47 (a47 b47 q47 w47 0 v v 0) TM_BIT
+Xr47 (a47 b47 q47 0 0 v v 0) TM_BIT m=63
+ic Xa47.S=0 Xa47.SN=5 Xr47.S=0 Xr47.SN=5 q47=0
+Ca47 (a47 0) capacitor c=0.224502p
+Cb47 (b47 0) capacitor c=0.224502p
+Cq47 (q47 0) capacitor c=0.224502p
+Vd48 (d48 0) vsource type=pwl wave=[0 0 14.5n 0 15.5n 5]
+Vw48 (w48 0) vsource type=pwl wave=[0 0 53.35n 0 54.35n 5 54.5n 5 55.5n 0]
+Xio48 (d48 b48 a48 y48 q48 v 0) TM_IO
+Xa48 (a48 b48 q48 w48 0 v v 0) TM_BIT
+Xr48 (a48 b48 q48 0 0 v v 0) TM_BIT m=63
+ic Xa48.S=0 Xa48.SN=5 Xr48.S=0 Xr48.SN=5 q48=0
+Ca48 (a48 0) capacitor c=0.224502p
+Cb48 (b48 0) capacitor c=0.224502p
+Cq48 (q48 0) capacitor c=0.224502p
+Vd49 (d49 0) vsource type=pwl wave=[0 0 14.5n 0 15.5n 5]
+Vw49 (w49 0) vsource type=pwl wave=[0 0 53.15n 0 54.15n 5 54.5n 5 55.5n 0]
+Xio49 (d49 b49 a49 y49 q49 v 0) TM_IO
+Xa49 (a49 b49 q49 w49 0 v v 0) TM_BIT
+Xr49 (a49 b49 q49 0 0 v v 0) TM_BIT m=63
+ic Xa49.S=0 Xa49.SN=5 Xr49.S=0 Xr49.SN=5 q49=0
+Ca49 (a49 0) capacitor c=0.224502p
+Cb49 (b49 0) capacitor c=0.224502p
+Cq49 (q49 0) capacitor c=0.224502p
+Vd50 (d50 0) vsource type=pwl wave=[0 0 14.5n 0 15.5n 5]
+Vw50 (w50 0) vsource type=pwl wave=[0 0 52.9n 0 53.9n 5 54.5n 5 55.5n 0]
+Xio50 (d50 b50 a50 y50 q50 v 0) TM_IO
+Xa50 (a50 b50 q50 w50 0 v v 0) TM_BIT
+Xr50 (a50 b50 q50 0 0 v v 0) TM_BIT m=63
+ic Xa50.S=0 Xa50.SN=5 Xr50.S=0 Xr50.SN=5 q50=0
+Ca50 (a50 0) capacitor c=0.224502p
+Cb50 (b50 0) capacitor c=0.224502p
+Cq50 (q50 0) capacitor c=0.224502p
+Vd51 (d51 0) vsource type=pwl wave=[0 0 14.5n 0 15.5n 5]
+Vw51 (w51 0) vsource type=pwl wave=[0 0 52.5n 0 53.5n 5 54.5n 5 55.5n 0]
+Xio51 (d51 b51 a51 y51 q51 v 0) TM_IO
+Xa51 (a51 b51 q51 w51 0 v v 0) TM_BIT
+Xr51 (a51 b51 q51 0 0 v v 0) TM_BIT m=63
+ic Xa51.S=0 Xa51.SN=5 Xr51.S=0 Xr51.SN=5 q51=0
+Ca51 (a51 0) capacitor c=0.224502p
+Cb51 (b51 0) capacitor c=0.224502p
+Cq51 (q51 0) capacitor c=0.224502p
+Vd52 (d52 0) vsource type=pwl wave=[0 0 14.5n 0 15.5n 5]
+Vw52 (w52 0) vsource type=pwl wave=[0 0 51.5n 0 52.5n 5 54.5n 5 55.5n 0]
+Xio52 (d52 b52 a52 y52 q52 v 0) TM_IO
+Xa52 (a52 b52 q52 w52 0 v v 0) TM_BIT
+Xr52 (a52 b52 q52 0 0 v v 0) TM_BIT m=63
+ic Xa52.S=0 Xa52.SN=5 Xr52.S=0 Xr52.SN=5 q52=0
+Ca52 (a52 0) capacitor c=0.224502p
+Cb52 (b52 0) capacitor c=0.224502p
+Cq52 (q52 0) capacitor c=0.224502p
+Vd53 (d53 0) vsource type=pwl wave=[0 0 14.5n 0 15.5n 5]
+Vw53 (w53 0) vsource type=pwl wave=[0 0 49.5n 0 50.5n 5 54.5n 5 55.5n 0]
+Xio53 (d53 b53 a53 y53 q53 v 0) TM_IO
+Xa53 (a53 b53 q53 w53 0 v v 0) TM_BIT
+Xr53 (a53 b53 q53 0 0 v v 0) TM_BIT m=63
+ic Xa53.S=0 Xa53.SN=5 Xr53.S=0 Xr53.SN=5 q53=0
+Ca53 (a53 0) capacitor c=0.224502p
+Cb53 (b53 0) capacitor c=0.224502p
+Cq53 (q53 0) capacitor c=0.224502p
+Vd54 (d54 0) vsource type=pwl wave=[0 0 14.5n 0 15.5n 5]
+Vw54 (w54 0) vsource type=pwl wave=[0 0 47.5n 0 48.5n 5 54.5n 5 55.5n 0]
+Xio54 (d54 b54 a54 y54 q54 v 0) TM_IO
+Xa54 (a54 b54 q54 w54 0 v v 0) TM_BIT
+Xr54 (a54 b54 q54 0 0 v v 0) TM_BIT m=63
+ic Xa54.S=0 Xa54.SN=5 Xr54.S=0 Xr54.SN=5 q54=0
+Ca54 (a54 0) capacitor c=0.224502p
+Cb54 (b54 0) capacitor c=0.224502p
+Cq54 (q54 0) capacitor c=0.224502p
+Vd55 (d55 0) vsource type=pwl wave=[0 0 14.5n 0 15.5n 5]
+Vw55 (w55 0) vsource type=pwl wave=[0 0 43.5n 0 44.5n 5 54.5n 5 55.5n 0]
+Xio55 (d55 b55 a55 y55 q55 v 0) TM_IO
+Xa55 (a55 b55 q55 w55 0 v v 0) TM_BIT
+Xr55 (a55 b55 q55 0 0 v v 0) TM_BIT m=63
+ic Xa55.S=0 Xa55.SN=5 Xr55.S=0 Xr55.SN=5 q55=0
+Ca55 (a55 0) capacitor c=0.224502p
+Cb55 (b55 0) capacitor c=0.224502p
+Cq55 (q55 0) capacitor c=0.224502p
+save Xa0.S Xa1.S Xa2.S Xa3.S Xa4.S Xa5.S Xa6.S Xa7.S Xa8.S Xa9.S Xa10.S Xa11.S Xa12.S Xa13.S Xa14.S Xa15.S Xa16.S Xa17.S Xa18.S Xa19.S Xa20.S Xa21.S Xa22.S Xa23.S Xa24.S Xa25.S Xa26.S Xa27.S Xa28.S Xa29.S Xa30.S Xa31.S Xa32.S Xa33.S Xa34.S Xa35.S Xa36.S Xa37.S Xa38.S Xa39.S Xa40.S Xa41.S Xa42.S Xa43.S Xa44.S Xa45.S Xa46.S Xa47.S Xa48.S Xa49.S Xa50.S Xa51.S Xa52.S Xa53.S Xa54.S Xa55.S
+tr tran stop=78n maxstep=80p method=gear2only

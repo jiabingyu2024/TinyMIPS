@@ -1,6 +1,6 @@
 procedure(tmImages()
  let((w)
- foreach(cell if(getShellEnvVar("TOP")=="chip" then '("tm_chip") else '("TM_INV" "TM_BUF" "TM_BUF4" "TM_NAND2" "TM_NOR2" "TM_DFF" "TM_BIT" "TM_BANK"))
+ foreach(cell if(getShellEnvVar("TOP")=="chip" then '("tm_chip") else '("TM_INV" "TM_BUF" "TM_BUF4" "TM_NAND2" "TM_NOR2" "TM_DFF" "TM_BIT" "TM_IO" "TM_BANK"))
   foreach(view if(member(cell '("tm_chip" "TM_BANK")) then '("layout") else '("layout" "schematic"))
    w=deOpenCellView("CHECK" cell view if(view=="layout" then "maskLayout" else "schematic") nil "r")
    hiSetCurrentWindow(w)

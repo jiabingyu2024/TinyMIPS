@@ -52,17 +52,25 @@ M15 SF Q vdd vdd ami06P W=3u L=0.6u
 M16 S CLKB SF gnd ami06N W=1.5u L=0.6u
 M17 S CLK SF vdd ami06P W=3u L=0.6u
 .ends TM_DFF
-.subckt TM_BIT D Q W WB R RB vdd gnd
+.subckt TM_IO DIN DB D OUT Q vdd gnd
+M0 DB DIN gnd gnd ami06N W=1.5u L=0.6u
+M1 DB DIN vdd vdd ami06P W=3u L=0.6u
+M2 D DB gnd gnd ami06N W=1.5u L=0.6u
+M3 D DB vdd vdd ami06P W=3u L=0.6u
+M4 OUT QN gnd gnd ami06N W=1.5u L=0.6u
+M5 OUT QN vdd vdd ami06P W=3u L=0.6u
+M6 QN Q gnd gnd ami06N W=1.5u L=0.6u
+M7 QN Q vdd vdd ami06P W=3u L=0.6u
+.ends TM_IO
+.subckt TM_BIT D DB Q W R RB vdd gnd
 M0 S W D gnd ami06N W=1.5u L=0.6u
-M1 S WB D vdd ami06P W=3u L=0.6u
-M2 SN S gnd gnd ami06N W=1.5u L=0.6u
-M3 SN S vdd vdd ami06P W=3u L=0.6u
-M4 F SN gnd gnd ami06N W=1.5u L=0.6u
-M5 F SN vdd vdd ami06P W=3u L=0.6u
-M6 S WB F gnd ami06N W=1.5u L=0.6u
-M7 S W F vdd ami06P W=3u L=0.6u
-M8 O SN gnd gnd ami06N W=1.5u L=0.6u
-M9 O SN vdd vdd ami06P W=3u L=0.6u
-M10 Q R O gnd ami06N W=1.5u L=0.6u
-M11 Q RB O vdd ami06P W=3u L=0.6u
+M1 SN W DB gnd ami06N W=1.5u L=0.6u
+M2 S SN gnd gnd ami06N W=1.5u L=0.6u
+M3 SN S gnd gnd ami06N W=1.5u L=0.6u
+M4 O SN gnd gnd ami06N W=1.5u L=0.6u
+M5 Q R O gnd ami06N W=1.5u L=0.6u
+M6 S SN vdd vdd ami06P W=3u L=0.6u
+M7 SN S vdd vdd ami06P W=3u L=0.6u
+M8 O SN vdd vdd ami06P W=3u L=0.6u
+M9 Q RB O vdd ami06P W=3u L=0.6u
 .ends TM_BIT

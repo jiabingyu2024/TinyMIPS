@@ -9,6 +9,7 @@ file mkdir $OUT/reports/final_setup
 file mkdir $OUT/reports/final_hold
 timeDesign -postRoute -outDir $OUT/reports/final_setup -prefix final_setup
 timeDesign -postRoute -hold -outDir $OUT/reports/final_hold -prefix final_hold
+report_constraint -all_violators -drv_violation_type {max_capacitance max_transition} > $OUT/reports/drv.rpt
 puts "FINAL_TIMING_DONE"
 report_area > $OUT/reports/final_area.rpt
 report_timing -late -max_paths 20 > $OUT/reports/final_setup_paths.rpt

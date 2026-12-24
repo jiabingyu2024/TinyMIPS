@@ -3,6 +3,8 @@ setMultiCpuUsage -localCpu 1
 set BASE $::env(TM_ROOT)
 set OUT $BASE/pnr
 setNanoRouteMode -routeWithTimingDriven true -routeWithSiDriven true -drouteFixAntenna false -routeTopRoutingLayer 3 -routeBottomRoutingLayer 1
+setOptMode -fixCap true -fixTran true -fixDrc true -fixClockDrv true -detailDrvFailureReason true
+optDesign -postRoute -drv
 catch {ecoRoute -fix_drc} msg
 puts "ECOROUTE_MSG $msg"
 verify_drc -limit 20000 -report $OUT/reports/07_eco_drc.rpt

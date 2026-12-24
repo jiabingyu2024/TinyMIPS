@@ -18,14 +18,14 @@ def sha(p):
 def validate():
     checks='results/checks/'
     check(sha('results/layout/tm_chip.gds')==read(checks+'design.sha256').split()[0],'GDS changed')
-    for top,n in [('TM4',6),('bank',2),('tm_chip',1)]:
+    for top,n in [('TM4',6),('bank',3),('tm_chip',1)]:
         log=read(checks+'drc/'+top+'.log')
         check(log.count('Total errors found: 0\n')==n and log.count('markerShapes=0\n')==n,top)
-    for cell in ['INV','BUF','BUF4','NAND2','NOR2','DFF','BIT']:
+    for cell in ['INV','BUF','BUF4','NAND2','NOR2','DFF','BIT','IO']:
         log=read(checks+'lvs/TM_'+cell+'.out')
         check('The net-lists match.' in log and 'size errors 0 0' in ' '.join(log.split()),cell)
     conn=json.loads(read(checks+'connectivity.json'))
-    check(conn['pass'] and not conn['errors'] and conn['def_check']['terminal_count']==41493,'GDS connectivity')
+    check(conn['pass'] and not conn['errors'] and conn['def_check']['terminal_count']==33483 and conn['def_check']['net_count']==conn['def_check']['components']==3603,'GDS connectivity')
     log=read('results/physical/flow.out')
     check('FLOW_COMPLETE' in log and '**ERROR' not in log and ' 0 error(s)' in log,'Innovus')
     check('No DRC violations' in read('results/physical/07_eco_drc.rpt'),'Route DRC')
@@ -37,6 +37,28 @@ def validate():
         if sim.startswith('post'):
             check('Annotation completed with 0 Errors' in log and log.count('Annotated = 100.00%')>=2,sim)
     check(read('results/sim/factorial.log').count('PASS FF=')==6,'RTL cases')
+
+    check(read('results/sim/post_factorial.log').count('PASS FF=')==6,'post-route cases')
+    check(read('results/physical/drv.rpt').count('No Violations found')==2,'Capacitance / slew')
+    writes=json.loads(read('results/sim/ports/writes.json'))
+    check([x['addr'] for x in writes['writes']]==list(range(256))+[255] and writes['min_setup']>15 and writes['min_hold']>=0,'SRAM writes')
+    check(float(next(l for l in read('results/physical/final_ccopt_skew.rpt').splitlines() if 'explicit' in l).split('explicit')[1].split()[1])<=.2,'Skew')
+    for folder in ['physical','comparison/one','comparison/two','comparison/baseline']:
+        coverage=read('results/'+folder+'/power.out')
+        check(any('Total annotation coverage' in l and '= 100%' in l for l in coverage.splitlines()),folder)
+    check('SPECTRE_PASS' in read('results/spectre/char.log'),'Spectre')
+    sweep=json.loads(read('lib/write_margin.json'))
+    check(len(sweep)==168 and 'WRITE_SWEEP_PASS' in read('results/spectre/margin.log'),'Write sweep')
+    for kind in ('lead','width'):
+        for slew in (0.1,0.6,2.4):
+            for bit in (0,1):
+                rr=[r for r in sweep if r['mode']==kind and r['slew']==slew and r['new']==bit]
+                first=min(r['value_ns'] for r in rr if r['captured'])
+                limit=writes['min_width'] if kind=='width' else writes['min_width']+writes['min_setup']
+                check(first<limit and all(r['captured'] for r in rr if r['value_ns']>=first),'Write margin')
+    for rows in (64,128,256):
+        samples=json.loads(read('lib/column%d.json'%rows))
+        check(len(samples)==10 and all(all(abs(u-v)<.2 for u,v in zip(row['q'],[0,5,0,0])) for row in samples),'Column')
 
 def pack():
     validate()

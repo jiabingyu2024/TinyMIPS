@@ -1,19 +1,19 @@
 @(#)$CDS: LVS version 6.1.8-64b 10/01/2018 19:50 (ip-172-18-22-57) $
 
-Command line: /opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/LVS -dir /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_BUF4 -l -x/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_BUF4/xref.out -t /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_BUF4/layout /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_BUF4/schematic
+Command line: /opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/LVS -dir /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/work/lvs.96XZMg/LVS_TM_BUF4 -l -x/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/work/lvs.96XZMg/LVS_TM_BUF4/xref.out -t /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/work/lvs.96XZMg/LVS_TM_BUF4/layout /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/work/lvs.96XZMg/LVS_TM_BUF4/schematic
 Like matching is enabled.
-Creating cross reference file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_BUF4/xref.out.
+Creating cross reference file /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/work/lvs.96XZMg/LVS_TM_BUF4/xref.out.
 Using terminal names as correspondence points.
 Compiling Diva LVS rules...
 
-    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_BUF4/layout/netlist
+    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/work/lvs.96XZMg/LVS_TM_BUF4/layout/netlist
        count
         5               nets
         4               terminals
         5               pmos
         5               nmos
 
-    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_BUF4/schematic/netlist
+    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/work/lvs.96XZMg/LVS_TM_BUF4/schematic/netlist
        count
         5               nets
         4               terminals
@@ -55,7 +55,7 @@ The net-lists match.
         total                   4       4      
 
 
-Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_BUF4/schematic
+Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/work/lvs.96XZMg/LVS_TM_BUF4/schematic
 
 devbad.out:
 
@@ -72,7 +72,7 @@ prunedev.out:
 audit.out:
 
 
-Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/lvs.aHXnLC/LVS_TM_BUF4/layout
+Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/work/lvs.96XZMg/LVS_TM_BUF4/layout
 
 devbad.out:
 

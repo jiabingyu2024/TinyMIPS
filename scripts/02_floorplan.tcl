@@ -1,7 +1,10 @@
-floorPlan -site TM_SITE -d 5400 3843 96 109.8 96 109.8 -noSnapToGrid
-for {set i 0} {$i < 4} {incr i} {
+source $BASE/lib/plan.tcl
+floorPlan -site TM_SITE -d $X $Y 96 109.8 96 109.8 -noSnapToGrid
+set i 0
+foreach x $starts {
     set inst u_sram_b$i
-    placeInstance $inst [expr {864+1200*$i}] 732 R0 -fixed
+    placeInstance $inst $x $my R0 -fixed
+    incr i
     addHaloToBlock {48 73.2 48 73.2} $inst
 }
 source $BASE/lib/pins.tcl

@@ -1,0 +1,35 @@
+simulator lang=spectre
+include "/opt/PDK/ncsu-cdk-1.6.0.beta/models/spectre/standalone/ami06N.m"
+include "/opt/PDK/ncsu-cdk-1.6.0.beta/models/spectre/standalone/ami06P.m"
+include "../../lib/TM4.sp"
+options1 options temp=27 reltol=2e-5 iabstol=1e-14
+Vdd (v 0) vsource dc=5
+V0 (i0 0) vsource type=pulse val0=0 val1=5 delay=10n rise=1n fall=1n width=20n period=50n
+X0 (i0 y0 v 0) TM_INV
+C0 (y0 0) capacitor c=80f
+V1 (i1 0) vsource type=pulse val0=0 val1=5 delay=10n rise=1n fall=1n width=20n period=50n
+X1 (i1 y1 v 0) TM_BUF
+C1 (y1 0) capacitor c=80f
+V2 (i2 0) vsource type=pulse val0=0 val1=5 delay=10n rise=1n fall=1n width=20n period=50n
+X2 (i2 y2 v 0) TM_BUF4
+C2 (y2 0) capacitor c=80f
+V3 (i3 0) vsource type=pulse val0=0 val1=5 delay=10n rise=1n fall=1n width=20n period=50n
+X3 (i3 v y3 v 0) TM_NAND2
+C3 (y3 0) capacitor c=80f
+V4 (i4 0) vsource type=pulse val0=0 val1=5 delay=10n rise=1n fall=1n width=20n period=50n
+X4 (v i4 y4 v 0) TM_NAND2
+C4 (y4 0) capacitor c=80f
+V5 (i5 0) vsource type=pulse val0=0 val1=5 delay=10n rise=1n fall=1n width=20n period=50n
+X5 (i5 0 y5 v 0) TM_NOR2
+C5 (y5 0) capacitor c=80f
+V6 (i6 0) vsource type=pulse val0=0 val1=5 delay=10n rise=1n fall=1n width=20n period=50n
+X6 (0 i6 y6 v 0) TM_NOR2
+C6 (y6 0) capacitor c=80f
+V7 (i7 0) vsource type=pulse val0=0 val1=5 delay=10n rise=1n fall=1n width=20n period=50n
+X7 (i7 0 y7 v 0) TM_DFF
+C7 (y7 0) capacitor c=80f
+V8 (i8 0) vsource type=pulse val0=0 val1=5 delay=10n rise=1n fall=1n width=20n period=50n
+X8 (0 i8 y8 v 0) TM_DFF
+C8 (y8 0) capacitor c=80f
+save V0:p V1:p V2:p V3:p V4:p V5:p V6:p V7:p V8:p
+tr tran stop=50n maxstep=20p method=gear2only

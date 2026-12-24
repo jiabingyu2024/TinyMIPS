@@ -33,18 +33,20 @@ for n in 0 1 2 3 4 5 fib; do bash run.sh rtl "$n"; done
 bash run.sh synth
 bash run.sh gate
 bash run.sh pnr
-bash run.sh post
-bash run.sh post fib
+for n in 0 1 2 3 4 5 fib; do bash run.sh post "$n"; done
+bash run.sh ports
+bash run.sh power
 bash run.sh assemble
 bash run.sh drc tm_chip
 bash run.sh verify
 ```
 
 - `cells` 末尾应有 SPECTRE_PASS。`lvs` 要看到七条网表匹配记录。若只想验证现有逻辑，可使用随库提供的 lib 从 asm 开始。
-- `pnr` 需出现 FLOW_COMPLETE，工具错误数为 0。警告与电气限制仍须独立检查。`post` 日志应显示 100% 回标且无时序违例。目前有一条 SDFNDP，仿真器把负路径延迟置零。
+- `pnr` 需出现 FLOW_COMPLETE，工具错误数为 0。警告与电气限制仍须独立检查。`post` 日志应显示 100% 回标且无时序违例。当前四块方案每次后仿有 8 条 SDFNDP，仿真器把负路径延迟置零。
+- `ports` 检查宏端写入时序。`power` 用 5! 的 SDF 网表再仿真一次，截取从 102705 ns 至 195905 ns 的执行窗口。时钟或测试台变更后须同步调整 `scripts/activity.tcl` 和 `scripts/power.tcl`。`logs/exec_power.rpt` 为执行期功耗，`pnr/reports/final_power.rpt` 保留默认活动率估计。
 - `assemble` 的最终文件是 `gds/tm_chip.gds`。`verify` 是服务器 KLayout 附加连通性检查，几何 DRC 由 Diva 执行。核对 `checks/design.sha256` 和整片 GDS。
 - 需要重新出图时，依次执行 `tcsh ami06/images.csh "$LVS_DIR" cells` 和 `tcsh ami06/images.csh "$CHIP_DIR" chip`，变量取上面 lvs 与整片 drc 实际打印的工作目录。SimVision 通过光标确认地址和值，Innovus 通过 `pnr/db/08_final_signoff.enc` 恢复布线结果，分别更新 report/fig 中的截图。
-- 将三个 DRC 目录按 TM4、bank、tm_chip 排列，最后给出 LVS 目录。`bash ami06/export.sh "$TM4_DIR" "$BANK_DIR" "$CHIP_DIR" "$LVS_DIR"` 会在 work 下生成独立的归档快照。应使用同一轮设计和检查的目录。先核对图和数据，再替换仓库的 lib、results 和 report/fig。
+- 将三个 DRC 目录按 TM4、bank、tm_chip 排列，最后给出 LVS 目录。`bash ami06/export.sh "$TM4_DIR" "$BANK_DIR" "$CHIP_DIR" "$LVS_DIR"` 会在 work 下生成独立的归档快照。应使用同一轮设计和检查的目录。三组对照和旧版的留档规则见 [优化对照](06-optimization.md)。先核对图和数据，再替换仓库的 lib、results 和 report/fig。
 
 ## 课程提交包
 

@@ -1,7 +1,10 @@
 """AMI06 physical backend for the pinned OpenRAM organisation and array generators.
 Load upstream class bodies without process-global tool initialization.
 Only the explicit entry points below are used. No external OpenRAM installation."""
-import ast, math, copy
+import ast, math, copy, os
+BANKS=int(os.getenv('BANKS','4'))
+assert BANKS in (1,2,4)
+ROWS=256//BANKS
 from types import SimpleNamespace as NS
 from pathlib import Path
 from typing import List, Optional
@@ -33,7 +36,7 @@ class Backend:
     def connect_inst(self,pins):
         self.insts[-1].pins=pins
     def get_bitcell_pins(self,row,col):
-        return ['D%d'%col,'Q%d'%col]+[net+str(row) for net in ('W','WB','R','RB')]+['vdd','gnd']
+        return ['dl%d'%col,'db%d'%col,'bl%d'%col]+[net+str(row) for net in ('W','R','RB')]+['vdd','gnd']
 
 def compile_bank(w,h):
     tech=NS(width=w,height=h,mirror=NS(y=False))
@@ -47,7 +50,7 @@ def compile_bank(w,h):
         tree=ast.parse(p.read_text())
         tree.body=[n for n in tree.body if isinstance(n,ast.ClassDef)]
         exec(compile(tree,str(p),'exec'),env)
-    cfg=env['sram_config'](word_size=8,num_words=256,num_banks=4,words_per_row=1)
+    cfg=env['sram_config'](word_size=8,num_words=256,num_banks=BANKS,words_per_row=1)
     cls=env['bitcell_array']
     bank=cls.__new__(cls)
     bank.row_size,bank.column_size=cfg.num_rows,cfg.num_cols
@@ -57,5 +60,5 @@ def compile_bank(w,h):
     bank.add_modules()
     bank.create_instances()
     bank.pattern.place_array()
-    assert len(bank.cell_inst)==512 and cfg.addr_size==8
+    assert len(bank.cell_inst)==8*ROWS and cfg.addr_size==8
     return bank

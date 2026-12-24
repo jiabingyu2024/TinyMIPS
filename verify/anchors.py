@@ -15,7 +15,7 @@ for fn in ('lib/TM4.lef','lib/bank.lef'):
             pins[k]=('m'+l,(float(a)+float(c))/2,(float(b)+float(e))/2)
         lef[name]=(w,h,pins)
 sys.path.insert(0,str(Path('ami06').resolve()))
-from layout import build,H
+from layout import build,H,BH,BANKS,ROWS
 bit=build('TM_BIT')
 banks={}
 inst={}
@@ -36,21 +36,26 @@ for net in d.split('\nNETS ')[1].split('END NETS')[0].split('\n- ')[1:]:
         else: rows.append([key,ref+':'+p,*inst[ref][p]])
 for ref,pins in inst.items():
     for p in ('vdd','gnd'):rows.append([p,ref+':'+p,*pins[p]])
-# Expand each macro to the 512 schematic bitcell instances in bank.sp.
+# Expand the bit array and its column conditioning cells from the SPICE view.
 netmap={name:key for key,name,*_ in rows}
-bits=re.findall(r'^Xbit_r(\d+)_c(\d+) (.+) TM_BIT$',Path('lib/bank.sp').read_text(),re.M)
-assert len(banks)==4 and len({(r,c) for r,c,_ in bits})==512
-ports_bit={n:bit.ports[n][0] for n in ['D','Q','W','WB','R','RB']}
-ports_bit.update(vdd=(2.4,H-.6),gnd=(2.4,.6))
+sp=Path('lib/bank.sp').read_text()
+bits=re.findall(r'^Xbit_r(\d+)_c(\d+) (.+) TM_BIT$',sp,re.M)
+ios=re.findall(r'^Xio(\d+) (.+) TM_IO$',sp,re.M)
+assert len(banks)==BANKS and len({(r,c) for r,c,_ in bits})==8*ROWS and len(ios)==8
 print('DEF terminals',len(rows))
 for ref,(x0,y0) in banks.items():
-    for r,c,nets in bits:
-        assert len(nets.split())==8
-        for p,bank_pin in zip(('D','Q','W','WB','R','RB','vdd','gnd'),nets.split()):
-            u,v=ports_bit[p]
-            x=x0+int(c)*bit.w+u
-            y=y0+int(r)*H+(H-v if int(r)%2 else v)
-            rows.append([netmap[ref+':'+bank_pin],ref+'/r'+r+'c'+c+':'+p,'m1',x,y])
+    for cell,io_names,h,instances in [(bit,'D DB Q W R RB',BH,bits),(build('TM_IO'),'DIN DB D OUT Q',H,[(str(ROWS),c,v) for c,v in ios])]:
+        pts={n:cell.ports[n][0] for n in io_names.split()}
+        pts.update(vdd=(2.4,h-.6),gnd=(2.4,.6))
+        for r,c,nets in instances:
+            assert len(nets.split())==len(pts)
+            for p,bank_pin in zip((io_names+' vdd gnd').split(),nets.split()):
+                u,v=pts[p]
+                x=x0+int(c)*cell.w+u
+                y=y0+int(r)*BH+(h-v if int(r)%2 else v)
+                name=ref+':'+bank_pin
+                key=name if bank_pin.startswith(('dl','db','bl')) else netmap[name]
+                rows.append([key,ref+'/r'+r+'c'+c+':'+p,'m1',x,y])
 (out/'terminals.json').write_text(json.dumps(rows))
 points=[]
 for line in Path(sys.argv[3]).read_text().splitlines():

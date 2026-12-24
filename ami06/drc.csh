@@ -18,7 +18,7 @@ virtuoso -restore $root/ami06/drc.il -log check.log > run.out
 grep -E 'BEGIN_DRC|END_DRC|MARKER|Error|errors found' check.log | head -35
 set expected=1
 if ( "$1" == "TM4" ) set expected=6
-if ( "$1" == "bank" ) set expected=2
+if ( "$1" == "bank" ) set expected=3
 set ok=`grep -c 'Total errors found: 0$' check.log`
 set clean=`grep -c 'markerShapes=0$' check.log`
 if ( $ok != $expected || $clean != $expected ) exit 1

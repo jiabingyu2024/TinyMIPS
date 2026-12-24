@@ -1,0 +1,187 @@
+
+Spectre (R) Circuit Simulator
+Version 18.1.0.077 64bit -- 1 Aug 2018
+Copyright (C) 1989-2018 Cadence Design Systems, Inc. All rights reserved worldwide. Cadence and Spectre are registered trademarks of Cadence Design Systems, Inc. All others are the property of their respective holders.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA Security, Inc.
+
+User: u24_yujiabing   Host: edu-srv   HostID: 820AE193   PID: 280525
+Memory  available: 314.2919 GB  physical: 338.2905 GB
+Linux   : #CentOS release 6.10 (Final)
+CPU Type: Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz
+All processors running at 2294.6 MHz
+        Socket: Processors (Hyperthreaded Processor)
+        0:       0 ( 32 ),  1 ( 33 ),  2 ( 34 ),  3 ( 35 ),  4 ( 36 )
+                 5 ( 37 ),  6 ( 38 ),  7 ( 39 ),  8 ( 40 ),  9 ( 41 )
+                10 ( 42 ), 11 ( 43 ), 12 ( 44 ), 13 ( 45 ), 14 ( 46 )
+                15 ( 47 )
+        1:      16 ( 48 ), 17 ( 49 ), 18 ( 50 ), 19 ( 51 ), 20 ( 52 )
+                21 ( 53 ), 22 ( 54 ), 23 ( 55 ), 24 ( 56 ), 25 ( 57 )
+                26 ( 58 ), 27 ( 59 ), 28 ( 60 ), 29 ( 61 ), 30 ( 62 )
+                31 ( 63 )
+        
+System load averages (1min, 5min, 15min) : 9.2 %, 4.6 %, 2.2 %
+Hyperthreading is enabled
+
+
+Simulating `job.scs' on edu-srv at 10:27:28 AM, Thur Dec 24, 2026 (process id: 280525).
+Current working directory: /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/work/disturb
+Command line:
+    /opt/EDA/cadence/SPECTRE181/tools/bin/spectre -64 job.scs -format  \
+        psfascii -raw psf
+
+Loading /opt/EDA/cadence/SPECTRE181/tools.lnx86/cmi/lib/64bit/5.0/libinfineon_sh.so ...
+Loading /opt/EDA/cadence/SPECTRE181/tools.lnx86/cmi/lib/64bit/5.0/libphilips_o_sh.so ...
+Loading /opt/EDA/cadence/SPECTRE181/tools.lnx86/cmi/lib/64bit/5.0/libphilips_sh.so ...
+Loading /opt/EDA/cadence/SPECTRE181/tools.lnx86/cmi/lib/64bit/5.0/libsparam_sh.so ...
+Loading /opt/EDA/cadence/SPECTRE181/tools.lnx86/cmi/lib/64bit/5.0/libstmodels_sh.so ...
+Reading file:  /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/work/disturb/job.scs
+Reading file:  /opt/EDA/cadence/SPECTRE181/tools.lnx86/spectre/etc/configs/mapsubckt.cfg
+Reading file:  /opt/EDA/cadence/SPECTRE181/tools.lnx86/spectre/etc/configs/spectre.cfg
+Reading file:  /opt/PDK/ncsu-cdk-1.6.0.beta/models/spectre/standalone/ami06N.m
+Reading file:  /opt/PDK/ncsu-cdk-1.6.0.beta/models/spectre/standalone/ami06P.m
+Reading file:  /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/lib/TM4.sp
+Time for NDB Parsing: CPU = 184.971 ms, elapsed = 199.138 ms.
+Time accumulated: CPU = 212.966 ms, elapsed = 199.143 ms.
+Peak resident memory used = 55.8 Mbytes.
+
+Reading link:  /opt/EDA/cadence/SPECTRE181/tools.lnx86/spectre/etc/ahdl/discipline.h
+Reading file:  /opt/EDA/cadence/SPECTRE181/tools.lnx86/spectre/etc/ahdl/disciplines.vams
+Reading link:  /opt/EDA/cadence/SPECTRE181/tools.lnx86/spectre/etc/ahdl/constants.h
+Reading file:  /opt/EDA/cadence/SPECTRE181/tools.lnx86/spectre/etc/ahdl/constants.vams
+
+Warning from spectre in `Test6':`X6', during hierarchy flattening.
+    WARNING (SFE-30): "job.scs" 11: X6.M0: `W' is not a valid parameter for an instance of `ami06N'.  Ignored.
+    WARNING (SFE-30): "job.scs" 11: X6.M0: `L' is not a valid parameter for an instance of `ami06N'.  Ignored.
+    WARNING (SFE-30): "job.scs" 12: X6.M1: `W' is not a valid parameter for an instance of `ami06N'.  Ignored.
+    WARNING (SFE-30): "job.scs" 12: X6.M1: `L' is not a valid parameter for an instance of `ami06N'.  Ignored.
+    WARNING (SFE-30): "job.scs" 13: X6.M2: `W' is not a valid parameter for an instance of `ami06N'.  Ignored.
+        Further occurrences of this warning will be suppressed.
+
+Time for Elaboration: CPU = 39.994 ms, elapsed = 19.7351 ms.
+Time accumulated: CPU = 252.96 ms, elapsed = 218.98 ms.
+Peak resident memory used = 62.6 Mbytes.
+
+
+Time for EDB Visiting: CPU = 2 ms, elapsed = 910.044 us.
+Time accumulated: CPU = 254.96 ms, elapsed = 219.984 ms.
+Peak resident memory used = 63.3 Mbytes.
+
+
+Notice from spectre during topology check.
+    Only one connection to node `bl6'.
+    No DC path from node `bl6' to ground, Gmin installed to provide path.
+
+
+Global user options:
+               temp = 27
+            iabstol = 1e-14
+             reltol = 2e-05
+
+Scoped user options:
+
+Circuit inventory:
+              nodes 19
+            bsim3v3 24    
+          capacitor 9     
+            vsource 3     
+
+Analysis and control statement inventory:
+               tran 1     
+
+Output statements:
+             .probe 0     
+           .measure 0     
+               save 1     
+
+
+Notice from spectre.
+    43 warnings suppressed.
+
+Time for parsing: CPU = 12.998 ms, elapsed = 9.77993 ms.
+Time accumulated: CPU = 267.958 ms, elapsed = 229.847 ms.
+Peak resident memory used = 64.8 Mbytes.
+
+~~~~~~~~~~~~~~~~~~~~~~
+Pre-Simulation Summary
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+
+**********************************************
+Transient Analysis `tr': time = (0 s -> 55 ns)
+**********************************************
+
+Notice from spectre during IC analysis, during transient analysis `tr'.
+    There are 6 IC nodes defined.
+
+DC simulation time: CPU = 1 ms, elapsed = 624.895 us.
+
+Opening the PSFASCII file psf/tr.tran.tran ...
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 55 ns
+    step = 55 ps
+    maxstep = 20 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 20e-06
+    abstol(V) = 1 uV
+    abstol(I) = 10 fA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = gear2only
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+
+Output and IC/nodeset summary:
+                 save   15      (voltage)
+                 ic     6       
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             2805
+
+Maximum value achieved for any signal of each quantity: 
+V: V(X8.SN) = 5.456 V
+I: I(Ven:p) = 1.793 mA
+If your circuit contains signals of the same quantity that are vastly different in size (such as high voltage circuitry combined with low voltage control circuitry), you should consider specifying global option `bin_relref=yes'.
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Post-Transient Simulation Summary
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   -   To further speed up simulation, consider
+          add ++aps on command line
+   -   Non-default settings that could significantly slow down simulation
+          maxstep = 20 ps, default 1.1 ns
+          reltol = 20e-06, default 1e-03
+          abstol(I) = 10 fA, default 1 pA
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+During simulation, the CPU load for active processors is :
+        Spectre  2 (3.3 %)       6 (100.0 %)     8 (13.8 %)      9 (100.0 %)
+                10 (100.0 %)    12 (16.7 %)     16 (44.8 %)     19 (100.0 %)
+                31 (3.3 %)      33 (86.2 %)     34 (6.7 %)      35 (3.4 %)
+                40 (3.6 %)      41 (3.3 %)      44 (3.3 %)      48 (53.3 %)
+                49 (13.8 %)     50 (3.3 %)      52 (3.4 %)      60 (100.0 %)
+                61 (100.0 %)    63 (3.3 %)      
+        Other   
+Initial condition solution time: CPU = 1 ms, elapsed = 663.996 us.
+Intrinsic tran analysis time:    CPU = 307.953 ms, elapsed = 154.101 ms.
+Total time required for tran analysis `tr': CPU = 310.953 ms, elapsed = 155.574 ms.
+Time accumulated: CPU = 584.91 ms, elapsed = 388.628 ms.
+Peak resident memory used = 66.5 Mbytes.
+
+
+Aggregate audit (10:27:29 AM, Thur Dec 24, 2026):
+Time used: CPU = 588 ms, elapsed = 588 ms, util. = 100%.
+Time spent in licensing: elapsed = 30.9 ms, percentage of total = 5.25%.
+Peak memory used = 67 Mbytes.
+Simulation started at: 10:27:28 AM, Thur Dec 24, 2026, ended at: 10:27:29 AM, Thur Dec 24, 2026, with elapsed time (wall clock): 588 ms.
+spectre completes with 0 errors, 5 warnings, and 4 notices.

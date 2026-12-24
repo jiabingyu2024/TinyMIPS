@@ -1,0 +1,6 @@
+sim/post_0/run.log:PASS FF=01 cycles=84
+sim/post_1/run.log:PASS FF=01 cycles=84
+sim/post_2/run.log:PASS FF=02 cycles=233
+sim/post_3/run.log:PASS FF=06 cycles=424
+sim/post_4/run.log:PASS FF=18 cycles=657
+sim/post_5/run.log:PASS FF=78 cycles=932

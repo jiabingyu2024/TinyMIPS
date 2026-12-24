@@ -3,7 +3,7 @@ setMultiCpuUsage -localCpu 1
 set BASE $::env(TM_ROOT)
 set OUT $BASE/pnr
 setPlaceMode -place_global_place_io_pins false
-setOptMode -fixCap true -fixTran true -fixFanoutLoad false -addInstancePrefix OPT_ -usefulSkew false
+setOptMode -fixClockDrv true -fixCap true -fixTran true -fixFanoutLoad false -addInstancePrefix OPT_ -usefulSkew false
 place_opt_design
 puts "PLACE_OPT_DONE"
 checkPlace $OUT/reports/04_checkPlace.rpt

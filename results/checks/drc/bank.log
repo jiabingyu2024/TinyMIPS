@@ -1,14 +1,14 @@
-\# Program start time:     UTC 2026.12.23 22:39:15.099
-\# Local time: CST (UTC+08:00) 2026.12.23 22:39:15.099
+\# Program start time:     UTC 2026.12.24 10:29:35.139
+\# Local time: CST (UTC+08:00) 2026.12.24 10:29:35.139
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/01/2018 20:02 (ip-172-18-22-57) $
 \o Hierarchy:		/opt/EDA/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.83  (64-bit addresses)
-\# Command line:	/opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/virtuoso -restore /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/ami06/drc.il -log check.log
+\# Command line:	/opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/virtuoso -restore /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/ami06/drc.il -log check.log
 \# Host name (type):	edu-srv (x86_64)
 \# Operating system:	Linux 2.6.32-754.el6.x86_64 #1 SMP Tue Jun 19 21:26:04 UTC 2018
 \# Linux /etc/issue:	CentOS release 6.10 (Final)
 \# Linux /etc/issue:	Kernel \r on an \m
-\# X display name (WxH):	:49 (1600x1200)
+\# X display name (WxH):	:51 (1600x1200)
 \# Available geometry:			TL(0:0) BR(1599:1199)
 \# X server:			The X.Org Foundation
 \# Depth of Visual (Root):	24 (24)
@@ -18,19 +18,19 @@
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	        485 MB
-\# Available memory:	    309,831 MB
+\# Initial sbrk value:	        493 MB
+\# Available memory:	    310,636 MB
 \# System memory:	    326,715 MB
-\# Maximum memory size:	    326,534 MB
-\# Max mem available:	    310,136 MB
+\# Maximum memory size:	    326,527 MB
+\# Max mem available:	    310,941 MB
 \# Initial memory used:	        305 MB
 \#        process size:	      1,467 MB
 \# Thread usage limits (effective/default):	maxthreads 1024/1024 maxload 64.00/64.00
 \# Qt version:		5.9.1
 \# Window Manager:	other
 \# User Name:		u24_yujiabing
-\o Working Directory:	edu-srv:/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/drc.bank.hrVSFK
-\# Process Id:		98467
+\o Working Directory:	edu-srv:/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/work/drc.bank.9gwJpu
+\# Process Id:		289895
 \o 
 \o COPYRIGHT (C) 1992-2018  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2018  UNIX SYSTEMS Laboratories INC.,
@@ -58,7 +58,7 @@
 \o Loading ams.cxt 
 \o Loading cli.cxt 
 \o Loading cle.cxt 
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.04s.
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.03s.
 \o Loading NCSU CDK 1.6beta.utah customizations...
 \o setting graphic drfPath to /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/display.drf
 \o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool adle
@@ -97,7 +97,7 @@
 \o Loading caa.cxt 
 \o Loading amps.cxt 
 \o Loading adexlCore.cxt 
-\# Memory report: using         444 MB, process size 1,698 MB at UTC 2026.12.23 22:39:17.023
+\# Memory report: using         448 MB, process size 1,702 MB at UTC 2026.12.24 10:29:37.057
 \o Loading adexl.cxt 
 \o Loading lx.cxt 
 \o Loading lce.cxt 
@@ -136,7 +136,7 @@
 \o Loading asst.cxt 
 \o Loading simui.cxt 
 \o Loading hsm.cxt 
-\o DRC started at Wed Dec 23 22:39:20 2026
+\o DRC started at Thu Dec 24 10:29:40 2026
 \o 
 \o Validating hierarchy instantiation for:
 \o library: CHECK
@@ -184,15 +184,35 @@
 \o Running layout DRC analysis
 \o Flat mode
 \o Full checking.
-\o DRC started.......Wed Dec 23 22:39:20 2026
-\o     completed ....Wed Dec 23 22:39:20 2026
-\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:00
+\o DRC started.......Thu Dec 24 10:29:40 2026
+\o     completed ....Thu Dec 24 10:29:41 2026
+\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:01
 \o *********   Summary of rule violations for cell "TM_BIT layout"   *********
 \o    Total errors found: 0
 \o 
 \o Getting layout propert bagGetting layout propert bagEND_DRC TM_BIT markerShapes=0
+\o Getting layout propert bagBEGIN_DRC TM_IO
+\o Getting layout propert bagDRC started at Thu Dec 24 10:29:41 2026
+\o 
+\o Validating hierarchy instantiation for:
+\o library: CHECK
+\o cell:    TM_IO
+\o view:    layout
+\o Rules source is a simple file.
+\o Rules path is /opt/PDK/ncsu-cdk-1.6.0.beta/lib/UofU_TechLib_ami06/divaDRC.rul.
+\o Inclusion limit is set to 1000.
+\o Running layout DRC analysis
+\o Flat mode
+\o Full checking.
+\o DRC started.......Thu Dec 24 10:29:41 2026
+\o     completed ....Thu Dec 24 10:29:41 2026
+\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:00
+\o *********   Summary of rule violations for cell "TM_IO layout"   *********
+\o    Total errors found: 0
+\o 
+\o Getting layout propert bagGetting layout propert bagEND_DRC TM_IO markerShapes=0
 \o Getting layout propert bagBEGIN_DRC TM_BANK
-\o Getting layout propert bagDRC started at Wed Dec 23 22:39:21 2026
+\o Getting layout propert bagDRC started at Thu Dec 24 10:29:41 2026
 \o 
 \o Validating hierarchy instantiation for:
 \o library: CHECK
@@ -204,14 +224,14 @@
 \o Running layout DRC analysis
 \o Flat mode
 \o Full checking.
-\# Memory report: using         620 MB, process size 1,889 MB at UTC 2026.12.23 22:39:22.679
-\o DRC started.......Wed Dec 23 22:39:21 2026
-\o     completed ....Wed Dec 23 22:39:22 2026
-\o     CPU TIME = 00:00:01  TOTAL TIME = 00:00:01
+\# Memory report: using         620 MB, process size 1,889 MB at UTC 2026.12.24 10:29:42.113
+\o DRC started.......Thu Dec 24 10:29:41 2026
+\o     completed ....Thu Dec 24 10:29:42 2026
+\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:01
 \o *********   Summary of rule violations for cell "TM_BANK layout"   *********
 \o    Total errors found: 0
 \o 
 \o Getting layout propert bagGetting layout propert bagEND_DRC TM_BANK markerShapes=0
 \o Getting layout propert bag
-\# Memory report: on exit            620 MB, process size 1,889 MB at UTC 2026.12.23 22:39:24.795
-\# Memory report: peak usage         620 MB, process size 1,889 MB
+\# Memory report: on exit            624 MB, process size 1,893 MB at UTC 2026.12.24 10:29:44.702
+\# Memory report: peak usage         624 MB, process size 1,893 MB

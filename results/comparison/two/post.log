@@ -1,0 +1,157 @@
+irun(64): 15.20-p001: (c) Copyright 1995-2016 Cadence Design Systems, Inc.
+irun: *N,CLEAN: Removing existing directory ./INCA_libs.
+file: ../../inputs/cells/TM4.v
+	module worklib.TM_INV:v
+		errors: 0, warnings: 0
+	module worklib.TM_BUF:v
+		errors: 0, warnings: 0
+	module worklib.TM_BUF4:v
+		errors: 0, warnings: 0
+	module worklib.TM_NAND2:v
+		errors: 0, warnings: 0
+	module worklib.TM_NOR2:v
+		errors: 0, warnings: 0
+	module worklib.TM_DFF:v
+		errors: 0, warnings: 0
+file: ../../gds/tm_soc_final.v
+	module worklib.shift_left_vlog_unsigned:v
+		errors: 0, warnings: 0
+	module worklib.tm_soc:v
+		errors: 0, warnings: 0
+file: ../../lib/TM_BANK.v
+	module worklib.TM_BANK:v
+		errors: 0, warnings: 0
+file: ../../tb/tb.v
+	module worklib.tb:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb
+	Reading SDF file from location "../../gds/tm_soc_final.sdf"
+	Writing compiled SDF file to "tm_soc_final.sdf.X".
+	Annotating SDF timing data:
+		Compiled SDF file:     tm_soc_final.sdf.X
+		Log file:              annotation.log
+		Backannotation scope:  tb.dut
+		Configuration file:    
+		MTM control:           MAXIMUM
+		Scale factors:         
+		Scale type:            
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/two/gds/tm_soc_final.sdf, line 45340>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/two/gds/tm_soc_final.sdf, line 51017>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/two/gds/tm_soc_final.sdf, line 51941>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/two/gds/tm_soc_final.sdf, line 54037>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/two/gds/tm_soc_final.sdf, line 54059>.
+	Annotation completed with 0 Errors and 5 Warnings
+	SDF statistics: No. of Pathdelays = 10305  Annotated = 100.00% -- No. of Tchecks = 568  Annotated = 100.00% 
+				        Total 	   Annotated	  Percentage
+		 Path Delays	       10305	       10305	      100.00
+		  $setuphold	         568	         568	      100.00
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.TM_BANK:v <0x06664302>
+			streams: 385, words: 82244
+		worklib.TM_BANK:v <0x686339e5>
+			streams: 385, words: 82244
+		worklib.TM_BUF4:v <0x041e8b4e>
+			streams:   0, words:     0
+		worklib.TM_BUF4:v <0x124b9f34>
+			streams:   0, words:     0
+		worklib.TM_BUF4:v <0x4b809c86>
+			streams:   0, words:     0
+		worklib.TM_BUF4:v <0x5b74209d>
+			streams:   0, words:     0
+		worklib.TM_BUF:v <0x0ed4ee16>
+			streams:   0, words:     0
+		worklib.TM_BUF:v <0x0f08caca>
+			streams:   0, words:     0
+		worklib.TM_BUF:v <0x56c3c978>
+			streams:   0, words:     0
+		worklib.TM_DFF:v <0x7b4c1394>
+			streams:   2, words:   302
+		worklib.TM_DFF:v <0x7c34eb12>
+			streams:   2, words:   302
+		worklib.TM_INV:v <0x0aaf1a3f>
+			streams:   0, words:     0
+		worklib.TM_INV:v <0x0b733ee3>
+			streams:   0, words:     0
+		worklib.TM_INV:v <0x52b83d51>
+			streams:   0, words:     0
+		worklib.TM_INV:v <0x5364198d>
+			streams:   0, words:     0
+		worklib.TM_NAND2:v <0x1e8f60c9>
+			streams:   0, words:     0
+		worklib.TM_NAND2:v <0x1f534415>
+			streams:   0, words:     0
+		worklib.TM_NAND2:v <0x2c53ebf1>
+			streams:   0, words:     0
+		worklib.TM_NAND2:v <0x2d8fcf2d>
+			streams:   0, words:     0
+		worklib.TM_NAND2:v <0x469847a7>
+			streams:   0, words:     0
+		worklib.TM_NAND2:v <0x4744637b>
+			streams:   0, words:     0
+		worklib.TM_NAND2:v <0x7444cc9f>
+			streams:   0, words:     0
+		worklib.TM_NAND2:v <0x7598e843>
+			streams:   0, words:     0
+		worklib.TM_NOR2:v <0x1eea8c47>
+			streams:   0, words:     0
+		worklib.TM_NOR2:v <0x1f36a89b>
+			streams:   0, words:     0
+		worklib.TM_NOR2:v <0x2c36077f>
+			streams:   0, words:     0
+		worklib.TM_NOR2:v <0x2dea23a3>
+			streams:   0, words:     0
+		worklib.TM_NOR2:v <0x46fdab29>
+			streams:   0, words:     0
+		worklib.TM_NOR2:v <0x47218ff5>
+			streams:   0, words:     0
+		worklib.TM_NOR2:v <0x74212011>
+			streams:   0, words:     0
+		worklib.TM_NOR2:v <0x75fd04cd>
+			streams:   0, words:     0
+		worklib.tb:v <0x0fa748af>
+			streams:  11, words: 19235
+		worklib.tm_soc:v <0x4a693005>
+			streams:   0, words:     0
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                    Instances  Unique
+		Modules:                 4196      10
+		Resolved nets:              1       1
+		Timing outputs:          4207      13
+		Registers:                417     148
+		Scalar wires:            8421       -
+		Expanded wires:            16       2
+		Vectored wires:           260       -
+		Always blocks:            399     130
+		Initial blocks:             8       8
+		Cont. assignments:        258     135
+		Pseudo assignments:         1       1
+		Timing checks:            568     210
+		Interconnect:            7144    2708
+		Delayed tcheck signals:   284     141
+		Simulation timescale:     1ps
+	Writing initial simulation snapshot: worklib.tb:v
+Loading snapshot worklib.tb:v .................... Done
+ncsim> source /opt/EDA/cadence/INCISIVE152/tools/inca/files/ncsimrc
+ncsim> database -open waves -shm -default
+Created default SHM database waves
+ncsim> probe -create tb -depth 1 -all
+Created probe 1
+ncsim> probe -create tb.dut -depth 1 -all
+Created probe 2
+ncsim> if {[file exists ../../rtl/mips.v]} {catch {probe -create tb.dut.u_cpu -depth all -all}}
+1
+ncsim> database -open bus -vcd -into bus.vcd
+Created VCD database bus
+ncsim> probe -create -database bus tb.clk tb.reset tb.host_en tb.host_we tb.host_addr tb.host_dout tb.done
+Created probe 3
+ncsim> run
+PASS FF=78 cycles=932
+Simulation complete via $finish(1) at time 196336 NS + 0
+/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/two/tb/tb.v:73     #100; $finish;
+ncsim> exit

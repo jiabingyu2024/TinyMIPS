@@ -1,0 +1,91 @@
+simulator lang=spectre
+include "/opt/PDK/ncsu-cdk-1.6.0.beta/models/spectre/standalone/ami06N.m"
+include "/opt/PDK/ncsu-cdk-1.6.0.beta/models/spectre/standalone/ami06P.m"
+include "../../lib/TM4.sp"
+options1 options temp=27 reltol=2e-5 iabstol=1e-14
+V0 (v0 0) vsource dc=5
+Sa0A (a0A 0) vsource dc=0
+X0 (a0A y0 v0 0) TM_INV
+C0 (y0 0) capacitor c=80f
+V1 (v1 0) vsource dc=5
+Sa1A (a1A 0) vsource dc=5
+X1 (a1A y1 v1 0) TM_INV
+C1 (y1 0) capacitor c=80f
+V2 (v2 0) vsource dc=5
+Sa2A (a2A 0) vsource dc=0
+X2 (a2A y2 v2 0) TM_BUF
+C2 (y2 0) capacitor c=80f
+V3 (v3 0) vsource dc=5
+Sa3A (a3A 0) vsource dc=5
+X3 (a3A y3 v3 0) TM_BUF
+C3 (y3 0) capacitor c=80f
+V4 (v4 0) vsource dc=5
+Sa4A (a4A 0) vsource dc=0
+X4 (a4A y4 v4 0) TM_BUF4
+C4 (y4 0) capacitor c=80f
+V5 (v5 0) vsource dc=5
+Sa5A (a5A 0) vsource dc=5
+X5 (a5A y5 v5 0) TM_BUF4
+C5 (y5 0) capacitor c=80f
+V6 (v6 0) vsource dc=5
+Sa6A (a6A 0) vsource dc=0
+Sa6B (a6B 0) vsource dc=0
+X6 (a6A a6B y6 v6 0) TM_NAND2
+C6 (y6 0) capacitor c=80f
+V7 (v7 0) vsource dc=5
+Sa7A (a7A 0) vsource dc=5
+Sa7B (a7B 0) vsource dc=0
+X7 (a7A a7B y7 v7 0) TM_NAND2
+C7 (y7 0) capacitor c=80f
+V8 (v8 0) vsource dc=5
+Sa8A (a8A 0) vsource dc=0
+Sa8B (a8B 0) vsource dc=5
+X8 (a8A a8B y8 v8 0) TM_NAND2
+C8 (y8 0) capacitor c=80f
+V9 (v9 0) vsource dc=5
+Sa9A (a9A 0) vsource dc=5
+Sa9B (a9B 0) vsource dc=5
+X9 (a9A a9B y9 v9 0) TM_NAND2
+C9 (y9 0) capacitor c=80f
+V10 (v10 0) vsource dc=5
+Sa10A (a10A 0) vsource dc=0
+Sa10B (a10B 0) vsource dc=0
+X10 (a10A a10B y10 v10 0) TM_NOR2
+C10 (y10 0) capacitor c=80f
+V11 (v11 0) vsource dc=5
+Sa11A (a11A 0) vsource dc=5
+Sa11B (a11B 0) vsource dc=0
+X11 (a11A a11B y11 v11 0) TM_NOR2
+C11 (y11 0) capacitor c=80f
+V12 (v12 0) vsource dc=5
+Sa12A (a12A 0) vsource dc=0
+Sa12B (a12B 0) vsource dc=5
+X12 (a12A a12B y12 v12 0) TM_NOR2
+C12 (y12 0) capacitor c=80f
+V13 (v13 0) vsource dc=5
+Sa13A (a13A 0) vsource dc=5
+Sa13B (a13B 0) vsource dc=5
+X13 (a13A a13B y13 v13 0) TM_NOR2
+C13 (y13 0) capacitor c=80f
+V14 (v14 0) vsource dc=5
+Sa14D (a14D 0) vsource dc=0
+Sa14CLK (a14CLK 0) vsource type=pwl wave=[0 0 3n 0 3.5n 5 10n 5 10.5n 0]
+X14 (a14D a14CLK y14 v14 0) TM_DFF
+C14 (y14 0) capacitor c=80f
+V15 (v15 0) vsource dc=5
+Sa15D (a15D 0) vsource dc=5
+Sa15CLK (a15CLK 0) vsource type=pwl wave=[0 0 3n 0 3.5n 5 10n 5 10.5n 0]
+X15 (a15D a15CLK y15 v15 0) TM_DFF
+C15 (y15 0) capacitor c=80f
+V16 (v16 0) vsource dc=5
+Sa16D (a16D 0) vsource dc=0
+Sa16CLK (a16CLK 0) vsource type=pwl wave=[0 0 3n 0 3.5n 5 10n 5 10.5n 5]
+X16 (a16D a16CLK y16 v16 0) TM_DFF
+C16 (y16 0) capacitor c=80f
+V17 (v17 0) vsource dc=5
+Sa17D (a17D 0) vsource dc=5
+Sa17CLK (a17CLK 0) vsource type=pwl wave=[0 0 3n 0 3.5n 5 10n 5 10.5n 5]
+X17 (a17D a17CLK y17 v17 0) TM_DFF
+C17 (y17 0) capacitor c=80f
+save V0:p y0 V1:p y1 V2:p y2 V3:p y3 V4:p y4 V5:p y5 V6:p y6 V7:p y7 V8:p y8 V9:p y9 V10:p y10 V11:p y11 V12:p y12 V13:p y13 V14:p y14 V15:p y15 V16:p y16 V17:p y17
+tr tran stop=60n maxstep=20p method=gear2only

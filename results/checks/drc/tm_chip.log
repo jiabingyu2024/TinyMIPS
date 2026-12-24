@@ -1,36 +1,36 @@
-\# Program start time:     UTC 2026.12.23 22:56:22.268
-\# Local time: CST (UTC+08:00) 2026.12.23 22:56:22.268
+\# Program start time:     UTC 2026.12.24 10:32:49.311
+\# Local time: CST (UTC+08:00) 2026.12.24 10:32:49.311
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/01/2018 20:02 (ip-172-18-22-57) $
 \o Hierarchy:		/opt/EDA/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.83  (64-bit addresses)
-\# Command line:	/opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/virtuoso -restore /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/ami06/drc.il -log check.log
+\# Command line:	/opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/virtuoso -restore /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/ami06/drc.il -log check.log
 \# Host name (type):	edu-srv (x86_64)
 \# Operating system:	Linux 2.6.32-754.el6.x86_64 #1 SMP Tue Jun 19 21:26:04 UTC 2018
 \# Linux /etc/issue:	CentOS release 6.10 (Final)
 \# Linux /etc/issue:	Kernel \r on an \m
-\# X display name (WxH):	:49 (1600x1200)
+\# X display name (WxH):	:51 (1600x1200)
 \# Available geometry:			TL(0:0) BR(1599:1199)
 \# X server:			The X.Org Foundation
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 11704000)
-\# X resource pool:	base 0x1400000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x1000000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	        511 MB
-\# Available memory:	    308,819 MB
+\# Initial sbrk value:	        515 MB
+\# Available memory:	    309,722 MB
 \# System memory:	    326,715 MB
-\# Maximum memory size:	    326,508 MB
-\# Max mem available:	    309,124 MB
-\# Initial memory used:	        305 MB
-\#        process size:	      1,466 MB
+\# Maximum memory size:	    326,569 MB
+\# Max mem available:	    310,090 MB
+\# Initial memory used:	        368 MB
+\#        process size:	      1,530 MB
 \# Thread usage limits (effective/default):	maxthreads 1024/1024 maxload 64.00/64.00
 \# Qt version:		5.9.1
 \# Window Manager:	gnome (metacity)
 \# User Name:		u24_yujiabing
-\o Working Directory:	edu-srv:/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/work/drc.tm_chip.S6dDRU
-\# Process Id:		150237
+\o Working Directory:	edu-srv:/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/work/drc.tm_chip.XvHJt5
+\# Process Id:		309375
 \o 
 \o COPYRIGHT (C) 1992-2018  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2018  UNIX SYSTEMS Laboratories INC.,
@@ -58,7 +58,7 @@
 \o Loading ams.cxt 
 \o Loading cli.cxt 
 \o Loading cle.cxt 
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.04s.
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.03s.
 \o Loading NCSU CDK 1.6beta.utah customizations...
 \o setting graphic drfPath to /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/display.drf
 \o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool adle
@@ -84,6 +84,7 @@
 \o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool conn2sch
 \o loading vars from /opt/EDA/setup/IC_Design_F26/cadence/.cdsenv for tool conn2sch
 \o loading vars from /opt/EDA/setup/IC_Design_F26/cadence/.cdsenv for tool ui
+\# Memory report: using         475 MB, process size 1,651 MB at UTC 2026.12.24 10:32:51.027
 \o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool iccTranslator
 \o loading vars from /opt/EDA/setup/IC_Design_F26/cadence/.cdsenv for tool iccTranslator
 \o Loading dal.cxt 
@@ -119,7 +120,6 @@
 \o Welcome, u24_yujiabing, to NCSU CDK1.6beta and UofU-enhanced Cadence... 
 \o Finished with initialization for VLSI, F26.
 \o ************************************************
-\# Memory report: using         478 MB, process size 1,732 MB at UTC 2026.12.23 22:56:24.257
 \p ->
 \o Loading pe.cxt 
 \a _treeSetOpcGUI(t)
@@ -136,7 +136,7 @@
 \o Loading asst.cxt 
 \o Loading simui.cxt 
 \o Loading hsm.cxt 
-\o DRC started at Wed Dec 23 22:56:27 2026
+\o DRC started at Thu Dec 24 10:32:55 2026
 \o 
 \o Validating hierarchy instantiation for:
 \o library: CHECK
@@ -184,17 +184,17 @@
 \o Running layout DRC analysis
 \o Flat mode
 \o Full checking.
-\# Memory report: using         632 MB, process size 1,901 MB at UTC 2026.12.23 22:56:28.702
-\# Available memory:        308,328 MB at UTC 2026.12.23 22:56:32.003
-\# Memory report: Maximum memory size now 308,965 MB at UTC 2026.12.23 22:56:32.004
-\# Thread usage report: 65 active threads, active load 1.00 at UTC 2026.12.23 22:56:32.004
-\o DRC started.......Wed Dec 23 22:56:27 2026
-\o     completed ....Wed Dec 23 22:56:39 2026
-\o     CPU TIME = 00:00:11  TOTAL TIME = 00:00:12
+\# Memory report: using         633 MB, process size 1,902 MB at UTC 2026.12.24 10:32:57.038
+\# Available memory:        309,794 MB at UTC 2026.12.24 10:33:00.072
+\# Memory report: Maximum memory size now 310,417 MB at UTC 2026.12.24 10:33:00.072
+\# Thread usage report: 65 active threads, active load 1.00 at UTC 2026.12.24 10:33:00.072
+\o DRC started.......Thu Dec 24 10:32:55 2026
+\o     completed ....Thu Dec 24 10:33:02 2026
+\o     CPU TIME = 00:00:07  TOTAL TIME = 00:00:07
 \o *********   Summary of rule violations for cell "tm_chip layout"   *********
 \o    Total errors found: 0
 \o 
 \o Getting layout propert bagGetting layout propert bagEND_DRC tm_chip markerShapes=0
 \o Getting layout propert bag
-\# Memory report: on exit            638 MB, process size 1,907 MB at UTC 2026.12.23 22:56:41.220
-\# Memory report: peak usage         671 MB, process size 1,907 MB
+\# Memory report: on exit            623 MB, process size 1,892 MB at UTC 2026.12.24 10:33:04.555
+\# Memory report: peak usage         633 MB, process size 1,902 MB

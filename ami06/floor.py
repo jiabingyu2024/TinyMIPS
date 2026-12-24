@@ -5,10 +5,18 @@ assert 'MACRO ' not in tech and 'LAYER metal3' in tech
 P('lib/tech.lef').write_text(tech+'END LIBRARY\n')
 pins=['clk','reset','host_en','host_we']+['host_addr[%d]'%i for i in range(8)]+['host_din[%d]'%i for i in range(8)]+['host_dout[%d]'%i for i in range(8)]+['done']
 # M3 left and right feed windows. Reserve the other edges for power.
-X=5400
-Y=3843
+from array_port import BANKS,ROWS
+from bit import BW,BH
+X,Y,starts,my,stripes={
+    4:(3840,2964.6,[624,1488,2352,3216],585.6,[210,480,1050,1330,1900,2180,2770,3050,3640]),
+    2:(3024,4355.4,[864,2064],512.4,[210,510,730,1330,1660,1900,2540,2800]),
+    1:(2400,7503,[1152],512.4,[210,510,840,1000,1630,1910,2160])
+}[BANKS]
+mw=8*BW;mh=BH*ROWS+36.6
+assert my+mh<Y-200
+P('lib/plan.tcl').write_text('set X %s;set Y %s;set starts {%s};set my %s;set stripes {%s}\n'%(X,Y,' '.join(map(str,starts)),my,' '.join(map(str,stripes))))
 def coords():
     for i,p in enumerate(pins):
-        yield p,(1.5 if i<15 else X-1.5),331.5+222*(i%15)
+        yield p,(1.5 if i<15 else X-1.5),241.5+int((Y-480)/42)*3*(i%15)
 if __name__=='__main__':
     P('lib/pins.tcl').write_text(''.join('editPin -pin {%s} -layer metal3 -assign {%s %s} -pinWidth 1.8 -pinDepth 3.0 -snap USERGRID -fixedPin 1\n'%(p,x,y) for p,x,y in coords()))

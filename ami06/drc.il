@@ -1,7 +1,7 @@
 procedure(checkLayouts()
  foreach(cell case(getShellEnvVar("TOP")
    ("TM4" '("TM_INV" "TM_BUF" "TM_BUF4" "TM_NAND2" "TM_NOR2" "TM_DFF"))
-   ("bank" '("TM_BIT" "TM_BANK"))
+   ("bank" '("TM_BIT" "TM_IO" "TM_BANK"))
    (t list(getShellEnvVar("TOP"))))
   let((w cv markers)
    printf("BEGIN_DRC %s\n" cell)

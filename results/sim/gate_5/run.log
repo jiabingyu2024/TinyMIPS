@@ -14,6 +14,8 @@ file: ../../inputs/cells/TM4.v
 	module worklib.TM_DFF:v
 		errors: 0, warnings: 0
 file: ../../syn/tm_soc.v
+	module worklib.shift_left_vlog_unsigned:v
+		errors: 0, warnings: 0
 	module worklib.tm_soc:v
 		errors: 0, warnings: 0
 file: ../../lib/TM_BANK.v
@@ -28,12 +30,8 @@ file: ../../tb/tb.v
 		tb
 	Building instance overlay tables: .................... Done
 	Generating native compiled code:
-		worklib.TM_BANK:v <0x5e90bf23>
-			streams: 193, words: 43076
-		worklib.TM_BUF4:v <0x4a5cb85a>
-			streams:   0, words:     0
-		worklib.TM_BUF:v <0x571feda4>
-			streams:   0, words:     0
+		worklib.TM_BANK:v <0x578287af>
+			streams: 193, words: 41412
 		worklib.TM_DFF:v <0x5c2f6103>
 			streams:   2, words:   302
 		worklib.TM_INV:v <0x52b83d51>
@@ -46,20 +44,22 @@ file: ../../tb/tb.v
 			streams:   0, words:     0
 		worklib.tb:v <0x4b484062>
 			streams:  10, words: 18878
+		worklib.tm_soc:v <0x3d6ec575>
+			streams:   0, words:     0
 	Building instance specific data structures.
 	Loading native compiled code:     .................... Done
 	Design hierarchy summary:
 		                  Instances  Unique
-		Modules:               2724       9
+		Modules:               2909       8
 		Resolved nets:            3       1
-		Timing outputs:        2750      13
+		Timing outputs:        2934      13
 		Registers:              417      84
-		Scalar wires:          5505       -
+		Scalar wires:          5875       -
 		Expanded wires:          16       2
 		Vectored wires:         264       -
 		Always blocks:          399      66
 		Initial blocks:           7       7
-		Cont. assignments:      260      71
+		Cont. assignments:      260      69
 		Pseudo assignments:       1       1
 		Timing checks:          568       -
 		Simulation timescale:   1ps
@@ -81,5 +81,5 @@ Created probe 3
 ncsim> run
 PASS FF=78 cycles=932
 Simulation complete via $finish(1) at time 196336 NS + 0
-/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_ami06/tb/tb.v:73     #100; $finish;
+/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/tb/tb.v:73     #100; $finish;
 ncsim> exit

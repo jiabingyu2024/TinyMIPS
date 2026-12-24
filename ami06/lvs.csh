@@ -18,7 +18,7 @@ foreach what (TM4 bank)
  if ($status != 0) exit 1
 end
 virtuoso -restore views.il -log build.log > build.out
-foreach n (TM_INV TM_BUF TM_NAND2 TM_NOR2 TM_BUF4 TM_DFF TM_BIT)
+foreach n (TM_INV TM_BUF TM_NAND2 TM_NOR2 TM_BUF4 TM_DFF TM_BIT TM_IO)
  setenv CELL $n
  virtuoso -restore $root/ami06/lvs.il -log $n.log >$n.out
  grep -F 'The net-lists match.' LVS_$n/si.out
