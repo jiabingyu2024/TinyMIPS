@@ -30,7 +30,8 @@ b672a780f2e7f414b530531054b0ce604648cc80014aeeb9a24fd59a3118df39  ./docs/01-open
 e911f1bfa597e4ecb6c98ca7816e4e0e00b049eacec2ece4469c2e6b91ae0e4a  ./docs/04-physical.md
 f0a39dfd5a3e5b258ef21dae8e3aab1627e9d18cf9bb8d907e373c25e163fd1e  ./docs/05-lab.md
 258e7fb74e5c847c6b2ab0c8c446da45659bd5dd05640c5fe3c61b773f0318f2  ./docs/06-optimization.md
-2155c4e39da8b50c2ac89a91171444ee38229d694321a9562db3908a0eb82583  ./docs/README.md
+e19891fec462d9ecb4cef0526c8240e3234cbf069d83a56c230afa0b89a3d8ab  ./docs/07-technology.md
+45e67336df6d521b7354c23a28f09e5f660fba388876c18a61bb05f61f32d88f  ./docs/README.md
 57946ac344eed3c9944cc135b7cceb8c4822abe80f4d11df0203507feee2ab90  ./inputs/cells/TM4.v
 cb48509f1bdbb12be11803ebdc938df2fb40ec10b1f592a86d6fcf7e7e90ffeb  ./inputs/constraints/tm_soc.sdc
 d8fa25f8bae03bff2fc94bf33df15be7de887bb2a2132efe8a8c8f938fb133b8  ./lib/TM4.gds

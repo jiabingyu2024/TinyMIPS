@@ -1,5 +1,7 @@
 # 从 5! 读懂 Tiny MIPS
 
+熟悉 CPU、想从芯片后端入手，可以先读 [从一张版图看懂 AMI06、UofU、TM4 和 OpenRAM](07-technology.md)。这篇从实际 Innovus 窗口讲起，解释工艺库和标准单元库的分工、OpenRAM 适配范围，以及怎样在 EDA 输出中核对这些结论。
+
 先打开 [后仿波形](../report/fig/post_5_full.png)。把光标处的三件事连起来看。`done=1` 代表 CPU 已经执行了末尾的存储指令，`host_addr=FF` 代表主机正在看结果地址，`host_dout=78` 才说明结果为十进制 120。单有 done 不能说明算对了。
 
 ## 三块工作怎样接在一起
