@@ -28,11 +28,11 @@ file: ../../rtl/mips.v
 file: ../../rtl/tm_soc.v
 	module worklib.tm_soc:v
 		errors: 0, warnings: 0
-file: ../../lib/tm_sram.v
+file: ../../rtl/tm_sram.v
 	module worklib.tm_sram:v
 		errors: 0, warnings: 0
-file: ../../lib/TM_BANK.v
-	module worklib.TM_BANK:v
+file: ../../lib/OR6_64x8.v
+	module worklib.OR6_64x8:v
 		errors: 0, warnings: 0
 file: ../../tb/tb.v
 	module worklib.tb:v
@@ -43,8 +43,8 @@ file: ../../tb/tb.v
 		tb
 	Building instance overlay tables: .................... Done
 	Generating native compiled code:
-		worklib.TM_BANK:v <0x578287af>
-			streams: 193, words: 41412
+		worklib.OR6_64x8:v <0x04445132>
+			streams:   9, words:  3403
 		worklib.alu:v <0x5079dc2a>
 			streams:   5, words:  1590
 		worklib.alucontrol:v <0x4c1419a7>
@@ -69,12 +69,12 @@ file: ../../tb/tb.v
 			streams:   2, words:   764
 		worklib.regfile:v <0x4fbb4de8>
 			streams:   4, words:  1708
-		worklib.tb:v <0x1fa03288>
+		worklib.tb:v <0x2c4dd799>
 			streams:  11, words: 18995
-		worklib.tm_soc:v <0x589515a9>
-			streams:   9, words:  2218
-		worklib.tm_sram:v <0x566b424b>
-			streams: 264, words: 38887
+		worklib.tm_soc:v <0x41b29d72>
+			streams:   9, words:  2388
+		worklib.tm_sram:v <0x65a909e0>
+			streams:   7, words:  2417
 		worklib.zerodetect:v <0x12dd0e3c>
 			streams:   1, words:   160
 	Building instance specific data structures.
@@ -82,16 +82,16 @@ file: ../../tb/tb.v
 	Design hierarchy summary:
 		                 Instances  Unique
 		Modules:                29      15
-		Resolved nets:           3       1
-		Timing outputs:         32       8
-		Registers:             309     109
-		Scalar wires:          378       -
-		Expanded wires:        544       6
-		Vectored wires:        298       -
-		Always blocks:         277      77
+		Timing outputs:         32       1
+		Registers:              75      49
+		Scalar wires:           94       -
+		Expanded wires:         48       6
+		Vectored wires:         31       -
+		Always blocks:          29      15
 		Initial blocks:          7       7
-		Cont. assignments:     284      90
-		Pseudo assignments:    265     265
+		Cont. assignments:      25      22
+		Pseudo assignments:     13      13
+		Timing checks:         256       -
 		Simulation timescale:  1ps
 	Writing initial simulation snapshot: worklib.tb:v
 Loading snapshot worklib.tb:v .................... Done
@@ -111,5 +111,5 @@ Created probe 4
 ncsim> run
 PASS FF=78 cycles=932 RTL_decode_count=87
 Simulation complete via $finish(1) at time 196336 NS + 0
-/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/tb/tb.v:73     #100; $finish;
+/home/undergrad24/u24_yujiabing/IC_CAD/or6/tiny4/tb/tb.v:73     #100; $finish;
 ncsim> exit

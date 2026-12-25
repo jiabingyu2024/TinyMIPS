@@ -10,7 +10,7 @@ def simulate(tag,body,stop):
     wd.mkdir(exist_ok=True,parents=True)
     models='/opt/PDK/ncsu-cdk-1.6.0.beta/models/spectre/standalone/'
     deck='simulator lang=spectre\n'+''.join('include "'+models+'ami06'+m+'.m"\n' for m in 'NP')
-    deck+='include "../../lib/TM4.sp"\noptions1 options temp=27 reltol=2e-5 iabstol=1e-14\n'+body+'\ntr tran stop=%sn maxstep=%dp method=gear2only\n'%(stop,80 if tag.startswith('bank_') else 20)
+    deck+='include "../../lib/TM4.sp"\noptions1 options temp=27 reltol=2e-5 iabstol=1e-14\n'+body+'\ntr tran stop=%sn maxstep=%dp method=gear2only\n'%(stop,20)
     (wd/'job.scs').write_text(deck)
     with (wd/'log').open('w') as f:sub.run(['spectre','-64','job.scs','-format','psfascii','-raw','psf'],cwd=str(wd),stdout=f,stderr=sub.STDOUT,check=True)
     a=defaultdict(list)

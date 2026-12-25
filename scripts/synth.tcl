@@ -1,6 +1,6 @@
 set root $::env(TM_ROOT)
-set_attribute library [list $root/lib/TM4.lib $root/lib/bank.lib] /
-read_hdl [list $root/rtl/mips.v $root/rtl/tm_soc.v $root/lib/tm_sram.v]
+set_attribute library [list $root/lib/TM4.lib $root/lib/OR6_64x8.lib] /
+read_hdl [list $root/rtl/mips.v $root/rtl/tm_soc.v $root/rtl/tm_sram.v]
 elaborate tm_soc
 read_sdc $root/inputs/constraints/tm_soc.sdc
 check_design -unresolved

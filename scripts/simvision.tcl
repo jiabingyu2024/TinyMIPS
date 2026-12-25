@@ -1,5 +1,6 @@
 set stage $env(STAGE)
 set db sim/$stage/waves.shm
+if {$stage eq "gate_5"} {set db sim/$stage/bus.vcd}
 if {![file exists $db]} {set db results/$db}
 database open -name $stage $db
 set w [waveform new -name $stage -units ns]

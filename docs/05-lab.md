@@ -10,28 +10,28 @@
 | 工艺 LEF 来源 | `/opt/PDK/UofU-cdk/UofU_Digital_v1_2/UofU_Digital_v1_2.lef` |
 | KLayout Python 绑定 | 默认 `$HOME/IC_CAD/tm_verify`，可用变量 K 指定包含 py 和 usr/lib64 的目录 |
 
-## 先查看归档
+## 复跑顺序
 
-在项目根目录可以直接读 `results/`。启动波形查看器时，脚本优先打开新跑的 `sim/`，找不到时才打开归档。查看五张对应波形可把 STAGE 依次换成 rtl_5、gate_5、post_5、rtl_fib 和 post_fib。
+在新的服务器工作目录操作。仓库已有通过验证的 64×8 宏和六种 TM4 门，可以从第三步开始。若更新设计，不要混用旧的 results/ 与新生成的数据库。
 
-```bash
-STAGE=post_5 /opt/EDA/cadence/INCISIVE152/tools/bin/simvision -input scripts/simvision.tcl
-```
-
-## 从头重跑
-
-以下命令在课程服务器的独立工作副本根目录执行。重新生成的库会写回 lib。Diva 脚本为每次运行创建独立目录，在终端打印实际路径，保留这些路径供最后导出。
+1. 在同级 [OpenRAM 仓库](https://github.com/jiabingyu2024/OpenRAM/tree/fac4c7f8efdfe415aeec8f66cca3395b6ba45ac9/technology/ami06) 配好依赖并生成宏。回归脚本依次执行编译、Spectre、Diva、Incisive 和证据核对。返回 TinyMIPS 后导入同一轮输出。
 
 ```bash
 set -e
-bash run.sh cells
-bash run.sh drc TM4
-bash run.sh drc bank
-bash run.sh lvs
+(cd ../OpenRAM && bash technology/ami06/regress.sh 64)
+python3 scripts/import_macro.py ../OpenRAM/release
+```
+
+2. 如需重做 TM4，依次执行 `bash run.sh cells`、`bash run.sh drc TM4`、`bash run.sh lvs`。保留六个门的逐项比对报告。此次沿用已验证的 TM4，原始证据放在 results/checks/lvs 和 results/spectre。
+
+3. 在 TinyMIPS 根目录用 Bash 运行。若服务器分配的 CPU 不含 0，可将 TM_SLOT 设为可用核编号。执行 power 时的起止时间针对当前测试台和 5!，改时钟或激励后需同步更新 scripts/power.tcl。
+
+```bash
+set -e
 bash run.sh asm
 for n in 0 1 2 3 4 5 fib; do bash run.sh rtl "$n"; done
 bash run.sh synth
-bash run.sh gate
+bash run.sh gate 5
 bash run.sh pnr
 for n in 0 1 2 3 4 5 fib; do bash run.sh post "$n"; done
 bash run.sh ports
@@ -41,13 +41,10 @@ bash run.sh drc tm_chip
 bash run.sh verify
 ```
 
-- `cells` 末尾应有 SPECTRE_PASS。`lvs` 要看到七条网表匹配记录。若只想验证现有逻辑，可使用随库提供的 lib 从 asm 开始。
-- `pnr` 需出现 FLOW_COMPLETE，工具错误数为 0。警告与电气限制仍须独立检查。`post` 日志应显示 100% 回标且无时序违例。当前四块方案每次后仿有 8 条 SDFNDP，仿真器把负路径延迟置零。
-- `ports` 检查宏端写入时序。`power` 用 5! 的 SDF 网表再仿真一次，截取从 102705 ns 至 195905 ns 的执行窗口。时钟或测试台变更后须同步调整 `scripts/activity.tcl` 和 `scripts/power.tcl`。`logs/exec_power.rpt` 为执行期功耗，`pnr/reports/final_power.rpt` 保留默认活动率估计。
-- `assemble` 的最终文件是 `gds/tm_chip.gds`。`verify` 是服务器 KLayout 附加连通性检查，几何 DRC 由 Diva 执行。核对 `checks/design.sha256` 和整片 GDS。
-- 需要重新出图时，依次执行 `tcsh ami06/images.csh "$LVS_DIR" cells` 和 `tcsh ami06/images.csh "$CHIP_DIR" chip`，变量取上面 lvs 与整片 drc 实际打印的工作目录。SimVision 通过光标确认地址和值，Innovus 通过 `pnr/db/08_final_signoff.enc` 恢复布线结果，分别更新 report/fig 中的截图。
-- 将三个 DRC 目录按 TM4、bank、tm_chip 排列，最后给出 LVS 目录。`bash ami06/export.sh "$TM4_DIR" "$BANK_DIR" "$CHIP_DIR" "$LVS_DIR"` 会在 work 下生成独立的归档快照。应使用同一轮设计和检查的目录。三组对照和旧版的留档规则见 [优化对照](06-optimization.md)。先核对图和数据，再替换仓库的 lib、results 和 report/fig。
+4. `sim/` 存本轮波形，`pnr/reports/` 存时序与布线报告，`gds/` 存整片和核心，`work/drc.tm_chip.*` 存 Virtuoso 结果。用 `STAGE=post_5 /opt/EDA/cadence/INCISIVE152/tools/bin/simvision -input scripts/simvision.tcl` 查看波形。若 gate_5 的 SHM 无法打开，可直接用 SimVision 打开同目录的 bus.vcd。
 
-## 课程提交包
+5. 准备好 report/fig 中本轮工具截图后，运行 `bash ami06/export.sh work/drc.tm_chip.本轮编号`，传入实际检查目录。核对新快照，再合入 results/、lib/ 和 report/fig/。导出脚本不会更新 TM4 单元级证据或重写报告。
 
-Windows 主机具备 Python、Tectonic 和中文字体时，在仓库根目录执行 `./package.ps1`。它重新生成手册和报告，检查 GDS 哈希和关键结果，写出 `SHA256SUMS`，在仓库旁生成 `TinyMIPS_AMI06.tar`。它按 Git 跟踪清单打包，新增文件需要先纳入 Git。署名只改 [authors.tex](../report/authors.tex)。
+## 本地验收
+
+Windows 下 `package.ps1` 重新编译报告与手册并调用打包器。已有 PDF 时可用 Python 3.9 以上运行 `python scripts/package.py`。在 Git 工作目录中它只收录受版本控制和已暂存的新文件，排除 .agent。包内 SHA256SUMS 可用于逐项校验。姓名、学号和组号在 report/authors.tex 中补充。

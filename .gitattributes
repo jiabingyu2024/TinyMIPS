@@ -1,0 +1,7 @@
+# Preserve binary databases and original tool logs byte-for-byte.
+results/** -text -whitespace
+lib/** -text -whitespace
+*.sh text eol=lf
+*.csh text eol=lf
+*.py text eol=lf
+*.tcl text eol=lf

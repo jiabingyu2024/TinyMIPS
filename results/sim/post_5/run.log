@@ -14,12 +14,10 @@ file: ../../inputs/cells/TM4.v
 	module worklib.TM_DFF:v
 		errors: 0, warnings: 0
 file: ../../gds/tm_soc_final.v
-	module worklib.shift_left_vlog_unsigned:v
-		errors: 0, warnings: 0
 	module worklib.tm_soc:v
 		errors: 0, warnings: 0
-file: ../../lib/TM_BANK.v
-	module worklib.TM_BANK:v
+file: ../../lib/OR6_64x8.v
+	module worklib.OR6_64x8:v
 		errors: 0, warnings: 0
 file: ../../tb/tb.v
 	module worklib.tb:v
@@ -38,29 +36,20 @@ file: ../../tb/tb.v
 		MTM control:           MAXIMUM
 		Scale factors:         
 		Scale type:            
-ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/gds/tm_soc_final.sdf, line 42994>.
-ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/gds/tm_soc_final.sdf, line 43236>.
-ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/gds/tm_soc_final.sdf, line 45008>.
-ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/gds/tm_soc_final.sdf, line 45019>.
-ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/gds/tm_soc_final.sdf, line 45838>.
-ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/gds/tm_soc_final.sdf, line 45860>.
-ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/gds/tm_soc_final.sdf, line 46372>.
-ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/gds/tm_soc_final.sdf, line 46416>.
-	Annotation completed with 0 Errors and 8 Warnings
-	SDF statistics: No. of Pathdelays = 9601  Annotated = 100.00% -- No. of Tchecks = 568  Annotated = 100.00% 
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/or6/tiny4/gds/tm_soc_final.sdf, line 22425>.
+	Annotation completed with 0 Errors and 1 Warnings
+	SDF statistics: No. of Pathdelays = 3103  Annotated = 100.00% -- No. of Tchecks = 764  Annotated = 100.00% 
 				        Total 	   Annotated	  Percentage
-		 Path Delays	        9601	        9601	      100.00
-		  $setuphold	         568	         568	      100.00
+		 Path Delays	        3103	        3103	      100.00
+		  $setuphold	         764	         764	      100.00
 	Building instance overlay tables: .................... Done
 	Generating native compiled code:
-		worklib.TM_BANK:v <0x1378dbf2>
-			streams: 193, words: 41412
-		worklib.TM_BANK:v <0x42b67f43>
-			streams: 193, words: 41412
-		worklib.TM_BANK:v <0x5709d186>
-			streams: 193, words: 41412
-		worklib.TM_BANK:v <0x6041fa2b>
-			streams: 193, words: 41412
+		worklib.OR6_64x8:v <0x1d350a21>
+			streams:   9, words:  3403
+		worklib.OR6_64x8:v <0x2a071767>
+			streams:   9, words:  3403
+		worklib.OR6_64x8:v <0x4b99e952>
+			streams:   9, words:  3403
 		worklib.TM_BUF4:v <0x124b9f34>
 			streams:   0, words:     0
 		worklib.TM_BUF4:v <0x4b809c86>
@@ -113,34 +102,28 @@ ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit 
 			streams:   0, words:     0
 		worklib.TM_NOR2:v <0x47218ff5>
 			streams:   0, words:     0
-		worklib.TM_NOR2:v <0x69c3eef2>
-			streams:   0, words:     0
 		worklib.TM_NOR2:v <0x74212011>
 			streams:   0, words:     0
 		worklib.TM_NOR2:v <0x75fd04cd>
 			streams:   0, words:     0
 		worklib.tb:v <0x0fa748af>
 			streams:  11, words: 19235
-		worklib.tm_soc:v <0x796e622e>
-			streams:   0, words:     0
 	Building instance specific data structures.
 	Loading native compiled code:     .................... Done
 	Design hierarchy summary:
 		                    Instances  Unique
-		Modules:                 3460      10
-		Resolved nets:              3       1
-		Timing outputs:          3485      12
-		Registers:                417      84
-		Scalar wires:            6977       -
+		Modules:                 1873       9
+		Timing outputs:          1899       3
+		Registers:                170      26
+		Scalar wires:            3803       -
 		Expanded wires:            16       2
-		Vectored wires:           264       -
-		Always blocks:            399      66
+		Always blocks:            136       4
 		Initial blocks:             8       8
-		Cont. assignments:        260      71
+		Cont. assignments:          4       6
 		Pseudo assignments:         1       1
-		Timing checks:            568     214
-		Interconnect:            6456    2158
-		Delayed tcheck signals:   284     141
+		Timing checks:            764     256
+		Interconnect:            3275     975
+		Delayed tcheck signals:   254     127
 		Simulation timescale:     1ps
 	Writing initial simulation snapshot: worklib.tb:v
 Loading snapshot worklib.tb:v .................... Done
@@ -160,5 +143,5 @@ Created probe 3
 ncsim> run
 PASS FF=78 cycles=932
 Simulation complete via $finish(1) at time 196336 NS + 0
-/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/tb/tb.v:73     #100; $finish;
+/home/undergrad24/u24_yujiabing/IC_CAD/or6/tiny4/tb/tb.v:73     #100; $finish;
 ncsim> exit

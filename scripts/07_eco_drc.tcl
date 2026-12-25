@@ -4,6 +4,7 @@ set BASE $::env(TM_ROOT)
 set OUT $BASE/pnr
 setNanoRouteMode -routeWithTimingDriven true -routeWithSiDriven true -drouteFixAntenna false -routeTopRoutingLayer 3 -routeBottomRoutingLayer 1
 setOptMode -fixCap true -fixTran true -fixDrc true -fixClockDrv true -detailDrvFailureReason true
+optDesign -postRoute -hold
 optDesign -postRoute -drv
 catch {ecoRoute -fix_drc} msg
 puts "ECOROUTE_MSG $msg"

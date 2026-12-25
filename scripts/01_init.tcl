@@ -1,4 +1,4 @@
-# Cadence Innovus 19.16: import post-RC netlist, TM4 LEF and OpenRAM SRAM macro
+# Cadence Innovus 19.16: import post-RC netlist, TM4 LEF and four hard OpenRAM 6T banks
 setMultiCpuUsage -localCpu 1
 set BASE $::env(TM_ROOT)
 set OUT $BASE/pnr
@@ -6,7 +6,7 @@ file mkdir $OUT/db
 file mkdir $OUT/reports
 set init_verilog $BASE/syn/tm_soc.v
 set init_top_cell tm_soc
-set init_lef_file [list $BASE/lib/tech.lef $BASE/lib/TM4.lef $BASE/lib/bank.lef]
+set init_lef_file [list $BASE/lib/tech.lef $BASE/lib/TM4.lef $BASE/lib/OR6_64x8.lef]
 set init_mmmc_file $BASE/scripts/mmmc.tcl
 set init_pwr_net vdd
 set init_gnd_net gnd

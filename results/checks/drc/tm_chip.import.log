@@ -2,55 +2,128 @@
 Product   : Virtuoso(R) XStream In
 Program   : @(#)$CDS: strmin version 6.1.8-64b 10/01/2018 19:51 (ip-172-18-22-57) $
           : sub-version  IC6.1.8-64b.83 
-Started at: 24-Dec-2026  10:32:48
+Started at: 24-Dec-2026  21:38:54
 User Name : u24_yujiabing
 Host Name : edu-srv
-Directory : /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/work/drc.tm_chip.XvHJt5
+Directory : /home/undergrad24/u24_yujiabing/IC_CAD/or6/tiny4/work/drc.tm_chip.QauwjT
 CADENCE Design Systems, Inc.
 ********************************************************************************
 Info: Cellview Rev Num:99,  Tech Rev Num:59
 
 WARNING (XSTRM-75): Target library 'CHECK' is attached to the technology library 'UofU_TechLib_ami06'. Therefore, the technology file is opened in read-only mode. All the undefined layer-purpose pairs will be dropped.
-INFO (XSTRM-217): Reading the layer map file, /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/ami06/in.map
+INFO (XSTRM-217): Reading the layer map file, /home/undergrad24/u24_yujiabing/IC_CAD/or6/tiny4/ami06/in.map
 INFO (XSTRM-163): You have not used the viaMap option. If a viaMap file, corresponding techfile or technology library exist, then use the -viaMap option for creating oaVia instances in the Streamed-In library. Using the -viaMap option improves performance and VM usage of applications using the Streamed-In design. For details on the viaMap option, refer to the "Design Data Translator's Reference" guide for XStream.
 
 Summary of Options:
 	library				CHECK
-	strmFile			/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/gds/tm_chip.gds
+	strmFile			/home/undergrad24/u24_yujiabing/IC_CAD/or6/tiny4/gds/tm_chip.gds
 	logFile				import.log
 	view				layout
 	case				Preserve
-	layerMap			/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/ami06/in.map
+	layerMap			/home/undergrad24/u24_yujiabing/IC_CAD/or6/tiny4/ami06/in.map
 	propSeparator			,
 	attachTechFileOfLib				UofU_TechLib_ami06
 
 INFO (XSTRM-220): 1. Translating STRUCTURE tm_padframe as cellView CHECK/tm_padframe/layout.
 INFO (XSTRM-220): 2. Translating STRUCTURE TM_BUF as cellView CHECK/TM_BUF/layout.
-INFO (XSTRM-220): 3. Translating STRUCTURE TM_BUF4 as cellView CHECK/TM_BUF4/layout.
-INFO (XSTRM-220): 4. Translating STRUCTURE TM_INV as cellView CHECK/TM_INV/layout.
-INFO (XSTRM-220): 5. Translating STRUCTURE TM_NOR2 as cellView CHECK/TM_NOR2/layout.
-INFO (XSTRM-220): 6. Translating STRUCTURE TM_NAND2 as cellView CHECK/TM_NAND2/layout.
-INFO (XSTRM-220): 7. Translating STRUCTURE TM_BIT as cellView CHECK/TM_BIT/layout.
-INFO (XSTRM-220): 8. Translating STRUCTURE TM_IO as cellView CHECK/TM_IO/layout.
-INFO (XSTRM-220): 9. Translating STRUCTURE TM_BANK as cellView CHECK/TM_BANK/layout.
-INFO (XSTRM-220): 10. Translating STRUCTURE TM_DFF as cellView CHECK/TM_DFF/layout.
-INFO (XSTRM-220): 11. Translating STRUCTURE tm_soc as cellView CHECK/tm_soc/layout.
-INFO (XSTRM-220): 12. Translating STRUCTURE tm_chip as cellView CHECK/tm_chip/layout.
+INFO (XSTRM-220): 3. Translating STRUCTURE TM_INV as cellView CHECK/TM_INV/layout.
+INFO (XSTRM-220): 4. Translating STRUCTURE TM_BUF4 as cellView CHECK/TM_BUF4/layout.
+INFO (XSTRM-220): 5. Translating STRUCTURE A6_BIT as cellView CHECK/A6_BIT/layout.
+INFO (XSTRM-220): 6. Translating STRUCTURE A6_DEC0 as cellView CHECK/A6_DEC0/layout.
+INFO (XSTRM-220): 7. Translating STRUCTURE A6_DEC1 as cellView CHECK/A6_DEC1/layout.
+INFO (XSTRM-220): 8. Translating STRUCTURE A6_DEC2 as cellView CHECK/A6_DEC2/layout.
+INFO (XSTRM-220): 9. Translating STRUCTURE A6_DEC3 as cellView CHECK/A6_DEC3/layout.
+INFO (XSTRM-220): 10. Translating STRUCTURE A6_DEC4 as cellView CHECK/A6_DEC4/layout.
+INFO (XSTRM-220): 11. Translating STRUCTURE A6_DEC5 as cellView CHECK/A6_DEC5/layout.
+INFO (XSTRM-220): 12. Translating STRUCTURE A6_DEC6 as cellView CHECK/A6_DEC6/layout.
+INFO (XSTRM-220): 13. Translating STRUCTURE A6_DEC7 as cellView CHECK/A6_DEC7/layout.
+INFO (XSTRM-220): 14. Translating STRUCTURE A6_DEC8 as cellView CHECK/A6_DEC8/layout.
+INFO (XSTRM-220): 15. Translating STRUCTURE A6_DEC9 as cellView CHECK/A6_DEC9/layout.
+INFO (XSTRM-220): 16. Translating STRUCTURE A6_DEC10 as cellView CHECK/A6_DEC10/layout.
+INFO (XSTRM-220): 17. Translating STRUCTURE A6_DEC11 as cellView CHECK/A6_DEC11/layout.
+INFO (XSTRM-220): 18. Translating STRUCTURE A6_DEC12 as cellView CHECK/A6_DEC12/layout.
+INFO (XSTRM-220): 19. Translating STRUCTURE A6_DEC13 as cellView CHECK/A6_DEC13/layout.
+INFO (XSTRM-220): 20. Translating STRUCTURE A6_DEC14 as cellView CHECK/A6_DEC14/layout.
+INFO (XSTRM-220): 21. Translating STRUCTURE A6_DEC15 as cellView CHECK/A6_DEC15/layout.
+INFO (XSTRM-220): 22. Translating STRUCTURE A6_DEC16 as cellView CHECK/A6_DEC16/layout.
+INFO (XSTRM-220): 23. Translating STRUCTURE A6_DEC17 as cellView CHECK/A6_DEC17/layout.
+INFO (XSTRM-220): 24. Translating STRUCTURE A6_DEC18 as cellView CHECK/A6_DEC18/layout.
+INFO (XSTRM-220): 25. Translating STRUCTURE A6_DEC19 as cellView CHECK/A6_DEC19/layout.
+INFO (XSTRM-220): 26. Translating STRUCTURE A6_DEC20 as cellView CHECK/A6_DEC20/layout.
+INFO (XSTRM-220): 27. Translating STRUCTURE A6_DEC21 as cellView CHECK/A6_DEC21/layout.
+INFO (XSTRM-220): 28. Translating STRUCTURE A6_DEC22 as cellView CHECK/A6_DEC22/layout.
+INFO (XSTRM-220): 29. Translating STRUCTURE A6_DEC23 as cellView CHECK/A6_DEC23/layout.
+INFO (XSTRM-220): 30. Translating STRUCTURE A6_DEC24 as cellView CHECK/A6_DEC24/layout.
+INFO (XSTRM-220): 31. Translating STRUCTURE A6_DEC25 as cellView CHECK/A6_DEC25/layout.
+INFO (XSTRM-220): 32. Translating STRUCTURE A6_DEC26 as cellView CHECK/A6_DEC26/layout.
+INFO (XSTRM-220): 33. Translating STRUCTURE A6_DEC27 as cellView CHECK/A6_DEC27/layout.
+INFO (XSTRM-220): 34. Translating STRUCTURE A6_DEC28 as cellView CHECK/A6_DEC28/layout.
+INFO (XSTRM-220): 35. Translating STRUCTURE A6_DEC29 as cellView CHECK/A6_DEC29/layout.
+INFO (XSTRM-220): 36. Translating STRUCTURE A6_DEC30 as cellView CHECK/A6_DEC30/layout.
+INFO (XSTRM-220): 37. Translating STRUCTURE A6_DEC31 as cellView CHECK/A6_DEC31/layout.
+INFO (XSTRM-220): 38. Translating STRUCTURE A6_DEC32 as cellView CHECK/A6_DEC32/layout.
+INFO (XSTRM-220): 39. Translating STRUCTURE A6_DEC33 as cellView CHECK/A6_DEC33/layout.
+INFO (XSTRM-220): 40. Translating STRUCTURE A6_DEC34 as cellView CHECK/A6_DEC34/layout.
+INFO (XSTRM-220): 41. Translating STRUCTURE A6_DEC35 as cellView CHECK/A6_DEC35/layout.
+INFO (XSTRM-220): 42. Translating STRUCTURE A6_DEC36 as cellView CHECK/A6_DEC36/layout.
+INFO (XSTRM-220): 43. Translating STRUCTURE A6_DEC37 as cellView CHECK/A6_DEC37/layout.
+INFO (XSTRM-220): 44. Translating STRUCTURE A6_DEC38 as cellView CHECK/A6_DEC38/layout.
+INFO (XSTRM-220): 45. Translating STRUCTURE A6_DEC39 as cellView CHECK/A6_DEC39/layout.
+INFO (XSTRM-220): 46. Translating STRUCTURE A6_DEC40 as cellView CHECK/A6_DEC40/layout.
+INFO (XSTRM-220): 47. Translating STRUCTURE A6_DEC41 as cellView CHECK/A6_DEC41/layout.
+INFO (XSTRM-220): 48. Translating STRUCTURE A6_DEC42 as cellView CHECK/A6_DEC42/layout.
+INFO (XSTRM-220): 49. Translating STRUCTURE A6_DEC43 as cellView CHECK/A6_DEC43/layout.
+INFO (XSTRM-220): 50. Translating STRUCTURE A6_DEC44 as cellView CHECK/A6_DEC44/layout.
+INFO (XSTRM-220): 51. Translating STRUCTURE A6_DEC45 as cellView CHECK/A6_DEC45/layout.
+INFO (XSTRM-220): 52. Translating STRUCTURE A6_DEC46 as cellView CHECK/A6_DEC46/layout.
+INFO (XSTRM-220): 53. Translating STRUCTURE A6_DEC47 as cellView CHECK/A6_DEC47/layout.
+INFO (XSTRM-220): 54. Translating STRUCTURE A6_DEC48 as cellView CHECK/A6_DEC48/layout.
+INFO (XSTRM-220): 55. Translating STRUCTURE A6_DEC49 as cellView CHECK/A6_DEC49/layout.
+INFO (XSTRM-220): 56. Translating STRUCTURE A6_DEC50 as cellView CHECK/A6_DEC50/layout.
+INFO (XSTRM-220): 57. Translating STRUCTURE A6_DEC51 as cellView CHECK/A6_DEC51/layout.
+INFO (XSTRM-220): 58. Translating STRUCTURE A6_DEC52 as cellView CHECK/A6_DEC52/layout.
+INFO (XSTRM-220): 59. Translating STRUCTURE A6_DEC53 as cellView CHECK/A6_DEC53/layout.
+INFO (XSTRM-220): 60. Translating STRUCTURE A6_DEC54 as cellView CHECK/A6_DEC54/layout.
+INFO (XSTRM-220): 61. Translating STRUCTURE A6_DEC55 as cellView CHECK/A6_DEC55/layout.
+INFO (XSTRM-220): 62. Translating STRUCTURE A6_DEC56 as cellView CHECK/A6_DEC56/layout.
+INFO (XSTRM-220): 63. Translating STRUCTURE A6_DEC57 as cellView CHECK/A6_DEC57/layout.
+INFO (XSTRM-220): 64. Translating STRUCTURE A6_DEC58 as cellView CHECK/A6_DEC58/layout.
+INFO (XSTRM-220): 65. Translating STRUCTURE A6_DEC59 as cellView CHECK/A6_DEC59/layout.
+INFO (XSTRM-220): 66. Translating STRUCTURE A6_DEC60 as cellView CHECK/A6_DEC60/layout.
+INFO (XSTRM-220): 67. Translating STRUCTURE A6_DEC61 as cellView CHECK/A6_DEC61/layout.
+INFO (XSTRM-220): 68. Translating STRUCTURE A6_DEC62 as cellView CHECK/A6_DEC62/layout.
+INFO (XSTRM-220): 69. Translating STRUCTURE A6_DEC63 as cellView CHECK/A6_DEC63/layout.
+INFO (XSTRM-220): 70. Translating STRUCTURE A6_LOGIC0 as cellView CHECK/A6_LOGIC0/layout.
+INFO (XSTRM-220): 71. Translating STRUCTURE A6_LOGIC1 as cellView CHECK/A6_LOGIC1/layout.
+INFO (XSTRM-220): 72. Translating STRUCTURE A6_LOGIC2 as cellView CHECK/A6_LOGIC2/layout.
+INFO (XSTRM-220): 73. Translating STRUCTURE A6_LOGIC3 as cellView CHECK/A6_LOGIC3/layout.
+INFO (XSTRM-220): 74. Translating STRUCTURE A6_LOGIC4 as cellView CHECK/A6_LOGIC4/layout.
+INFO (XSTRM-220): 75. Translating STRUCTURE A6_LOGIC5 as cellView CHECK/A6_LOGIC5/layout.
+INFO (XSTRM-220): 76. Translating STRUCTURE A6_LOGIC6 as cellView CHECK/A6_LOGIC6/layout.
+INFO (XSTRM-220): 77. Translating STRUCTURE A6_LOGIC7 as cellView CHECK/A6_LOGIC7/layout.
+INFO (XSTRM-220): 78. Translating STRUCTURE A6_LOGIC8 as cellView CHECK/A6_LOGIC8/layout.
+INFO (XSTRM-220): 79. Translating STRUCTURE A6_LOGIC9 as cellView CHECK/A6_LOGIC9/layout.
+INFO (XSTRM-220): 80. Translating STRUCTURE OR6_64x8 as cellView CHECK/OR6_64x8/layout.
+INFO (XSTRM-220): 81. Translating STRUCTURE TM_NAND2 as cellView CHECK/TM_NAND2/layout.
+INFO (XSTRM-220): 82. Translating STRUCTURE TM_NOR2 as cellView CHECK/TM_NOR2/layout.
+INFO (XSTRM-220): 83. Translating STRUCTURE TM_DFF as cellView CHECK/TM_DFF/layout.
+INFO (XSTRM-220): 84. Translating STRUCTURE tm_soc as cellView CHECK/tm_soc/layout.
+INFO (XSTRM-220): 85. Translating STRUCTURE tm_chip as cellView CHECK/tm_chip/layout.
 
 Summary of Objects Translated:
-	Instances:                              3979
+	Instances:                              2459
 	CustomVias:                             0
-	StandardVias:                           14349
+	StandardVias:                           8461
 	CdsGenVias:                             0
 	Arrays:                                 0
 	Polygons:                               0
-	Paths:                                  38893
+	Paths:                                  22059
 	PathSegs:                               0
-	Rectangles:                             1947
+	Rectangles:                             60212
 	Text:                                   0
 	Node:                                   0
 	Line:                                   0
-	Cells:                                  12
+	Cells:                                  85
 
-Elapsed Time: 0.2s   User Time: 0.2s   CPU Time: 0.1s   Peak VM: 81280KB
+Elapsed Time: 0.2s   User Time: 0.3s   CPU Time: 0.1s   Peak VM: 80680KB
 INFO (XSTRM-234): Translation completed. '0' error(s) and '1' warning(s) found.

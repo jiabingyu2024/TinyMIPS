@@ -1,39 +1,56 @@
-"""Check actual write windows at array pins in the annotated simulation (1 ps)."""
+"""Reconstruct writes and setup/hold at four OpenRAM inputs, from 1 ps VCD."""
+from bisect import bisect_left
 from collections import defaultdict
 from pathlib import Path
-import sys,re,json
-paths={};scope=[];events=defaultdict(list);now=0
-for line in open('ports.vcd'):
-    l=line.strip()
-    if l.startswith('$scope'):scope.append(l.split()[2])
-    elif l.startswith('$upscope'):scope.pop()
-    elif l.startswith('$var') and scope and re.match(r'u_sram_b\d+$',scope[-1]):
-        _,_,width,key,name=l.split()[:5]
-        if re.fullmatch(r'[DW]\d+',name):paths[key]=(scope[-1],name)
-    elif l.startswith('#'):now=int(l[1:])
-    elif l and l[0] in '01xz' and l[1:] in paths:
-        events[paths[l[1:]]].append((now,l[0]))
-words=[];data=defaultdict(list)
-for (bank,n),changes in events.items():
-    if n[0]=='D':data[bank].extend(t for t,v in changes)
-    else:
-        start=None
-        for t,v in changes:
-            if v=='1':start=t
-            if v!='1' and start is not None:
-                words.append((start,t,bank,int(n[1:])))
-                start=None
-words.sort()
-banks=len(data)
-assert banks in (1,2,4)
-rows=256//banks
+import re,json
+
+names=defaultdict(list)
+events=defaultdict(list)
+scope=[]
+now=0
+for raw in open("ports.vcd"):
+    line=raw.strip()
+    if line.startswith("$scope"):
+        scope.append(line.split()[2])
+    elif line.startswith("$upscope"):
+        scope.pop()
+    elif line.startswith("$var") and scope and re.fullmatch(r"u_sram_b[0-3]",scope[-1]):
+        name=line.split()[4]
+        if re.fullmatch(r"(?:clk0|csb0|web0|addr0_[0-5]|din0_[0-7])",name):
+            names[line.split()[3]].append((int(scope[-1][-1]),name))
+    elif line.startswith("#"):
+        now=int(line[1:])
+    elif line and line[0] in "01zx" and line[1:] in names:
+        for k in names[line[1:]]:
+            events[k].append((now,line[0]))
 records=[]
-for t,u,b,r in words:
-    last=max([k for k in data[b] if k<=t]+[0])
-    following=min([k for k in data[b] if k>t]+[now])
-    records.append(dict(ns=t*.001,addr=int(b[8:])*rows+r,width=(u-t)*.001,setup=(t-last)*.001,hold=(following-u)*.001))
-result=dict(count=len(records),banks=banks,min_width=min(row['width'] for row in records),min_setup=min(row['setup'] for row in records),min_hold=min(row['hold'] for row in records),writes=records)
-print({k:v for k,v in result.items() if k!='writes'})
-Path('writes.json').write_text(json.dumps(result,indent=1))
-assert [r['addr'] for r in records]==list(range(256))+[255]
-assert result['min_width']>10 and result['min_setup']>15 and result['min_hold']>=0
+for b in range(4):
+    pins=["addr0_"+str(i) for i in range(6)]+["din0_"+str(i) for i in range(8)]+["csb0","web0"]
+    for t,edge in events[b,"clk0"]:
+        if edge!="1":continue
+        data={}
+        before=after=now
+        for pin in pins:
+            e=events[b,pin]
+            j=bisect_left(e,(t,""))
+            if j==0: continue
+            data[pin]=e[j-1][1]
+            before=min(before,t-e[j-1][0])
+            if j<len(e):after=min(after,e[j][0]-t)
+        if data.get("csb0")!="0" or data.get("web0")!="0":continue
+        addr=b*64+sum(int(data["addr0_"+str(i)])<<i for i in range(6))
+        value=sum(int(data["din0_"+str(i)])<<i for i in range(8))
+        records.append(dict(ns=t/1000.,addr=addr,value=value,setup=before/1000.,hold=after/1000.))
+records.sort(key=lambda row:row["ns"])
+assert [r["addr"] for r in records]==list(range(256))+[255],len(records)
+image=[0]*256
+for line in Path("../../programs/fact.load").read_text().splitlines():
+    a,v=map(lambda k:int(k,16),line.split())
+    image[a]=v
+image[144]=5
+assert [r["value"] for r in records]==image+[120]
+result=dict(count=len(records),min_setup=min(r["setup"] for r in records),min_hold=min(r["hold"] for r in records))
+print(result)
+assert result["min_setup"]>=5 and result["min_hold"]>=1
+result["writes"]=records
+Path("writes.json").write_text(json.dumps(result,indent=1)+"\n")

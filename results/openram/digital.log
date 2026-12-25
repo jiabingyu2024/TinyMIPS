@@ -1,0 +1,39 @@
+irun(64): 15.20-p001: (c) Copyright 1995-2016 Cadence Design Systems, Inc.
+irun: *N,CLEAN: Removing existing directory ./INCA_libs.
+file: /home/undergrad24/u24_yujiabing/IC_CAD/or6/release/OR6_64x8/OR6_64x8.v
+	module worklib.OR6_64x8:v
+		errors: 0, warnings: 0
+file: check.v
+	module worklib.check:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		check
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.OR6_64x8:v <0x1bd03873>
+			streams:   9, words:  3254
+		worklib.check:v <0x59a378b6>
+			streams:   2, words:  7779
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Timing outputs:          8       1
+		Registers:              17      17
+		Scalar wires:           33       -
+		Always blocks:           2       2
+		Initial blocks:          1       1
+		Cont. assignments:       1       1
+		Timing checks:          64       -
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.check:v
+Loading snapshot worklib.check:v .................... Done
+ncsim> source /opt/EDA/cadence/INCISIVE152/tools/inca/files/ncsimrc
+ncsim> run
+ALL_ADDRESSES_PASS 64 x 8
+Simulation complete via $finish(1) at time 38400 NS + 0
+./check.v:32  $display("ALL_ADDRESSES_PASS %0d x %0d",N,W);$finish;
+ncsim> exit

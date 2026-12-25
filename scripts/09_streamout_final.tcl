@@ -4,7 +4,7 @@ set BASE $::env(TM_ROOT)
 set OUT $BASE/pnr
 file mkdir $BASE/gds
 streamOut $BASE/gds/tm_soc_core.gds -mapFile $BASE/scripts/streamout.map \
-  -merge [list $BASE/lib/TM4.gds $BASE/lib/bank.gds] \
+  -merge [list $BASE/lib/TM4.gds $BASE/lib/OR6_64x8.gds] \
   -units 1000 -mode ALL -structureName tm_soc -reportFile $OUT/reports/08_streamout_report.rpt
 puts "STREAMOUT_DONE"
 saveNetlist $BASE/gds/tm_soc_routed.v -excludeLeafCell

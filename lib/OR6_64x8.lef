@@ -1,0 +1,233 @@
+MACRO OR6_64x8
+  CLASS BLOCK ;
+  ORIGIN 0 0 ;
+  SIZE 636 BY 3330.6 ;
+  SYMMETRY X Y ;
+  PIN clk0
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 224.4 3327.6 225.6 3330.6 ;
+    END
+  END clk0
+  PIN csb0
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 236.4 3327.6 237.6 3330.6 ;
+    END
+  END csb0
+  PIN web0
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 248.4 3327.6 249.6 3330.6 ;
+    END
+  END web0
+  PIN addr0_0
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 260.4 3327.6 261.6 3330.6 ;
+    END
+  END addr0_0
+  PIN addr0_1
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 272.4 3327.6 273.6 3330.6 ;
+    END
+  END addr0_1
+  PIN addr0_2
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 284.4 3327.6 285.6 3330.6 ;
+    END
+  END addr0_2
+  PIN addr0_3
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 296.4 3327.6 297.6 3330.6 ;
+    END
+  END addr0_3
+  PIN addr0_4
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 308.4 3327.6 309.6 3330.6 ;
+    END
+  END addr0_4
+  PIN addr0_5
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 320.4 3327.6 321.6 3330.6 ;
+    END
+  END addr0_5
+  PIN din0_0
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 332.4 3327.6 333.6 3330.6 ;
+    END
+  END din0_0
+  PIN din0_1
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 344.4 3327.6 345.6 3330.6 ;
+    END
+  END din0_1
+  PIN din0_2
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 356.4 3327.6 357.6 3330.6 ;
+    END
+  END din0_2
+  PIN din0_3
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 368.4 3327.6 369.6 3330.6 ;
+    END
+  END din0_3
+  PIN din0_4
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 380.4 3327.6 381.6 3330.6 ;
+    END
+  END din0_4
+  PIN din0_5
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 392.4 3327.6 393.6 3330.6 ;
+    END
+  END din0_5
+  PIN din0_6
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 404.4 3327.6 405.6 3330.6 ;
+    END
+  END din0_6
+  PIN din0_7
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 416.4 3327.6 417.6 3330.6 ;
+    END
+  END din0_7
+  PIN dout0_0
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 428.4 3327.6 429.6 3330.6 ;
+    END
+  END dout0_0
+  PIN dout0_1
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 440.4 3327.6 441.6 3330.6 ;
+    END
+  END dout0_1
+  PIN dout0_2
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 452.4 3327.6 453.6 3330.6 ;
+    END
+  END dout0_2
+  PIN dout0_3
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 464.4 3327.6 465.6 3330.6 ;
+    END
+  END dout0_3
+  PIN dout0_4
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 476.4 3327.6 477.6 3330.6 ;
+    END
+  END dout0_4
+  PIN dout0_5
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 488.4 3327.6 489.6 3330.6 ;
+    END
+  END dout0_5
+  PIN dout0_6
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 500.4 3327.6 501.6 3330.6 ;
+    END
+  END dout0_6
+  PIN dout0_7
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER metal2 ;
+      RECT 512.4 3327.6 513.6 3330.6 ;
+    END
+  END dout0_7
+  PIN gnd
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER metal2 ;
+      RECT 2.4 0 3.6 3 ;
+    END
+  END gnd
+  PIN vdd
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER metal2 ;
+      RECT 7.2 0 8.4 3 ;
+    END
+  END vdd
+  OBS
+    LAYER metal1 ;
+    RECT 0 0 636 3330.6 ;
+    LAYER metal2 ;
+    RECT 0 3 636 3327.6 ;
+    RECT 0 3327.6 12 3330.6 ;
+    RECT 12 0 636 3 ;
+    LAYER metal3 ;
+    RECT 0 0 636 3330.6 ;
+  END
+END OR6_64x8
+END LIBRARY

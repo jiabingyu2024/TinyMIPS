@@ -14,12 +14,10 @@ file: ../../inputs/cells/TM4.v
 	module worklib.TM_DFF:v
 		errors: 0, warnings: 0
 file: ../../syn/tm_soc.v
-	module worklib.shift_left_vlog_unsigned:v
-		errors: 0, warnings: 0
 	module worklib.tm_soc:v
 		errors: 0, warnings: 0
-file: ../../lib/TM_BANK.v
-	module worklib.TM_BANK:v
+file: ../../lib/OR6_64x8.v
+	module worklib.OR6_64x8:v
 		errors: 0, warnings: 0
 file: ../../tb/tb.v
 	module worklib.tb:v
@@ -30,38 +28,32 @@ file: ../../tb/tb.v
 		tb
 	Building instance overlay tables: .................... Done
 	Generating native compiled code:
-		worklib.TM_BANK:v <0x578287af>
-			streams: 193, words: 41412
+		worklib.OR6_64x8:v <0x04445132>
+			streams:   9, words:  3403
 		worklib.TM_DFF:v <0x5c2f6103>
 			streams:   2, words:   302
 		worklib.TM_INV:v <0x52b83d51>
 			streams:   0, words:     0
 		worklib.TM_NAND2:v <0x1e8f60c9>
 			streams:   0, words:     0
-		worklib.TM_NOR2:v <0x02d46678>
-			streams:   0, words:     0
 		worklib.TM_NOR2:v <0x74212011>
 			streams:   0, words:     0
 		worklib.tb:v <0x4b484062>
 			streams:  10, words: 18878
-		worklib.tm_soc:v <0x3d6ec575>
-			streams:   0, words:     0
 	Building instance specific data structures.
 	Loading native compiled code:     .................... Done
 	Design hierarchy summary:
 		                  Instances  Unique
-		Modules:               2909       8
-		Resolved nets:            3       1
-		Timing outputs:        2934      13
-		Registers:              417      84
-		Scalar wires:          5875       -
+		Modules:               1508       7
+		Timing outputs:        1534       4
+		Registers:              170      26
+		Scalar wires:          3073       -
 		Expanded wires:          16       2
-		Vectored wires:         264       -
-		Always blocks:          399      66
+		Always blocks:          136       4
 		Initial blocks:           7       7
-		Cont. assignments:      260      69
+		Cont. assignments:        4       4
 		Pseudo assignments:       1       1
-		Timing checks:          568       -
+		Timing checks:          764       -
 		Simulation timescale:   1ps
 	Writing initial simulation snapshot: worklib.tb:v
 Loading snapshot worklib.tb:v .................... Done
@@ -81,5 +73,5 @@ Created probe 3
 ncsim> run
 PASS FF=78 cycles=932
 Simulation complete via $finish(1) at time 196336 NS + 0
-/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/tb/tb.v:73     #100; $finish;
+/home/undergrad24/u24_yujiabing/IC_CAD/or6/tiny4/tb/tb.v:73     #100; $finish;
 ncsim> exit
