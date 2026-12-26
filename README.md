@@ -1,6 +1,6 @@
 # Tiny MIPS · AMI06
 
-本分支把教材第 13 章的 8 位 CPU、自研 TM4 标准单元、256 × 8 位静态存储器和 44 个金属焊盘集成到课程使用的 NCSU AMI06 三层金属工艺。`main` 保留上一版，在 `ami06` 上独立复现本次结果。
+本分支把教材第 13 章的 8 位 CPU、自研 TM4 标准单元、256 × 8 位静态存储器和 44 个金属焊盘集成到课程使用的 NCSU AMI06 三层金属工艺。当前 `main` 采用自研 10T 存储阵列。原 SCN4M 版保存在 [archive/scn4m](https://github.com/jiabingyu2024/TinyMIPS/tree/archive/scn4m)，独立 OpenRAM 6T 版见 [ami06-openram](https://github.com/jiabingyu2024/TinyMIPS/tree/ami06-openram)。
 
 [项目报告](report/main.pdf) · [TM4 单元库手册](report/TM4.pdf) · [优化对照](docs/06-optimization.md) · [分步教程](docs/README.md) · [复现实验](docs/05-lab.md) · [带 PAD 的整片 GDS](results/layout/tm_chip.gds)
 
