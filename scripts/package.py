@@ -25,7 +25,7 @@ def validate():
         log=read(checks+'lvs/TM_'+cell+'.out')
         check('The net-lists match.' in log and 'size errors 0 0' in ' '.join(log.split()),cell)
     conn=json.loads(read(checks+'connectivity.json'))
-    check(conn['pass'] and not conn['errors'] and conn['def_check']['terminal_count']==8936 and conn['def_check']['net_count']==conn['def_check']['components']==1921,'GDS connectivity')
+    check(conn['pass'] and not conn['errors'] and conn['def_check']['terminal_count']==10047 and conn['def_check']['net_count']==conn['def_check']['components']==2199,'GDS connectivity')
     log=read('results/physical/flow.out')
     check('FLOW_COMPLETE' in log and '**ERROR' not in log and ' 0 error(s)' in log,'Innovus')
     check('No DRC violations' in read('results/physical/07_eco_drc.rpt'),'Route DRC')
@@ -41,6 +41,7 @@ def validate():
     check(read('results/sim/post_factorial.log').count('PASS FF=')==6,'post-route cases')
     check(read('results/physical/drv.rpt').count('No Violations found')==2,'Capacitance / slew')
     writes=json.loads(read('results/sim/ports/writes.json'))
+    bounds=json.loads(read('lib/OR6_64x8.aperture.json'))
     expected=[0]*256
     for line in read('programs/fact.load').splitlines():
         addr,value=(int(part,16) for part in line.split())
@@ -48,7 +49,7 @@ def validate():
     expected[144]=5
     check([x['addr'] for x in writes['writes']]==list(range(256))+[255]
           and [x['value'] for x in writes['writes']]==expected+[120]
-          and writes['min_setup']>=5 and writes['min_hold']>=1,'SRAM writes')
+          and all(writes['min_'+mode]>=bounds[group+'_'+mode] for group in ('word','select') for mode in ('setup','hold')),'SRAM writes')
     phys='results/physical/'
     for mode in ('setup','hold'):
         report=read(phys+'final_'+mode+'_paths.rpt')
@@ -61,9 +62,15 @@ def validate():
     check(len(json.loads(read('lib/pads.json'))['pads'])==44,'pad count')
     macro='results/openram/'
     summary=json.loads(read(macro+'summary.json'))
-    check(summary['macro']=='OR6_64x8' and summary['lvs_instances']==6398,'OpenRAM configuration')
+    check(summary['macro']=='OR6_64x8' and summary['lvs_instances']==5598,'OpenRAM configuration')
     for name,digest in summary['sha256'].items():
         check(sha('lib/'+name.replace('.lvs.sp','.sp'))==digest,name)
+    for speed in ('0.1','0.6','2.4'):
+        rows=json.loads(read(macro+'capture_'+speed+'.json'))
+        check(len(rows)==112 and all(not r['bad'] for r in rows if r['offset']>=bounds[r['group']+'_'+r['mode']]),'capture sweep')
+    pulse=json.loads(read(macro+'pulses.json'))
+    check(len(pulse)==66 and all(r['ok'] for r in pulse if min(r['high'],r['low'])>=16),'pulse sweep')
+    check(sha('lib/OR6_64x8.aperture.json')==sha(macro+'aperture.json'),'timing constraints')
     check(sha('lib/OR6_64x8.measurements.json')==sha(macro+'measurements.json'),'measurements')
     samples=json.loads(read(macro+'measurements.json'))
     check({(r['slew'],r['load']) for r in samples}=={(s,l) for s in (.1,.6,2.4) for l in (.01,.08,.5)},'Spectre grid')
@@ -91,7 +98,7 @@ def pack():
     hashes={p:sha(p) for p in files}
     manifest.write_bytes(''.join(h+'  ./'+p+'\n' for p,h in hashes.items()).encode())
     hashes[manifest.name]=sha(manifest.name)
-    dest=root.parent/'TinyMIPS_OpenRAM6T.tar'
+    dest=root.parent/'TinyMIPS_OpenRAM6T_Optimized.tar'
     with tempfile.TemporaryDirectory(dir=root.parent) as wd:
         tmp=Path(wd)/dest.name
         with tarfile.open(tmp,'w') as ar:

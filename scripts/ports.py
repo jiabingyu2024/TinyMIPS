@@ -51,6 +51,8 @@ image[144]=5
 assert [r["value"] for r in records]==image+[120]
 result=dict(count=len(records),min_setup=min(r["setup"] for r in records),min_hold=min(r["hold"] for r in records))
 print(result)
-assert result["min_setup"]>=5 and result["min_hold"]>=1
+bounds=json.loads(Path("../../lib/OR6_64x8.aperture.json").read_text())
+for mode in ("setup","hold"):
+    assert result["min_"+mode]>=max(bounds[g+"_"+mode] for g in ("word","select"))
 result["writes"]=records
 Path("writes.json").write_text(json.dumps(result,indent=1)+"\n")

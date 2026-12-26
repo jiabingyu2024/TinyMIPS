@@ -4,7 +4,7 @@ set -euo pipefail
 chip=${1:?give the tm_chip Diva run directory}
 out=$(mktemp -d work/release.XXXXXX)
 mkdir -p "$out"/{lib,report,results/{sim,physical,synth,layout,checks/drc}}
-cp lib/{OR6_64x8.gds,OR6_64x8.lib,OR6_64x8.json,OR6_64x8.lef,OR6_64x8.sp,OR6_64x8.v,OR6_64x8.measurements.json,pads.json,padframe.gds,pins.tcl,plan.tcl} "$out/lib/"
+cp lib/{OR6_64x8.gds,OR6_64x8.lib,OR6_64x8.json,OR6_64x8.lef,OR6_64x8.sp,OR6_64x8.v,OR6_64x8.measurements.json,OR6_64x8.aperture.json,pads.json,padframe.gds,pins.tcl,plan.tcl} "$out/lib/"
 cp -r report/fig "$out/report/"
 r="$out/results"
 grep -q 'Total errors found: 0$' "$chip/check.log"

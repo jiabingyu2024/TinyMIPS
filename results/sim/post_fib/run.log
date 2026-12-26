@@ -36,20 +36,27 @@ file: ../../tb/tb.v
 		MTM control:           MAXIMUM
 		Scale factors:         
 		Scale type:            
-ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/or6/tiny4/gds/tm_soc_final.sdf, line 22425>.
-	Annotation completed with 0 Errors and 1 Warnings
-	SDF statistics: No. of Pathdelays = 3103  Annotated = 100.00% -- No. of Tchecks = 764  Annotated = 100.00% 
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/cts4/gds/tm_soc_final.sdf, line 17602>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/cts4/gds/tm_soc_final.sdf, line 23440>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/cts4/gds/tm_soc_final.sdf, line 23770>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/cts4/gds/tm_soc_final.sdf, line 24061>.
+	Annotation completed with 0 Errors and 4 Warnings
+	SDF statistics: No. of Pathdelays = 3380  Annotated = 100.00% -- No. of Tchecks = 764  Annotated = 100.00% 
 				        Total 	   Annotated	  Percentage
-		 Path Delays	        3103	        3103	      100.00
+		 Path Delays	        3380	        3380	      100.00
 		  $setuphold	         764	         764	      100.00
 	Building instance overlay tables: .................... Done
 	Generating native compiled code:
-		worklib.OR6_64x8:v <0x1d350a21>
+		worklib.OR6_64x8:v <0x20dee83d>
 			streams:   9, words:  3403
 		worklib.OR6_64x8:v <0x2a071767>
 			streams:   9, words:  3403
-		worklib.OR6_64x8:v <0x4b99e952>
+		worklib.OR6_64x8:v <0x4aaca3a7>
 			streams:   9, words:  3403
+		worklib.OR6_64x8:v <0x5a51eaaa>
+			streams:   9, words:  3403
+		worklib.TM_BUF4:v <0x02bf232f>
+			streams:   0, words:     0
 		worklib.TM_BUF4:v <0x124b9f34>
 			streams:   0, words:     0
 		worklib.TM_BUF4:v <0x4b809c86>
@@ -59,6 +66,8 @@ ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit 
 		worklib.TM_BUF:v <0x0ed4ee16>
 			streams:   0, words:     0
 		worklib.TM_BUF:v <0x0f08caca>
+			streams:   0, words:     0
+		worklib.TM_BUF:v <0x1e20520d>
 			streams:   0, words:     0
 		worklib.TM_BUF:v <0x56c3c978>
 			streams:   0, words:     0
@@ -112,17 +121,17 @@ ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit 
 	Loading native compiled code:     .................... Done
 	Design hierarchy summary:
 		                    Instances  Unique
-		Modules:                 1873       9
-		Timing outputs:          1899       3
+		Modules:                 2151       9
+		Timing outputs:          2177       3
 		Registers:                170      26
-		Scalar wires:            3803       -
+		Scalar wires:            4359       -
 		Expanded wires:            16       2
 		Always blocks:            136       4
 		Initial blocks:             8       8
 		Cont. assignments:          4       6
 		Pseudo assignments:         1       1
-		Timing checks:            764     256
-		Interconnect:            3275     975
+		Timing checks:            764     259
+		Interconnect:            3552    1243
 		Delayed tcheck signals:   254     127
 		Simulation timescale:     1ps
 	Writing initial simulation snapshot: worklib.tb:v
@@ -143,5 +152,5 @@ Created probe 3
 ncsim> run
 PASS FF=0d cycles=478
 Simulation complete via $finish(1) at time 150936 NS + 0
-/home/undergrad24/u24_yujiabing/IC_CAD/or6/tiny4/tb/tb.v:73     #100; $finish;
+/home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/cts4/tb/tb.v:73     #100; $finish;
 ncsim> exit

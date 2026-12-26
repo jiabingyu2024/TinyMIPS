@@ -27,12 +27,35 @@ for n,x,y in coords():
     cx=150 if x<X/2 else off+X+150
     pad(n,cx,y,x,y,'W' if x<X/2 else 'E')
     metal+=box(62,min(cx,x),y-.9,max(cx,x),y+.9)
+# Keep the M2 pad drops out of the routed core: an empty LEF stripe
+# interval can still contain signal wires and via enclosures near the ring.
+edge_spans = [[], []]
+for line in d.splitlines():
+    if not ('metal2 ' in line or 'M2_M1' in line or 'M3_M2' in line):
+        continue
+    points = re.findall(r'\( (\d+|\*) (\d+|\*)(?: \d+)? \)', line)
+    coords_um = []
+    for u,v in points:
+        if u != '*': ux = float(u)/1000
+        if v != '*': uy = float(v)/1000
+        coords_um.append((ux,uy))
+    if coords_um:
+        if 'metal2 ' not in line:
+            coords_um = coords_um[-1:]
+        xx,yy = zip(*coords_um)
+        if min(yy) < 100: edge_spans[0].append((min(xx),max(xx)))
+        if max(yy) > Y-100: edge_spans[1].append((min(xx),max(xx)))
 for j in range(15):
     x=off+450+480*(j//2)
     n='vdd' if j%2 else 'gnd'
     cy=150 if j<8 else off+Y+150
     if j>=8:x-=1920
     x+=150 if j%2 else 0
+    spans=edge_spans[int(j>=8)]
+    # Pad opening half width 45 + M3 half width 60 + 30 um clearance.
+    x=next(x+delta for i in range(31) for delta in (1.2*i,-1.2*i)
+           if j in (0,8) or x+delta-pads[-1]['cx']>=135
+           if all(x+delta-off<lo-6 or x+delta-off>hi+6 for lo,hi in spans))
     # Keep each M2 pad feed clear of opposite-polarity stripes.
     for sx in re.findall(r'metal2 3000 \+ SHAPE STRIPE \( (\d+) ',d):
         assert abs(float(sx)/1000+off-x)>5,(x,sx)

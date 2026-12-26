@@ -14,7 +14,7 @@
 
 在新的服务器工作目录操作。仓库已有通过验证的 64×8 宏和六种 TM4 门，可以从第三步开始。若更新设计，不要混用旧的 results/ 与新生成的数据库。
 
-1. 在同级 [OpenRAM 仓库](https://github.com/jiabingyu2024/OpenRAM/tree/fac4c7f8efdfe415aeec8f66cca3395b6ba45ac9/technology/ami06) 配好依赖并生成宏。回归脚本依次执行编译、Spectre、Diva、Incisive 和证据核对。返回 TinyMIPS 后导入同一轮输出。
+1. 在同级 [OpenRAM 仓库](https://github.com/jiabingyu2024/OpenRAM/tree/2b31e120921b9875ee364fb0fb23b50723e355db/technology/ami06) 配好依赖并生成宏。回归脚本执行编译、Spectre、Diva、Incisive 和证据核对。64 行实例会额外执行三轮输入采样和一轮脉宽扫描，需等待 Spectre 完成。返回 TinyMIPS 后导入同一轮输出。
 
 ```bash
 set -e
@@ -22,7 +22,7 @@ set -e
 python3 scripts/import_macro.py ../OpenRAM/release
 ```
 
-2. 如需重做 TM4，依次执行 `bash run.sh cells`、`bash run.sh drc TM4`、`bash run.sh lvs`。保留六个门的逐项比对报告。此次沿用已验证的 TM4，原始证据放在 results/checks/lvs 和 results/spectre。
+2. 如需重做 TM4，依次执行 `bash run.sh cells`、`bash run.sh drc TM4`、`bash run.sh lvs`。保留六个门的逐项比对报告。本次重跑的 TM4 四种视图与上版哈希一致，原始证据放在 results/checks/lvs 和 results/spectre。
 
 3. 在 TinyMIPS 根目录用 Bash 运行。若服务器分配的 CPU 不含 0，可将 TM_SLOT 设为可用核编号。执行 power 时的起止时间针对当前测试台和 5!，改时钟或激励后需同步更新 scripts/power.tcl。
 
@@ -41,7 +41,7 @@ bash run.sh drc tm_chip
 bash run.sh verify
 ```
 
-4. `sim/` 存本轮波形，`pnr/reports/` 存时序与布线报告，`gds/` 存整片和核心，`work/drc.tm_chip.*` 存 Virtuoso 结果。用 `STAGE=post_5 /opt/EDA/cadence/INCISIVE152/tools/bin/simvision -input scripts/simvision.tcl` 查看波形。若 gate_5 的 SHM 无法打开，可直接用 SimVision 打开同目录的 bus.vcd。
+4. `sim/` 存本轮波形，`pnr/reports/` 存时序与布线报告，`gds/` 存整片和核心，`work/drc.tm_chip.*` 存 Virtuoso 结果。用 `STAGE=post_5 /opt/EDA/cadence/INCISIVE152/tools/bin/simvision -input scripts/simvision.tcl` 查看波形。若 gate_5 或 post_fib 的 SHM 无法打开，可直接用 SimVision 打开同目录的 bus.vcd。
 
 5. 准备好 report/fig 中本轮工具截图后，运行 `bash ami06/export.sh work/drc.tm_chip.本轮编号`，传入实际检查目录。核对新快照，再合入 results/、lib/ 和 report/fig/。导出脚本不会更新 TM4 单元级证据或重写报告。
 

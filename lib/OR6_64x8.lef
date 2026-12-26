@@ -1,14 +1,14 @@
 MACRO OR6_64x8
   CLASS BLOCK ;
   ORIGIN 0 0 ;
-  SIZE 636 BY 3330.6 ;
+  SIZE 542.4 BY 3400.8 ;
   SYMMETRY X Y ;
   PIN clk0
     DIRECTION INPUT ;
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 224.4 3327.6 225.6 3330.6 ;
+      RECT 187.8 3397.8 189 3400.8 ;
     END
   END clk0
   PIN csb0
@@ -16,7 +16,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 236.4 3327.6 237.6 3330.6 ;
+      RECT 199.8 3397.8 201 3400.8 ;
     END
   END csb0
   PIN web0
@@ -24,7 +24,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 248.4 3327.6 249.6 3330.6 ;
+      RECT 211.8 3397.8 213 3400.8 ;
     END
   END web0
   PIN addr0_0
@@ -32,7 +32,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 260.4 3327.6 261.6 3330.6 ;
+      RECT 223.8 3397.8 225 3400.8 ;
     END
   END addr0_0
   PIN addr0_1
@@ -40,7 +40,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 272.4 3327.6 273.6 3330.6 ;
+      RECT 235.8 3397.8 237 3400.8 ;
     END
   END addr0_1
   PIN addr0_2
@@ -48,7 +48,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 284.4 3327.6 285.6 3330.6 ;
+      RECT 247.8 3397.8 249 3400.8 ;
     END
   END addr0_2
   PIN addr0_3
@@ -56,7 +56,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 296.4 3327.6 297.6 3330.6 ;
+      RECT 259.8 3397.8 261 3400.8 ;
     END
   END addr0_3
   PIN addr0_4
@@ -64,7 +64,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 308.4 3327.6 309.6 3330.6 ;
+      RECT 271.8 3397.8 273 3400.8 ;
     END
   END addr0_4
   PIN addr0_5
@@ -72,7 +72,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 320.4 3327.6 321.6 3330.6 ;
+      RECT 283.8 3397.8 285 3400.8 ;
     END
   END addr0_5
   PIN din0_0
@@ -80,7 +80,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 332.4 3327.6 333.6 3330.6 ;
+      RECT 295.8 3397.8 297 3400.8 ;
     END
   END din0_0
   PIN din0_1
@@ -88,7 +88,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 344.4 3327.6 345.6 3330.6 ;
+      RECT 307.8 3397.8 309 3400.8 ;
     END
   END din0_1
   PIN din0_2
@@ -96,7 +96,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 356.4 3327.6 357.6 3330.6 ;
+      RECT 319.8 3397.8 321 3400.8 ;
     END
   END din0_2
   PIN din0_3
@@ -104,7 +104,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 368.4 3327.6 369.6 3330.6 ;
+      RECT 331.8 3397.8 333 3400.8 ;
     END
   END din0_3
   PIN din0_4
@@ -112,7 +112,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 380.4 3327.6 381.6 3330.6 ;
+      RECT 343.8 3397.8 345 3400.8 ;
     END
   END din0_4
   PIN din0_5
@@ -120,7 +120,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 392.4 3327.6 393.6 3330.6 ;
+      RECT 355.8 3397.8 357 3400.8 ;
     END
   END din0_5
   PIN din0_6
@@ -128,7 +128,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 404.4 3327.6 405.6 3330.6 ;
+      RECT 367.8 3397.8 369 3400.8 ;
     END
   END din0_6
   PIN din0_7
@@ -136,7 +136,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 416.4 3327.6 417.6 3330.6 ;
+      RECT 379.8 3397.8 381 3400.8 ;
     END
   END din0_7
   PIN dout0_0
@@ -144,7 +144,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 428.4 3327.6 429.6 3330.6 ;
+      RECT 391.8 3397.8 393 3400.8 ;
     END
   END dout0_0
   PIN dout0_1
@@ -152,7 +152,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 440.4 3327.6 441.6 3330.6 ;
+      RECT 403.8 3397.8 405 3400.8 ;
     END
   END dout0_1
   PIN dout0_2
@@ -160,7 +160,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 452.4 3327.6 453.6 3330.6 ;
+      RECT 415.8 3397.8 417 3400.8 ;
     END
   END dout0_2
   PIN dout0_3
@@ -168,7 +168,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 464.4 3327.6 465.6 3330.6 ;
+      RECT 427.8 3397.8 429 3400.8 ;
     END
   END dout0_3
   PIN dout0_4
@@ -176,7 +176,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 476.4 3327.6 477.6 3330.6 ;
+      RECT 439.8 3397.8 441 3400.8 ;
     END
   END dout0_4
   PIN dout0_5
@@ -184,7 +184,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 488.4 3327.6 489.6 3330.6 ;
+      RECT 451.8 3397.8 453 3400.8 ;
     END
   END dout0_5
   PIN dout0_6
@@ -192,7 +192,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 500.4 3327.6 501.6 3330.6 ;
+      RECT 463.8 3397.8 465 3400.8 ;
     END
   END dout0_6
   PIN dout0_7
@@ -200,7 +200,7 @@ MACRO OR6_64x8
     USE SIGNAL ;
     PORT
       LAYER metal2 ;
-      RECT 512.4 3327.6 513.6 3330.6 ;
+      RECT 475.8 3397.8 477 3400.8 ;
     END
   END dout0_7
   PIN gnd
@@ -221,13 +221,13 @@ MACRO OR6_64x8
   END vdd
   OBS
     LAYER metal1 ;
-    RECT 0 0 636 3330.6 ;
+    RECT 0 0 542.4 3400.8 ;
     LAYER metal2 ;
-    RECT 0 3 636 3327.6 ;
-    RECT 0 3327.6 12 3330.6 ;
-    RECT 12 0 636 3 ;
+    RECT 0 3 542.4 3397.8 ;
+    RECT 0 3397.8 12 3400.8 ;
+    RECT 12 0 542.4 3 ;
     LAYER metal3 ;
-    RECT 0 0 636 3330.6 ;
+    RECT 0 0 542.4 3400.8 ;
   END
 END OR6_64x8
 END LIBRARY

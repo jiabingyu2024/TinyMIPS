@@ -1,1 +1,1 @@
-set X 4224;set Y 4392;set starts {456 1344 2232 3120};set my 439.2;set stripes {210 360 1200 2080 2950 3870 4020}
+set X 3840;set Y 4392;set starts {456 1248 2040 2832};set my 439.2;set stripes {210 360 1120 1910 2700 3490 3640}

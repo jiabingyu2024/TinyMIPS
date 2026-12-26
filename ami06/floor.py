@@ -8,10 +8,10 @@ pins=['clk','reset','host_en','host_we']+['host_addr[%d]'%i for i in range(8)]+[
 import json
 macro=json.loads(P('lib/OR6_64x8.json').read_text())
 mw,mh=macro['width'],macro['height']
-X,Y=4224,4392
-starts=[456,1344,2232,3120]
+X,Y=3840,4392
+starts=[456,1248,2040,2832]
 my=439.2
-stripes=[210,360,1200,2080,2950,3870,4020]
+stripes=[210,360,1120,1910,2700,3490,3640]
 assert all(x+mw+96<y for x,y in zip(starts,starts[1:]+[X]))
 assert my+mh<Y-200
 P('lib/plan.tcl').write_text('set X %s;set Y %s;set starts {%s};set my %s;set stripes {%s}\n'%(X,Y,' '.join(map(str,starts)),my,' '.join(map(str,stripes))))

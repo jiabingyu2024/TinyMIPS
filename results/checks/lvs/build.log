@@ -1,5 +1,5 @@
-\# Program start time:     UTC 2026.12.24 10:22:23.988
-\# Local time: CST (UTC+08:00) 2026.12.24 10:22:23.988
+\# Program start time:     UTC 2026.12.26 18:06:30.535
+\# Local time: CST (UTC+08:00) 2026.12.26 18:06:30.535
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/01/2018 20:02 (ip-172-18-22-57) $
 \o Hierarchy:		/opt/EDA/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.83  (64-bit addresses)
@@ -8,29 +8,29 @@
 \# Operating system:	Linux 2.6.32-754.el6.x86_64 #1 SMP Tue Jun 19 21:26:04 UTC 2018
 \# Linux /etc/issue:	CentOS release 6.10 (Final)
 \# Linux /etc/issue:	Kernel \r on an \m
-\# X display name (WxH):	:51 (1600x1200)
-\# Available geometry:			TL(0:0) BR(1599:1199)
+\# X display name (WxH):	:72 (1600x1100)
+\# Available geometry:			TL(0:0) BR(1599:1099)
 \# X server:			The X.Org Foundation
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 11704000)
-\# X resource pool:	base 0x600000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0x1200000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	        497 MB
-\# Available memory:	    313,943 MB
+\# Initial sbrk value:	        490 MB
+\# Available memory:	    307,916 MB
 \# System memory:	    326,715 MB
-\# Maximum memory size:	    326,523 MB
-\# Max mem available:	    314,247 MB
+\# Maximum memory size:	    326,530 MB
+\# Max mem available:	    308,221 MB
 \# Initial memory used:	        305 MB
 \#        process size:	      1,467 MB
 \# Thread usage limits (effective/default):	maxthreads 1024/1024 maxload 64.00/64.00
 \# Qt version:		5.9.1
-\# Window Manager:	other
+\# Window Manager:	gnome (metacity)
 \# User Name:		u24_yujiabing
-\o Working Directory:	edu-srv:/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/work/lvs.96XZMg
-\# Process Id:		264525
+\o Working Directory:	edu-srv:/home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/cells/work/lvs.ZG2QVJ
+\# Process Id:		391001
 \o 
 \o COPYRIGHT (C) 1992-2018  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2018  UNIX SYSTEMS Laboratories INC.,
@@ -59,7 +59,7 @@
 \o Loading cli.cxt 
 \o Loading cle.cxt 
 \o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.03s.
-\# Memory report: using         405 MB, process size 1,581 MB at UTC 2026.12.24 10:22:25.162
+\# Memory report: using         468 MB, process size 1,644 MB at UTC 2026.12.26 18:06:32.058
 \o Loading NCSU CDK 1.6beta.utah customizations...
 \o setting graphic drfPath to /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/display.drf
 \o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool adle
@@ -139,7 +139,7 @@
 \o Loading asst.cxt 
 \o Loading simui.cxt 
 \o Loading hsm.cxt 
-\o Getting layout propert bagGetting layout propert bagExtraction started at Thu Dec 24 10:22:29 2026
+\o Getting layout propert bagGetting layout propert bagExtraction started at Sat Dec 26 18:06:36 2026
 \o 
 \o Validating hierarchy instantiation for:
 \o library: CHECK
@@ -188,10 +188,9 @@
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
-\# Memory report: using         589 MB, process size 1,858 MB at UTC 2026.12.24 10:22:30.091
-\o Extraction started.......Thu Dec 24 10:22:29 2026
-\o            completed ....Thu Dec 24 10:22:30 2026
-\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:01
+\o Extraction started.......Sat Dec 26 18:06:36 2026
+\o            completed ....Sat Dec 26 18:06:36 2026
+\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:00
 \o *********   Summary of rule violations for cell "TM_INV layout"   *********
 \o    Total errors found: 0
 \o 
@@ -199,7 +198,7 @@
 \o Getting layout propert bagGetting layout propert bagLoading techComp.cxt 
 \o Getting layout propert bagINFO (SCH-1170): Extracting "TM_BUF schematic"
 \o SCH TM_BUF (0 0)
-\o Getting schematic propert bagGetting schematic propert bagGetting layout propert bagGetting layout propert bagGetting layout propert bagExtraction started at Thu Dec 24 10:22:30 2026
+\o Getting schematic propert bagGetting schematic propert bagGetting layout propert bagGetting layout propert bagGetting layout propert bagExtraction started at Sat Dec 26 18:06:36 2026
 \o 
 \o Validating hierarchy instantiation for:
 \o library: CHECK
@@ -208,6 +207,7 @@
 \o Rules source is a simple file.
 \o Rules path is /opt/PDK/ncsu-cdk-1.6.0.beta/lib/UofU_TechLib_ami06/divaEXT.rul.
 \o Inclusion limit is set to 1000.
+\# Memory report: using         590 MB, process size 1,859 MB at UTC 2026.12.26 18:06:37.029
 \o Running layout Extraction analysis
 \o flat mode
 \o Full checking.
@@ -222,16 +222,16 @@
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
-\o Extraction started.......Thu Dec 24 10:22:30 2026
-\o            completed ....Thu Dec 24 10:22:30 2026
-\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:00
+\o Extraction started.......Sat Dec 26 18:06:36 2026
+\o            completed ....Sat Dec 26 18:06:37 2026
+\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:01
 \o *********   Summary of rule violations for cell "TM_BUF layout"   *********
 \o    Total errors found: 0
 \o 
 \o saving rep CHECK/TM_BUF/extracted
 \o Getting layout propert bagGetting layout propert bagGetting layout propert bagINFO (SCH-1170): Extracting "TM_BUF4 schematic"
 \o SCH TM_BUF4 (0 0)
-\o Getting schematic propert bagGetting schematic propert bagGetting layout propert bagGetting layout propert bagGetting layout propert bagExtraction started at Thu Dec 24 10:22:31 2026
+\o Getting schematic propert bagGetting schematic propert bagGetting layout propert bagGetting layout propert bagGetting layout propert bagExtraction started at Sat Dec 26 18:06:37 2026
 \o 
 \o Validating hierarchy instantiation for:
 \o library: CHECK
@@ -254,8 +254,8 @@
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
-\o Extraction started.......Thu Dec 24 10:22:31 2026
-\o            completed ....Thu Dec 24 10:22:31 2026
+\o Extraction started.......Sat Dec 26 18:06:37 2026
+\o            completed ....Sat Dec 26 18:06:37 2026
 \o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:00
 \o *********   Summary of rule violations for cell "TM_BUF4 layout"   *********
 \o    Total errors found: 0
@@ -263,7 +263,7 @@
 \o saving rep CHECK/TM_BUF4/extracted
 \o Getting layout propert bagGetting layout propert bagGetting layout propert bagINFO (SCH-1170): Extracting "TM_NAND2 schematic"
 \o SCH TM_NAND2 (0 0)
-\o Getting schematic propert bagGetting schematic propert bagGetting layout propert bagGetting layout propert bagGetting layout propert bagExtraction started at Thu Dec 24 10:22:31 2026
+\o Getting schematic propert bagGetting schematic propert bagGetting layout propert bagGetting layout propert bagGetting layout propert bagExtraction started at Sat Dec 26 18:06:37 2026
 \o 
 \o Validating hierarchy instantiation for:
 \o library: CHECK
@@ -286,16 +286,16 @@
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
-\o Extraction started.......Thu Dec 24 10:22:31 2026
-\o            completed ....Thu Dec 24 10:22:31 2026
-\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:00
+\o Extraction started.......Sat Dec 26 18:06:37 2026
+\o            completed ....Sat Dec 26 18:06:38 2026
+\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:01
 \o *********   Summary of rule violations for cell "TM_NAND2 layout"   *********
 \o    Total errors found: 0
 \o 
 \o saving rep CHECK/TM_NAND2/extracted
 \o Getting layout propert bagGetting layout propert bagGetting layout propert bagINFO (SCH-1170): Extracting "TM_NOR2 schematic"
 \o SCH TM_NOR2 (0 0)
-\o Getting schematic propert bagGetting schematic propert bagGetting layout propert bagGetting layout propert bagGetting layout propert bagExtraction started at Thu Dec 24 10:22:31 2026
+\o Getting schematic propert bagGetting schematic propert bagGetting layout propert bagGetting layout propert bagGetting layout propert bagExtraction started at Sat Dec 26 18:06:38 2026
 \o 
 \o Validating hierarchy instantiation for:
 \o library: CHECK
@@ -318,16 +318,16 @@
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
-\o Extraction started.......Thu Dec 24 10:22:31 2026
-\o            completed ....Thu Dec 24 10:22:32 2026
-\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:01
+\o Extraction started.......Sat Dec 26 18:06:38 2026
+\o            completed ....Sat Dec 26 18:06:38 2026
+\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:00
 \o *********   Summary of rule violations for cell "TM_NOR2 layout"   *********
 \o    Total errors found: 0
 \o 
 \o saving rep CHECK/TM_NOR2/extracted
 \o Getting layout propert bagGetting layout propert bagGetting layout propert bagINFO (SCH-1170): Extracting "TM_DFF schematic"
 \o SCH TM_DFF (0 0)
-\o Getting schematic propert bagGetting schematic propert bagGetting layout propert bagGetting layout propert bagGetting layout propert bagExtraction started at Thu Dec 24 10:22:32 2026
+\o Getting schematic propert bagGetting schematic propert bagGetting layout propert bagGetting layout propert bagGetting layout propert bagExtraction started at Sat Dec 26 18:06:38 2026
 \o 
 \o Validating hierarchy instantiation for:
 \o library: CHECK
@@ -350,80 +350,16 @@
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
 \o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
-\o Extraction started.......Thu Dec 24 10:22:32 2026
-\o            completed ....Thu Dec 24 10:22:32 2026
-\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:00
+\o Extraction started.......Sat Dec 26 18:06:38 2026
+\o            completed ....Sat Dec 26 18:06:39 2026
+\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:01
 \o *********   Summary of rule violations for cell "TM_DFF layout"   *********
 \o    Total errors found: 0
 \o 
 \o saving rep CHECK/TM_DFF/extracted
-\o Getting layout propert bagGetting layout propert bagGetting layout propert bagINFO (SCH-1170): Extracting "TM_BIT schematic"
-\o SCH TM_BIT (0 0)
-\o Getting schematic propert bagGetting schematic propert bagGetting layout propert bagGetting layout propert bagGetting layout propert bagExtraction started at Thu Dec 24 10:22:32 2026
-\o 
-\o Validating hierarchy instantiation for:
-\o library: CHECK
-\o cell:    TM_BIT
-\o view:    layout
-\o Rules source is a simple file.
-\o Rules path is /opt/PDK/ncsu-cdk-1.6.0.beta/lib/UofU_TechLib_ami06/divaEXT.rul.
-\o Inclusion limit is set to 1000.
-\o Running layout Extraction analysis
-\o flat mode
-\o Full checking.
-\o For layer nChannelTran :
-\o     6  shapes encountered.
-\o     6  nmos4 ivpcell NCSU_Analog_Parts devices well formed.
-\o For layer pChannelTran :
-\o     4  shapes encountered.
-\o     4  pmos4 ivpcell NCSU_Analog_Parts devices well formed.
-\o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
-\o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
-\o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
-\o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
-\o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
-\o Extraction started.......Thu Dec 24 10:22:32 2026
-\o            completed ....Thu Dec 24 10:22:32 2026
-\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:00
-\o *********   Summary of rule violations for cell "TM_BIT layout"   *********
-\o    Total errors found: 0
-\o 
-\o saving rep CHECK/TM_BIT/extracted
-\o Getting layout propert bagGetting layout propert bagGetting layout propert bagINFO (SCH-1170): Extracting "TM_IO schematic"
-\o SCH TM_IO (0 0)
-\o Getting schematic propert bagGetting schematic propert bagGetting layout propert bagGetting layout propert bagGetting layout propert bagExtraction started at Thu Dec 24 10:22:33 2026
-\o 
-\o Validating hierarchy instantiation for:
-\o library: CHECK
-\o cell:    TM_IO
-\o view:    layout
-\o Rules source is a simple file.
-\o Rules path is /opt/PDK/ncsu-cdk-1.6.0.beta/lib/UofU_TechLib_ami06/divaEXT.rul.
-\o Inclusion limit is set to 1000.
-\o Running layout Extraction analysis
-\o flat mode
-\o Full checking.
-\o For layer nChannelTran :
-\o     4  shapes encountered.
-\o     4  nmos4 ivpcell NCSU_Analog_Parts devices well formed.
-\o For layer pChannelTran :
-\o     4  shapes encountered.
-\o     4  pmos4 ivpcell NCSU_Analog_Parts devices well formed.
-\o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
-\o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
-\o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
-\o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
-\o 0 cap ivpcell NCSU_Analog_Parts parasitics created.
-\o Extraction started.......Thu Dec 24 10:22:33 2026
-\o            completed ....Thu Dec 24 10:22:33 2026
-\o     CPU TIME = 00:00:00  TOTAL TIME = 00:00:00
-\o *********   Summary of rule violations for cell "TM_IO layout"   *********
-\o    Total errors found: 0
-\o 
-\o saving rep CHECK/TM_IO/extracted
-\# Available memory:        313,786 MB at UTC 2026.12.24 10:22:34.473
-\# Memory report: Maximum memory size now 314,380 MB at UTC 2026.12.24 10:22:34.473
-\# Thread usage report: 65 active threads, active load 1.00 at UTC 2026.12.24 10:22:34.473
+\# Available memory:        307,691 MB at UTC 2026.12.26 18:06:41.088
+\# Memory report: Maximum memory size now 308,284 MB at UTC 2026.12.26 18:06:41.088
+\# Thread usage report: 65 active threads, active load 1.00 at UTC 2026.12.26 18:06:41.089
 \o Getting layout propert bagGetting layout propert bagGetting layout propert bag
-\# Memory report: on exit            594 MB, process size 1,863 MB at UTC 2026.12.24 10:22:35.484
-\# Memory report: peak usage         594 MB, process size 1,863 MB
+\# Memory report: on exit            593 MB, process size 1,862 MB at UTC 2026.12.26 18:06:41.097
+\# Memory report: peak usage         593 MB, process size 1,862 MB

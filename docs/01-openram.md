@@ -1,14 +1,22 @@
 # 01　从工艺配置到可摆放的 SRAM
 
-[OpenRAM 分支源码](https://github.com/jiabingyu2024/OpenRAM/tree/fac4c7f8efdfe415aeec8f66cca3395b6ba45ac9/technology/ami06)和本仓库分开维护。实际编译入口是 `sram_compiler.py`。工程里已经放入通过验证的宏，重新跑 CPU 无需先重编 SRAM。
+[OpenRAM 分支源码](https://github.com/jiabingyu2024/OpenRAM/tree/2b31e120921b9875ee364fb0fb23b50723e355db/technology/ami06)和本仓库分开维护。实际编译入口是 `sram_compiler.py`。工程里已经放入通过验证的宏，重新跑 CPU 无需先重编 SRAM。
 
 ## 按手工设计的顺序看代码
 
 1. **定接口。** 配置为 64 行、每行 8 位、一个读写端口。一次请求只读或写一个整字节。上升沿采样，低电平选行，读出延迟从下降沿算。完整的端口对应关系见 [tm_sram.v](../rtl/tm_sram.v)。
 2. **先把一个位画通。** 两个反相器交叉连接保持状态，两只访问管在选行时连到一对位线。下拉管宽度为访问管的两倍，有利于抵抗读扰动。看 [6T 实际版图](../report/fig/layout_A6_BIT.png)，金属和接触孔的节距会决定能否把下一格直接贴上去。
-3. **复制前确定哪些线要共享。** 同列共享 BL/BR，同行共享 WL。OpenRAM 的 factory 创建位单元，pattern 决定实例、互连和镜像排布。专用 bank 按 AMI06 三层金属实现布线，增加地址寄存器、译码、预充、差分写驱动和读锁存器。[整颗宏](../report/fig/layout_OR6_64x8.png)高 3330.6 µm，比 64 行位单元叠出的 2342.4 µm 多出约 988 µm。
+3. **复制前确定哪些线要共享。** 同列共享 BL/BR，同行共享 WL。OpenRAM 的 factory 创建位单元，pattern 决定实例、互连和镜像排布。专用 bank 按 AMI06 三层金属实现布线，增加地址寄存器、译码、预充、差分写驱动和读锁存器。[整颗宏](../report/fig/layout_OR6_64x8.png)高 3400.8 µm，比 64 行位单元叠出的 2342.4 µm 多出约 1058 µm。
 4. **从不同角度交付同一颗宏。** [SPICE](../lib/OR6_64x8.sp) 给 Spectre 模拟电压电流，[GDS](../lib/OR6_64x8.gds) 给 Virtuoso 检查几何。[LEF](../lib/OR6_64x8.lef) 只告诉布线器边界、哪里能接、哪里必须绕开。[Liberty](../lib/OR6_64x8.lib) 告诉时序工具何时出数、负载和能量是多少。[Verilog](../lib/OR6_64x8.v) 用在数字仿真。
 5. **分开验证。** Diva 做几何检查并提取电路与原理图核对。Spectre 以首尾地址互补数据读写验证实际晶体管网表。Incisive 对行为模型遍历全部地址。三项分别检查物理形状、电路行为和数字协议。核对[摘要](../results/openram/summary.json)中的哈希，避免把上轮的时序表配到本轮的宏。
+
+## 未选中的宏怎样降低功耗
+
+以前四颗宏都会采样不断变化的共享总线。现在片选寄存器继续接原时钟。一个低电平透明锁存器在上升沿前锁住选通信号，再控制地址、数据和写使能的局部时钟。未选中时，这些寄存器停止更新，字线关闭，位线保持预充。主机与 CPU 的访问时序保持原样。
+
+对照 [Spectre 实测值](../results/openram/measurements.json)，在 0.6 ns 和 80 fF 的组合下，最后一拍输入不动时能量约 0.80 pJ，输入仍切换的连续空闲周期最高 7.29 pJ。读后第一个恢复周期可达 98.67 pJ，计算读写能量时要把额外开销加回去。
+
+[建立保持约束](../results/openram/aperture.json)取自三个输入转换时间的分组扫描。[脉宽实验](../results/openram/pulses.json)还保留了缩短脉冲至失败的测试记录。具体方法和适用范围见[表征说明](https://github.com/jiabingyu2024/OpenRAM/tree/2b31e120921b9875ee364fb0fb23b50723e355db/technology/ami06)。
 
 ## 为何仍分四块
 

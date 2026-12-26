@@ -1,0 +1,6 @@
+{
+  "word_setup": 0.5,
+  "word_hold": 1.25,
+  "select_setup": 2.0,
+  "select_hold": 0.5
+}

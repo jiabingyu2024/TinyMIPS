@@ -13,7 +13,7 @@ summary = json.loads((proof / "summary.json").read_text())
 if (summary["macro"], summary["spectre_points"]) != (name, 9):
     raise ValueError("Run the 64x8 regression with AMI06_GRID=1")
 files = []
-for suffix in (".gds", ".lef", ".sp", ".lib", ".v", ".json"):
+for suffix in (".gds", ".lef", ".sp", ".lib", ".v", ".json", ".aperture.json"):
     f = src / (name + suffix)
     if hashlib.sha256(f.read_bytes()).hexdigest() != summary["sha256"][f.name]:
         raise ValueError("Hash mismatch for " + f.name)

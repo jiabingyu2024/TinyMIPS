@@ -2,15 +2,15 @@
 *	Innovus 19.16-s053_1 (64bit) 08/31/2020 13:16 (Linux 2.6.32-431.11.2.el6.x86_64)
 *	
 *
-* 	Date & Time:	2026-Dec-24 21:38:53 (2026-Dec-24 21:38:53 GMT)
+* 	Date & Time:	2026-Dec-26 18:15:30 (2026-Dec-26 18:15:30 GMT)
 *
 *----------------------------------------------------------------------------------------
 *
 *	Design: tm_soc
 *
 *	Liberty Libraries used: 
-*	        VIEW_TYP: /home/undergrad24/u24_yujiabing/IC_CAD/or6/tiny4/pnr/db/08_final_signoff.enc.dat/libs/mmmc/TM4.lib
-*	        VIEW_TYP: /home/undergrad24/u24_yujiabing/IC_CAD/or6/tiny4/pnr/db/08_final_signoff.enc.dat/libs/mmmc/OR6_64x8.lib
+*	        VIEW_TYP: /home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/cts4/pnr/db/08_final_signoff.enc.dat/libs/mmmc/TM4.lib
+*	        VIEW_TYP: /home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/cts4/pnr/db/08_final_signoff.enc.dat/libs/mmmc/OR6_64x8.lib
 *
 *	Power Domain used: 
 *              Rail:        vdd      Voltage:          5 
@@ -20,10 +20,10 @@
 *       User-Defined Activity : N.A.
 *
 *	Switching Activity File used: 
-*	        /home/undergrad24/u24_yujiabing/IC_CAD/or6/tiny4/sim/activity/exec.vcd
+*	        /home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/cts4/sim/activity/exec.vcd
 *                    Vcd Window used(Start Time, Stop Time):  (102705.000000,195905.000000) 
 *                     Vcd Scale Factor: 1 
-* *                    Design annotation coverage: 1919/1919 = 100% 
+* *                    Design annotation coverage: 2197/2197 = 100% 
 *
 *       Hierarchical Global Activity: N.A.
 *
@@ -41,46 +41,46 @@
 *
 *	Time Units = 1e-09 secs 
 *
-*       report_power -outfile /home/undergrad24/u24_yujiabing/IC_CAD/or6/tiny4/logs/exec_power.rpt
+*       report_power -outfile /home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/cts4/logs/exec_power.rpt
 *
 -----------------------------------------------------------------------------------------
 
 
 Total Power 
 -----------------------------------------------------------------------------------------
-Total Internal Power:       12.74847066 	   78.9301%
-Total Switching Power:       3.40304932 	   21.0694%
-Total Leakage Power:         0.00007192 	    0.0004%
-Total Power:                16.15159202 
+Total Internal Power:        2.82941634 	   42.1682%
+Total Switching Power:       3.88033496 	   57.8306%
+Total Leakage Power:         0.00008191 	    0.0012%
+Total Power:                 6.70983317 
 -----------------------------------------------------------------------------------------
 
 
 Group                           Internal   Switching     Leakage       Total  Percentage 
                                 Power      Power         Power         Power  (%)        
 -----------------------------------------------------------------------------------------
-Sequential                       0.08941     0.09595   1.626e-05      0.1854       1.148 
-Macro                              11.75     0.01889           0       11.77       72.88 
+Sequential                       0.09082     0.09052   1.626e-05      0.1813       2.703 
+Macro                              1.732    0.007623           0        1.74       25.93 
 IO                                     0           0           0           0           0 
-Combinational                     0.5042       1.541   5.196e-05       2.046       12.67 
-Clock (Combinational)             0.4028       1.747   3.702e-06        2.15       13.31 
+Combinational                     0.5972       1.984   6.192e-05       2.581       38.46 
+Clock (Combinational)              0.409       1.799   3.728e-06       2.208        32.9 
 Clock (Sequential)                     0           0           0           0           0 
 -----------------------------------------------------------------------------------------
-Total                              12.75       3.403   7.192e-05       16.15         100 
+Total                              2.829        3.88   8.191e-05        6.71         100 
 -----------------------------------------------------------------------------------------
 
 
 Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
                                 Power      Power         Power         Power  (%)        
 -----------------------------------------------------------------------------------------
-vdd                         5      12.75       3.403   7.192e-05       16.15         100 
+vdd                         5      2.829        3.88   8.191e-05        6.71         100 
 
 
 Clock                           Internal   Switching     Leakage       Total  Percentage 
                                 Power      Power         Power         Power  (%)        
 -----------------------------------------------------------------------------------------
-clk                               0.4028       1.747   3.702e-06        2.15       13.31 
+clk                                0.409       1.799   3.728e-06       2.208        32.9 
 -----------------------------------------------------------------------------------------
-Total (excluding duplicates)      0.4028       1.747   3.702e-06        2.15       13.31 
+Total (excluding duplicates)       0.409       1.799   3.728e-06       2.208        32.9 
 -----------------------------------------------------------------------------------------
 Clock: clk
 Clock Period: 0.100000 usec 
@@ -91,10 +91,10 @@ Clock Static Probability:  0.5000
 
 -----------------------------------------------------------------------------------------
 *	Power Distribution Summary: 
-*                Highest Average Power:                 u_sram_b0 (OR6_64x8):            3.246 
+*                Highest Average Power:                 u_sram_b0 (OR6_64x8):            1.501 
 *                Highest Leakage Power:                done_r_reg (TM_DFF):         1.28e-07 
-*          Total Cap:      1.27685e-10 F
-*          Total instances in design:  1871
+*          Total Cap:      1.68409e-10 F
+*          Total instances in design:  2149
 *          Total instances in design with no power:     0
 *          Total instances in design with no activity:     0
 *          Total Fillers and Decap:     0

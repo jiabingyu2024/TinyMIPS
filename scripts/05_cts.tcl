@@ -4,8 +4,8 @@ set BASE $::env(TM_ROOT)
 set OUT $BASE/pnr
 set_ccopt_property buffer_cells {TM_BUF TM_BUF4}
 set_ccopt_property inverter_cells {TM_INV}
-set_ccopt_property target_max_trans 0.6
-set_ccopt_property target_skew 0.12
+set_ccopt_property target_max_trans 0.65
+set_ccopt_property target_skew 0.16
 set_ccopt_property cts_override_minimum_skew_target true
 set_ccopt_property use_inverters false
 foreach kind {leaf nonleaf} {create_route_type -name default_route_type_$kind -top_preferred_layer metal3 -bottom_preferred_layer metal2}
