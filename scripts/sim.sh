@@ -18,7 +18,7 @@ cd "$dir"
 irun -clean -64bit -neg_tchk -timescale 1ns/1ps -access +r -top tb -input ../../tb/waves.tcl "${sources[@]}" ../../lib/TM_BANK.v ../../tb/tb.v "$arg" > run.log 2>&1
 grep '^PASS ' run.log
 if [ "$stage" = post ]; then
-  grep 'Annotation completed with 0 Errors' run.log
+  grep -E "Annotation completed successfully|Annotation completed with 0 Errors" run.log
   if grep -Eq 'SDFNEP|SDFNET|SDFNSB|Timing violation|\*E,' run.log; then exit 1; fi
 fi
 python3 ../../scripts/wave.py "$stage $testname" | tee sample.log

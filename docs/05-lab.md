@@ -41,8 +41,8 @@ bash run.sh drc tm_chip
 bash run.sh verify
 ```
 
-- `cells` 末尾应有 SPECTRE_PASS。`lvs` 要看到七条网表匹配记录。若只想验证现有逻辑，可使用随库提供的 lib 从 asm 开始。
-- `pnr` 需出现 FLOW_COMPLETE，工具错误数为 0。警告与电气限制仍须独立检查。`post` 日志应显示 100% 回标且无时序违例。当前四块方案每次后仿有 8 条 SDFNDP，仿真器把负路径延迟置零。
+- `cells` 末尾应有 SPECTRE_PASS。`lvs` 要看到八条网表匹配记录。若只想验证现有逻辑，可使用随库提供的 lib 从 asm 开始。
+- `pnr` 需出现 FLOW_COMPLETE，工具错误数为 0。警告与电气限制仍须独立检查。`post` 日志应显示 100% 回标且无时序违例。本轮 5! 后仿 9628 条路径和 568 项时序检查全部回标，未见 SDFNDP 告警。
 - `ports` 检查宏端写入时序。`power` 用 5! 的 SDF 网表再仿真一次，截取从 102705 ns 至 195905 ns 的执行窗口。时钟或测试台变更后须同步调整 `scripts/activity.tcl` 和 `scripts/power.tcl`。`logs/exec_power.rpt` 为执行期功耗，`pnr/reports/final_power.rpt` 保留默认活动率估计。
 - `assemble` 的最终文件是 `gds/tm_chip.gds`。`verify` 是服务器 KLayout 附加连通性检查，几何 DRC 由 Diva 执行。核对 `checks/design.sha256` 和整片 GDS。
 - 需要重新出图时，依次执行 `tcsh ami06/images.csh "$LVS_DIR" cells` 和 `tcsh ami06/images.csh "$CHIP_DIR" chip`，变量取上面 lvs 与整片 drc 实际打印的工作目录。SimVision 通过光标确认地址和值，Innovus 通过 `pnr/db/08_final_signoff.enc` 恢复布线结果，分别更新 report/fig 中的截图。
@@ -50,4 +50,4 @@ bash run.sh verify
 
 ## 课程提交包
 
-Windows 主机具备 Python、Tectonic 和中文字体时，在仓库根目录执行 `./package.ps1`。它重新生成手册和报告，检查 GDS 哈希和关键结果，写出 `SHA256SUMS`，在仓库旁生成 `TinyMIPS_AMI06.tar`。它按 Git 跟踪清单打包，新增文件需要先纳入 Git。署名只改 [authors.tex](../report/authors.tex)。
+Windows 主机具备 Python、Tectonic 和中文字体时，在仓库根目录执行 `./package.ps1`。它重新生成手册和报告，检查 GDS 哈希和关键结果，写出 `SHA256SUMS`，在仓库旁生成 `TinyMIPS_AMI06_Balanced.tar`。它按 Git 跟踪清单打包并排除 .agent 目录，新增文件需要先纳入 Git。署名只改 [authors.tex](../report/authors.tex)。

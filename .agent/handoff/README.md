@@ -1,13 +1,13 @@
 # TinyMIPS 交接入口
 
-**2026-12-24 · 工作分支 `ami06` · 最近一次完整设计验证 `0cddbf6`**
-课程项目已完成 AMI06 优化、复跑、报告和打包。用户保留自己填写组号、姓名和学号的任务。尚无课程平台提交记录。GitHub 的 `main` 是旧工艺版本，接手先看分支。
+**2026-12-27 · 工作分支 `ami06` · [10T 版图调整](rounds/2026-12-27-ami06-layout.md)**
+课程项目已完成 AMI06 优化、复跑、报告和打包。用户保留自己填写组号、姓名和学号的任务。尚无课程平台提交记录。`main` 保留调整前的 AMI06 10T 版，`archive/scn4m` 是旧工艺，`ami06-openram` 是独立编译器实验。
 
 ## 从这里开始
 
 1. 先运行 `git status -sb`、`git branch -vv`、`git log -5 --oneline`。核对本地修改与远端进度，保留其他人的工作。
 2. 看 [本窗口逐轮记录](rounds/2026-12-24-session.md) 和 [后续记录目录](rounds/)。按任务打开 [复核与复跑说明](operations.md)，课程原理另见 [分步教程](../../docs/README.md)。
-3. 若任务是交付，先看 [主报告](../../report/main.pdf)、[TM4 手册](../../report/TM4.pdf)、[整片 GDS](../../results/layout/tm_chip.gds)。本机包位于仓库外的 `../TinyMIPS_AMI06.tar`。请区分旧版 `../TinyMIPS_Submission.tar`。
+3. 若任务是交付，先看 [主报告](../../report/main.pdf)、[TM4 手册](../../report/TM4.pdf)、[整片 GDS](../../results/layout/tm_chip.gds)。本机包位于仓库外的 `../TinyMIPS_AMI06_Balanced.tar`。请区分旧版 `../TinyMIPS_Submission.tar`。
 
 ## 已确认的约定
 
@@ -21,10 +21,10 @@
 | 项目 | 接手时应知道的事 |
 |---|---|
 | 功能 | 256 B 共用存储，4 × 64 × 8。10 MHz 下 5! 用 932 拍，读地址 `0xFF` 得 `0x78`。主机每次写后保留一拍空闲。 |
-| 物理 | 含 44 个 PAD 的规划面积 15.827 mm²，实例面积 4.2556 mm²。整片 Diva DRC 0、单元 LVS 8/8、独立连通性通过。 |
-| 功耗 | 5! 执行期 4.6925 mW，默认活动率 7.9757 mW。对比旧版须用同一口径，见 [优化实验](../../docs/06-optimization.md)。 |
+| 物理 | 含 44 个 PAD 的规划面积 15.167 mm²，实例面积 4.2559 mm²。整片 Diva DRC 0、单元 LVS 8/8、独立连通性通过。 |
+| 功耗 | 5! 执行期 4.7571 mW，默认活动率 7.6870 mW。对比旧版须用同一口径，见 [优化实验](../../docs/06-optimization.md)。 |
 | 交付 | 当前包是未署名的已核验快照。署名或设计变更后需重建并复核包。若要申报完整 OpenRAM 编译器加分，需向教师确认认定范围。 |
-| 进一步研究 | 完整 PVT、写入约束表、整片晶体管级 LVS、ESD 均未完成。时钟偏斜 0.153 ns 达到 0.20 ns 目标，未达内部 0.12 ns。详见 [验证边界](operations.md#验证边界)。 |
+| 进一步研究 | 完整 PVT、写入约束表、整片晶体管级 LVS、ESD 均未完成。时钟偏斜 0.106 ns 达到内部 0.12 ns 目标。详见 [验证边界](operations.md#验证边界)。 |
 
 ## 多人如何追加
 

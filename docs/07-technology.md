@@ -8,7 +8,7 @@
 | 还用 UofU 标准单元吗？ | **没有采用它的现成逻辑门。** 综合和布局布线用自研 TM4。工程仍依赖 UofU 数字库发行包里的一个 LEF 文件，从中取布线技术数据。 |
 | 还用 UofU 工艺库吗？ | **用。** Virtuoso 回读版图、检查几何、提取晶体管和比较电路时，直接使用 `UofU_TechLib_ami06` 及其规则文件。 |
 | SRAM 用什么工艺？ | 同样是 **AMI06**。OpenRAM 提供阵列组织、实例化与排布算法。本项目提供 10T 位单元、列接口、外围逻辑、版图和模型。 |
-| 这算完整移植 OpenRAM 吗？ | 只适配了阵列生成部分。没有通过原版编译器选一个 `tech_name` 就生成整颗 SRAM，也没有沿用 `main` 分支的 SCN4M 存储宏。 |
+| 这算完整移植 OpenRAM 吗？ | 只适配了阵列生成部分。没有通过原版编译器选一个 `tech_name` 就生成整颗 SRAM，也没有沿用 `archive/scn4m` 分支的 SCN4M 存储宏。 |
 
 ## 1　先认出图上的三类东西
 
@@ -102,18 +102,18 @@ TM_INV g2197(.A (n_45), .Y (n_60));
 
 ### 怎么证明最终芯片里也没有换成 UofU 的门？
 
-[综合面积报告](../results/synth/area.rpt) 写明技术库为 `TM4_A06` 和 `BANK_A06`。再统计 [综合网表](../results/synth/tm_soc.v) 和 [最终 DEF 的 COMPONENTS 段](../results/layout/tm_soc_final.def#L268)，就能核实实际用量。DEF 记录了具体实例的位置、方向和连线。
+[综合面积报告](../results/synth/area.rpt) 写明技术库为 `TM4_A06` 和 `BANK_A06`。再统计 [综合网表](../results/synth/tm_soc.v) 和 [最终 DEF 的 COMPONENTS 段](../results/layout/tm_soc_final.def#L292)，就能核实实际用量。DEF 记录了具体实例的位置、方向和连线。
 
 | 实例类型 | 综合后 | 布线后 |
 |---|---:|---:|
-| TM_INV | 708 | 973 |
+| TM_INV | 708 | 999 |
 | TM_NAND2 | 975 | 975 |
 | TM_NOR2 | 1077 | 1077 |
 | TM_DFF | 142 | 142 |
-| TM_BUF | 0 | 246 |
-| TM_BUF4 | 0 | 40 |
+| TM_BUF | 0 | 256 |
+| TM_BUF4 | 0 | 31 |
 | TM_BANK | 4 | 4 |
-| **合计** | **2906** | **3457** |
+| **合计** | **2906** | **3484** |
 
 两列已覆盖全部核心实例。后端为驱动负载、分配时钟和修复电气违规会增加门。[时钟树脚本](../scripts/05_cts.tcl) 允许使用 TM_BUF 和 TM_BUF4。表中统计的是全核心缓冲器，不能把它们全部算作时钟树。
 
@@ -180,8 +180,8 @@ Xbit_r0_c0 dl0 db0 bl0 W0 R0 RB0 vdd gnd TM_BIT
 
 1. **DRC，设计规则检查。** 检查线宽、间距、包围等几何规则。[整片 Diva 日志](../results/checks/drc/tm_chip.log) 为零违规。两条本应相连的线如果隔得足够远，也可能通过几何检查。
 2. **LVS，版图与原理图比对。** 用 [提取规则](../ami06/views.py) 从图形认出器件，再用 [LVS 规则](../ami06/lvs.il) 比较电路连接和尺寸。本项目 [通过的八项](../results/checks/lvs) 包括六种逻辑门、TM_BIT、TM_IO。尚未做整片晶体管级 LVS。
-3. **整片连通性核对。** 服务器上使用 KLayout 比对 DEF 预期网络与 GDS 导体连通关系。[检查记录](../results/checks/connectivity.log) 覆盖 33,483 个端点、3,603 条网络和 44 个焊盘。这项检查补充了单元拼装后的连接验证。
+3. **整片连通性核对。** 服务器上使用 KLayout 比对 DEF 预期网络与 GDS 导体连通关系。[检查记录](../results/checks/connectivity.log) 覆盖 33,591 个端点、3,630 条网络和 44 个焊盘。这项检查补充了单元拼装后的连接验证。
 
 还有一项容易忽略的限制。[Innovus 日志](../results/physical/flow.out) 中的 `IMPEXT-6197` 表示没有指定专用电容表，`IMPEXT-2882` 表示部分过孔采用默认 4 Ω 电阻。[时序配置](../scripts/mmmc.tcl) 对建立、保持使用同一典型角。因此本项目的时序和功耗适合在相同假设下比较设计方案，不能据此证明芯片在所有工艺、电压、温度组合下均能工作。
 
-如果只想动手核对一次，按顺序打开 [综合报告](../results/synth/area.rpt)、[LEF 截取代码](../ami06/floor.py#L1-L5)、[TM4 的放置定义](../lib/TM4.lef#L1-L11)、[最终 DEF](../results/layout/tm_soc_final.def#L268)。这四处依次回答“综合用谁的门、布线规则来自哪里、按谁的行高放置、最后真的放进去了什么”。
+如果只想动手核对一次，按顺序打开 [综合报告](../results/synth/area.rpt)、[LEF 截取代码](../ami06/floor.py#L1-L5)、[TM4 的放置定义](../lib/TM4.lef#L1-L11)、[最终 DEF](../results/layout/tm_soc_final.def#L292)。这四处依次回答“综合用谁的门、布线规则来自哪里、按谁的行高放置、最后真的放进去了什么”。

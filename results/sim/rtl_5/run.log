@@ -111,5 +111,5 @@ Created probe 4
 ncsim> run
 PASS FF=78 cycles=932 RTL_decode_count=87
 Simulation complete via $finish(1) at time 196336 NS + 0
-/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/tb/tb.v:73     #100; $finish;
+/home/undergrad24/u24_yujiabing/IC_CAD/ten27/rtlcheck/tb/tb.v:73     #100; $finish;
 ncsim> exit

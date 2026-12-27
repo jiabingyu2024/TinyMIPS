@@ -1,5 +1,45 @@
 # AMI06 优化实验和复核方法
 
+## 本轮布局实验
+
+| 上一版 10T（ad63f96） | 当前 ami06（B） |
+|---|---|
+| ![上轮整片](../report/fig/layout_previous.png) | ![本轮整片](../report/fig/layout_tm_chip.png) |
+
+两张图均由 Virtuoso 导入实际 GDS 后导出，分别缩放以适应窗口。先看四块亮色长条与左右边缘的距离，再看上下两排焊盘。新版让四块存储阵列左右居中，每排焊盘各自等距。主逻辑仍集中在上方，底部有较宽的空白区。空白区也有电源轨和走线，不能按截图直接裁掉。
+
+### 三个候选都跑了哪些检查
+
+| 方案 | 核心宽 × 高（μm） | 时钟偏斜 | 结论 |
+|---|---:|---:|---|
+| [A](../results/comparison/floorplans/a) | 3216 × 3220.8 | 0.316 ns | 偏斜超标，整片检查发现短接 |
+| [B](../results/checks/connectivity.log) | 3408 × 3184.2 | 0.106 ns | 通过整片检查并完成时序、后仿和功耗评估 |
+| [C](../results/comparison/floorplans/c) | 3360 × 3074.4 | 0.129 ns | 转换时间 2.606 ns 超过 2.4 ns，整片检查发现短接 |
+
+三组的 Innovus 核心布线 DRC 都没有报错。A、C 的 [首块阵列内部数据线](../results/comparison/floorplans/a/checks/connectivity.json) 与 [写控制线](../results/comparison/floorplans/c/checks/connectivity.json) 在整片 GDS 上落入同一导通分量，涉及 `u_sram_b0:dl0` 和 `u_sram_wr[0]`。这也说明只看核心抽象模型的布线检查不够。B 方案的 3,630 条预期网络分别对应 3,630 个导通分量。
+
+### B 方案与上一版比较
+
+CPU、存储宏、TM4 以及重新生成的综合网表均保持一致。改变[布局](../ami06/floor.py)与[焊盘生成](../ami06/assemble.py)后，重新进行放置、时钟树、布线和电气修复。下表对照[旧报告](https://github.com/jiabingyu2024/TinyMIPS/tree/ad63f967470da9a465581d70746fb39e79d20c34/results/physical)与[本轮报告](../results/physical)。
+
+| 指标 | 上一版 | B |
+|---|---:|---:|
+| 含焊盘边界（μm） | 4440 × 3564.6 | 4008 × 3784.2 |
+| 含焊盘规划面积（mm²） | 15.8268 | 15.1671 |
+| 布线后实例面积（mm²） | 4.2556 | 4.2559 |
+| 布线总长（mm） | 904.258 | 865.531 |
+| 时钟偏斜（ns） | 0.153 | 0.106 |
+| 建立 / 保持最差裕量（ns） | 22.515 / 0.642 | 19.292 / 0.630 |
+| 默认活动率功耗（mW） | 7.9757 | 7.6870 |
+| 5! 执行功耗（mW） | 4.6925 | 4.7571 |
+| 一次 5! 的能量（nJ） | 437.34 | 443.36 |
+
+含焊盘规划面积缩小 4.17%，布线缩短 4.28%。同一 93.2 μs 执行窗口，VCD 分别覆盖 3505/3505 和 3532/3532 条设计网络。布线后的实例从 3457 增至 3484。[执行功耗报告](../results/physical/exec_power.rpt) 显示内部功耗增加约 41 μW，开关功耗增加约 23 μW，合计增加 1.38%。线长无法直接反映哪些网络频繁翻转，因此这项结果应以执行窗口为准。若目标是降低本程序能耗，上一版仍占优。
+
+## 历史实验的范围
+
+以下第 1～3 节保留上一轮四块版（ad63f96）的数据。第 4 节介绍复跑方法，第 5 节使用当前 B 方案的宏引脚波形。
+
 对照组固定为 Git 提交 `25ed1e8`。两次使用同一份处理器 RTL、同一份阶乘汇编、同一测试台协议、同一 AMI06 模型和 100 ns 时钟。CPU 在两次实验中都执行 87 条指令、932 个周期，计算时间为 93.2 μs。变化集中在存储器、标准单元表征、物理实现与分析方法。
 
 ## 1　先校准再比较
@@ -20,20 +60,20 @@
 | 时钟偏斜，ns | 0.115 | 0.193 | 0.153 |
 | 建立裕量，ns | 25.573 | 11.852 | 22.515 |
 | 保持裕量，ns | 0.647 | 0.629 | 0.642 |
-| 5! 执行期估算，mW | [5.3667](../results/comparison/one/exec_power.rpt) | [5.4562](../results/comparison/two/exec_power.rpt) | [4.6925](../results/physical/exec_power.rpt) |
+| 5! 执行期估算，mW | [5.3667](../results/comparison/one/exec_power.rpt) | [5.4562](../results/comparison/two/exec_power.rpt) | [4.6925](https://github.com/jiabingyu2024/TinyMIPS/blob/ad63f967470da9a465581d70746fb39e79d20c34/results/physical/exec_power.rpt) |
 
 三个方案均通过 5! 的 RTL、综合后和布线后仿真，核心布线检查与两项电气检查均无违规。每种外形分别选取布局边界、宏位置和电源条带，结果反映相应布局的综合效果。单块的时钟偏斜和建立裕量更好，但宏高达 6487.8 μm。四块方案缩短了列线和外围布线，面积与本程序功耗最低。只有选中的四块方案继续组装焊盘并执行整片检查。
 
 ## 3　功耗该看哪个数
 
-- 旧版和新版分别使用自己的布线后网表及 SDF，从 102705 ns 记录到 195905 ns。旧版 [功耗](../results/comparison/baseline/exec_power.rpt) 与 [覆盖率](../results/comparison/baseline/power.out) 对应 5617 条网络，新版 [功耗](../results/physical/exec_power.rpt) 与 [覆盖率](../results/physical/power.out) 对应 3505 条网络。两次设计网络覆盖率都是 100%。文件中额外的测试台和模型内部信号不属于待映射的核心网络。
+- 旧版和新版分别使用自己的布线后网表及 SDF，从 102705 ns 记录到 195905 ns。旧版 [功耗](../results/comparison/baseline/exec_power.rpt) 与 [覆盖率](../results/comparison/baseline/power.out) 对应 5617 条网络，新版 [功耗](https://github.com/jiabingyu2024/TinyMIPS/blob/ad63f967470da9a465581d70746fb39e79d20c34/results/physical/exec_power.rpt) 与 [覆盖率](https://github.com/jiabingyu2024/TinyMIPS/blob/ad63f967470da9a465581d70746fb39e79d20c34/results/physical/power.out) 对应 3505 条网络。两次设计网络覆盖率都是 100%。文件中额外的测试台和模型内部信号不属于待映射的核心网络。
 - 5! 的功耗估计为 10.7436 → 4.6925 mW。功率乘以 93.2 μs，得到 1001.30 → 437.34 nJ。开关项从 8.4610 降至 3.4889 mW。布线长度从 2189.879 降至 904.258 mm。时钟树从 288 个反相器变为 26 个缓冲器。
-- 如手中只有上版报告的 14.6917 mW，应与新版 [默认活动率 7.9757 mW](../results/physical/final_power.rpt) 对照。不要把它直接和 4.6925 mW 做除法。
+- 如手中只有上版报告的 14.6917 mW，应与新版 [默认活动率 7.9757 mW](https://github.com/jiabingyu2024/TinyMIPS/blob/ad63f967470da9a465581d70746fb39e79d20c34/results/physical/final_power.rpt) 对照。不要把它直接和 4.6925 mW 做除法。
 - 旧库漏掉了 SRAM 的内部能量且错算了 DFF 漏电。新版估算也有局限，包括按固定读写图样计费、未扫描所有写约束、寄生提取缺少专用电容表、部分过孔使用默认电阻、SDF 有 8 条负延迟按零处理。差值同时包含模型校正与物理优化，不能作为硅片实测节能率。
 
 ## 4　怎样复跑
 
-在 [课程环境](05-lab.md) 先跑完默认四块流程。分块比较使用独立工作副本，可在根目录执行 `bash scripts/compare.sh`。它复制已表征的标准单元数据，在 `work` 下分别复跑 1 和 2 Bank 的阵列生成、整列表征、综合、布局布线、后仿及功耗。单块宏的 256 行端口让本机旧 RC 在并行映射阶段停滞，脚本对该配置使用单核模式。
+在 [课程环境](05-lab.md) 先跑完默认四块流程。分块比较使用独立工作副本，可在根目录执行 `bash scripts/compare.sh`。它复制已表征的标准单元数据，在 `work` 下分别复跑 1 和 2 Bank 的阵列生成、整列表征、综合、布局布线、后仿及功耗。单块宏的 256 行端口让本机旧 RC 在并行映射阶段停滞，本轮四块配置也遇到类似情况，run.sh 统一用 TM_SLOT 指定的单个 CPU 核执行 RC。
 
 旧版执行期重算需要旧提交的库、网表、SDF 及 Innovus 数据库。将新版 `scripts/activity.sh`、`activity.tcl`、`power.tcl` 和 `run.sh` 复制到旧设计的独立副本，在副本根目录设置 `TM_DB` 指向旧版的 `08_final_signoff.enc.dat`，执行 `bash run.sh power`。旧设计的归档数据可直接查看 [baseline](../results/comparison/baseline)。
 
@@ -51,4 +91,4 @@
 
 提前量相对于 W **关闭**的半电源交叉点。最慢一组写 0 在 10.5 ns 未成功，11 ns 成功。脉宽扫描时提前 40 ns 给数据，后两组在最窄的受测脉冲已经通过，因此只能给出通过点。数据与 W 同时变化或在关闭后 2 ns 再变时，各组均保住旧数据。
 
-[后仿引脚记录](../results/sim/ports/writes.json) 的 setup 相对于 W **打开**，最小值 45.978 ns。还要加上至少 47.864 ns 的写窗口，才和上表的提前量使用同一参考点。关闭后至数据下次变化至少 94.724 ns。这些结果只适用于所测主机协议、程序、负载和典型工艺角。
+[后仿引脚记录](../results/sim/ports/writes.json) 的 setup 相对于 W **打开**，最小值 44.202 ns。还要加上至少 47.478 ns 的写窗口，才和上表的提前量使用同一参考点。关闭后至数据下次变化至少 91.151 ns。这些结果只适用于所测主机协议、程序、负载和典型工艺角。

@@ -15,7 +15,27 @@ def read(p):
 def sha(p):
     return hashlib.sha256((root/p).read_bytes()).hexdigest()
 
+def validate_layout():
+    # Check placed macros in the actual DEF, independently of the floorplan script.
+    layout=read('results/layout/tm_soc_final.def')
+    check('DIEAREA ( 0 0 ) ( 3408000 3184200 ) ;' in layout,'Core dimensions')
+    for i in range(4):
+        x=393600+i*768000
+        check(f'- u_sram_b{i} TM_BANK + FIXED ( {x} 732000 ) N' in layout,'Array placement')
+    pads=json.loads(read('lib/pads.json'))['pads']
+    check(len(pads)==44,'Pad count')
+    for side,count,pitch in [('N',7,492),('S',8,422.4),('W',15,195),('E',14,210)]:
+        horizontal=side in 'NS'
+        coords=sorted(p['cx' if horizontal else 'cy'] for p in pads if p['side']==side)
+        check(len(coords)==count and all(abs(b-a-pitch)<1e-6
+              for a,b in zip(coords,coords[1:])),side+' pad pitch')
+        # M3 signal pins snap to a 3 um routing grid.
+        center=2004 if horizontal else 1892.1
+        check(abs((coords[0]+coords[-1])/2-center)<=(1e-6 if horizontal else 1.5),
+              side+' pad alignment')
+
 def validate():
+    validate_layout()
     checks='results/checks/'
     check(sha('results/layout/tm_chip.gds')==read(checks+'design.sha256').split()[0],'GDS changed')
     for top,n in [('TM4',6),('bank',3),('tm_chip',1)]:
@@ -25,7 +45,7 @@ def validate():
         log=read(checks+'lvs/TM_'+cell+'.out')
         check('The net-lists match.' in log and 'size errors 0 0' in ' '.join(log.split()),cell)
     conn=json.loads(read(checks+'connectivity.json'))
-    check(conn['pass'] and not conn['errors'] and conn['def_check']['terminal_count']==33483 and conn['def_check']['net_count']==conn['def_check']['components']==3603,'GDS connectivity')
+    check(conn['pass'] and not conn['errors'] and conn['def_check']['terminal_count']==33591 and conn['def_check']['net_count']==conn['def_check']['components']==3630,'GDS connectivity')
     log=read('results/physical/flow.out')
     check('FLOW_COMPLETE' in log and '**ERROR' not in log and ' 0 error(s)' in log,'Innovus')
     check('No DRC violations' in read('results/physical/07_eco_drc.rpt'),'Route DRC')
@@ -35,14 +55,14 @@ def validate():
         log=read(p+'run.log')
         check('PASS FF='+v in log.upper() and 'FAIL ' not in log and 'host_dout='+v in read(p+'sample.log'),sim)
         if sim.startswith('post'):
-            check('Annotation completed with 0 Errors' in log and log.count('Annotated = 100.00%')>=2,sim)
+            check(('Annotation completed successfully' in log or 'Annotation completed with 0 Errors' in log) and log.count('Annotated = 100.00%')>=2,sim)
     check(read('results/sim/factorial.log').count('PASS FF=')==6,'RTL cases')
 
     check(read('results/sim/post_factorial.log').count('PASS FF=')==6,'post-route cases')
     check(read('results/physical/drv.rpt').count('No Violations found')==2,'Capacitance / slew')
     writes=json.loads(read('results/sim/ports/writes.json'))
     check([x['addr'] for x in writes['writes']]==list(range(256))+[255] and writes['min_setup']>15 and writes['min_hold']>=0,'SRAM writes')
-    check(float(next(l for l in read('results/physical/final_ccopt_skew.rpt').splitlines() if 'explicit' in l).split('explicit')[1].split()[1])<=.2,'Skew')
+    check(float(next(l for l in read('results/physical/final_ccopt_skew.rpt').splitlines() if 'explicit' in l).split('explicit')[1].split()[1])<=.12,'Skew')
     for folder in ['physical','comparison/one','comparison/two','comparison/baseline']:
         coverage=read('results/'+folder+'/power.out')
         check(any('Total annotation coverage' in l and '= 100%' in l for l in coverage.splitlines()),folder)
@@ -67,7 +87,7 @@ def pack():
         files=subprocess.check_output(['git','ls-files','-z'],cwd=root).decode().strip('\0').split('\0')
     else:
         files=[line.split('  ./',1)[1] for line in read('SHA256SUMS').splitlines()]
-    files=sorted(set(files)-{'SHA256SUMS'})
+    files=sorted(p for p in set(files) if p!='SHA256SUMS' and not p.startswith('.agent/'))
     for p in files:
         check((root/p).resolve().is_relative_to(root) and (root/p).is_file(),p)
     for p in ['report/main.pdf','report/TM4.pdf','results/layout/tm_chip.gds','ami06/layout.py','lib/TM4.lib']:
@@ -75,7 +95,7 @@ def pack():
     hashes={p:sha(p) for p in files}
     manifest.write_bytes(''.join(h+'  ./'+p+'\n' for p,h in hashes.items()).encode())
     hashes[manifest.name]=sha(manifest.name)
-    dest=root.parent/'TinyMIPS_AMI06.tar'
+    dest=root.parent/'TinyMIPS_AMI06_Balanced.tar'
     with tempfile.TemporaryDirectory(dir=root.parent) as wd:
         tmp=Path(wd)/dest.name
         with tarfile.open(tmp,'w') as ar:

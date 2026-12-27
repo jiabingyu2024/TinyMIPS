@@ -27,7 +27,7 @@ case "$1" in
     grep '^EXEC_POWER_DONE' logs/power.out
     ! grep -q '^\*\*ERROR' logs/power.out && grep 'Total Power:' logs/exec_power.rpt ;;
   synth)
-    (cd syn && if [[ ${BANKS:-4} == 1 ]];then taskset -c "${TM_SLOT:-0}" rc -64 -files ../scripts/synth.tcl;else rc -64 -files ../scripts/synth.tcl;fi) > logs/synth.log 2>&1
+    (cd syn && taskset -c "${TM_SLOT:-0}" rc -64 -files ../scripts/synth.tcl) > logs/synth.log 2>&1
     grep '^SYNTH_DONE' logs/synth.log
     test "$(grep -c '^ *TM_BANK ' syn/tm_soc.v)" = "${BANKS:-4}" ;;
   asm) python3 scripts/asm.py programs/fact.asm -o syn/fact && cp syn/fact.load programs/fact.load ;;

@@ -27,18 +27,34 @@ for n,x,y in coords():
     cx=150 if x<X/2 else off+X+150
     pad(n,cx,y,x,y,'W' if x<X/2 else 'E')
     metal+=box(62,min(cx,x),y-.9,max(cx,x),y+.9)
+# Pad centres follow a uniform grid. Move only the feed under each pad.
+# Reserve M2 wires and via enclosures near both M3 ring segments.
+edges = [[], []]
+for line in d.splitlines():
+    if not any(k in line for k in ('metal2 ', 'M2_M1', 'M3_M2')):
+        continue
+    points=[]
+    for u,v in re.findall(r'\( (\d+|\*) (\d+|\*)(?: \d+)? \)',line):
+        if u!='*': ux=float(u)/1000
+        if v!='*': uy=float(v)/1000
+        points.append((ux,uy))
+    if not points: continue
+    xx,yy=zip(*(points if 'metal2 ' in line else points[-1:]))
+    if min(yy)<100: edges[0].append((min(xx),max(xx)))
+    if max(yy)>Y-100: edges[1].append((min(xx),max(xx)))
+
 for j in range(15):
-    x=off+450+480*(j//2)
+    north=int(j>=8)
+    count=7 if north else 8
+    pitch=2.4*round((X-450)/((count-1)*2.4))
+    cx=off+X/2+pitch*((j%8)-(count-1)/2)
+    cy=off+Y+150 if north else 150
     n='vdd' if j%2 else 'gnd'
-    cy=150 if j<8 else off+Y+150
-    if j>=8:x-=1920
-    x+=150 if j%2 else 0
-    # Keep each M2 pad feed clear of opposite-polarity stripes.
-    for sx in re.findall(r'metal2 3000 \+ SHAPE STRIPE \( (\d+) ',d):
-        assert abs(float(sx)/1000+off-x)>5,(x,sx)
+    x=next(cx+delta for i in range(41) for delta in (1.2*i,-1.2*i)
+           if all(cx+delta-off<lo-6 or cx+delta-off>hi+6 for lo,hi in edges[north]))
     a=91.8 if j%2 else 81
-    y=off+(a if j<8 else Y-a)
-    pad(n,x,cy,x,y,'S' if j<8 else 'N')
+    y=off+(Y-a if north else a)
+    pad(n,cx,cy,x,y,'N' if north else 'S')
     metal+=box(51,x-2.4,min(cy,y)-2.4,x+2.4,max(cy,y)+2.4)
     for yy in (y,cy):
         for dx in (-.9,.9):
