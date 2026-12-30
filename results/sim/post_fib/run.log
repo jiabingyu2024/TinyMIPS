@@ -16,8 +16,8 @@ file: ../../inputs/cells/TM4.v
 file: ../../gds/tm_soc_final.v
 	module worklib.tm_soc:v
 		errors: 0, warnings: 0
-file: ../../lib/OR6_64x8.v
-	module worklib.OR6_64x8:v
+file: ../../lib/OR6_256x8_M8.v
+	module worklib.OR6_256x8_M8:v
 		errors: 0, warnings: 0
 file: ../../tb/tb.v
 	module worklib.tb:v
@@ -36,26 +36,28 @@ file: ../../tb/tb.v
 		MTM control:           MAXIMUM
 		Scale factors:         
 		Scale type:            
-ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/room/gds/tm_soc_final.sdf, line 13939>.
-ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/room/gds/tm_soc_final.sdf, line 14636>.
-ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/room/gds/tm_soc_final.sdf, line 14944>.
-ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/room/gds/tm_soc_final.sdf, line 15010>.
-ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/room/gds/tm_soc_final.sdf, line 15098>.
-ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/room/gds/tm_soc_final.sdf, line 22170>.
-	Annotation completed with 0 Errors and 6 Warnings
-	SDF statistics: No. of Pathdelays = 3074  Annotated = 100.00% -- No. of Tchecks = 764  Annotated = 100.00% 
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/margin/gds/tm_soc_final.sdf, line 7996>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/margin/gds/tm_soc_final.sdf, line 10221>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/margin/gds/tm_soc_final.sdf, line 13192>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/margin/gds/tm_soc_final.sdf, line 13790>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/margin/gds/tm_soc_final.sdf, line 14087>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/margin/gds/tm_soc_final.sdf, line 14098>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/margin/gds/tm_soc_final.sdf, line 18186>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/margin/gds/tm_soc_final.sdf, line 18961>.
+	Annotation completed with 0 Errors and 8 Warnings
+	SDF statistics: No. of Pathdelays = 2925  Annotated = 100.00% -- No. of Tchecks = 572  Annotated = 100.00% 
 				        Total 	   Annotated	  Percentage
-		 Path Delays	        3074	        3074	      100.00
-		  $setuphold	         764	         764	      100.00
+		 Path Delays	        2925	        2925	      100.00
+		  $setuphold	         572	         572	      100.00
 	Building instance overlay tables: .................... Done
 	Generating native compiled code:
-		worklib.OR6_64x8:v <0x2a071767>
-			streams:   9, words:  3403
-		worklib.OR6_64x8:v <0x2d24077e>
-			streams:   9, words:  3403
-		worklib.OR6_64x8:v <0x774741bb>
-			streams:   9, words:  3403
+		worklib.OR6_256x8_M8:v <0x1b0cbf04>
+			streams:   9, words:  3480
+		worklib.TM_BUF4:v <0x02bf232f>
+			streams:   0, words:     0
 		worklib.TM_BUF4:v <0x124b9f34>
+			streams:   0, words:     0
+		worklib.TM_BUF4:v <0x1397bbe8>
 			streams:   0, words:     0
 		worklib.TM_BUF4:v <0x4b809c86>
 			streams:   0, words:     0
@@ -64,6 +66,10 @@ ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit 
 		worklib.TM_BUF:v <0x0ed4ee16>
 			streams:   0, words:     0
 		worklib.TM_BUF:v <0x0f08caca>
+			streams:   0, words:     0
+		worklib.TM_BUF:v <0x1e20520d>
+			streams:   0, words:     0
+		worklib.TM_BUF:v <0x1ffc76d1>
 			streams:   0, words:     0
 		worklib.TM_BUF:v <0x56c3c978>
 			streams:   0, words:     0
@@ -117,18 +123,18 @@ ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit 
 	Loading native compiled code:     .................... Done
 	Design hierarchy summary:
 		                    Instances  Unique
-		Modules:                 1845       9
-		Timing outputs:          1871       3
-		Registers:                170      26
-		Scalar wires:            3747       -
+		Modules:                 1788       9
+		Timing outputs:          1793       3
+		Registers:                150      26
+		Scalar wires:            3591       -
 		Expanded wires:            16       2
-		Always blocks:            136       4
+		Always blocks:            128       4
 		Initial blocks:             8       8
-		Cont. assignments:          4       6
+		Cont. assignments:          1       6
 		Pseudo assignments:         1       1
-		Timing checks:            764     249
-		Interconnect:            3246     967
-		Delayed tcheck signals:   254     127
+		Timing checks:            572     213
+		Interconnect:            3070    1005
+		Delayed tcheck signals:   250     125
 		Simulation timescale:     1ps
 	Writing initial simulation snapshot: worklib.tb:v
 Loading snapshot worklib.tb:v .................... Done
@@ -148,5 +154,5 @@ Created probe 3
 ncsim> run
 PASS FF=0d cycles=478
 Simulation complete via $finish(1) at time 150936 NS + 0
-/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/room/tb/tb.v:73     #100; $finish;
+/home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/margin/tb/tb.v:73     #100; $finish;
 ncsim> exit

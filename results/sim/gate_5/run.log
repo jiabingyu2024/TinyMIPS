@@ -16,8 +16,8 @@ file: ../../inputs/cells/TM4.v
 file: ../../syn/tm_soc.v
 	module worklib.tm_soc:v
 		errors: 0, warnings: 0
-file: ../../lib/OR6_64x8.v
-	module worklib.OR6_64x8:v
+file: ../../lib/OR6_256x8_M8.v
+	module worklib.OR6_256x8_M8:v
 		errors: 0, warnings: 0
 file: ../../tb/tb.v
 	module worklib.tb:v
@@ -28,8 +28,8 @@ file: ../../tb/tb.v
 		tb
 	Building instance overlay tables: .................... Done
 	Generating native compiled code:
-		worklib.OR6_64x8:v <0x04445132>
-			streams:   9, words:  3403
+		worklib.OR6_256x8_M8:v <0x24760217>
+			streams:   9, words:  3480
 		worklib.TM_DFF:v <0x5c2f6103>
 			streams:   2, words:   302
 		worklib.TM_INV:v <0x52b83d51>
@@ -44,16 +44,16 @@ file: ../../tb/tb.v
 	Loading native compiled code:     .................... Done
 	Design hierarchy summary:
 		                  Instances  Unique
-		Modules:               1508       7
-		Timing outputs:        1534       4
-		Registers:              170      26
-		Scalar wires:          3073       -
+		Modules:               1424       7
+		Timing outputs:        1429       4
+		Registers:              150      26
+		Scalar wires:          2863       -
 		Expanded wires:          16       2
-		Always blocks:          136       4
+		Always blocks:          128       4
 		Initial blocks:           7       7
-		Cont. assignments:        4       4
+		Cont. assignments:        1       4
 		Pseudo assignments:       1       1
-		Timing checks:          764       -
+		Timing checks:          572       -
 		Simulation timescale:   1ps
 	Writing initial simulation snapshot: worklib.tb:v
 Loading snapshot worklib.tb:v .................... Done
@@ -73,5 +73,5 @@ Created probe 3
 ncsim> run
 PASS FF=78 cycles=932
 Simulation complete via $finish(1) at time 196336 NS + 0
-/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/Tiny/tb/tb.v:73     #100; $finish;
+/home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/tm/tb/tb.v:73     #100; $finish;
 ncsim> exit

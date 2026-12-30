@@ -1,17 +1,19 @@
-"""Copy a verified OpenRAM 64x8 regression into this integration checkout."""
+"""Copy a verified OpenRAM 256x8 MUX8 regression into this integration checkout."""
 import hashlib
 import json
 from pathlib import Path
 import shutil
 import sys
 
-name = "OR6_64x8"
+name = "OR6_256x8_M8"
 root = Path(__file__).resolve().parents[1]
 release = Path(sys.argv[1]).resolve()
 src, proof = release / name, release / "proof" / name
 summary = json.loads((proof / "summary.json").read_text())
 if (summary["macro"], summary["spectre_points"]) != (name, 9):
-    raise ValueError("Run the 64x8 regression with AMI06_GRID=1")
+    raise ValueError("Run the 256x8 MUX8 regression with AMI06_GRID=1")
+if (summary["array_rows"], summary["array_cols"], summary["words_per_row"]) != (32,64,8):
+    raise ValueError("Wrong physical organization")
 files = []
 for suffix in (".gds", ".lef", ".sp", ".lib", ".v", ".json", ".aperture.json"):
     f = src / (name + suffix)

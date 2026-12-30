@@ -31,8 +31,8 @@ file: ../../rtl/tm_soc.v
 file: ../../rtl/tm_sram.v
 	module worklib.tm_sram:v
 		errors: 0, warnings: 0
-file: ../../lib/OR6_64x8.v
-	module worklib.OR6_64x8:v
+file: ../../lib/OR6_256x8_M8.v
+	module worklib.OR6_256x8_M8:v
 		errors: 0, warnings: 0
 file: ../../tb/tb.v
 	module worklib.tb:v
@@ -43,20 +43,22 @@ file: ../../tb/tb.v
 		tb
 	Building instance overlay tables: .................... Done
 	Generating native compiled code:
-		worklib.OR6_64x8:v <0x04445132>
-			streams:   9, words:  3403
+		worklib.OR6_256x8_M8:v <0x24760217>
+			streams:   9, words:  3480
 		worklib.alu:v <0x5079dc2a>
 			streams:   5, words:  1590
 		worklib.alucontrol:v <0x4c1419a7>
 			streams:   2, words:  1332
 		worklib.controller:v <0x4513e01c>
 			streams:  19, words: 11326
-		worklib.datapath:v <0x5e257479>
+		worklib.datapath:v <0x54e7ad7d>
 			streams:  11, words:  1813
-		worklib.flopen:v <0x32c1b58f>
-			streams:   2, words:   504
+		worklib.flopen:v <0x3309604e>
+			streams:   2, words:   615
 		worklib.flopen:v <0x78123b00>
 			streams:   2, words:   426
+		worklib.flopen:v <0x79daeec1>
+			streams:   2, words:   537
 		worklib.flopenr:v <0x3513d9e8>
 			streams:   2, words:   577
 		worklib.mux2:v <0x05b10610>
@@ -69,29 +71,27 @@ file: ../../tb/tb.v
 			streams:   2, words:   764
 		worklib.regfile:v <0x4fbb4de8>
 			streams:   4, words:  1708
-		worklib.tb:v <0x2c4dd799>
+		worklib.tb:v <0x01340140>
 			streams:  11, words: 18995
-		worklib.tm_soc:v <0x41b29d72>
-			streams:   9, words:  2388
-		worklib.tm_sram:v <0x65a909e0>
-			streams:   7, words:  2417
+		worklib.tm_soc:v <0x2ee577ff>
+			streams:   9, words:  2503
 		worklib.zerodetect:v <0x12dd0e3c>
 			streams:   1, words:   160
 	Building instance specific data structures.
 	Loading native compiled code:     .................... Done
 	Design hierarchy summary:
 		                 Instances  Unique
-		Modules:                29      15
-		Timing outputs:         32       1
-		Registers:              75      49
-		Scalar wires:           94       -
+		Modules:                26      15
+		Timing outputs:          8       1
+		Registers:              56      48
+		Scalar wires:           42       -
 		Expanded wires:         48       6
-		Vectored wires:         31       -
-		Always blocks:          29      15
+		Vectored wires:         30       -
+		Always blocks:          22      14
 		Initial blocks:          7       7
-		Cont. assignments:      25      22
-		Pseudo assignments:     13      13
-		Timing checks:         256       -
+		Cont. assignments:      21      21
+		Pseudo assignments:      9       9
+		Timing checks:          72       -
 		Simulation timescale:  1ps
 	Writing initial simulation snapshot: worklib.tb:v
 Loading snapshot worklib.tb:v .................... Done
@@ -111,5 +111,5 @@ Created probe 4
 ncsim> run
 PASS FF=0d cycles=478 RTL_decode_count=45
 Simulation complete via $finish(1) at time 150936 NS + 0
-/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/Tiny/tb/tb.v:73     #100; $finish;
+/home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/tm/tb/tb.v:73     #100; $finish;
 ncsim> exit

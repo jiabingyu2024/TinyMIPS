@@ -6,7 +6,7 @@ file mkdir $OUT/db
 file mkdir $OUT/reports
 set init_verilog $BASE/syn/tm_soc.v
 set init_top_cell tm_soc
-set init_lef_file [list $BASE/lib/tech.lef $BASE/lib/TM4.lef $BASE/lib/OR6_64x8.lef]
+set init_lef_file [list $BASE/lib/tech.lef $BASE/lib/TM4.lef $BASE/lib/OR6_256x8_M8.lef]
 set init_mmmc_file $BASE/scripts/mmmc.tcl
 set init_pwr_net vdd
 set init_gnd_net gnd

@@ -1,11 +1,9 @@
-# TinyMIPS 交接入口 · ami06-openram
+# TinyMIPS 交接入口 · ami06-openram-mux8
 
-**2026-12-30　OpenRAM 6T 复测与布局优化。** 从[本轮记录](rounds/2026-12-30-1155-openram-verified.md)进入。[上轮交接](rounds/2026-12-30-1116-openram-return.md)保留 SCN4M 和 AMI06 的组织差异。
+**2026-12-30 单宏 256×8**　从[本轮记录](rounds/2026-12-30-1709-mux8.md)进入。使用同级 TinyMIPS-mux8 和 OpenRAM-mux8 两个工作树。原[四宏记录](rounds/2026-12-30-1155-openram-verified.md)及旧工作树保留。
 
-- 进入 `work/project/TinyMIPS-openram`，分支 **ami06-openram**。本轮从 ae13641 的设计出发，保留 **四颗 64×8**，采用 room 布局。含 PAD 规划面积 22.164 mm²，执行期估算功耗 5.9674 mW，时钟偏斜 0.100 ns。
-- 同级 `OpenRAM` 仓库使用 **ami06** 分支。2b31e12 的电路未变，增加了层映射换行和版图导入检查。若取原提交请按复现步骤应用随包补丁。TinyMIPS 自己的 ami06 和 main 是另外两版 10T。
-- [复现实验](../../docs/05-lab.md) · [6T 结果及限制](../../docs/06-optimization.md) · [上轮优化记录](rounds/2026-12-26-ami06-power.md) · [首版移植记录](rounds/2026-12-24-ami06-openram.md) · [主报告](../../report/main.pdf)
-- 本机包为 `../TinyMIPS_OpenRAM6T_Verified.tar`。署名留白。保留原始 Cadence 截图，沿用课程服务器与自研 TM4，禁止把凭据和 PDK 放进仓库。未提交课程平台。
+- [列复用](../../docs/01-openram.md) · [单宏和四宏对照](../../docs/06-optimization.md) · [实验步骤](../../docs/05-lab.md) · [报告](../../report/main.pdf)
+- 包为 ../TinyMIPS_OpenRAM6T_Mux8.tar。保持作者信息空白。使用课程服务器和真实 Cadence 截图，不分发 PDK 和凭据。未推送或提交课程平台。
 
 ## 多人如何追加
 

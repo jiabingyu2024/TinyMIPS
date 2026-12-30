@@ -4,7 +4,7 @@ from pathlib import Path
 out=Path(sys.argv[1])
 d=Path(sys.argv[2]).read_text()
 lef={}
-for fn in ('lib/TM4.lef','lib/OR6_64x8.lef'):
+for fn in ('lib/TM4.lef','lib/OR6_256x8_M8.lef'):
     for part in Path(fn).read_text().split('MACRO ')[1:]:
         name=part.split()[0]
         w,h=map(float,re.search(r'SIZE (\S+) BY (\S+)',part).groups())
@@ -20,7 +20,7 @@ inst={}
 for ref,cell,x,y,ori in re.findall(r'^- (\S+) (\S+) \+ (?:SOURCE TIMING \+ )?(?:PLACED|FIXED) \( (\d+) (\d+) \) (\w+)',d,re.M):
     assert ori in ('N','FS','FN','S')
     w,h,pins=lef[cell]
-    if cell=='OR6_64x8':
+    if cell=='OR6_256x8_M8':
         assert ori=='N'
         banks[ref]=(300+int(x)/1000,300+int(y)/1000)
     inst[ref]={k:(l,300+int(x)/1000+(w-u if ori in ('FN','S') else u),300+int(y)/1000+(h-v if ori in ('S','FS') else v)) for k,(l,u,v) in pins.items()}
@@ -35,7 +35,7 @@ for net in d.split('\nNETS ')[1].split('END NETS')[0].split('\n- ')[1:]:
 for ref,pins in inst.items():
     for p in ('vdd','gnd'):rows.append([p,ref+':'+p,*pins[p]])
 # The full SRAM interior is checked by transistor LVS in OpenRAM.
-assert len(banks)==4
+assert len(banks)==1
 (out/'terminals.json').write_text(json.dumps(rows))
 points=[]
 for line in Path(sys.argv[3]).read_text().splitlines():

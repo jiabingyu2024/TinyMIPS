@@ -9,8 +9,8 @@ Copyright (C) 1989-2018 Cadence Design Systems, Inc. All rights reserved
 Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA
         Security, Inc.
 
-User: u24_yujiabing   Host: edu-srv   HostID: 820AE193   PID: 212147
-Memory  available: 313.6137 GB  physical: 338.2905 GB
+User: u24_yujiabing   Host: edu-srv   HostID: 820AE193   PID: 381945
+Memory  available: 309.4455 GB  physical: 338.2905 GB
 Linux   : #CentOS release 6.10 (Final)
 CPU Type: Intel(R) Xeon(R) Gold 5218 CPU @ 2.30GHz
 All processors running at 2294.6 MHz
@@ -24,29 +24,29 @@ All processors running at 2294.6 MHz
                 26 ( 58 ), 27 ( 59 ), 28 ( 60 ), 29 ( 61 ), 30 ( 62 )
                 31 ( 63 )
         
-System load averages (1min, 5min, 15min) : 4.4 %, 2.6 %, 1.2 %
+System load averages (1min, 5min, 15min) : 2.4 %, 1.2 %, 0.7 %
 Hyperthreading is enabled
 HPC is enabled
 
 
-Simulating `job.scs' on edu-srv at 11:28:58 AM, Wed Dec 30, 2026 (process id:
-        212147).
+Simulating `job.scs' on edu-srv at 3:42:51 PM, Wed Dec 30, 2026 (process id:
+        381945).
 Current working directory:
-        /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/capture_0.1
+        /home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/OpenRAM/build/OR6_256x8_M8/capture_0.1
 Command line:
     /opt/EDA/cadence/SPECTRE181/tools/bin/spectre -64 +aps +mt=2  \
         job.scs -format psfascii -raw psf
 Reading file: 
-        /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/capture_0.1/job.scs
+        /home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/OpenRAM/build/OR6_256x8_M8/capture_0.1/job.scs
 Reading file: 
         /opt/EDA/cadence/SPECTRE181/tools.lnx86/spectre/etc/configs/mapsubckt.cfg
 Reading file: 
         /opt/EDA/cadence/SPECTRE181/tools.lnx86/spectre/etc/configs/spectre.cfg
 Reading file:  /opt/PDK/ncsu-cdk-1.6.0.beta/models/spectre/standalone/ami06N.m
 Reading file:  /opt/PDK/ncsu-cdk-1.6.0.beta/models/spectre/standalone/ami06P.m
-Time for NDB Parsing: CPU = 259.962 ms, elapsed = 293.263 ms.
-Time accumulated: CPU = 281.957 ms, elapsed = 293.267 ms.
-Peak resident memory used = 58.2 Mbytes.
+Time for NDB Parsing: CPU = 277.957 ms, elapsed = 265.443 ms.
+Time accumulated: CPU = 300.953 ms, elapsed = 265.448 ms.
+Peak resident memory used = 57.7 Mbytes.
 
 Reading link: 
         /opt/EDA/cadence/SPECTRE181/tools.lnx86/spectre/etc/ahdl/discipline.h
@@ -56,14 +56,14 @@ Reading link:
         /opt/EDA/cadence/SPECTRE181/tools.lnx86/spectre/etc/ahdl/constants.h
 Reading file: 
         /opt/EDA/cadence/SPECTRE181/tools.lnx86/spectre/etc/ahdl/constants.vams
-Time for Elaboration: CPU = 294.954 ms, elapsed = 147.858 ms.
-Time accumulated: CPU = 576.911 ms, elapsed = 441.238 ms.
-Peak resident memory used = 71.5 Mbytes.
+Time for Elaboration: CPU = 549.917 ms, elapsed = 275.459 ms.
+Time accumulated: CPU = 850.87 ms, elapsed = 541.019 ms.
+Peak resident memory used = 81.8 Mbytes.
 
 
-Time for EDB Visiting: CPU = 223.966 ms, elapsed = 111.889 ms.
-Time accumulated: CPU = 800.877 ms, elapsed = 553.234 ms.
-Peak resident memory used = 85.5 Mbytes.
+Time for EDB Visiting: CPU = 633.903 ms, elapsed = 316.782 ms.
+Time accumulated: CPU = 1.48477 s, elapsed = 857.945 ms.
+Peak resident memory used = 117 Mbytes.
 
 
 Global user options:
@@ -74,10 +74,10 @@ Global user options:
 Scoped user options:
 
 Circuit inventory:
-              nodes 2205
-            bsim3v3 5598  
-          capacitor 24    
-            vsource 18    
+              nodes 4988
+            bsim3v3 14784 
+          capacitor 184   
+            vsource 20    
 
 Analysis and control statement inventory:
                tran 1     
@@ -93,9 +93,9 @@ Notice from spectre during initial setup.
     Multithreading Enabled: 2 threads in the system with 64 available
         processors.
 
-Time for parsing: CPU = 522.921 ms, elapsed = 265.51 ms.
-Time accumulated: CPU = 1.3238 s, elapsed = 818.854 ms.
-Peak resident memory used = 93.1 Mbytes.
+Time for parsing: CPU = 1.42578 s, elapsed = 904.429 ms.
+Time accumulated: CPU = 2.91056 s, elapsed = 1.76252 s.
+Peak resident memory used = 131 Mbytes.
 
 ~~~~~~~~~~~~~~~~~~~~~~
 Pre-Simulation Summary
@@ -107,11 +107,14 @@ Transient Analysis `tr': time = (0 s -> 3.375 us)
 *************************************************
 
 Notice from spectre during IC analysis, during transient analysis `tr'.
-    There are 1024 IC nodes defined.
+    There are 4096 IC nodes defined.
+    GminDC = 1 pS is large enough to noticeably affect the DC solution.
+        dV(Xmem.br30) = 8.87003 mV
+        Use the `gmin_check' option to eliminate or expand this report.
     Bad pivoting is found during DC analysis. Option dc_pivot_check=yes is
         recommended for possible improvement of convergence.
 
-DC simulation time: CPU = 785.88 ms, elapsed = 287.197 ms.
+DC simulation time: CPU = 1.58876 s, elapsed = 909.622 ms.
 
 Opening the PSFASCII file psf/tr.tran.tran ...
 Important parameter values:
@@ -139,15 +142,15 @@ Important parameter values:
 
 
 Output and IC/nodeset summary:
-                 save   17      (voltage)
-                 ic     1024    
+                 save   19      (voltage)
+                 ic     4096    
 
 ......9......8......7......6......5......4......3......2......1......0
-Number of accepted tran steps =             76081
+Number of accepted tran steps =             79230
 
 Maximum value achieved for any signal of each quantity: 
-V: V(Xmem.r31_int16) = 5.655 V
-I: I(Vdd:p) = 17.51 mA
+V: V(Xmem.r30_int16) = 5.666 V
+I: I(Vdd:p) = 73.94 mA
 If your circuit contains signals of the same quantity that are vastly different
         in size (such as high voltage circuitry combined with low voltage
         control circuitry), you should consider specifying global option
@@ -166,28 +169,36 @@ Post-Transient Simulation Summary
 
 
 During simulation, the CPU load for active processors is :
-        Spectre  0 (17.9 %)      1 (14.0 %)      2 (66.0 %)      3 (6.5 %)
-                 5 (3.4 %)       7 (63.2 %)      8 (4.3 %)       9 (2.4 %)
-                11 (1.8 %)      12 (1.7 %)      16 (7.8 %)      17 (8.8 %)
-                18 (12.6 %)     19 (9.7 %)      21 (31.3 %)     24 (3.1 %)
-                25 (3.6 %)      29 (1.6 %)      31 (1.1 %)      32 (1.6 %)
-                33 (5.5 %)      34 (1.9 %)      35 (1.8 %)      47 (1.1 %)
-                48 (3.8 %)      49 (7.0 %)      50 (2.9 %)      51 (3.8 %)
-                58 (1.1 %)      61 (34.1 %)     62 (2.2 %)      63 (1.6 %)
+        Spectre  0 (18.8 %)      1 (62.6 %)      2 (42.9 %)      3 (35.6 %)
+                 4 (42.3 %)      5 (38.8 %)      6 (24.1 %)      7 (48.8 %)
+                 8 (24.4 %)      9 (18.0 %)     10 (30.6 %)     11 (15.9 %)
+                12 (13.9 %)     13 (15.6 %)     14 (26.5 %)     15 (7.4 %)
+                16 (23.9 %)     17 (32.0 %)     18 (46.0 %)     19 (39.7 %)
+                20 (79.3 %)     21 (47.7 %)     22 (86.4 %)     23 (30.4 %)
+                24 (42.5 %)     25 (44.2 %)     26 (19.6 %)     27 (27.4 %)
+                28 (25.1 %)     29 (23.3 %)     30 (8.9 %)      31 (13.8 %)
+                32 (24.5 %)     33 (2.8 %)      34 (5.1 %)      35 (17.2 %)
+                36 (3.3 %)      37 (4.4 %)      38 (4.3 %)      39 (1.1 %)
+                40 (1.6 %)      41 (35.7 %)     42 (5.4 %)      43 (3.0 %)
+                44 (23.3 %)     45 (6.3 %)      46 (2.9 %)      47 (3.2 %)
+                48 (3.4 %)      49 (3.4 %)      50 (3.4 %)      51 (2.5 %)
+                52 (1.9 %)      53 (1.7 %)      57 (8.2 %)      58 (2.8 %)
+                60 (1.5 %)      
         Other   
-Initial condition solution time: CPU = 785.88 ms, elapsed = 287.358 ms.
-Intrinsic tran analysis time:    CPU = 391.201 s, elapsed = 206.574 s.
-Total time required for tran analysis `tr': CPU = 391.997 s (6m  32.0s),
-        elapsed = 206.865 s (3m  26.9s).
-Time accumulated: CPU = 393.331 s (6m  33.3s), elapsed = 207.696 s (3m 
-        27.7s).
-Peak resident memory used = 114 Mbytes.
+Initial condition solution time: CPU = 1.58876 s, elapsed = 909.945 ms.
+Intrinsic tran analysis time:    CPU = 968.542 s, elapsed = 499.213 s.
+Total time required for tran analysis `tr': CPU = 970.15 s (16m  10.1s),
+        elapsed = 500.134 s (8m  20.1s).
+Time accumulated: CPU = 973.08 s (16m  13.1s), elapsed = 501.919 s (8m 
+        21.9s).
+Peak resident memory used = 173 Mbytes.
 
 
-Aggregate audit (11:32:26 AM, Wed Dec 30, 2026):
-Time used: CPU = 393 s (6m  33.4s), elapsed = 208 s (3m  27.7s), util. = 189%.
-Time spent in licensing: elapsed = 75.7 ms.
-Peak memory used = 115 Mbytes.
-Simulation started at: 11:28:58 AM, Wed Dec 30, 2026, ended at: 11:32:26 AM,
-        Wed Dec 30, 2026, with elapsed time (wall clock): 208 s (3m  27.7s).
-spectre completes with 0 errors, 0 warnings, and 4 notices.
+Aggregate audit (3:51:13 PM, Wed Dec 30, 2026):
+Time used: CPU = 973 s (16m  13.2s), elapsed = 502 s (8m  22.0s), util. =
+        194%.
+Time spent in licensing: elapsed = 61.5 ms.
+Peak memory used = 173 Mbytes.
+Simulation started at: 3:42:51 PM, Wed Dec 30, 2026, ended at: 3:51:13 PM, Wed
+        Dec 30, 2026, with elapsed time (wall clock): 502 s (8m  22.0s).
+spectre completes with 0 errors, 0 warnings, and 5 notices.

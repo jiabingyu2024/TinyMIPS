@@ -15,7 +15,7 @@ while i<len(core):
     if k==7:parts.append(core[start:i+size]);tops.append(n)
     if k==4:break
     i+=size
-assert {'OR6_64x8','A6_BIT','tm_soc'}<=set(tops)
+assert {'OR6_256x8_M8','A6_BIT','tm_soc'}<=set(tops)
 off=300
 pads=[];metal=b''
 def pad(n,x,y,ax,ay,side):

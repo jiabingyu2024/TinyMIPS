@@ -6,13 +6,13 @@ P('lib/tech.lef').write_text(tech+'END LIBRARY\n')
 pins=['clk','reset','host_en','host_we']+['host_addr[%d]'%i for i in range(8)]+['host_din[%d]'%i for i in range(8)]+['host_dout[%d]'%i for i in range(8)]+['done']
 # M3 left and right feed windows. Reserve the other edges for power.
 import json
-macro=json.loads(P('lib/OR6_64x8.json').read_text())
+macro=json.loads(P('lib/OR6_256x8_M8.json').read_text())
 mw,mh=macro['width'],macro['height']
-X,Y=3840,4392
-starts=[456,1248,2040,2832]
-# Move all four macros down four TM4 rows to free space near the top signal pins.
+X,Y=2688,2854.8
+starts=[372]
+# Leave extra space above the macro for the CPU and signal pins.
 my=292.8
-stripes=[210,360,1120,1910,2700,3490,3640]
+stripes=[156,276,2400,2532]
 assert all(x+mw+96<y for x,y in zip(starts,starts[1:]+[X]))
 assert my+mh<Y-200
 P('lib/plan.tcl').write_text('set X %s;set Y %s;set starts {%s};set my %s;set stripes {%s}\n'%(X,Y,' '.join(map(str,starts)),my,' '.join(map(str,stripes))))

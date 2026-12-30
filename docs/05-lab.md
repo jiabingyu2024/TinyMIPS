@@ -12,28 +12,23 @@
 
 ## 复跑顺序
 
-在新的服务器工作目录操作。仓库已有通过验证的 64×8 宏和六种 TM4 门，可以从第三步开始。若更新设计，不要混用旧的 results/ 与新生成的数据库。
+在服务器新目录复跑。仓库已带通过验证的单宏和 TM4，可直接从第三步开始。更换宏后请重新跑完所有后续步骤。
 
-若从 OpenRAM 的原始提交 2b31e12 起步，先在干净副本根目录应用 [导入检查补丁](../scripts/openram-ami06-import.patch)，命令为 `git apply ../TinyMIPS-openram/scripts/openram-ami06-import.patch`。已含该修复的本地副本无需重复应用。确认 technology/ami06/in.map 和 TinyMIPS 的 ami06/in.map 均使用 LF 换行。Git 属性生效前已有的 CRLF 文件需另行转成 LF。每次核对 import.log 的矩形数和层映射告警，再看 DRC 及 LVS。
-
-1. 在同级 [OpenRAM 仓库](https://github.com/jiabingyu2024/OpenRAM/tree/2b31e120921b9875ee364fb0fb23b50723e355db/technology/ami06) 配好依赖并生成宏。回归脚本执行编译、Spectre、Diva、Incisive 和证据核对。64 行实例会额外执行三轮输入采样和一轮脉宽扫描，需等待 Spectre 完成。返回 TinyMIPS 后导入同一轮输出。
+1. 使用同级 OpenRAM-mux8 仓库的 ami06-mux8 分支（f9f1a7e）。也可在 [OpenRAM fork 的 2b31e12](https://github.com/jiabingyu2024/OpenRAM/tree/2b31e120921b9875ee364fb0fb23b50723e355db) 干净副本上执行 `git apply ../TinyMIPS-mux8/scripts/openram-mux8.patch`，包含导入检查与列复用实现。按 technology/ami06/README.md 安装依赖。确认 in.map 及脚本使用 LF。使用新输出目录、已授权的 X11 会话和开启断言的 Python。
 
 ```bash
 set -e
-(cd ../OpenRAM && bash technology/ami06/regress.sh 64 &&
- AMI06_OUT=release_other bash technology/ami06/regress.sh 16 32 128 256)
-python3 scripts/import_macro.py ../OpenRAM/release
-bash run.sh banks
-python3 verify/or6_neighbor.py ../OpenRAM/release/OR6_64x8
+(cd ../OpenRAM-mux8 && AMI06_WPR=8 AMI06_OUT=release8 bash technology/ami06/regress.sh 256)
 (
   export K=$HOME/IC_CAD/tm_verify
   export LD_LIBRARY_PATH="$K/usr/lib64:$K/usr/lib64/klayout"
-  python3 verify/or6_audit.py ../OpenRAM/release_other/OR6_{16,32}x8 \
-    ../OpenRAM/release/OR6_64x8 ../OpenRAM/release_other/OR6_{128,256}x8 > audit.json
+  python3 verify/or6_audit.py ../OpenRAM-mux8/release8/OR6_256x8_M8 > audit.json
 )
+python3 scripts/import_macro.py ../OpenRAM-mux8/release8
+bash run.sh banks
 ```
 
-这里使用新的输出目录。相邻行测试读取本轮 0.6 ns、80 fF 的 Spectre 激励，另建 neighbor 目录，已有该目录会停止。审计脚本直接检查原始 PSF ASCII、GDS 引脚金属、各视图和对应的 Diva 日志。运行时保留原始目录，使用启用断言的 Python。已有宏只复测四块封装时可直接执行 `bash run.sh banks`。
+单宏模式自动跑 Diva、九点 Spectre、同一行列选择、建立和保持、脉宽与数字全地址测试。检查 import.log 的矩形数和丢层告警，避免空版图产生假通过。本轮在同一份版图和网表上分阶段执行上述测试，随后生成 Liberty 并收集证据。独立审计需原始 PSF ASCII。已有宏只复测封装可直接执行 `bash run.sh banks`。
 
 2. 如需重做 TM4，依次执行 `bash run.sh cells`、`bash run.sh drc TM4`、`bash run.sh lvs`。保留六个门的逐项比对报告。本次沿用 12 月 26 日已验证的 TM4 视图及 results/checks/lvs 和 results/spectre 中的原始证据。
 
@@ -60,9 +55,7 @@ bash run.sh verify
 
 ## 补充证据
 
-将五档审计输出保存为 [audit.json](../results/validation/audit.json)。导入脚本已把 64 行证据放入 results/openram。将 release_other/proof 里的四个宏目录复制到 results/validation，并把 sim/banks/run.log、64 行 neighbor/log 和 neighbor/checks.json 分别保存为 banks.log、neighbor.log 和 neighbor.json。完整的模拟波形保留在服务器上。若布局改变，先按新的 DEF 与导通结果核对并更新打包脚本中的端点和网络计数。
-
-五组布局使用同一份综合结果。复现时，分别将 [各组 plan.tcl](../results/comparison/) 的 X、Y、starts、my 和 stripes 代入独立副本的 ami06/floor.py，保持宏尺寸、时钟树参数与供电网络脚本不变。从 pnr 起运行第三步余下命令。仅替换 lib/plan.tcl 会在布线前被生成器覆盖。打包器按 inputs.sha256 检查比较条件，并核对 room 的版图哈希、规划、功耗、后仿和 DRC 报告与当前快照一致。更换实验结果时需要同步归档相应报告。
+保存 audit.json 和 sim/banks/run.log 为 results/validation 下的 audit.json 和 banks.log。宏证据由导入脚本写入 results/openram。服务器保留完整原始波形。运行 `python scripts/compare.py` 可从快照读取四宏和单宏统计。候选布局的 plan.tcl 与保持修复脚本见 [comparison](../results/comparison/)，复跑时在 ami06/floor.py 代入规划参数，再使用对应的 scripts/07_eco_drc.tcl，从 pnr 开始。打包前核对各轮输入哈希、选中布局和 DEF 端点数。
 
 ## 本地验收
 

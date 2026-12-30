@@ -100,13 +100,13 @@ def check_lib(base, m, samples):
     assert set(re.findall(r"\b(?:pg_)?pin\((\w+)\)", lib)) == set(m["ports"])
     assert re.findall(r"\bpin\((\w+)\) { direction : input", lib) == m["inputs"]
     assert re.findall(r"\bpin\((\w+)\) { direction : output", lib) == m["outputs"]
-    ss, ll = ([.1, .6, 2.4], [.01, .08, .5]) if m["rows"] == 64 else ([.6], [.08])
+    ss, ll = ([.1, .6, 2.4], [.01, .08, .5]) if m.get("words_per_row") == 8 else ([.6], [.08])
     assert [(r["slew"], r["load"]) for r in samples] == [(s, l) for s in ss for l in ll]
     for i, values in enumerate((ss, ll), 1):
         assert 'index_%d ("%s")' % (i, ",".join(map(str, values))) in lib
     for mode in ("setup", "hold"):
         assert lib.count('related_pin : "clk0"; timing_type : %s_rising' % mode) == len(m["inputs"]) - 1
-    bounds = json.loads(read(base.with_suffix(".aperture.json"))) if m["rows"] == 64 else None
+    bounds = json.loads(read(base.with_suffix(".aperture.json"))) if m.get("words_per_row") == 8 else None
     for pin in m["inputs"][1:]:
         block = lib.split(" pin(%s)" % pin)[1].split(" pin(")[0]
         values = re.findall(r'_constraint\(scalar\) { values\("([\d.]+)"\)', block)
@@ -155,14 +155,14 @@ def check_limits(base, proof):
     assert digest(pulse / "checks.json") == digest(proof / "pulses.json")
     rows = json.loads(read(pulse / "checks.json"))
     expected = {(mode, width, addr) for mode in ("both", "high", "low")
-                for width in (16,12,10,9,8,7,6,5,4,3,2) for addr in (0, 63)}
+                for width in (20,16,12,10,8) for addr in (0, 255)}
     assert len(rows) == len(expected)
     for r in rows:
         width = min(r["high"], r["low"])
         expected.remove((r["mode"], width, r["addr"]))
         assert len(r["q"]) == 8
         good = all((v > 4.5 if r["value"] >> i & 1 else v < 0.5) for i, v in enumerate(r["q"]))
-        assert good == r["ok"] and (good or width < 16)
+        assert good == r["ok"] and (good or width < 10)
     return dict(capture_cases=336, capture_failures=fails, limits_ns=limits,
                 pulse_cases=len(rows), pulse_failures=sum(not r["ok"] for r in rows))
 
@@ -174,7 +174,8 @@ def audit(folder):
     summary = json.loads(read(proof / "summary.json"))
     m = json.loads(read(base.with_suffix(".json")))
     n = m["rows"]
-    assert m["bits"] == 8 and name == m["name"] == summary["macro"] == "OR6_%dx8" % n
+    assert m["bits"] == 8 and name == m["name"] == summary["macro"] == "OR6_256x8_M8"
+    assert (n,m["array_rows"],m["array_cols"],m["words_per_row"]) == (256,32,64,8)
     for key in ("rows", "bits", "width", "height"):
         assert m[key] == summary[key]
     for fn, sha in summary["sha256"].items():
@@ -217,7 +218,24 @@ def audit(folder):
         assert json.loads(read(path / "metrics.json")) == r and r["period"] == 100
         assert digest(path / "log") == digest(proof / (path.name + ".log"))
         waves.append(check_wave(path, n, r["slew"], r["load"]))
-    diagnostics = check_limits(base, proof) if n == 64 else None
+    diagnostics = check_limits(base, proof)
+    assert digest(folder / "selection/log") == digest(proof / "selection.log")
+    assert digest(folder / "selection/checks.json") == digest(proof / "selection.json")
+    assert "spectre completes with 0 errors" in read(proof / "selection.log")
+    cases = json.loads(read(proof / "selection.json"))
+    assert len(cases) == 39
+    mem = [0]*256
+    for i,r in enumerate(cases):
+        op,a = r["op"],r["addr"]
+        if op == "w":
+            mem[a] = r["din"]
+        if op != "i":
+            expected = mem[a]
+        assert r["cycle"] == i and r["expected"] == r["q"] == expected
+        assert r["select"] == (0 if op == "i" else 1 << (a%8))
+        assert r["wl"] == [int(op!="i" and a//8 == j) for j in (15,16)]
+        assert r["row15"] == mem[120:128]
+    diagnostics["selection_cycles"] = len(cases)
     return dict(macro=name, diagnostics=diagnostics, gds_bbox_um=bbox, m2_pin_count=len(pins), bitcells=n*8,
                 lvs_devices=devices, drc_errors=0, size_errors=0, waves=waves)
 

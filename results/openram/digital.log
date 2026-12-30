@@ -1,7 +1,7 @@
 irun(64): 15.20-p001: (c) Copyright 1995-2016 Cadence Design Systems, Inc.
 irun: *N,CLEAN: Removing existing directory ./INCA_libs.
-file: /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/OR6_64x8.v
-	module worklib.OR6_64x8:v
+file: /home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/OpenRAM/build/OR6_256x8_M8/OR6_256x8_M8.v
+	module worklib.OR6_256x8_M8:v
 		errors: 0, warnings: 0
 file: check.v
 	module worklib.check:v
@@ -12,10 +12,10 @@ file: check.v
 		check
 	Building instance overlay tables: .................... Done
 	Generating native compiled code:
-		worklib.OR6_64x8:v <0x1bd03873>
-			streams:   9, words:  3254
-		worklib.check:v <0x59a378b6>
-			streams:   2, words:  7779
+		worklib.OR6_256x8_M8:v <0x5e9ae3d5>
+			streams:   9, words:  3331
+		worklib.check:v <0x208a8109>
+			streams:   2, words:  8146
 	Building instance specific data structures.
 	Loading native compiled code:     .................... Done
 	Design hierarchy summary:
@@ -23,17 +23,17 @@ file: check.v
 		Modules:                 2       2
 		Timing outputs:          8       1
 		Registers:              17      17
-		Scalar wires:           33       -
+		Scalar wires:           35       -
 		Always blocks:           2       2
 		Initial blocks:          1       1
 		Cont. assignments:       1       1
-		Timing checks:          64       -
+		Timing checks:          72       -
 		Simulation timescale:  1ps
 	Writing initial simulation snapshot: worklib.check:v
 Loading snapshot worklib.check:v .................... Done
 ncsim> source /opt/EDA/cadence/INCISIVE152/tools/inca/files/ncsimrc
 ncsim> run
-ALL_ADDRESSES_PASS 64 x 8
-Simulation complete via $finish(1) at time 38400 NS + 0
+ALL_ADDRESSES_PASS 256 x 8
+Simulation complete via $finish(1) at time 153600 NS + 0
 ./check.v:32  $display("ALL_ADDRESSES_PASS %0d x %0d",N,W);$finish;
 ncsim> exit

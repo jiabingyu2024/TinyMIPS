@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// Exercise the four-bank wrapper with the generated event model.
+// Exercise the MUX8 wrapper with the generated event model.
 module tb_sram;
   reg clk, csb, web;
   reg [7:0] addr, din;
@@ -12,18 +12,19 @@ module tb_sram;
   task access_word;
     input deselect, read_op;
     input [7:0] a, d;
-    reg [3:0] enables;
+    reg [7:0] pins;
     reg [7:0] expected;
     begin
       csb = deselect; web = read_op; addr = a; din = d;
       #9;
-      enables = ~{dut.b3.csb0, dut.b2.csb0, dut.b1.csb0, dut.b0.csb0};
-      if (enables !== (deselect ? 4'b0 : (4'b1 << a[7:6]))) begin
-        $display("FAIL select a=%h csb=%b enables=%b", a, csb, enables);
+      pins = {dut.b0.addr0_7,dut.b0.addr0_6,dut.b0.addr0_5,dut.b0.addr0_4,
+              dut.b0.addr0_3,dut.b0.addr0_2,dut.b0.addr0_1,dut.b0.addr0_0};
+      if ({dut.b0.csb0,dut.b0.web0,pins} !== {deselect,read_op,a}) begin
+        $display("FAIL address or control wiring at a=%h",a);
         $finish;
       end
       #1 clk = 1;
-      // After the sampling edge change every bus, including the bank number.
+      // After the sampling edge change every bus, including the column select.
       #12 addr = ~a; din = ~d; csb = ~deselect; web = ~read_op;
       #38 clk = 0;
       #39;
@@ -53,13 +54,13 @@ module tb_sram;
     clk = 0; cycles = 0; reads = 0; writes = 0; idle = 0;
     for (n=0; n<256; n=n+1) access_word(0,0,n,(n*53)^8'ha5);
     for (n=255; n>=0; n=n-1) access_word(0,1,n,~gold[n]);
-    // Alternate banks on every access, then check all locations for aliasing.
+    // Walk all rows for each column select, then check all locations for aliasing.
     for (n=0; n<256; n=n+1) begin
-      access_word(1,0,{n[1:0],n[7:2]},~gold[{n[1:0],n[7:2]}]);
+      access_word(1,0,{n[4:0],n[7:5]},~gold[{n[4:0],n[7:5]}]);
       access_word(1,1,~n,n);
-      access_word(0,1,{n[1:0],n[7:2]},n);
-      access_word(0,0,{n[1:0],n[7:2]},~gold[{n[1:0],n[7:2]}]);
-      access_word(0,1,{n[1:0],n[7:2]},~n);
+      access_word(0,1,{n[4:0],n[7:5]},n);
+      access_word(0,0,{n[4:0],n[7:5]},~gold[{n[4:0],n[7:5]}]);
+      access_word(0,1,{n[4:0],n[7:5]},~n);
     end
     for (n=0; n<256; n=n+1) access_word(0,1,n,~gold[n]);
     access_word(0,1,0,0);

@@ -15,17 +15,12 @@ module tm_soc(clk, reset, host_en, host_we, host_addr, host_din,
   wire done;
   wire [7:0] sram_addr;
   wire [7:0] sram_din;
-  wire [7:0] u_sram_q0;
-  wire [7:0] u_sram_q1;
-  wire [7:0] u_sram_q2;
-  wire [7:0] u_sram_q3;
-  wire [7:0] cpu_adr;
   wire [7:0] sram_dout;
+  wire [7:0] cpu_adr;
   wire [7:0] u_cpu_dp_pc;
   wire [7:0] u_cpu_dp_aluout;
   wire [3:0] u_cpu_irwrite;
   wire [3:0] u_cpu_cont_state;
-  wire [1:0] u_sram_bank;
   wire [7:0] cpu_wdata;
   wire [7:0] u_cpu_dp_a;
   wire [31:0] u_cpu_instr;
@@ -38,15 +33,15 @@ module tm_soc(clk, reset, host_en, host_we, host_addr, host_din,
   wire [7:0] \u_cpu_dp_rf_RAM[5] ;
   wire [7:0] \u_cpu_dp_rf_RAM[6] ;
   wire [7:0] \u_cpu_dp_rf_RAM[7] ;
-  wire cpu_memwrite, n_0, n_1, n_2, n_3, n_5, n_6, n_7;
-  wire n_8, n_9, n_10, n_11, n_12, n_13, n_14, n_15;
+  wire cpu_memwrite, n_0, n_1, n_2, n_3, n_4, n_5, n_6;
+  wire n_7, n_8, n_9, n_11, n_12, n_13, n_14, n_15;
   wire n_16, n_17, n_18, n_19, n_20, n_21, n_22, n_23;
   wire n_24, n_25, n_26, n_27, n_28, n_29, n_30, n_31;
   wire n_32, n_33, n_34, n_35, n_36, n_37, n_38, n_39;
   wire n_40, n_41, n_42, n_43, n_44, n_45, n_46, n_47;
   wire n_48, n_49, n_50, n_51, n_52, n_53, n_54, n_55;
-  wire n_56, n_57, n_58, n_59, n_60, n_62, n_63, n_64;
-  wire n_65, n_66, n_67, n_68, n_69, n_70, n_71, n_73;
+  wire n_56, n_57, n_58, n_59, n_60, n_61, n_62, n_63;
+  wire n_64, n_65, n_67, n_68, n_70, n_71, n_72, n_73;
   wire n_74, n_75, n_76, n_77, n_78, n_79, n_80, n_81;
   wire n_82, n_83, n_84, n_85, n_86, n_87, n_88, n_89;
   wire n_90, n_91, n_92, n_93, n_94, n_95, n_96, n_97;
@@ -55,12 +50,12 @@ module tm_soc(clk, reset, host_en, host_we, host_addr, host_din,
   wire n_114, n_115, n_116, n_117, n_118, n_119, n_120, n_121;
   wire n_122, n_123, n_124, n_125, n_126, n_127, n_128, n_129;
   wire n_130, n_131, n_132, n_133, n_134, n_135, n_136, n_137;
-  wire n_138, n_139, n_140, n_141, n_142, n_144, n_145, n_146;
+  wire n_138, n_139, n_140, n_141, n_142, n_143, n_145, n_146;
   wire n_147, n_148, n_149, n_150, n_151, n_152, n_153, n_154;
   wire n_155, n_156, n_157, n_158, n_159, n_160, n_161, n_162;
   wire n_163, n_164, n_165, n_166, n_167, n_168, n_169, n_170;
-  wire n_171, n_172, n_173, n_174, n_175, n_176, n_177, n_178;
-  wire n_179, n_180, n_181, n_182, n_183, n_184, n_186, n_187;
+  wire n_171, n_172, n_173, n_174, n_175, n_176, n_178, n_179;
+  wire n_180, n_181, n_182, n_183, n_184, n_185, n_186, n_187;
   wire n_188, n_189, n_190, n_191, n_192, n_193, n_194, n_195;
   wire n_196, n_197, n_198, n_199, n_200, n_201, n_202, n_203;
   wire n_204, n_205, n_206, n_207, n_208, n_209, n_210, n_211;
@@ -184,1713 +179,1589 @@ module tm_soc(clk, reset, host_en, host_we, host_addr, host_din,
   wire n_1148, n_1149, n_1150, n_1151, n_1152, n_1153, n_1154, n_1155;
   wire n_1156, n_1157, n_1158, n_1159, n_1160, n_1161, n_1162, n_1163;
   wire n_1164, n_1165, n_1166, n_1167, n_1168, n_1169, n_1170, n_1171;
-  wire n_1172, n_1173, n_1174, n_1175, n_1176, n_1177, n_1178, n_1179;
-  wire n_1180, n_1181, n_1183, n_1184, n_1186, n_1187, n_1188, n_1189;
+  wire n_1172, n_1173, n_1174, n_1175, n_1176, n_1178, n_1179, n_1180;
+  wire n_1181, n_1182, n_1183, n_1184, n_1185, n_1187, n_1188, n_1189;
   wire n_1190, n_1191, n_1192, n_1193, n_1194, n_1195, n_1196, n_1197;
-  wire n_1198, n_1199, n_1200, n_1201, n_1202, n_1203, n_1205, n_1206;
+  wire n_1198, n_1199, n_1200, n_1201, n_1203, n_1204, n_1205, n_1206;
   wire n_1207, n_1208, n_1209, n_1210, n_1211, n_1212, n_1213, n_1214;
   wire n_1215, n_1216, n_1217, n_1218, n_1219, n_1220, n_1221, n_1222;
   wire n_1223, n_1224, n_1225, n_1226, n_1227, n_1228, n_1229, n_1230;
-  wire n_1231, n_1232, n_1233, n_1234, n_1235, n_1236, n_1237, n_1238;
-  wire n_1239, n_1240, n_1241, n_1242, n_1243, n_1244, n_1245, n_1246;
-  wire n_1247, n_1248, n_1249, n_1250, n_1251, n_1252, n_1253, n_1254;
-  wire n_1255, n_1256, n_1257, n_1258, n_1259, n_1260, n_1261, n_1262;
-  wire n_1263, n_1264, n_1265, n_1266, n_1267, n_1268, n_1269, n_1270;
-  wire n_1271, n_1272, n_1273, n_1274, n_1275, n_1276, n_1277, n_1278;
-  wire n_1279, n_1280, n_1281, n_1282, n_1283, n_1284, n_1285, n_1286;
-  wire n_1287, n_1288, n_1289, n_1291, n_1292, n_1293, n_1294, n_1295;
-  wire n_1296, n_1297, n_1298, n_1299, n_1300, n_1301, n_1302, n_1303;
-  wire n_1304, n_1305, n_1306, n_1307, n_1308, n_1309, n_1310, n_1311;
-  wire n_1312, n_1313, n_1314, n_1315, n_1316, n_1317, n_1318, n_1319;
-  wire n_1320, n_1321, n_1322, n_1332, n_1353, n_1354, n_1356, pending;
-  wire run, sram_csb, sram_web, u_cpu_cont_n_1087, u_cpu_cont_n_1091,
-       u_cpu_cont_n_1100, u_cpu_cont_n_1120, u_cpu_cont_n_1384;
-  wire u_cpu_dp_n_19, u_cpu_dp_n_20, u_cpu_dp_n_21, u_cpu_dp_n_22,
-       u_cpu_dp_n_23, u_cpu_dp_n_24, u_cpu_dp_n_58, u_cpu_dp_n_59;
-  wire u_cpu_dp_src2mux_n_102, u_sram_n_32, u_sram_n_48, u_sram_n_49,
-       u_sram_n_50;
-  OR6_64x8 u_sram_b0(.clk0 (clk), .csb0 (u_sram_n_32), .web0
+  wire n_1231, n_1232, n_1234, n_1235, n_1236, n_1237, n_1238, n_1239;
+  wire n_1240, n_1241, n_1242, n_1243, n_1244, n_1245, n_1246, n_1247;
+  wire n_1248, n_1249, n_1250, n_1251, n_1252, n_1253, n_1254, n_1255;
+  wire n_1265, n_1286, n_1287, n_1289, pending, run, sram_csb, sram_web;
+  wire u_cpu_cont_n_1087, u_cpu_cont_n_1091, u_cpu_cont_n_1100,
+       u_cpu_cont_n_1120, u_cpu_cont_n_1384, u_cpu_dp_n_19,
+       u_cpu_dp_n_20, u_cpu_dp_n_21;
+  wire u_cpu_dp_n_22, u_cpu_dp_n_23, u_cpu_dp_n_24, u_cpu_dp_n_58,
+       u_cpu_dp_n_59, u_cpu_dp_src2mux_n_102;
+  OR6_256x8_M8 u_sram_b0(.clk0 (clk), .csb0 (sram_csb), .web0
        (sram_web), .addr0_0 (sram_addr[0]), .addr0_1 (sram_addr[1]),
        .addr0_2 (sram_addr[2]), .addr0_3 (sram_addr[3]), .addr0_4
-       (sram_addr[4]), .addr0_5 (sram_addr[5]), .din0_0 (sram_din[0]),
+       (sram_addr[4]), .addr0_5 (sram_addr[5]), .addr0_6
+       (sram_addr[6]), .addr0_7 (sram_addr[7]), .din0_0 (sram_din[0]),
        .din0_1 (sram_din[1]), .din0_2 (sram_din[2]), .din0_3
        (sram_din[3]), .din0_4 (sram_din[4]), .din0_5 (sram_din[5]),
        .din0_6 (sram_din[6]), .din0_7 (sram_din[7]), .dout0_0
-       (u_sram_q0[0]), .dout0_1 (u_sram_q0[1]), .dout0_2
-       (u_sram_q0[2]), .dout0_3 (u_sram_q0[3]), .dout0_4
-       (u_sram_q0[4]), .dout0_5 (u_sram_q0[5]), .dout0_6
-       (u_sram_q0[6]), .dout0_7 (u_sram_q0[7]));
-  OR6_64x8 u_sram_b1(.clk0 (clk), .csb0 (u_sram_n_48), .web0
-       (sram_web), .addr0_0 (sram_addr[0]), .addr0_1 (sram_addr[1]),
-       .addr0_2 (sram_addr[2]), .addr0_3 (sram_addr[3]), .addr0_4
-       (sram_addr[4]), .addr0_5 (sram_addr[5]), .din0_0 (sram_din[0]),
-       .din0_1 (sram_din[1]), .din0_2 (sram_din[2]), .din0_3
-       (sram_din[3]), .din0_4 (sram_din[4]), .din0_5 (sram_din[5]),
-       .din0_6 (sram_din[6]), .din0_7 (sram_din[7]), .dout0_0
-       (u_sram_q1[0]), .dout0_1 (u_sram_q1[1]), .dout0_2
-       (u_sram_q1[2]), .dout0_3 (u_sram_q1[3]), .dout0_4
-       (u_sram_q1[4]), .dout0_5 (u_sram_q1[5]), .dout0_6
-       (u_sram_q1[6]), .dout0_7 (u_sram_q1[7]));
-  OR6_64x8 u_sram_b2(.clk0 (clk), .csb0 (u_sram_n_49), .web0
-       (sram_web), .addr0_0 (sram_addr[0]), .addr0_1 (sram_addr[1]),
-       .addr0_2 (sram_addr[2]), .addr0_3 (sram_addr[3]), .addr0_4
-       (sram_addr[4]), .addr0_5 (sram_addr[5]), .din0_0 (sram_din[0]),
-       .din0_1 (sram_din[1]), .din0_2 (sram_din[2]), .din0_3
-       (sram_din[3]), .din0_4 (sram_din[4]), .din0_5 (sram_din[5]),
-       .din0_6 (sram_din[6]), .din0_7 (sram_din[7]), .dout0_0
-       (u_sram_q2[0]), .dout0_1 (u_sram_q2[1]), .dout0_2
-       (u_sram_q2[2]), .dout0_3 (u_sram_q2[3]), .dout0_4
-       (u_sram_q2[4]), .dout0_5 (u_sram_q2[5]), .dout0_6
-       (u_sram_q2[6]), .dout0_7 (u_sram_q2[7]));
-  OR6_64x8 u_sram_b3(.clk0 (clk), .csb0 (u_sram_n_50), .web0
-       (sram_web), .addr0_0 (sram_addr[0]), .addr0_1 (sram_addr[1]),
-       .addr0_2 (sram_addr[2]), .addr0_3 (sram_addr[3]), .addr0_4
-       (sram_addr[4]), .addr0_5 (sram_addr[5]), .din0_0 (sram_din[0]),
-       .din0_1 (sram_din[1]), .din0_2 (sram_din[2]), .din0_3
-       (sram_din[3]), .din0_4 (sram_din[4]), .din0_5 (sram_din[5]),
-       .din0_6 (sram_din[6]), .din0_7 (sram_din[7]), .dout0_0
-       (u_sram_q3[0]), .dout0_1 (u_sram_q3[1]), .dout0_2
-       (u_sram_q3[2]), .dout0_3 (u_sram_q3[3]), .dout0_4
-       (u_sram_q3[4]), .dout0_5 (u_sram_q3[5]), .dout0_6
-       (u_sram_q3[6]), .dout0_7 (u_sram_q3[7]));
-  TM_NAND2 g1617(.A (sram_addr[7]), .B (n_1322), .Y (u_sram_n_49));
-  TM_NAND2 g1618(.A (n_1316), .B (n_1322), .Y (u_sram_n_32));
-  TM_NAND2 g1619(.A (n_1195), .B (n_1321), .Y (sram_web));
-  TM_NAND2 g1620(.A (sram_addr[7]), .B (n_1320), .Y (u_sram_n_50));
-  TM_NAND2 g1621(.A (n_1316), .B (n_1320), .Y (u_sram_n_48));
-  TM_NOR2 g1622(.A (sram_addr[6]), .B (sram_csb), .Y (n_1322));
-  TM_NAND2 g1623(.A (n_1186), .B (n_1319), .Y (n_1321));
-  TM_NOR2 g1624(.A (n_1315), .B (sram_csb), .Y (n_1320));
-  TM_NOR2 g1625(.A (host_en), .B (n_1318), .Y (sram_csb));
-  TM_NAND2 g1626(.A (cpu_memwrite), .B (n_1318), .Y (n_1319));
-  TM_NOR2 g1627(.A (n_1262), .B (n_1317), .Y (n_1318));
-  TM_NOR2 g1628(.A (cpu_memwrite), .B (n_1332), .Y (n_1317));
-  TM_NAND2 g1629(.A (n_1216), .B (n_1312), .Y (sram_addr[5]));
-  TM_NAND2 g1630(.A (n_1214), .B (n_1311), .Y (sram_addr[4]));
-  TM_NAND2 g1631(.A (n_1213), .B (n_1310), .Y (sram_addr[3]));
-  TM_NAND2 g1632(.A (n_1212), .B (n_1309), .Y (sram_addr[2]));
-  TM_NAND2 g1633(.A (n_1211), .B (n_1307), .Y (sram_addr[1]));
-  TM_NAND2 g1634(.A (n_1215), .B (n_1306), .Y (sram_addr[0]));
-  TM_INV g1635(.A (sram_addr[7]), .Y (n_1316));
-  TM_NAND2 g1636(.A (n_1210), .B (n_1308), .Y (sram_addr[7]));
-  TM_INV g1637(.A (sram_addr[6]), .Y (n_1315));
-  TM_NAND2 g1638(.A (n_1219), .B (n_1314), .Y (sram_addr[6]));
-  TM_NOR2 g1639(.A (n_1313), .B (pending), .Y (n_1332));
-  TM_NAND2 g1640(.A (n_1186), .B (cpu_adr[6]), .Y (n_1314));
-  TM_NOR2 g1641(.A (n_1244), .B (u_cpu_dp_src2mux_n_102), .Y (n_1313));
-  TM_NAND2 g1642(.A (n_1186), .B (cpu_adr[5]), .Y (n_1312));
-  TM_NAND2 g1643(.A (n_1186), .B (cpu_adr[4]), .Y (n_1311));
-  TM_NAND2 g1644(.A (n_1186), .B (cpu_adr[3]), .Y (n_1310));
-  TM_NAND2 g1645(.A (n_1186), .B (cpu_adr[2]), .Y (n_1309));
-  TM_NAND2 g1646(.A (n_1186), .B (cpu_adr[7]), .Y (n_1308));
-  TM_NAND2 g1647(.A (n_1186), .B (cpu_adr[1]), .Y (n_1307));
-  TM_NAND2 g1648(.A (n_1186), .B (cpu_adr[0]), .Y (n_1306));
-  TM_NAND2 g1649(.A (n_1288), .B (n_1299), .Y (cpu_adr[6]));
-  TM_NAND2 g1650(.A (n_1298), .B (n_1287), .Y (cpu_adr[5]));
-  TM_NAND2 g1651(.A (n_1297), .B (n_1286), .Y (cpu_adr[4]));
-  TM_NAND2 g1652(.A (n_1296), .B (n_1285), .Y (cpu_adr[3]));
-  TM_NAND2 g1653(.A (n_1295), .B (n_1284), .Y (cpu_adr[2]));
-  TM_NAND2 g1654(.A (n_1294), .B (n_1283), .Y (cpu_adr[1]));
-  TM_NAND2 g1655(.A (n_1289), .B (n_1281), .Y (cpu_adr[7]));
-  TM_NAND2 g1656(.A (n_1293), .B (n_1282), .Y (cpu_adr[0]));
-  TM_NOR2 g1657(.A (n_1186), .B (n_1301), .Y (host_dout[6]));
-  TM_NOR2 g1658(.A (n_1186), .B (n_1304), .Y (host_dout[2]));
-  TM_NOR2 g1659(.A (n_1186), .B (n_1305), .Y (host_dout[5]));
-  TM_NAND2 g1660(.A (n_8), .B (u_cpu_cont_n_1120), .Y
+       (sram_dout[0]), .dout0_1 (sram_dout[1]), .dout0_2
+       (sram_dout[2]), .dout0_3 (sram_dout[3]), .dout0_4
+       (sram_dout[4]), .dout0_5 (sram_dout[5]), .dout0_6
+       (sram_dout[6]), .dout0_7 (sram_dout[7]));
+  TM_NAND2 g1283(.A (n_1189), .B (n_1255), .Y (sram_web));
+  TM_NAND2 g1284(.A (n_1180), .B (n_1254), .Y (n_1255));
+  TM_NOR2 g1285(.A (host_en), .B (n_1253), .Y (sram_csb));
+  TM_NAND2 g1286(.A (cpu_memwrite), .B (n_1253), .Y (n_1254));
+  TM_NOR2 g1287(.A (n_1222), .B (n_1252), .Y (n_1253));
+  TM_NOR2 g1288(.A (cpu_memwrite), .B (n_1265), .Y (n_1252));
+  TM_NAND2 g1289(.A (n_1213), .B (n_1250), .Y (sram_addr[6]));
+  TM_NAND2 g1290(.A (n_1210), .B (n_1249), .Y (sram_addr[5]));
+  TM_NAND2 g1291(.A (n_1206), .B (n_1248), .Y (sram_addr[4]));
+  TM_NAND2 g1292(.A (n_1203), .B (n_1247), .Y (sram_addr[3]));
+  TM_NAND2 g1293(.A (n_1200), .B (n_1246), .Y (sram_addr[2]));
+  TM_NAND2 g1294(.A (n_1198), .B (n_1245), .Y (sram_addr[7]));
+  TM_NAND2 g1295(.A (n_1215), .B (n_1244), .Y (sram_addr[1]));
+  TM_NAND2 g1296(.A (n_1196), .B (n_1243), .Y (sram_addr[0]));
+  TM_NOR2 g1297(.A (n_1251), .B (pending), .Y (n_1265));
+  TM_NOR2 g1298(.A (n_1223), .B (u_cpu_dp_src2mux_n_102), .Y (n_1251));
+  TM_NAND2 g1299(.A (n_1180), .B (cpu_adr[6]), .Y (n_1250));
+  TM_NAND2 g1300(.A (n_1180), .B (cpu_adr[5]), .Y (n_1249));
+  TM_NAND2 g1301(.A (n_1180), .B (cpu_adr[4]), .Y (n_1248));
+  TM_NAND2 g1302(.A (n_1180), .B (cpu_adr[3]), .Y (n_1247));
+  TM_NAND2 g1303(.A (n_1180), .B (cpu_adr[2]), .Y (n_1246));
+  TM_NAND2 g1304(.A (n_1180), .B (cpu_adr[7]), .Y (n_1245));
+  TM_NAND2 g1305(.A (n_1180), .B (cpu_adr[1]), .Y (n_1244));
+  TM_NAND2 g1306(.A (n_1180), .B (cpu_adr[0]), .Y (n_1243));
+  TM_NAND2 g1307(.A (n_1242), .B (n_1234), .Y (cpu_adr[6]));
+  TM_NAND2 g1308(.A (n_1241), .B (n_1232), .Y (cpu_adr[5]));
+  TM_NAND2 g1309(.A (n_1240), .B (n_1231), .Y (cpu_adr[4]));
+  TM_NAND2 g1310(.A (n_1239), .B (n_1230), .Y (cpu_adr[3]));
+  TM_NAND2 g1311(.A (n_1238), .B (n_1229), .Y (cpu_adr[2]));
+  TM_NAND2 g1312(.A (n_1236), .B (n_1227), .Y (cpu_adr[7]));
+  TM_NAND2 g1313(.A (n_1237), .B (n_1228), .Y (cpu_adr[1]));
+  TM_NAND2 g1314(.A (n_1235), .B (n_1226), .Y (cpu_adr[0]));
+  TM_NAND2 g1315(.A (u_cpu_cont_n_1120), .B (n_6), .Y
        (u_cpu_dp_src2mux_n_102));
-  TM_NOR2 g1661(.A (n_1186), .B (n_1303), .Y (host_dout[1]));
-  TM_NOR2 g1662(.A (n_1186), .B (n_1302), .Y (host_dout[4]));
-  TM_NOR2 g1663(.A (n_1186), .B (n_1300), .Y (host_dout[0]));
-  TM_NOR2 g1664(.A (n_1186), .B (n_1291), .Y (host_dout[7]));
-  TM_NOR2 g1665(.A (n_1186), .B (n_1292), .Y (host_dout[3]));
-  TM_INV g1666(.A (n_1305), .Y (sram_dout[5]));
-  TM_INV g1667(.A (n_1304), .Y (sram_dout[2]));
-  TM_INV g1668(.A (n_1303), .Y (sram_dout[1]));
-  TM_INV g1669(.A (n_1302), .Y (sram_dout[4]));
-  TM_INV g1670(.A (n_1301), .Y (sram_dout[6]));
-  TM_INV g1671(.A (n_1300), .Y (sram_dout[0]));
-  TM_NAND2 g1672(.A (u_cpu_dp_pc[6]), .B (n_1271), .Y (n_1299));
-  TM_NOR2 g1673(.A (n_1280), .B (n_1277), .Y (n_1305));
-  TM_NOR2 g1674(.A (n_1279), .B (n_1278), .Y (n_1304));
-  TM_NOR2 g1675(.A (n_1275), .B (n_1274), .Y (n_1303));
-  TM_NAND2 g1676(.A (u_cpu_dp_pc[5]), .B (n_1271), .Y (n_1298));
-  TM_NOR2 g1677(.A (n_1272), .B (n_1268), .Y (n_1302));
-  TM_NAND2 g1678(.A (u_cpu_dp_pc[4]), .B (n_1271), .Y (n_1297));
-  TM_NOR2 g1679(.A (n_1273), .B (n_1266), .Y (n_1301));
-  TM_NOR2 g1680(.A (n_1269), .B (n_1267), .Y (n_1300));
-  TM_NAND2 g1681(.A (u_cpu_dp_pc[3]), .B (n_1271), .Y (n_1296));
-  TM_NAND2 g1682(.A (u_cpu_dp_pc[2]), .B (n_1271), .Y (n_1295));
-  TM_NAND2 g1683(.A (u_cpu_dp_pc[1]), .B (n_1271), .Y (n_1294));
-  TM_NAND2 g1684(.A (u_cpu_dp_pc[0]), .B (n_1271), .Y (n_1293));
-  TM_INV g1685(.A (n_1292), .Y (sram_dout[3]));
-  TM_INV g1686(.A (n_1291), .Y (sram_dout[7]));
-  TM_NOR2 g1688(.A (n_1264), .B (n_1263), .Y (n_1292));
-  TM_NOR2 g1689(.A (n_1276), .B (n_1265), .Y (n_1291));
-  TM_NAND2 g1690(.A (u_cpu_dp_pc[7]), .B (n_1271), .Y (n_1289));
-  TM_NAND2 g1691(.A (u_cpu_dp_aluout[6]), .B (n_1270), .Y (n_1288));
-  TM_NOR2 g1692(.A (n_1246), .B (u_cpu_irwrite[1]), .Y
+  TM_NAND2 g1316(.A (u_cpu_dp_pc[6]), .B (n_1225), .Y (n_1242));
+  TM_NAND2 g1317(.A (u_cpu_dp_pc[5]), .B (n_1225), .Y (n_1241));
+  TM_NAND2 g1318(.A (u_cpu_dp_pc[4]), .B (n_1225), .Y (n_1240));
+  TM_NAND2 g1319(.A (u_cpu_dp_pc[3]), .B (n_1225), .Y (n_1239));
+  TM_NAND2 g1320(.A (u_cpu_dp_pc[2]), .B (n_1225), .Y (n_1238));
+  TM_NAND2 g1321(.A (u_cpu_dp_pc[1]), .B (n_1225), .Y (n_1237));
+  TM_NAND2 g1322(.A (u_cpu_dp_pc[7]), .B (n_1225), .Y (n_1236));
+  TM_NAND2 g1323(.A (u_cpu_dp_pc[0]), .B (n_1225), .Y (n_1235));
+  TM_NAND2 g1324(.A (u_cpu_dp_aluout[6]), .B (n_1224), .Y (n_1234));
+  TM_NAND2 g1326(.A (u_cpu_dp_aluout[5]), .B (n_1224), .Y (n_1232));
+  TM_NOR2 g1327(.A (u_cpu_irwrite[1]), .B (n_1220), .Y
        (u_cpu_cont_n_1120));
-  TM_NAND2 g1693(.A (u_cpu_dp_aluout[5]), .B (n_1270), .Y (n_1287));
-  TM_NAND2 g1694(.A (u_cpu_dp_aluout[4]), .B (n_1270), .Y (n_1286));
-  TM_NAND2 g1695(.A (u_cpu_dp_aluout[3]), .B (n_1270), .Y (n_1285));
-  TM_NAND2 g1696(.A (u_cpu_dp_aluout[2]), .B (n_1270), .Y (n_1284));
-  TM_NAND2 g1697(.A (u_cpu_dp_aluout[1]), .B (n_1270), .Y (n_1283));
-  TM_NAND2 g1698(.A (u_cpu_dp_aluout[0]), .B (n_1270), .Y (n_1282));
-  TM_NAND2 g1699(.A (u_cpu_dp_aluout[7]), .B (n_1270), .Y (n_1281));
-  TM_NOR2 g1700(.A (u_cpu_irwrite[2]), .B (u_cpu_irwrite[3]), .Y (n_8));
-  TM_NAND2 g1701(.A (n_1251), .B (n_1242), .Y (n_1280));
-  TM_NAND2 g1702(.A (n_1250), .B (n_1249), .Y (n_1279));
-  TM_NAND2 g1703(.A (n_1247), .B (n_1258), .Y (n_1278));
-  TM_NAND2 g1704(.A (n_1241), .B (n_1257), .Y (n_1277));
-  TM_NAND2 g1705(.A (n_1238), .B (n_1240), .Y (n_1276));
-  TM_NAND2 g1706(.A (n_1239), .B (n_1237), .Y (n_1275));
-  TM_NAND2 g1707(.A (n_1235), .B (n_1256), .Y (n_1274));
-  TM_NAND2 g1708(.A (n_1234), .B (n_1228), .Y (n_1273));
-  TM_NAND2 g1709(.A (n_1233), .B (n_1230), .Y (n_1272));
-  TM_INV g1710(.A (n_1271), .Y (n_1270));
-  TM_NAND2 g1711(.A (n_1232), .B (n_1231), .Y (n_1269));
-  TM_NAND2 g1712(.A (n_1236), .B (n_1254), .Y (n_1268));
-  TM_NAND2 g1713(.A (n_1229), .B (n_1255), .Y (n_1267));
-  TM_NAND2 g1714(.A (n_1227), .B (n_1253), .Y (n_1266));
-  TM_NAND2 g1715(.A (n_1224), .B (n_1260), .Y (n_1265));
-  TM_NAND2 g1716(.A (n_1226), .B (n_1225), .Y (n_1264));
-  TM_NAND2 g1717(.A (n_1252), .B (n_1259), .Y (n_1263));
-  TM_NOR2 g1718(.A (u_cpu_cont_state[0]), .B (n_1261), .Y
+  TM_NAND2 g1328(.A (u_cpu_dp_aluout[4]), .B (n_1224), .Y (n_1231));
+  TM_NAND2 g1329(.A (u_cpu_dp_aluout[3]), .B (n_1224), .Y (n_1230));
+  TM_NAND2 g1330(.A (u_cpu_dp_aluout[2]), .B (n_1224), .Y (n_1229));
+  TM_NAND2 g1331(.A (u_cpu_dp_aluout[1]), .B (n_1224), .Y (n_1228));
+  TM_NAND2 g1332(.A (u_cpu_dp_aluout[7]), .B (n_1224), .Y (n_1227));
+  TM_NAND2 g1333(.A (u_cpu_dp_aluout[0]), .B (n_1224), .Y (n_1226));
+  TM_NOR2 g1334(.A (u_cpu_irwrite[3]), .B (u_cpu_irwrite[2]), .Y (n_6));
+  TM_NOR2 g1335(.A (u_cpu_cont_state[0]), .B (n_1221), .Y
        (u_cpu_irwrite[3]));
-  TM_NOR2 g1719(.A (u_cpu_cont_state[0]), .B (n_1245), .Y
+  TM_NOR2 g1336(.A (u_cpu_cont_state[0]), .B (n_1219), .Y
        (u_cpu_irwrite[1]));
-  TM_NOR2 g1720(.A (cpu_memwrite), .B (n_1244), .Y (n_1271));
-  TM_INV g1721(.A (n_1262), .Y (run));
-  TM_INV g1722(.A (n_1248), .Y (n_1261));
-  TM_NAND2 g1723(.A (u_sram_q0[7]), .B (n_1223), .Y (n_1260));
-  TM_NAND2 g1724(.A (u_sram_q0[3]), .B (n_1223), .Y (n_1259));
-  TM_NAND2 g1725(.A (u_sram_q0[2]), .B (n_1223), .Y (n_1258));
-  TM_NAND2 g1726(.A (u_sram_q0[5]), .B (n_1223), .Y (n_1257));
-  TM_NAND2 g1727(.A (u_sram_q0[1]), .B (n_1223), .Y (n_1256));
-  TM_NAND2 g1728(.A (u_sram_q0[0]), .B (n_1223), .Y (n_1255));
-  TM_NAND2 g1729(.A (u_sram_q0[4]), .B (n_1223), .Y (n_1254));
-  TM_NAND2 g1730(.A (n_1207), .B (n_1193), .Y (sram_din[7]));
-  TM_NAND2 g1731(.A (u_sram_q0[6]), .B (n_1223), .Y (n_1253));
-  TM_NAND2 g1732(.A (n_1208), .B (n_1196), .Y (sram_din[6]));
-  TM_NAND2 g1733(.A (n_1206), .B (n_1192), .Y (sram_din[5]));
-  TM_NAND2 g1734(.A (n_1205), .B (n_1190), .Y (sram_din[4]));
-  TM_NAND2 g1735(.A (n_1200), .B (n_1191), .Y (sram_din[3]));
-  TM_NAND2 g1736(.A (n_1209), .B (n_1194), .Y (sram_din[2]));
-  TM_NAND2 g1737(.A (n_1198), .B (n_1189), .Y (sram_din[1]));
-  TM_NAND2 g1738(.A (n_1217), .B (n_1197), .Y (sram_din[0]));
-  TM_NAND2 g1739(.A (u_sram_q1[3]), .B (n_1203), .Y (n_1252));
-  TM_NAND2 g1740(.A (n_1186), .B (n_1220), .Y (n_1262));
-  TM_NAND2 g1741(.A (u_sram_q3[5]), .B (n_1222), .Y (n_1251));
-  TM_NAND2 g1742(.A (u_sram_q3[2]), .B (n_1222), .Y (n_1250));
-  TM_NAND2 g1743(.A (u_sram_q2[2]), .B (n_1201), .Y (n_1249));
-  TM_NOR2 g1744(.A (u_cpu_cont_state[3]), .B (u_cpu_cont_n_1384), .Y
-       (n_1248));
-  TM_NAND2 g1745(.A (u_sram_q1[2]), .B (n_1203), .Y (n_1247));
-  TM_INV g1746(.A (n_1246), .Y (u_cpu_cont_n_1100));
-  TM_INV g1747(.A (n_1243), .Y (n_1245));
-  TM_NOR2 g1748(.A (n_1202), .B (u_cpu_cont_n_1087), .Y (n_1246));
-  TM_NOR2 g1749(.A (u_cpu_cont_state[3]), .B (u_cpu_cont_n_1091), .Y
-       (n_1243));
-  TM_NAND2 g1750(.A (u_sram_q2[5]), .B (n_1201), .Y (n_1242));
-  TM_NAND2 g1751(.A (u_sram_q1[5]), .B (n_1203), .Y (n_1241));
-  TM_NAND2 g1752(.A (u_sram_q2[7]), .B (n_1201), .Y (n_1240));
-  TM_NAND2 g1753(.A (u_sram_q3[1]), .B (n_1222), .Y (n_1239));
-  TM_NAND2 g1754(.A (u_sram_q3[7]), .B (n_1222), .Y (n_1238));
-  TM_NAND2 g1755(.A (u_sram_q2[1]), .B (n_1201), .Y (n_1237));
-  TM_NAND2 g1756(.A (u_sram_q1[4]), .B (n_1203), .Y (n_1236));
-  TM_NAND2 g1757(.A (u_sram_q1[1]), .B (n_1203), .Y (n_1235));
-  TM_NAND2 g1758(.A (u_sram_q3[6]), .B (n_1222), .Y (n_1234));
-  TM_NAND2 g1759(.A (u_sram_q3[4]), .B (n_1222), .Y (n_1233));
-  TM_NAND2 g1760(.A (u_sram_q3[0]), .B (n_1222), .Y (n_1232));
-  TM_NAND2 g1761(.A (u_sram_q2[0]), .B (n_1201), .Y (n_1231));
-  TM_NAND2 g1762(.A (u_sram_q2[4]), .B (n_1201), .Y (n_1230));
-  TM_NAND2 g1763(.A (u_sram_q1[0]), .B (n_1203), .Y (n_1229));
-  TM_NAND2 g1764(.A (u_sram_q2[6]), .B (n_1201), .Y (n_1228));
-  TM_NOR2 g1765(.A (n_1221), .B (n_1202), .Y (n_1244));
-  TM_NAND2 g1766(.A (u_sram_q1[6]), .B (n_1203), .Y (n_1227));
-  TM_NAND2 g1767(.A (u_sram_q3[3]), .B (n_1222), .Y (n_1226));
-  TM_NOR2 g1768(.A (n_3), .B (u_cpu_cont_n_1087), .Y (cpu_memwrite));
-  TM_NAND2 g1769(.A (u_sram_q2[3]), .B (n_1201), .Y (n_1225));
-  TM_NAND2 g1770(.A (u_sram_q1[7]), .B (n_1203), .Y (n_1224));
-  TM_NOR2 g1771(.A (n_1202), .B (u_cpu_cont_n_1091), .Y
+  TM_INV g1337(.A (n_1225), .Y (n_1224));
+  TM_NOR2 g1338(.A (cpu_memwrite), .B (n_1223), .Y (n_1225));
+  TM_NAND2 g1339(.A (n_1212), .B (n_1195), .Y (sram_din[6]));
+  TM_NAND2 g1340(.A (n_1211), .B (n_1194), .Y (sram_din[5]));
+  TM_NAND2 g1341(.A (n_1204), .B (n_1193), .Y (sram_din[4]));
+  TM_NAND2 g1342(.A (n_1209), .B (n_1192), .Y (sram_din[3]));
+  TM_NAND2 g1343(.A (n_1208), .B (n_1191), .Y (sram_din[2]));
+  TM_NAND2 g1344(.A (n_1207), .B (n_1190), .Y (sram_din[1]));
+  TM_NAND2 g1345(.A (n_1199), .B (n_1188), .Y (sram_din[0]));
+  TM_INV g1346(.A (n_1222), .Y (run));
+  TM_INV g1347(.A (n_1218), .Y (n_1221));
+  TM_INV g1348(.A (n_1220), .Y (u_cpu_cont_n_1100));
+  TM_INV g1349(.A (n_1217), .Y (n_1219));
+  TM_NAND2 g1350(.A (n_1214), .B (n_1187), .Y (sram_din[7]));
+  TM_NOR2 g1351(.A (n_1216), .B (n_1201), .Y (n_1223));
+  TM_NAND2 g1352(.A (n_1180), .B (n_1205), .Y (n_1222));
+  TM_NOR2 g1353(.A (u_cpu_cont_state[3]), .B (u_cpu_cont_n_1384), .Y
+       (n_1218));
+  TM_NOR2 g1354(.A (u_cpu_cont_n_1087), .B (n_1201), .Y (n_1220));
+  TM_NOR2 g1355(.A (u_cpu_cont_state[3]), .B (u_cpu_cont_n_1091), .Y
+       (n_1217));
+  TM_NOR2 g1356(.A (n_9), .B (u_cpu_cont_n_1087), .Y (cpu_memwrite));
+  TM_NOR2 g1357(.A (u_cpu_cont_n_1091), .B (n_1201), .Y
        (u_cpu_irwrite[2]));
-  TM_INV g1772(.A (n_1218), .Y (n_1222));
-  TM_NOR2 g1774(.A (reset), .B (done), .Y (n_1220));
-  TM_NOR2 g1775(.A (u_sram_bank[0]), .B (u_sram_bank[1]), .Y (n_1223));
-  TM_NAND2 g1776(.A (host_en), .B (host_addr[6]), .Y (n_1219));
-  TM_NAND2 g1777(.A (u_sram_bank[1]), .B (u_sram_bank[0]), .Y (n_1218));
-  TM_NAND2 g1778(.A (host_en), .B (host_din[0]), .Y (n_1217));
-  TM_NAND2 g1779(.A (host_en), .B (host_addr[5]), .Y (n_1216));
-  TM_NAND2 g1780(.A (host_en), .B (host_addr[0]), .Y (n_1215));
-  TM_NAND2 g1781(.A (host_en), .B (host_addr[4]), .Y (n_1214));
-  TM_NAND2 g1782(.A (u_cpu_cont_state[1]), .B (u_cpu_cont_state[2]), .Y
-       (n_1221));
-  TM_NAND2 g1783(.A (host_en), .B (host_addr[3]), .Y (n_1213));
-  TM_NAND2 g1784(.A (host_en), .B (host_addr[2]), .Y (n_1212));
-  TM_NAND2 g1785(.A (host_en), .B (host_addr[1]), .Y (n_1211));
-  TM_NAND2 g1786(.A (host_en), .B (host_addr[7]), .Y (n_1210));
-  TM_NAND2 g1787(.A (host_en), .B (host_din[2]), .Y (n_1209));
-  TM_NAND2 g1788(.A (host_en), .B (host_din[6]), .Y (n_1208));
-  TM_NAND2 g1789(.A (host_en), .B (host_din[7]), .Y (n_1207));
-  TM_NAND2 g1790(.A (host_en), .B (host_din[5]), .Y (n_1206));
-  TM_NAND2 g1791(.A (host_en), .B (host_din[4]), .Y (n_1205));
-  TM_INV g1793(.A (n_1199), .Y (u_cpu_cont_n_1087));
-  TM_NAND2 g1794(.A (host_en), .B (host_din[3]), .Y (n_1200));
-  TM_NAND2 g1795(.A (u_cpu_cont_state[3]), .B (u_cpu_cont_state[0]), .Y
-       (n_3));
-  TM_NOR2 g1796(.A (u_cpu_cont_state[1]), .B (u_cpu_cont_state[2]), .Y
-       (n_1199));
-  TM_NAND2 g1797(.A (host_en), .B (host_din[1]), .Y (n_1198));
-  TM_NAND2 g1798(.A (n_1186), .B (cpu_wdata[0]), .Y (n_1197));
-  TM_NAND2 g1799(.A (n_1186), .B (cpu_wdata[6]), .Y (n_1196));
-  TM_NOR2 g1800(.A (u_sram_bank[1]), .B (n_1183), .Y (n_1203));
-  TM_NAND2 g1801(.A (u_cpu_cont_state[0]), .B (n_1184), .Y (n_1202));
-  TM_NAND2 g1802(.A (u_cpu_cont_state[1]), .B (n_38), .Y
+  TM_NAND2 g1359(.A (host_en), .B (host_addr[1]), .Y (n_1215));
+  TM_NOR2 g1360(.A (n_1185), .B (n_1180), .Y (host_dout[0]));
+  TM_NAND2 g1361(.A (host_en), .B (host_din[7]), .Y (n_1214));
+  TM_NAND2 g1362(.A (host_en), .B (host_addr[6]), .Y (n_1213));
+  TM_NAND2 g1363(.A (host_en), .B (host_din[6]), .Y (n_1212));
+  TM_NOR2 g1364(.A (n_1184), .B (n_1180), .Y (host_dout[4]));
+  TM_NAND2 g1365(.A (host_en), .B (host_din[5]), .Y (n_1211));
+  TM_NOR2 g1366(.A (n_1178), .B (n_1180), .Y (host_dout[7]));
+  TM_NAND2 g1367(.A (u_cpu_cont_state[2]), .B (u_cpu_cont_state[1]), .Y
+       (n_1216));
+  TM_NAND2 g1368(.A (host_en), .B (host_addr[5]), .Y (n_1210));
+  TM_NAND2 g1369(.A (host_en), .B (host_din[3]), .Y (n_1209));
+  TM_NAND2 g1370(.A (host_en), .B (host_din[2]), .Y (n_1208));
+  TM_NAND2 g1371(.A (host_en), .B (host_din[1]), .Y (n_1207));
+  TM_NOR2 g1372(.A (n_1181), .B (n_1180), .Y (host_dout[3]));
+  TM_NAND2 g1373(.A (host_en), .B (host_addr[4]), .Y (n_1206));
+  TM_NOR2 g1374(.A (reset), .B (done), .Y (n_1205));
+  TM_NAND2 g1375(.A (host_en), .B (host_din[4]), .Y (n_1204));
+  TM_NAND2 g1376(.A (host_en), .B (host_addr[3]), .Y (n_1203));
+  TM_NOR2 g1377(.A (n_1175), .B (n_1180), .Y (host_dout[5]));
+  TM_NOR2 g1378(.A (n_1179), .B (n_1180), .Y (host_dout[6]));
+  TM_INV g1380(.A (n_1197), .Y (u_cpu_cont_n_1087));
+  TM_NOR2 g1381(.A (n_1176), .B (n_1180), .Y (host_dout[2]));
+  TM_NAND2 g1382(.A (host_en), .B (host_addr[2]), .Y (n_1200));
+  TM_NAND2 g1383(.A (u_cpu_cont_state[0]), .B (u_cpu_cont_state[3]), .Y
+       (n_9));
+  TM_NAND2 g1384(.A (host_en), .B (host_din[0]), .Y (n_1199));
+  TM_NAND2 g1385(.A (host_en), .B (host_addr[7]), .Y (n_1198));
+  TM_NOR2 g1386(.A (u_cpu_cont_state[1]), .B (u_cpu_cont_state[2]), .Y
+       (n_1197));
+  TM_NOR2 g1387(.A (n_1174), .B (n_1180), .Y (host_dout[1]));
+  TM_NAND2 g1388(.A (host_en), .B (host_addr[0]), .Y (n_1196));
+  TM_NAND2 g1389(.A (n_1180), .B (cpu_wdata[6]), .Y (n_1195));
+  TM_NAND2 g1390(.A (n_1180), .B (cpu_wdata[5]), .Y (n_1194));
+  TM_NAND2 g1391(.A (n_1180), .B (cpu_wdata[4]), .Y (n_1193));
+  TM_NAND2 g1392(.A (n_1180), .B (cpu_wdata[3]), .Y (n_1192));
+  TM_NAND2 g1393(.A (n_1180), .B (cpu_wdata[2]), .Y (n_1191));
+  TM_NAND2 g1394(.A (n_1180), .B (cpu_wdata[1]), .Y (n_1190));
+  TM_NAND2 g1395(.A (u_cpu_cont_state[1]), .B (n_1183), .Y
        (u_cpu_cont_n_1091));
-  TM_NAND2 g1803(.A (n_33), .B (u_cpu_cont_state[2]), .Y
+  TM_NAND2 g1396(.A (u_cpu_cont_state[2]), .B (n_13), .Y
        (u_cpu_cont_n_1384));
-  TM_NAND2 g1804(.A (host_en), .B (n_1187), .Y (n_1195));
-  TM_NAND2 g1805(.A (n_1186), .B (cpu_wdata[2]), .Y (n_1194));
-  TM_NAND2 g1806(.A (n_1186), .B (cpu_wdata[7]), .Y (n_1193));
-  TM_NOR2 g1807(.A (u_sram_bank[0]), .B (n_1188), .Y (n_1201));
-  TM_NAND2 g1808(.A (n_1186), .B (cpu_wdata[5]), .Y (n_1192));
-  TM_NAND2 g1809(.A (n_1186), .B (cpu_wdata[3]), .Y (n_1191));
-  TM_NAND2 g1810(.A (n_1186), .B (cpu_wdata[4]), .Y (n_1190));
-  TM_NAND2 g1811(.A (n_1186), .B (cpu_wdata[1]), .Y (n_1189));
-  TM_INV g1812(.A (u_sram_bank[1]), .Y (n_1188));
-  TM_INV g1813(.A (host_we), .Y (n_1187));
-  TM_INV g1814(.A (host_en), .Y (n_1186));
-  TM_INV g1815(.A (u_cpu_cont_state[2]), .Y (n_38));
-  TM_INV g1816(.A (u_cpu_cont_state[3]), .Y (n_1184));
-  TM_INV g1817(.A (u_sram_bank[0]), .Y (n_1183));
+  TM_NAND2 g1397(.A (host_en), .B (n_1182), .Y (n_1189));
+  TM_NAND2 g1398(.A (n_1180), .B (cpu_wdata[0]), .Y (n_1188));
+  TM_NAND2 g1399(.A (u_cpu_cont_state[0]), .B (n_36), .Y (n_1201));
+  TM_NAND2 g1400(.A (n_1180), .B (cpu_wdata[7]), .Y (n_1187));
+  TM_INV g1402(.A (sram_dout[0]), .Y (n_1185));
+  TM_INV g1403(.A (sram_dout[4]), .Y (n_1184));
+  TM_INV g1404(.A (u_cpu_cont_state[2]), .Y (n_1183));
+  TM_INV g1405(.A (host_we), .Y (n_1182));
+  TM_INV g1406(.A (sram_dout[3]), .Y (n_1181));
+  TM_INV g1407(.A (host_en), .Y (n_1180));
+  TM_INV g1408(.A (sram_dout[6]), .Y (n_1179));
+  TM_INV g1409(.A (sram_dout[7]), .Y (n_1178));
+  TM_INV g1410(.A (u_cpu_cont_state[3]), .Y (n_36));
+  TM_INV g1411(.A (sram_dout[2]), .Y (n_1176));
+  TM_INV g1412(.A (sram_dout[5]), .Y (n_1175));
+  TM_INV g1413(.A (sram_dout[1]), .Y (n_1174));
   TM_DFF done_r_reg(.CLK (clk), .D (n_726), .Q (done));
-  TM_DFF pending_reg(.CLK (clk), .D (n_77), .Q (pending));
-  TM_DFF \u_cpu_cont_state_reg[0] (.CLK (clk), .D (n_998), .Q
+  TM_DFF pending_reg(.CLK (clk), .D (n_72), .Q (pending));
+  TM_DFF \u_cpu_cont_state_reg[0] (.CLK (clk), .D (n_996), .Q
        (u_cpu_cont_state[0]));
-  TM_DFF \u_cpu_cont_state_reg[1] (.CLK (clk), .D (n_729), .Q
+  TM_DFF \u_cpu_cont_state_reg[1] (.CLK (clk), .D (n_731), .Q
        (u_cpu_cont_state[1]));
-  TM_DFF \u_cpu_cont_state_reg[2] (.CLK (clk), .D (n_997), .Q
+  TM_DFF \u_cpu_cont_state_reg[2] (.CLK (clk), .D (n_993), .Q
        (u_cpu_cont_state[2]));
-  TM_DFF \u_cpu_cont_state_reg[3] (.CLK (clk), .D (n_980), .Q
+  TM_DFF \u_cpu_cont_state_reg[3] (.CLK (clk), .D (n_977), .Q
        (u_cpu_cont_state[3]));
-  TM_DFF \u_cpu_dp_areg_q_reg[0] (.CLK (clk), .D (n_732), .Q
+  TM_DFF \u_cpu_dp_areg_q_reg[0] (.CLK (clk), .D (n_734), .Q
        (u_cpu_dp_a[0]));
   TM_DFF \u_cpu_dp_areg_q_reg[1] (.CLK (clk), .D (n_730), .Q
        (u_cpu_dp_a[1]));
-  TM_DFF \u_cpu_dp_areg_q_reg[2] (.CLK (clk), .D (n_727), .Q
+  TM_DFF \u_cpu_dp_areg_q_reg[2] (.CLK (clk), .D (n_729), .Q
        (u_cpu_dp_a[2]));
-  TM_DFF \u_cpu_dp_areg_q_reg[3] (.CLK (clk), .D (n_746), .Q
+  TM_DFF \u_cpu_dp_areg_q_reg[3] (.CLK (clk), .D (n_728), .Q
        (u_cpu_dp_a[3]));
   TM_DFF \u_cpu_dp_areg_q_reg[4] (.CLK (clk), .D (n_745), .Q
        (u_cpu_dp_a[4]));
-  TM_DFF \u_cpu_dp_areg_q_reg[5] (.CLK (clk), .D (n_739), .Q
+  TM_DFF \u_cpu_dp_areg_q_reg[5] (.CLK (clk), .D (n_742), .Q
        (u_cpu_dp_a[5]));
-  TM_DFF \u_cpu_dp_areg_q_reg[6] (.CLK (clk), .D (n_733), .Q
+  TM_DFF \u_cpu_dp_areg_q_reg[6] (.CLK (clk), .D (n_735), .Q
        (u_cpu_dp_a[6]));
-  TM_DFF \u_cpu_dp_areg_q_reg[7] (.CLK (clk), .D (n_731), .Q
+  TM_DFF \u_cpu_dp_areg_q_reg[7] (.CLK (clk), .D (n_732), .Q
        (u_cpu_dp_a[7]));
-  TM_DFF \u_cpu_dp_ir0_q_reg[0] (.CLK (clk), .D (n_475), .Q
+  TM_DFF \u_cpu_dp_ir0_q_reg[0] (.CLK (clk), .D (n_472), .Q
        (u_cpu_instr[0]));
-  TM_DFF \u_cpu_dp_ir0_q_reg[1] (.CLK (clk), .D (n_474), .Q
+  TM_DFF \u_cpu_dp_ir0_q_reg[1] (.CLK (clk), .D (n_470), .Q
        (u_cpu_instr[1]));
-  TM_DFF \u_cpu_dp_ir0_q_reg[2] (.CLK (clk), .D (n_473), .Q
+  TM_DFF \u_cpu_dp_ir0_q_reg[2] (.CLK (clk), .D (n_469), .Q
        (u_cpu_instr[2]));
-  TM_DFF \u_cpu_dp_ir0_q_reg[3] (.CLK (clk), .D (n_471), .Q
+  TM_DFF \u_cpu_dp_ir0_q_reg[3] (.CLK (clk), .D (n_468), .Q
        (u_cpu_instr[3]));
-  TM_DFF \u_cpu_dp_ir0_q_reg[4] (.CLK (clk), .D (n_470), .Q
+  TM_DFF \u_cpu_dp_ir0_q_reg[4] (.CLK (clk), .D (n_467), .Q
        (u_cpu_instr[4]));
-  TM_DFF \u_cpu_dp_ir0_q_reg[5] (.CLK (clk), .D (n_422), .Q
+  TM_DFF \u_cpu_dp_ir0_q_reg[5] (.CLK (clk), .D (n_416), .Q
        (u_cpu_instr[5]));
-  TM_DFF \u_cpu_dp_ir0_q_reg[6] (.CLK (clk), .D (n_466), .Q
+  TM_DFF \u_cpu_dp_ir0_q_reg[6] (.CLK (clk), .D (n_465), .Q
        (u_cpu_dp_n_58));
-  TM_DFF \u_cpu_dp_ir0_q_reg[7] (.CLK (clk), .D (n_505), .Q
+  TM_DFF \u_cpu_dp_ir0_q_reg[7] (.CLK (clk), .D (n_463), .Q
        (u_cpu_dp_n_59));
-  TM_DFF \u_cpu_dp_ir1_q_reg[3] (.CLK (clk), .D (n_449), .Q
+  TM_DFF \u_cpu_dp_ir1_q_reg[3] (.CLK (clk), .D (n_461), .Q
        (u_cpu_dp_n_22));
-  TM_DFF \u_cpu_dp_ir1_q_reg[4] (.CLK (clk), .D (n_446), .Q
+  TM_DFF \u_cpu_dp_ir1_q_reg[4] (.CLK (clk), .D (n_444), .Q
        (u_cpu_dp_n_23));
-  TM_DFF \u_cpu_dp_ir1_q_reg[5] (.CLK (clk), .D (n_445), .Q
+  TM_DFF \u_cpu_dp_ir1_q_reg[5] (.CLK (clk), .D (n_442), .Q
        (u_cpu_dp_n_24));
-  TM_DFF \u_cpu_dp_ir2_q_reg[0] (.CLK (clk), .D (n_444), .Q
+  TM_DFF \u_cpu_dp_ir2_q_reg[0] (.CLK (clk), .D (n_439), .Q
        (u_cpu_dp_n_19));
-  TM_DFF \u_cpu_dp_ir2_q_reg[1] (.CLK (clk), .D (n_442), .Q
+  TM_DFF \u_cpu_dp_ir2_q_reg[1] (.CLK (clk), .D (n_437), .Q
        (u_cpu_dp_n_20));
-  TM_DFF \u_cpu_dp_ir2_q_reg[2] (.CLK (clk), .D (n_512), .Q
+  TM_DFF \u_cpu_dp_ir2_q_reg[2] (.CLK (clk), .D (n_436), .Q
        (u_cpu_dp_n_21));
-  TM_DFF \u_cpu_dp_ir2_q_reg[5] (.CLK (clk), .D (n_421), .Q
+  TM_DFF \u_cpu_dp_ir2_q_reg[5] (.CLK (clk), .D (n_415), .Q
        (u_cpu_dp_ra1[0]));
-  TM_DFF \u_cpu_dp_ir2_q_reg[6] (.CLK (clk), .D (n_439), .Q
+  TM_DFF \u_cpu_dp_ir2_q_reg[6] (.CLK (clk), .D (n_435), .Q
        (u_cpu_dp_ra1[1]));
-  TM_DFF \u_cpu_dp_ir2_q_reg[7] (.CLK (clk), .D (n_437), .Q
+  TM_DFF \u_cpu_dp_ir2_q_reg[7] (.CLK (clk), .D (n_434), .Q
        (u_cpu_dp_ra1[2]));
-  TM_DFF \u_cpu_dp_ir3_q_reg[2] (.CLK (clk), .D (n_514), .Q
+  TM_DFF \u_cpu_dp_ir3_q_reg[2] (.CLK (clk), .D (n_432), .Q
        (u_cpu_instr[26]));
-  TM_DFF \u_cpu_dp_ir3_q_reg[3] (.CLK (clk), .D (n_436), .Q
+  TM_DFF \u_cpu_dp_ir3_q_reg[3] (.CLK (clk), .D (n_431), .Q
        (u_cpu_instr[27]));
-  TM_DFF \u_cpu_dp_ir3_q_reg[4] (.CLK (clk), .D (n_435), .Q
+  TM_DFF \u_cpu_dp_ir3_q_reg[4] (.CLK (clk), .D (n_429), .Q
        (u_cpu_instr[28]));
-  TM_DFF \u_cpu_dp_ir3_q_reg[5] (.CLK (clk), .D (n_434), .Q
+  TM_DFF \u_cpu_dp_ir3_q_reg[5] (.CLK (clk), .D (n_428), .Q
        (u_cpu_instr[29]));
-  TM_DFF \u_cpu_dp_ir3_q_reg[6] (.CLK (clk), .D (n_433), .Q
+  TM_DFF \u_cpu_dp_ir3_q_reg[6] (.CLK (clk), .D (n_426), .Q
        (u_cpu_instr[30]));
-  TM_DFF \u_cpu_dp_ir3_q_reg[7] (.CLK (clk), .D (n_431), .Q
+  TM_DFF \u_cpu_dp_ir3_q_reg[7] (.CLK (clk), .D (n_510), .Q
        (u_cpu_instr[31]));
-  TM_DFF \u_cpu_dp_mdr_q_reg[0] (.CLK (clk), .D (n_378), .Q
+  TM_DFF \u_cpu_dp_mdr_q_reg[0] (.CLK (clk), .D (n_346), .Q
        (u_cpu_dp_md[0]));
-  TM_DFF \u_cpu_dp_mdr_q_reg[1] (.CLK (clk), .D (n_383), .Q
+  TM_DFF \u_cpu_dp_mdr_q_reg[1] (.CLK (clk), .D (n_386), .Q
        (u_cpu_dp_md[1]));
-  TM_DFF \u_cpu_dp_mdr_q_reg[2] (.CLK (clk), .D (n_280), .Q
+  TM_DFF \u_cpu_dp_mdr_q_reg[2] (.CLK (clk), .D (n_366), .Q
        (u_cpu_dp_md[2]));
-  TM_DFF \u_cpu_dp_mdr_q_reg[3] (.CLK (clk), .D (n_277), .Q
+  TM_DFF \u_cpu_dp_mdr_q_reg[3] (.CLK (clk), .D (n_378), .Q
        (u_cpu_dp_md[3]));
-  TM_DFF \u_cpu_dp_mdr_q_reg[4] (.CLK (clk), .D (n_393), .Q
+  TM_DFF \u_cpu_dp_mdr_q_reg[4] (.CLK (clk), .D (n_268), .Q
        (u_cpu_dp_md[4]));
-  TM_DFF \u_cpu_dp_mdr_q_reg[5] (.CLK (clk), .D (n_302), .Q
+  TM_DFF \u_cpu_dp_mdr_q_reg[5] (.CLK (clk), .D (n_385), .Q
        (u_cpu_dp_md[5]));
-  TM_DFF \u_cpu_dp_mdr_q_reg[6] (.CLK (clk), .D (n_392), .Q
+  TM_DFF \u_cpu_dp_mdr_q_reg[6] (.CLK (clk), .D (n_359), .Q
        (u_cpu_dp_md[6]));
-  TM_DFF \u_cpu_dp_mdr_q_reg[7] (.CLK (clk), .D (n_381), .Q
+  TM_DFF \u_cpu_dp_mdr_q_reg[7] (.CLK (clk), .D (n_383), .Q
        (u_cpu_dp_md[7]));
-  TM_DFF \u_cpu_dp_pcreg_q_reg[0] (.CLK (clk), .D (n_1176), .Q
+  TM_DFF \u_cpu_dp_pcreg_q_reg[0] (.CLK (clk), .D (n_1169), .Q
        (u_cpu_dp_pc[0]));
-  TM_DFF \u_cpu_dp_pcreg_q_reg[1] (.CLK (clk), .D (n_1181), .Q
+  TM_DFF \u_cpu_dp_pcreg_q_reg[1] (.CLK (clk), .D (n_1172), .Q
        (u_cpu_dp_pc[1]));
-  TM_DFF \u_cpu_dp_pcreg_q_reg[2] (.CLK (clk), .D (n_1179), .Q
+  TM_DFF \u_cpu_dp_pcreg_q_reg[2] (.CLK (clk), .D (n_1173), .Q
        (u_cpu_dp_pc[2]));
-  TM_DFF \u_cpu_dp_pcreg_q_reg[3] (.CLK (clk), .D (n_1177), .Q
+  TM_DFF \u_cpu_dp_pcreg_q_reg[3] (.CLK (clk), .D (n_1171), .Q
        (u_cpu_dp_pc[3]));
-  TM_DFF \u_cpu_dp_pcreg_q_reg[4] (.CLK (clk), .D (n_1180), .Q
+  TM_DFF \u_cpu_dp_pcreg_q_reg[4] (.CLK (clk), .D (n_1170), .Q
        (u_cpu_dp_pc[4]));
-  TM_DFF \u_cpu_dp_pcreg_q_reg[5] (.CLK (clk), .D (n_1175), .Q
+  TM_DFF \u_cpu_dp_pcreg_q_reg[5] (.CLK (clk), .D (n_1167), .Q
        (u_cpu_dp_pc[5]));
-  TM_DFF \u_cpu_dp_pcreg_q_reg[6] (.CLK (clk), .D (n_1178), .Q
+  TM_DFF \u_cpu_dp_pcreg_q_reg[6] (.CLK (clk), .D (n_1168), .Q
        (u_cpu_dp_pc[6]));
-  TM_DFF \u_cpu_dp_pcreg_q_reg[7] (.CLK (clk), .D (n_1174), .Q
+  TM_DFF \u_cpu_dp_pcreg_q_reg[7] (.CLK (clk), .D (n_1166), .Q
        (u_cpu_dp_pc[7]));
-  TM_DFF \u_cpu_dp_res_q_reg[0] (.CLK (clk), .D (n_1135), .Q
+  TM_DFF \u_cpu_dp_res_q_reg[0] (.CLK (clk), .D (n_1125), .Q
        (u_cpu_dp_aluout[0]));
-  TM_DFF \u_cpu_dp_res_q_reg[1] (.CLK (clk), .D (n_1033), .Q
+  TM_DFF \u_cpu_dp_res_q_reg[1] (.CLK (clk), .D (n_1028), .Q
        (u_cpu_dp_aluout[1]));
-  TM_DFF \u_cpu_dp_res_q_reg[2] (.CLK (clk), .D (n_1061), .Q
+  TM_DFF \u_cpu_dp_res_q_reg[2] (.CLK (clk), .D (n_1040), .Q
        (u_cpu_dp_aluout[2]));
-  TM_DFF \u_cpu_dp_res_q_reg[3] (.CLK (clk), .D (n_1088), .Q
+  TM_DFF \u_cpu_dp_res_q_reg[3] (.CLK (clk), .D (n_1077), .Q
        (u_cpu_dp_aluout[3]));
-  TM_DFF \u_cpu_dp_res_q_reg[4] (.CLK (clk), .D (n_1099), .Q
+  TM_DFF \u_cpu_dp_res_q_reg[4] (.CLK (clk), .D (n_1089), .Q
        (u_cpu_dp_aluout[4]));
-  TM_DFF \u_cpu_dp_res_q_reg[5] (.CLK (clk), .D (n_1114), .Q
+  TM_DFF \u_cpu_dp_res_q_reg[5] (.CLK (clk), .D (n_1104), .Q
        (u_cpu_dp_aluout[5]));
-  TM_DFF \u_cpu_dp_res_q_reg[6] (.CLK (clk), .D (n_1125), .Q
+  TM_DFF \u_cpu_dp_res_q_reg[6] (.CLK (clk), .D (n_1115), .Q
        (u_cpu_dp_aluout[6]));
-  TM_DFF \u_cpu_dp_res_q_reg[7] (.CLK (clk), .D (n_1126), .Q
+  TM_DFF \u_cpu_dp_res_q_reg[7] (.CLK (clk), .D (n_1116), .Q
        (u_cpu_dp_aluout[7]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[1][0] (.CLK (clk), .D (n_943), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[1][0] (.CLK (clk), .D (n_942), .Q
        (\u_cpu_dp_rf_RAM[1] [0]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[1][1] (.CLK (clk), .D (n_942), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[1][1] (.CLK (clk), .D (n_941), .Q
        (\u_cpu_dp_rf_RAM[1] [1]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[1][2] (.CLK (clk), .D (n_941), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[1][2] (.CLK (clk), .D (n_940), .Q
        (\u_cpu_dp_rf_RAM[1] [2]));
   TM_DFF \u_cpu_dp_rf_RAM_reg[1][3] (.CLK (clk), .D (n_939), .Q
        (\u_cpu_dp_rf_RAM[1] [3]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[1][4] (.CLK (clk), .D (n_940), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[1][4] (.CLK (clk), .D (n_938), .Q
        (\u_cpu_dp_rf_RAM[1] [4]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[1][5] (.CLK (clk), .D (n_936), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[1][5] (.CLK (clk), .D (n_937), .Q
        (\u_cpu_dp_rf_RAM[1] [5]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[1][6] (.CLK (clk), .D (n_935), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[1][6] (.CLK (clk), .D (n_936), .Q
        (\u_cpu_dp_rf_RAM[1] [6]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[1][7] (.CLK (clk), .D (n_934), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[1][7] (.CLK (clk), .D (n_930), .Q
        (\u_cpu_dp_rf_RAM[1] [7]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[2][0] (.CLK (clk), .D (n_933), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[2][0] (.CLK (clk), .D (n_929), .Q
        (\u_cpu_dp_rf_RAM[2] [0]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[2][1] (.CLK (clk), .D (n_932), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[2][1] (.CLK (clk), .D (n_928), .Q
        (\u_cpu_dp_rf_RAM[2] [1]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[2][2] (.CLK (clk), .D (n_931), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[2][2] (.CLK (clk), .D (n_927), .Q
        (\u_cpu_dp_rf_RAM[2] [2]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[2][3] (.CLK (clk), .D (n_930), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[2][3] (.CLK (clk), .D (n_926), .Q
        (\u_cpu_dp_rf_RAM[2] [3]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[2][4] (.CLK (clk), .D (n_929), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[2][4] (.CLK (clk), .D (n_925), .Q
        (\u_cpu_dp_rf_RAM[2] [4]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[2][5] (.CLK (clk), .D (n_928), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[2][5] (.CLK (clk), .D (n_924), .Q
        (\u_cpu_dp_rf_RAM[2] [5]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[2][6] (.CLK (clk), .D (n_927), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[2][6] (.CLK (clk), .D (n_923), .Q
        (\u_cpu_dp_rf_RAM[2] [6]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[2][7] (.CLK (clk), .D (n_926), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[2][7] (.CLK (clk), .D (n_922), .Q
        (\u_cpu_dp_rf_RAM[2] [7]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[3][0] (.CLK (clk), .D (n_925), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[3][0] (.CLK (clk), .D (n_921), .Q
        (\u_cpu_dp_rf_RAM[3] [0]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[3][1] (.CLK (clk), .D (n_924), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[3][1] (.CLK (clk), .D (n_920), .Q
        (\u_cpu_dp_rf_RAM[3] [1]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[3][2] (.CLK (clk), .D (n_923), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[3][2] (.CLK (clk), .D (n_919), .Q
        (\u_cpu_dp_rf_RAM[3] [2]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[3][3] (.CLK (clk), .D (n_922), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[3][3] (.CLK (clk), .D (n_918), .Q
        (\u_cpu_dp_rf_RAM[3] [3]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[3][4] (.CLK (clk), .D (n_921), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[3][4] (.CLK (clk), .D (n_917), .Q
        (\u_cpu_dp_rf_RAM[3] [4]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[3][5] (.CLK (clk), .D (n_920), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[3][5] (.CLK (clk), .D (n_916), .Q
        (\u_cpu_dp_rf_RAM[3] [5]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[3][6] (.CLK (clk), .D (n_919), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[3][6] (.CLK (clk), .D (n_915), .Q
        (\u_cpu_dp_rf_RAM[3] [6]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[3][7] (.CLK (clk), .D (n_978), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[3][7] (.CLK (clk), .D (n_914), .Q
        (\u_cpu_dp_rf_RAM[3] [7]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[4][0] (.CLK (clk), .D (n_977), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[4][0] (.CLK (clk), .D (n_975), .Q
        (\u_cpu_dp_rf_RAM[4] [0]));
   TM_DFF \u_cpu_dp_rf_RAM_reg[4][1] (.CLK (clk), .D (n_976), .Q
        (\u_cpu_dp_rf_RAM[4] [1]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[4][2] (.CLK (clk), .D (n_975), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[4][2] (.CLK (clk), .D (n_974), .Q
        (\u_cpu_dp_rf_RAM[4] [2]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[4][3] (.CLK (clk), .D (n_974), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[4][3] (.CLK (clk), .D (n_973), .Q
        (\u_cpu_dp_rf_RAM[4] [3]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[4][4] (.CLK (clk), .D (n_973), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[4][4] (.CLK (clk), .D (n_972), .Q
        (\u_cpu_dp_rf_RAM[4] [4]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[4][5] (.CLK (clk), .D (n_972), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[4][5] (.CLK (clk), .D (n_971), .Q
        (\u_cpu_dp_rf_RAM[4] [5]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[4][6] (.CLK (clk), .D (n_971), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[4][6] (.CLK (clk), .D (n_970), .Q
        (\u_cpu_dp_rf_RAM[4] [6]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[4][7] (.CLK (clk), .D (n_970), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[4][7] (.CLK (clk), .D (n_969), .Q
        (\u_cpu_dp_rf_RAM[4] [7]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[5][0] (.CLK (clk), .D (n_969), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[5][0] (.CLK (clk), .D (n_968), .Q
        (\u_cpu_dp_rf_RAM[5] [0]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[5][1] (.CLK (clk), .D (n_968), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[5][1] (.CLK (clk), .D (n_967), .Q
        (\u_cpu_dp_rf_RAM[5] [1]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[5][2] (.CLK (clk), .D (n_967), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[5][2] (.CLK (clk), .D (n_966), .Q
        (\u_cpu_dp_rf_RAM[5] [2]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[5][3] (.CLK (clk), .D (n_966), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[5][3] (.CLK (clk), .D (n_965), .Q
        (\u_cpu_dp_rf_RAM[5] [3]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[5][4] (.CLK (clk), .D (n_965), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[5][4] (.CLK (clk), .D (n_964), .Q
        (\u_cpu_dp_rf_RAM[5] [4]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[5][5] (.CLK (clk), .D (n_964), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[5][5] (.CLK (clk), .D (n_963), .Q
        (\u_cpu_dp_rf_RAM[5] [5]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[5][6] (.CLK (clk), .D (n_963), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[5][6] (.CLK (clk), .D (n_962), .Q
        (\u_cpu_dp_rf_RAM[5] [6]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[5][7] (.CLK (clk), .D (n_962), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[5][7] (.CLK (clk), .D (n_961), .Q
        (\u_cpu_dp_rf_RAM[5] [7]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[6][0] (.CLK (clk), .D (n_961), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[6][0] (.CLK (clk), .D (n_960), .Q
        (\u_cpu_dp_rf_RAM[6] [0]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[6][1] (.CLK (clk), .D (n_960), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[6][1] (.CLK (clk), .D (n_959), .Q
        (\u_cpu_dp_rf_RAM[6] [1]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[6][2] (.CLK (clk), .D (n_959), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[6][2] (.CLK (clk), .D (n_958), .Q
        (\u_cpu_dp_rf_RAM[6] [2]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[6][3] (.CLK (clk), .D (n_958), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[6][3] (.CLK (clk), .D (n_957), .Q
        (\u_cpu_dp_rf_RAM[6] [3]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[6][4] (.CLK (clk), .D (n_957), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[6][4] (.CLK (clk), .D (n_956), .Q
        (\u_cpu_dp_rf_RAM[6] [4]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[6][5] (.CLK (clk), .D (n_956), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[6][5] (.CLK (clk), .D (n_955), .Q
        (\u_cpu_dp_rf_RAM[6] [5]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[6][6] (.CLK (clk), .D (n_955), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[6][6] (.CLK (clk), .D (n_954), .Q
        (\u_cpu_dp_rf_RAM[6] [6]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[6][7] (.CLK (clk), .D (n_954), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[6][7] (.CLK (clk), .D (n_953), .Q
        (\u_cpu_dp_rf_RAM[6] [7]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[7][0] (.CLK (clk), .D (n_953), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[7][0] (.CLK (clk), .D (n_952), .Q
        (\u_cpu_dp_rf_RAM[7] [0]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[7][1] (.CLK (clk), .D (n_952), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[7][1] (.CLK (clk), .D (n_951), .Q
        (\u_cpu_dp_rf_RAM[7] [1]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[7][2] (.CLK (clk), .D (n_951), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[7][2] (.CLK (clk), .D (n_950), .Q
        (\u_cpu_dp_rf_RAM[7] [2]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[7][3] (.CLK (clk), .D (n_950), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[7][3] (.CLK (clk), .D (n_943), .Q
        (\u_cpu_dp_rf_RAM[7] [3]));
   TM_DFF \u_cpu_dp_rf_RAM_reg[7][4] (.CLK (clk), .D (n_949), .Q
        (\u_cpu_dp_rf_RAM[7] [4]));
   TM_DFF \u_cpu_dp_rf_RAM_reg[7][5] (.CLK (clk), .D (n_948), .Q
        (\u_cpu_dp_rf_RAM[7] [5]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[7][6] (.CLK (clk), .D (n_947), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[7][6] (.CLK (clk), .D (n_946), .Q
        (\u_cpu_dp_rf_RAM[7] [6]));
-  TM_DFF \u_cpu_dp_rf_RAM_reg[7][7] (.CLK (clk), .D (n_946), .Q
+  TM_DFF \u_cpu_dp_rf_RAM_reg[7][7] (.CLK (clk), .D (n_945), .Q
        (\u_cpu_dp_rf_RAM[7] [7]));
-  TM_DFF \u_cpu_dp_wrd_q_reg[0] (.CLK (clk), .D (n_743), .Q
+  TM_DFF \u_cpu_dp_wrd_q_reg[0] (.CLK (clk), .D (n_744), .Q
        (cpu_wdata[0]));
-  TM_DFF \u_cpu_dp_wrd_q_reg[1] (.CLK (clk), .D (n_741), .Q
+  TM_DFF \u_cpu_dp_wrd_q_reg[1] (.CLK (clk), .D (n_743), .Q
        (cpu_wdata[1]));
-  TM_DFF \u_cpu_dp_wrd_q_reg[2] (.CLK (clk), .D (n_740), .Q
+  TM_DFF \u_cpu_dp_wrd_q_reg[2] (.CLK (clk), .D (n_741), .Q
        (cpu_wdata[2]));
-  TM_DFF \u_cpu_dp_wrd_q_reg[3] (.CLK (clk), .D (n_738), .Q
+  TM_DFF \u_cpu_dp_wrd_q_reg[3] (.CLK (clk), .D (n_740), .Q
        (cpu_wdata[3]));
-  TM_DFF \u_cpu_dp_wrd_q_reg[4] (.CLK (clk), .D (n_737), .Q
+  TM_DFF \u_cpu_dp_wrd_q_reg[4] (.CLK (clk), .D (n_739), .Q
        (cpu_wdata[4]));
-  TM_DFF \u_cpu_dp_wrd_q_reg[5] (.CLK (clk), .D (n_736), .Q
+  TM_DFF \u_cpu_dp_wrd_q_reg[5] (.CLK (clk), .D (n_738), .Q
        (cpu_wdata[5]));
-  TM_DFF \u_cpu_dp_wrd_q_reg[6] (.CLK (clk), .D (n_735), .Q
+  TM_DFF \u_cpu_dp_wrd_q_reg[6] (.CLK (clk), .D (n_737), .Q
        (cpu_wdata[6]));
-  TM_DFF \u_cpu_dp_wrd_q_reg[7] (.CLK (clk), .D (n_734), .Q
+  TM_DFF \u_cpu_dp_wrd_q_reg[7] (.CLK (clk), .D (n_736), .Q
        (cpu_wdata[7]));
-  TM_DFF \u_sram_bank_reg[0] (.CLK (clk), .D (n_111), .Q
-       (u_sram_bank[0]));
-  TM_DFF \u_sram_bank_reg[1] (.CLK (clk), .D (n_110), .Q
-       (u_sram_bank[1]));
-  TM_NOR2 g6513(.A (reset), .B (n_1173), .Y (n_1181));
-  TM_NOR2 g6514(.A (reset), .B (n_1169), .Y (n_1180));
-  TM_NOR2 g6515(.A (reset), .B (n_1171), .Y (n_1179));
-  TM_NOR2 g6516(.A (reset), .B (n_1167), .Y (n_1178));
-  TM_NOR2 g6517(.A (reset), .B (n_1164), .Y (n_1177));
-  TM_NOR2 g6518(.A (reset), .B (n_1165), .Y (n_1176));
-  TM_NOR2 g6519(.A (reset), .B (n_1163), .Y (n_1175));
-  TM_NOR2 g6520(.A (reset), .B (n_1162), .Y (n_1174));
-  TM_INV g6521(.A (n_1172), .Y (n_1173));
-  TM_NAND2 g6522(.A (n_1156), .B (n_1146), .Y (n_1172));
-  TM_INV g6523(.A (n_1170), .Y (n_1171));
-  TM_NAND2 g6524(.A (n_1155), .B (n_1149), .Y (n_1170));
-  TM_INV g6525(.A (n_1168), .Y (n_1169));
-  TM_NAND2 g6526(.A (n_1153), .B (n_1148), .Y (n_1168));
-  TM_INV g6527(.A (n_1166), .Y (n_1167));
-  TM_NAND2 g6528(.A (n_1151), .B (n_1147), .Y (n_1166));
-  TM_NOR2 g6529(.A (n_1145), .B (n_1161), .Y (n_1165));
-  TM_NOR2 g6530(.A (n_1144), .B (n_1160), .Y (n_1164));
-  TM_NOR2 g6531(.A (n_1143), .B (n_1159), .Y (n_1163));
-  TM_NOR2 g6532(.A (n_1142), .B (n_1158), .Y (n_1162));
-  TM_INV g6533(.A (n_1157), .Y (n_1161));
-  TM_INV g6534(.A (n_1154), .Y (n_1160));
-  TM_INV g6535(.A (n_1152), .Y (n_1159));
-  TM_INV g6536(.A (n_1150), .Y (n_1158));
-  TM_NAND2 g6537(.A (u_cpu_dp_pc[0]), .B (n_1141), .Y (n_1157));
-  TM_NAND2 g6538(.A (u_cpu_dp_pc[1]), .B (n_1141), .Y (n_1156));
-  TM_NAND2 g6539(.A (u_cpu_dp_pc[2]), .B (n_1141), .Y (n_1155));
-  TM_NAND2 g6540(.A (u_cpu_dp_pc[3]), .B (n_1141), .Y (n_1154));
-  TM_NAND2 g6541(.A (u_cpu_dp_pc[4]), .B (n_1141), .Y (n_1153));
-  TM_NAND2 g6542(.A (u_cpu_dp_pc[5]), .B (n_1141), .Y (n_1152));
-  TM_NAND2 g6543(.A (u_cpu_dp_pc[6]), .B (n_1141), .Y (n_1151));
-  TM_NAND2 g6544(.A (u_cpu_dp_pc[7]), .B (n_1141), .Y (n_1150));
-  TM_NAND2 g6545(.A (n_1074), .B (n_1140), .Y (n_1149));
-  TM_NAND2 g6546(.A (n_1107), .B (n_1140), .Y (n_1148));
-  TM_NAND2 g6547(.A (n_1129), .B (n_1140), .Y (n_1147));
-  TM_NAND2 g6548(.A (n_1034), .B (n_1140), .Y (n_1146));
-  TM_NOR2 g6549(.A (n_1136), .B (n_1141), .Y (n_1145));
-  TM_NOR2 g6550(.A (n_1092), .B (n_1141), .Y (n_1144));
-  TM_NOR2 g6551(.A (n_1120), .B (n_1141), .Y (n_1143));
-  TM_NOR2 g6552(.A (n_1128), .B (n_1141), .Y (n_1142));
-  TM_INV g6553(.A (n_1141), .Y (n_1140));
-  TM_NAND2 g6554(.A (n_1), .B (n_1139), .Y (n_1141));
-  TM_NAND2 g6555(.A (n_1356), .B (n_1138), .Y (n_1139));
-  TM_NOR2 g6557(.A (u_cpu_dp_src2mux_n_102), .B (n_1137), .Y (n_1138));
-  TM_NOR2 g6558(.A (n_173), .B (n_1134), .Y (n_1137));
-  TM_NOR2 g6559(.A (n_334), .B (n_1133), .Y (n_1136));
-  TM_NAND2 g6560(.A (n_102), .B (n_1132), .Y (n_1135));
-  TM_NAND2 g6561(.A (n_1127), .B (n_1131), .Y (n_1134));
-  TM_NOR2 g6562(.A (n_288), .B (n_1131), .Y (n_1133));
-  TM_NAND2 g6563(.A (n_1), .B (n_1130), .Y (n_1132));
-  TM_INV g6566(.A (n_1131), .Y (n_1130));
-  TM_NOR2 g6567(.A (n_999), .B (n_1122), .Y (n_1131));
-  TM_NAND2 g6568(.A (n_317), .B (n_1123), .Y (n_1129));
-  TM_NOR2 g6569(.A (n_313), .B (n_1124), .Y (n_1128));
-  TM_NOR2 g6570(.A (n_1110), .B (n_1121), .Y (n_1127));
-  TM_NAND2 g6571(.A (n_98), .B (n_1115), .Y (n_1126));
-  TM_NAND2 g6572(.A (n_131), .B (n_1118), .Y (n_1125));
-  TM_NAND2 g6573(.A (n_91), .B (n_1116), .Y (n_1124));
-  TM_NOR2 g6574(.A (n_92), .B (n_1119), .Y (n_1123));
-  TM_NOR2 g6575(.A (n_630), .B (n_1117), .Y (n_1122));
-  TM_NAND2 g6577(.A (n_1108), .B (n_1112), .Y (n_1121));
-  TM_NOR2 g6578(.A (n_370), .B (n_1113), .Y (n_1120));
-  TM_NOR2 g6579(.A (n_288), .B (n_1112), .Y (n_1119));
-  TM_NAND2 g6580(.A (n_1), .B (n_1111), .Y (n_1118));
-  TM_NOR2 g6581(.A (n_909), .B (n_1109), .Y (n_1117));
-  TM_NAND2 g6582(.A (n_287), .B (n_1110), .Y (n_1116));
-  TM_NAND2 g6583(.A (n_1), .B (n_1110), .Y (n_1115));
-  TM_NAND2 g6584(.A (n_160), .B (n_1104), .Y (n_1114));
-  TM_NAND2 g6585(.A (n_88), .B (n_1105), .Y (n_1113));
-  TM_INV g6586(.A (n_1112), .Y (n_1111));
-  TM_NOR2 g6587(.A (n_704), .B (n_1103), .Y (n_1112));
-  TM_NOR2 g6588(.A (n_982), .B (n_1102), .Y (n_1110));
-  TM_NOR2 g6589(.A (n_629), .B (n_1106), .Y (n_1109));
-  TM_NOR2 g6591(.A (n_1094), .B (n_1100), .Y (n_1108));
-  TM_NAND2 g6592(.A (n_323), .B (n_1098), .Y (n_1107));
-  TM_NOR2 g6593(.A (n_753), .B (n_1101), .Y (n_1106));
-  TM_NAND2 g6594(.A (n_287), .B (n_1100), .Y (n_1105));
-  TM_NAND2 g6595(.A (n_1), .B (n_1100), .Y (n_1104));
-  TM_NAND2 g6596(.A (n_902), .B (n_1096), .Y (n_1103));
-  TM_NOR2 g6597(.A (n_629), .B (n_1097), .Y (n_1102));
-  TM_NOR2 g6598(.A (n_742), .B (n_1093), .Y (n_1101));
-  TM_NAND2 g6599(.A (n_1085), .B (n_1095), .Y (n_1100));
-  TM_NAND2 g6600(.A (n_158), .B (n_1090), .Y (n_1099));
-  TM_NOR2 g6601(.A (n_93), .B (n_1091), .Y (n_1098));
-  TM_NOR2 g6602(.A (n_631), .B (n_1093), .Y (n_1097));
-  TM_NAND2 g6603(.A (n_646), .B (n_1089), .Y (n_1096));
-  TM_NAND2 g6605(.A (n_685), .B (n_1081), .Y (n_1095));
-  TM_NAND2 g6606(.A (n_1075), .B (n_1083), .Y (n_1094));
-  TM_NOR2 g6607(.A (n_1087), .B (n_1086), .Y (n_1093));
-  TM_NOR2 g6608(.A (n_342), .B (n_1084), .Y (n_1092));
-  TM_NOR2 g6609(.A (n_288), .B (n_1083), .Y (n_1091));
-  TM_NAND2 g6610(.A (n_1), .B (n_1082), .Y (n_1090));
-  TM_NAND2 g6611(.A (n_1080), .B (n_1079), .Y (n_1089));
-  TM_NAND2 g6612(.A (n_159), .B (n_1068), .Y (n_1088));
-  TM_NOR2 g6613(.A (n_986), .B (n_1073), .Y (n_1087));
-  TM_NOR2 g6614(.A (n_987), .B (n_1072), .Y (n_1086));
-  TM_NOR2 g6615(.A (n_699), .B (n_1077), .Y (n_1085));
-  TM_NAND2 g6616(.A (n_87), .B (n_1070), .Y (n_1084));
-  TM_INV g6617(.A (n_1083), .Y (n_1082));
-  TM_NOR2 g6618(.A (n_703), .B (n_1067), .Y (n_1083));
-  TM_NAND2 g6619(.A (n_647), .B (n_1069), .Y (n_1081));
-  TM_NAND2 g6620(.A (n_835), .B (n_1071), .Y (n_1080));
-  TM_INV g6621(.A (n_1078), .Y (n_1079));
-  TM_NOR2 g6622(.A (n_835), .B (n_1071), .Y (n_1078));
-  TM_INV g6624(.A (n_1076), .Y (n_1077));
-  TM_NAND2 g6625(.A (n_646), .B (n_1063), .Y (n_1076));
-  TM_NOR2 g6626(.A (n_1052), .B (n_1062), .Y (n_1075));
-  TM_NAND2 g6627(.A (n_340), .B (n_1060), .Y (n_1074));
-  TM_INV g6628(.A (n_1072), .Y (n_1073));
-  TM_NAND2 g6629(.A (n_908), .B (n_1066), .Y (n_1072));
-  TM_NAND2 g6630(.A (n_1065), .B (n_1064), .Y (n_1071));
-  TM_NAND2 g6631(.A (n_287), .B (n_1062), .Y (n_1070));
-  TM_NOR2 g6632(.A (n_694), .B (n_1059), .Y (n_1069));
-  TM_NAND2 g6633(.A (n_1), .B (n_1062), .Y (n_1068));
-  TM_NAND2 g6634(.A (n_901), .B (n_1057), .Y (n_1067));
-  TM_NAND2 g6635(.A (n_907), .B (n_1055), .Y (n_1066));
-  TM_NAND2 g6636(.A (n_686), .B (n_1055), .Y (n_1065));
-  TM_NAND2 g6637(.A (n_687), .B (n_1054), .Y (n_1064));
-  TM_NOR2 g6638(.A (n_685), .B (n_1053), .Y (n_1063));
-  TM_NAND2 g6639(.A (n_1045), .B (n_1056), .Y (n_1062));
-  TM_NAND2 g6640(.A (n_156), .B (n_1050), .Y (n_1061));
-  TM_NOR2 g6641(.A (n_95), .B (n_1051), .Y (n_1060));
-  TM_INV g6642(.A (n_1058), .Y (n_1059));
-  TM_NAND2 g6643(.A (n_646), .B (n_1053), .Y (n_1058));
-  TM_NAND2 g6644(.A (n_646), .B (n_1049), .Y (n_1057));
-  TM_NAND2 g6645(.A (n_681), .B (n_1042), .Y (n_1056));
-  TM_INV g6646(.A (n_1055), .Y (n_1054));
-  TM_NAND2 g6647(.A (n_917), .B (n_1048), .Y (n_1055));
-  TM_NOR2 g6648(.A (n_1047), .B (n_1046), .Y (n_1053));
-  TM_NAND2 g6649(.A (n_1017), .B (n_1044), .Y (n_1052));
-  TM_NOR2 g6650(.A (n_288), .B (n_1044), .Y (n_1051));
-  TM_NAND2 g6651(.A (n_1), .B (n_1043), .Y (n_1050));
-  TM_NAND2 g6652(.A (n_1041), .B (n_1040), .Y (n_1049));
-  TM_NAND2 g6654(.A (n_916), .B (n_1036), .Y (n_1048));
-  TM_NOR2 g6655(.A (n_828), .B (n_1035), .Y (n_1047));
-  TM_NOR2 g6656(.A (n_829), .B (n_1036), .Y (n_1046));
-  TM_NOR2 g6657(.A (n_693), .B (n_1038), .Y (n_1045));
-  TM_INV g6658(.A (n_1044), .Y (n_1043));
-  TM_NOR2 g6659(.A (n_702), .B (n_1031), .Y (n_1044));
-  TM_NAND2 g6660(.A (n_647), .B (n_1030), .Y (n_1042));
-  TM_NAND2 g6661(.A (n_833), .B (n_1032), .Y (n_1041));
-  TM_INV g6662(.A (n_1039), .Y (n_1040));
-  TM_NOR2 g6663(.A (n_833), .B (n_1032), .Y (n_1039));
-  TM_INV g6664(.A (n_1037), .Y (n_1038));
-  TM_NAND2 g6665(.A (n_646), .B (n_1026), .Y (n_1037));
-  TM_INV g6666(.A (n_1036), .Y (n_1035));
-  TM_NAND2 g6667(.A (n_906), .B (n_1029), .Y (n_1036));
-  TM_NAND2 g6668(.A (n_332), .B (n_1025), .Y (n_1034));
-  TM_NAND2 g6669(.A (n_103), .B (n_1024), .Y (n_1033));
-  TM_NAND2 g6670(.A (n_1028), .B (n_1027), .Y (n_1032));
-  TM_NAND2 g6671(.A (n_900), .B (n_1023), .Y (n_1031));
-  TM_NOR2 g6672(.A (n_692), .B (n_1022), .Y (n_1030));
-  TM_NAND2 g6673(.A (n_905), .B (n_1020), .Y (n_1029));
-  TM_NAND2 g6674(.A (n_682), .B (n_1020), .Y (n_1028));
-  TM_NAND2 g6675(.A (n_683), .B (n_1019), .Y (n_1027));
-  TM_NOR2 g6676(.A (n_681), .B (n_1016), .Y (n_1026));
-  TM_NAND2 g6677(.A (n_287), .B (n_1018), .Y (n_1025));
-  TM_NAND2 g6678(.A (n_1), .B (n_1018), .Y (n_1024));
-  TM_NAND2 g6679(.A (n_646), .B (n_1015), .Y (n_1023));
-  TM_INV g6680(.A (n_1021), .Y (n_1022));
-  TM_NAND2 g6681(.A (n_646), .B (n_1016), .Y (n_1021));
-  TM_INV g6682(.A (n_1020), .Y (n_1019));
-  TM_NAND2 g6683(.A (n_915), .B (n_1013), .Y (n_1020));
-  TM_INV g6684(.A (n_1017), .Y (n_1018));
-  TM_NOR2 g6685(.A (n_714), .B (n_1014), .Y (n_1017));
-  TM_NOR2 g6686(.A (n_1012), .B (n_1011), .Y (n_1016));
-  TM_NAND2 g6687(.A (n_1010), .B (n_1009), .Y (n_1015));
-  TM_NAND2 g6688(.A (n_944), .B (n_1004), .Y (n_1014));
-  TM_NAND2 g6689(.A (n_914), .B (n_1007), .Y (n_1013));
-  TM_NOR2 g6690(.A (n_826), .B (n_1006), .Y (n_1012));
-  TM_NOR2 g6691(.A (n_827), .B (n_1007), .Y (n_1011));
-  TM_NAND2 g6692(.A (n_831), .B (n_1005), .Y (n_1010));
-  TM_INV g6693(.A (n_1008), .Y (n_1009));
-  TM_NOR2 g6694(.A (n_831), .B (n_1005), .Y (n_1008));
-  TM_INV g6697(.A (n_1007), .Y (n_1006));
-  TM_NAND2 g6698(.A (n_904), .B (n_1003), .Y (n_1007));
-  TM_NAND2 g6699(.A (n_1001), .B (n_1000), .Y (n_1005));
-  TM_NAND2 g6700(.A (n_646), .B (n_1002), .Y (n_1004));
-  TM_NAND2 g6701(.A (n_903), .B (n_995), .Y (n_1003));
-  TM_NAND2 g6702(.A (n_993), .B (n_992), .Y (n_1002));
-  TM_NAND2 g6703(.A (n_678), .B (n_995), .Y (n_1001));
-  TM_NAND2 g6704(.A (n_679), .B (n_994), .Y (n_1000));
-  TM_NOR2 g6705(.A (n_631), .B (n_989), .Y (n_999));
-  TM_NAND2 g6706(.A (n_6), .B (n_996), .Y (n_998));
-  TM_NAND2 g6707(.A (n_648), .B (n_990), .Y (n_997));
-  TM_NOR2 g6708(.A (n_85), .B (n_984), .Y (n_996));
-  TM_INV g6709(.A (n_995), .Y (n_994));
-  TM_NAND2 g6710(.A (n_938), .B (n_983), .Y (n_995));
-  TM_NAND2 g6711(.A (n_979), .B (n_988), .Y (n_993));
-  TM_INV g6712(.A (n_991), .Y (n_992));
-  TM_NOR2 g6713(.A (n_979), .B (n_988), .Y (n_991));
-  TM_NOR2 g6714(.A (n_427), .B (n_985), .Y (n_990));
-  TM_NOR2 g6715(.A (n_981), .B (n_910), .Y (n_989));
-  TM_INV g6748(.A (n_986), .Y (n_987));
-  TM_NAND2 g6774(.A (n_341), .B (n_912), .Y (n_985));
-  TM_NOR2 g6775(.A (n_913), .B (n_0), .Y (n_984));
-  TM_NAND2 g6776(.A (n_979), .B (n_937), .Y (n_983));
-  TM_NAND2 g6777(.A (n_938), .B (n_937), .Y (n_988));
-  TM_NOR2 g6778(.A (n_628), .B (n_911), .Y (n_982));
-  TM_NOR2 g6779(.A (n_898), .B (n_899), .Y (n_986));
-  TM_NOR2 g6780(.A (n_629), .B (n_918), .Y (n_981));
-  TM_INV g6781(.A (n_945), .Y (n_980));
-  TM_NAND2 g6782(.A (n_895), .B (n_791), .Y (n_978));
-  TM_NAND2 g6783(.A (n_894), .B (n_776), .Y (n_977));
-  TM_NAND2 g6784(.A (n_893), .B (n_790), .Y (n_976));
-  TM_NAND2 g6785(.A (n_892), .B (n_789), .Y (n_975));
-  TM_NAND2 g6786(.A (n_891), .B (n_788), .Y (n_974));
-  TM_NAND2 g6787(.A (n_890), .B (n_787), .Y (n_973));
-  TM_NAND2 g6788(.A (n_889), .B (n_786), .Y (n_972));
-  TM_NAND2 g6789(.A (n_888), .B (n_785), .Y (n_971));
-  TM_NAND2 g6790(.A (n_887), .B (n_784), .Y (n_970));
-  TM_NAND2 g6791(.A (n_886), .B (n_783), .Y (n_969));
-  TM_NAND2 g6792(.A (n_885), .B (n_782), .Y (n_968));
-  TM_NAND2 g6793(.A (n_884), .B (n_781), .Y (n_967));
-  TM_NAND2 g6794(.A (n_883), .B (n_780), .Y (n_966));
-  TM_NAND2 g6795(.A (n_882), .B (n_767), .Y (n_965));
-  TM_NAND2 g6796(.A (n_881), .B (n_779), .Y (n_964));
-  TM_NAND2 g6797(.A (n_880), .B (n_778), .Y (n_963));
-  TM_NAND2 g6798(.A (n_879), .B (n_777), .Y (n_962));
-  TM_NAND2 g6799(.A (n_859), .B (n_814), .Y (n_961));
-  TM_NAND2 g6800(.A (n_858), .B (n_809), .Y (n_960));
-  TM_NAND2 g6801(.A (n_857), .B (n_813), .Y (n_959));
-  TM_NAND2 g6802(.A (n_856), .B (n_810), .Y (n_958));
-  TM_NAND2 g6803(.A (n_855), .B (n_811), .Y (n_957));
-  TM_NAND2 g6804(.A (n_854), .B (n_812), .Y (n_956));
-  TM_NAND2 g6805(.A (n_853), .B (n_816), .Y (n_955));
-  TM_NAND2 g6806(.A (n_852), .B (n_815), .Y (n_954));
-  TM_NAND2 g6807(.A (n_851), .B (n_805), .Y (n_953));
-  TM_NAND2 g6808(.A (n_860), .B (n_808), .Y (n_952));
-  TM_NAND2 g6809(.A (n_850), .B (n_806), .Y (n_951));
-  TM_NAND2 g6810(.A (n_847), .B (n_807), .Y (n_950));
-  TM_NAND2 g6811(.A (n_845), .B (n_804), .Y (n_949));
-  TM_NAND2 g6812(.A (n_843), .B (n_803), .Y (n_948));
-  TM_NAND2 g6813(.A (n_848), .B (n_801), .Y (n_947));
-  TM_NAND2 g6814(.A (n_846), .B (n_802), .Y (n_946));
-  TM_NOR2 g6815(.A (n_635), .B (n_876), .Y (n_945));
-  TM_NAND2 g6816(.A (n_818), .B (n_896), .Y (n_979));
-  TM_NAND2 g6817(.A (n_677), .B (n_820), .Y (n_944));
-  TM_NAND2 g6818(.A (n_875), .B (n_775), .Y (n_943));
-  TM_NAND2 g6819(.A (n_874), .B (n_774), .Y (n_942));
-  TM_NAND2 g6820(.A (n_873), .B (n_773), .Y (n_941));
-  TM_NAND2 g6821(.A (n_871), .B (n_771), .Y (n_940));
-  TM_NAND2 g6822(.A (n_872), .B (n_772), .Y (n_939));
-  TM_NAND2 g6823(.A (n_870), .B (n_770), .Y (n_936));
-  TM_NAND2 g6824(.A (n_869), .B (n_769), .Y (n_935));
-  TM_NAND2 g6825(.A (n_868), .B (n_768), .Y (n_934));
-  TM_NAND2 g6826(.A (n_842), .B (n_800), .Y (n_933));
-  TM_NAND2 g6827(.A (n_841), .B (n_799), .Y (n_932));
-  TM_NAND2 g6828(.A (n_840), .B (n_798), .Y (n_931));
-  TM_NAND2 g6829(.A (n_825), .B (n_797), .Y (n_930));
-  TM_NAND2 g6830(.A (n_824), .B (n_796), .Y (n_929));
-  TM_NAND2 g6831(.A (n_823), .B (n_795), .Y (n_928));
-  TM_NAND2 g6832(.A (n_822), .B (n_794), .Y (n_927));
-  TM_NAND2 g6833(.A (n_821), .B (n_793), .Y (n_926));
-  TM_NAND2 g6834(.A (n_867), .B (n_766), .Y (n_925));
-  TM_NAND2 g6835(.A (n_866), .B (n_765), .Y (n_924));
-  TM_NAND2 g6836(.A (n_865), .B (n_764), .Y (n_923));
-  TM_NAND2 g6837(.A (n_864), .B (n_763), .Y (n_922));
-  TM_NAND2 g6838(.A (n_863), .B (n_762), .Y (n_921));
-  TM_NAND2 g6839(.A (n_862), .B (n_761), .Y (n_920));
-  TM_NAND2 g6840(.A (n_861), .B (n_792), .Y (n_919));
-  TM_NOR2 g6841(.A (n_878), .B (n_897), .Y (n_918));
-  TM_NAND2 g6842(.A (n_685), .B (n_828), .Y (n_917));
-  TM_NAND2 g6843(.A (n_684), .B (n_829), .Y (n_916));
-  TM_NAND2 g6844(.A (n_681), .B (n_826), .Y (n_915));
-  TM_NAND2 g6845(.A (n_680), .B (n_827), .Y (n_914));
-  TM_NAND2 g6846(.A (n_677), .B (n_839), .Y (n_938));
-  TM_NAND2 g6847(.A (n_676), .B (n_838), .Y (n_937));
-  TM_NOR2 g6848(.A (n_844), .B (n_82), .Y (n_913));
-  TM_NAND2 g6849(.A (n_33), .B (n_819), .Y (n_912));
-  TM_NOR2 g6850(.A (n_747), .B (n_817), .Y (n_911));
-  TM_NOR2 g6851(.A (n_628), .B (n_896), .Y (n_910));
-  TM_NOR2 g6852(.A (n_628), .B (n_849), .Y (n_909));
-  TM_NAND2 g6853(.A (n_687), .B (n_834), .Y (n_908));
-  TM_NAND2 g6854(.A (n_686), .B (n_835), .Y (n_907));
-  TM_NAND2 g6855(.A (n_683), .B (n_832), .Y (n_906));
-  TM_NAND2 g6856(.A (n_682), .B (n_833), .Y (n_905));
-  TM_NAND2 g6857(.A (n_679), .B (n_830), .Y (n_904));
-  TM_NAND2 g6858(.A (n_678), .B (n_831), .Y (n_903));
-  TM_NAND2 g6859(.A (n_687), .B (n_760), .Y (n_902));
-  TM_NAND2 g6860(.A (n_683), .B (n_759), .Y (n_901));
-  TM_NAND2 g6861(.A (n_679), .B (n_758), .Y (n_900));
-  TM_NOR2 g6862(.A (n_454), .B (n_836), .Y (n_899));
-  TM_NOR2 g6863(.A (n_453), .B (n_837), .Y (n_898));
-  TM_INV g6864(.A (n_877), .Y (n_897));
-  TM_NAND2 g6883(.A (\u_cpu_dp_rf_RAM[3] [7]), .B (n_717), .Y (n_895));
-  TM_NAND2 g6884(.A (\u_cpu_dp_rf_RAM[4] [0]), .B (n_722), .Y (n_894));
-  TM_NAND2 g6885(.A (\u_cpu_dp_rf_RAM[4] [1]), .B (n_722), .Y (n_893));
-  TM_NAND2 g6886(.A (\u_cpu_dp_rf_RAM[4] [2]), .B (n_722), .Y (n_892));
-  TM_NAND2 g6887(.A (\u_cpu_dp_rf_RAM[4] [3]), .B (n_722), .Y (n_891));
-  TM_NAND2 g6888(.A (\u_cpu_dp_rf_RAM[4] [4]), .B (n_722), .Y (n_890));
-  TM_NAND2 g6889(.A (\u_cpu_dp_rf_RAM[4] [5]), .B (n_722), .Y (n_889));
-  TM_NAND2 g6890(.A (\u_cpu_dp_rf_RAM[4] [6]), .B (n_722), .Y (n_888));
-  TM_NAND2 g6891(.A (\u_cpu_dp_rf_RAM[4] [7]), .B (n_722), .Y (n_887));
-  TM_NAND2 g6892(.A (\u_cpu_dp_rf_RAM[5] [0]), .B (n_724), .Y (n_886));
-  TM_NAND2 g6893(.A (\u_cpu_dp_rf_RAM[5] [1]), .B (n_724), .Y (n_885));
-  TM_NAND2 g6894(.A (\u_cpu_dp_rf_RAM[5] [2]), .B (n_724), .Y (n_884));
-  TM_NAND2 g6895(.A (\u_cpu_dp_rf_RAM[5] [3]), .B (n_724), .Y (n_883));
-  TM_NAND2 g6896(.A (\u_cpu_dp_rf_RAM[5] [4]), .B (n_724), .Y (n_882));
-  TM_NAND2 g6897(.A (\u_cpu_dp_rf_RAM[5] [5]), .B (n_724), .Y (n_881));
-  TM_NAND2 g6898(.A (\u_cpu_dp_rf_RAM[5] [6]), .B (n_724), .Y (n_880));
-  TM_NAND2 g6899(.A (\u_cpu_dp_rf_RAM[5] [7]), .B (n_724), .Y (n_879));
-  TM_NOR2 g6900(.A (n_691), .B (n_755), .Y (n_878));
-  TM_NAND2 g6901(.A (n_691), .B (n_755), .Y (n_877));
-  TM_NAND2 g6902(.A (n_324), .B (n_698), .Y (n_876));
-  TM_NAND2 g6903(.A (\u_cpu_dp_rf_RAM[1] [0]), .B (n_752), .Y (n_875));
-  TM_NAND2 g6904(.A (\u_cpu_dp_rf_RAM[1] [1]), .B (n_752), .Y (n_874));
-  TM_NAND2 g6905(.A (\u_cpu_dp_rf_RAM[1] [2]), .B (n_752), .Y (n_873));
-  TM_NAND2 g6906(.A (\u_cpu_dp_rf_RAM[1] [3]), .B (n_752), .Y (n_872));
-  TM_NAND2 g6907(.A (\u_cpu_dp_rf_RAM[1] [4]), .B (n_752), .Y (n_871));
-  TM_NAND2 g6908(.A (\u_cpu_dp_rf_RAM[1] [5]), .B (n_752), .Y (n_870));
-  TM_NAND2 g6909(.A (\u_cpu_dp_rf_RAM[1] [6]), .B (n_752), .Y (n_869));
-  TM_NAND2 g6910(.A (\u_cpu_dp_rf_RAM[1] [7]), .B (n_752), .Y (n_868));
-  TM_NAND2 g6911(.A (\u_cpu_dp_rf_RAM[3] [0]), .B (n_717), .Y (n_867));
-  TM_NAND2 g6912(.A (\u_cpu_dp_rf_RAM[3] [1]), .B (n_717), .Y (n_866));
-  TM_NAND2 g6913(.A (\u_cpu_dp_rf_RAM[3] [2]), .B (n_717), .Y (n_865));
-  TM_NAND2 g6914(.A (\u_cpu_dp_rf_RAM[3] [3]), .B (n_717), .Y (n_864));
-  TM_NAND2 g6915(.A (\u_cpu_dp_rf_RAM[3] [4]), .B (n_717), .Y (n_863));
-  TM_NAND2 g6916(.A (\u_cpu_dp_rf_RAM[3] [5]), .B (n_717), .Y (n_862));
-  TM_NAND2 g6917(.A (\u_cpu_dp_rf_RAM[3] [6]), .B (n_717), .Y (n_861));
-  TM_NAND2 g6918(.A (\u_cpu_dp_rf_RAM[7] [1]), .B (n_749), .Y (n_860));
-  TM_NAND2 g6919(.A (\u_cpu_dp_rf_RAM[6] [0]), .B (n_756), .Y (n_859));
-  TM_NAND2 g6920(.A (\u_cpu_dp_rf_RAM[6] [1]), .B (n_756), .Y (n_858));
-  TM_NAND2 g6921(.A (\u_cpu_dp_rf_RAM[6] [2]), .B (n_756), .Y (n_857));
-  TM_NAND2 g6922(.A (n_691), .B (n_754), .Y (n_896));
-  TM_NAND2 g6923(.A (\u_cpu_dp_rf_RAM[6] [3]), .B (n_756), .Y (n_856));
-  TM_NAND2 g6924(.A (\u_cpu_dp_rf_RAM[6] [4]), .B (n_756), .Y (n_855));
-  TM_NAND2 g6925(.A (\u_cpu_dp_rf_RAM[6] [5]), .B (n_756), .Y (n_854));
-  TM_NAND2 g6926(.A (\u_cpu_dp_rf_RAM[6] [6]), .B (n_756), .Y (n_853));
-  TM_NAND2 g6927(.A (\u_cpu_dp_rf_RAM[6] [7]), .B (n_756), .Y (n_852));
-  TM_NAND2 g6928(.A (\u_cpu_dp_rf_RAM[7] [0]), .B (n_749), .Y (n_851));
-  TM_NAND2 g6929(.A (\u_cpu_dp_rf_RAM[7] [2]), .B (n_749), .Y (n_850));
-  TM_NOR2 g6930(.A (n_691), .B (n_754), .Y (n_849));
-  TM_NAND2 g6931(.A (\u_cpu_dp_rf_RAM[7] [6]), .B (n_749), .Y (n_848));
-  TM_NAND2 g6932(.A (\u_cpu_dp_rf_RAM[7] [3]), .B (n_749), .Y (n_847));
-  TM_NAND2 g6933(.A (\u_cpu_dp_rf_RAM[7] [7]), .B (n_749), .Y (n_846));
-  TM_NAND2 g6934(.A (\u_cpu_dp_rf_RAM[7] [4]), .B (n_749), .Y (n_845));
-  TM_NOR2 g6935(.A (n_73), .B (n_728), .Y (n_844));
-  TM_NAND2 g6936(.A (\u_cpu_dp_rf_RAM[7] [5]), .B (n_749), .Y (n_843));
-  TM_NAND2 g6937(.A (\u_cpu_dp_rf_RAM[2] [0]), .B (n_719), .Y (n_842));
-  TM_NAND2 g6938(.A (\u_cpu_dp_rf_RAM[2] [1]), .B (n_719), .Y (n_841));
-  TM_NAND2 g6939(.A (\u_cpu_dp_rf_RAM[2] [2]), .B (n_719), .Y (n_840));
-  TM_INV g6940(.A (n_838), .Y (n_839));
-  TM_INV g6941(.A (n_836), .Y (n_837));
-  TM_INV g6942(.A (n_835), .Y (n_834));
-  TM_INV g6943(.A (n_833), .Y (n_832));
-  TM_INV g6944(.A (n_831), .Y (n_830));
-  TM_INV g6945(.A (n_829), .Y (n_828));
-  TM_INV g6946(.A (n_827), .Y (n_826));
-  TM_NAND2 g6947(.A (\u_cpu_dp_rf_RAM[2] [3]), .B (n_719), .Y (n_825));
-  TM_NAND2 g6948(.A (\u_cpu_dp_rf_RAM[2] [4]), .B (n_719), .Y (n_824));
-  TM_NAND2 g6949(.A (\u_cpu_dp_rf_RAM[2] [5]), .B (n_719), .Y (n_823));
-  TM_NAND2 g6950(.A (\u_cpu_dp_rf_RAM[2] [6]), .B (n_719), .Y (n_822));
-  TM_NAND2 g6951(.A (\u_cpu_dp_rf_RAM[2] [7]), .B (n_719), .Y (n_821));
-  TM_NAND2 g6952(.A (n_647), .B (n_713), .Y (n_820));
-  TM_NAND2 g6953(.A (n_574), .B (n_725), .Y (n_819));
-  TM_NOR2 g6954(.A (n_715), .B (n_716), .Y (n_838));
-  TM_NAND2 g6955(.A (n_454), .B (n_755), .Y (n_818));
-  TM_NOR2 g6956(.A (n_747), .B (n_748), .Y (n_836));
-  TM_NOR2 g6957(.A (n_631), .B (n_748), .Y (n_817));
-  TM_NAND2 g6958(.A (n_459), .B (n_757), .Y (n_816));
-  TM_NAND2 g6959(.A (n_458), .B (n_757), .Y (n_815));
-  TM_NAND2 g6960(.A (n_464), .B (n_757), .Y (n_814));
-  TM_NAND2 g6961(.A (n_462), .B (n_757), .Y (n_813));
-  TM_NAND2 g6962(.A (n_457), .B (n_757), .Y (n_812));
-  TM_NAND2 g6963(.A (n_460), .B (n_757), .Y (n_811));
-  TM_NAND2 g6964(.A (n_461), .B (n_757), .Y (n_810));
-  TM_NAND2 g6965(.A (n_463), .B (n_757), .Y (n_809));
-  TM_NAND2 g6966(.A (n_463), .B (n_750), .Y (n_808));
-  TM_NAND2 g6967(.A (n_461), .B (n_750), .Y (n_807));
-  TM_NAND2 g6968(.A (n_462), .B (n_750), .Y (n_806));
-  TM_NAND2 g6969(.A (n_464), .B (n_750), .Y (n_805));
-  TM_NAND2 g6970(.A (n_460), .B (n_750), .Y (n_804));
-  TM_NAND2 g6971(.A (n_457), .B (n_750), .Y (n_803));
-  TM_NAND2 g6972(.A (n_458), .B (n_750), .Y (n_802));
-  TM_NAND2 g6973(.A (n_459), .B (n_750), .Y (n_801));
-  TM_NOR2 g6974(.A (n_711), .B (n_712), .Y (n_835));
-  TM_NOR2 g6975(.A (n_710), .B (n_707), .Y (n_833));
-  TM_NOR2 g6976(.A (n_708), .B (n_709), .Y (n_831));
-  TM_NOR2 g6977(.A (n_706), .B (n_705), .Y (n_829));
-  TM_NAND2 g6978(.A (n_464), .B (n_720), .Y (n_800));
-  TM_NAND2 g6979(.A (n_463), .B (n_720), .Y (n_799));
-  TM_NAND2 g6980(.A (n_462), .B (n_720), .Y (n_798));
-  TM_NAND2 g6981(.A (n_461), .B (n_720), .Y (n_797));
-  TM_NAND2 g6982(.A (n_460), .B (n_720), .Y (n_796));
-  TM_NAND2 g6983(.A (n_457), .B (n_720), .Y (n_795));
-  TM_NAND2 g6984(.A (n_459), .B (n_720), .Y (n_794));
-  TM_NAND2 g6985(.A (n_458), .B (n_720), .Y (n_793));
-  TM_NAND2 g6986(.A (n_459), .B (n_718), .Y (n_792));
-  TM_NAND2 g6987(.A (n_458), .B (n_718), .Y (n_791));
-  TM_NAND2 g6988(.A (n_463), .B (n_721), .Y (n_790));
-  TM_NAND2 g6989(.A (n_462), .B (n_721), .Y (n_789));
-  TM_NAND2 g6990(.A (n_461), .B (n_721), .Y (n_788));
-  TM_NAND2 g6991(.A (n_460), .B (n_721), .Y (n_787));
-  TM_NAND2 g6992(.A (n_457), .B (n_721), .Y (n_786));
-  TM_NAND2 g6993(.A (n_459), .B (n_721), .Y (n_785));
-  TM_NAND2 g6994(.A (n_458), .B (n_721), .Y (n_784));
-  TM_NAND2 g6995(.A (n_464), .B (n_723), .Y (n_783));
-  TM_NAND2 g6996(.A (n_463), .B (n_723), .Y (n_782));
-  TM_NAND2 g6997(.A (n_462), .B (n_723), .Y (n_781));
-  TM_NAND2 g6998(.A (n_461), .B (n_723), .Y (n_780));
-  TM_NAND2 g6999(.A (n_457), .B (n_723), .Y (n_779));
-  TM_NAND2 g7000(.A (n_459), .B (n_723), .Y (n_778));
-  TM_NAND2 g7001(.A (n_458), .B (n_723), .Y (n_777));
-  TM_NAND2 g7002(.A (n_464), .B (n_721), .Y (n_776));
-  TM_NAND2 g7003(.A (n_464), .B (n_751), .Y (n_775));
-  TM_NAND2 g7004(.A (n_463), .B (n_751), .Y (n_774));
-  TM_NAND2 g7005(.A (n_462), .B (n_751), .Y (n_773));
-  TM_NAND2 g7006(.A (n_461), .B (n_751), .Y (n_772));
-  TM_NAND2 g7007(.A (n_460), .B (n_751), .Y (n_771));
-  TM_NAND2 g7008(.A (n_457), .B (n_751), .Y (n_770));
-  TM_NAND2 g7009(.A (n_459), .B (n_751), .Y (n_769));
-  TM_NAND2 g7010(.A (n_458), .B (n_751), .Y (n_768));
-  TM_NAND2 g7011(.A (n_460), .B (n_723), .Y (n_767));
-  TM_NAND2 g7012(.A (n_464), .B (n_718), .Y (n_766));
-  TM_NAND2 g7013(.A (n_463), .B (n_718), .Y (n_765));
-  TM_NAND2 g7014(.A (n_462), .B (n_718), .Y (n_764));
-  TM_NAND2 g7015(.A (n_461), .B (n_718), .Y (n_763));
-  TM_NAND2 g7016(.A (n_460), .B (n_718), .Y (n_762));
-  TM_NAND2 g7017(.A (n_457), .B (n_718), .Y (n_761));
-  TM_NOR2 g7018(.A (n_700), .B (n_701), .Y (n_827));
-  TM_NAND2 g7019(.A (n_647), .B (n_697), .Y (n_760));
-  TM_NAND2 g7020(.A (n_647), .B (n_696), .Y (n_759));
-  TM_NAND2 g7021(.A (n_647), .B (n_695), .Y (n_758));
-  TM_INV g7022(.A (n_757), .Y (n_756));
-  TM_INV g7023(.A (n_755), .Y (n_754));
-  TM_INV g7024(.A (n_744), .Y (n_753));
-  TM_INV g7025(.A (n_752), .Y (n_751));
-  TM_INV g7026(.A (n_750), .Y (n_749));
-  TM_NAND2 g7027(.A (n_666), .B (n_100), .Y (n_746));
-  TM_NOR2 g7028(.A (n_398), .B (n_675), .Y (n_757));
-  TM_NAND2 g7029(.A (n_643), .B (n_157), .Y (n_745));
-  TM_NOR2 g7030(.A (u_cpu_dp_src2mux_n_102), .B (n_636), .Y (n_755));
-  TM_NAND2 g7031(.A (n_690), .B (n_657), .Y (n_744));
-  TM_NAND2 g7032(.A (n_665), .B (n_101), .Y (n_743));
-  TM_NOR2 g7033(.A (n_690), .B (n_657), .Y (n_742));
-  TM_NAND2 g7034(.A (n_664), .B (n_148), .Y (n_741));
-  TM_NAND2 g7035(.A (n_663), .B (n_112), .Y (n_740));
-  TM_NAND2 g7036(.A (n_661), .B (n_149), .Y (n_739));
-  TM_NAND2 g7037(.A (n_662), .B (n_104), .Y (n_738));
-  TM_NAND2 g7038(.A (n_660), .B (n_133), .Y (n_737));
-  TM_NAND2 g7039(.A (n_645), .B (n_108), .Y (n_736));
-  TM_NAND2 g7040(.A (n_644), .B (n_138), .Y (n_735));
-  TM_NAND2 g7041(.A (n_642), .B (n_144), .Y (n_734));
-  TM_NAND2 g7042(.A (n_641), .B (n_140), .Y (n_733));
-  TM_NAND2 g7043(.A (n_640), .B (n_139), .Y (n_732));
-  TM_NAND2 g7044(.A (n_639), .B (n_134), .Y (n_731));
-  TM_NAND2 g7045(.A (n_638), .B (n_137), .Y (n_730));
-  TM_NAND2 g7046(.A (n_398), .B (n_667), .Y (n_752));
-  TM_NAND2 g7047(.A (n_648), .B (n_625), .Y (n_729));
-  TM_NOR2 g7048(.A (n_420), .B (n_633), .Y (n_728));
-  TM_NAND2 g7049(.A (n_637), .B (n_152), .Y (n_727));
-  TM_NOR2 g7050(.A (n_397), .B (n_675), .Y (n_750));
-  TM_NOR2 g7051(.A (n_689), .B (n_657), .Y (n_748));
-  TM_NOR2 g7052(.A (n_690), .B (n_656), .Y (n_747));
-  TM_NAND2 g7053(.A (n_632), .B (n_668), .Y (n_726));
-  TM_NOR2 g7054(.A (n_573), .B (n_688), .Y (n_725));
-  TM_INV g7055(.A (n_724), .Y (n_723));
-  TM_INV g7056(.A (n_722), .Y (n_721));
-  TM_INV g7057(.A (n_720), .Y (n_719));
-  TM_INV g7058(.A (n_718), .Y (n_717));
-  TM_NAND2 g7059(.A (n_398), .B (n_674), .Y (n_724));
-  TM_NOR2 g7060(.A (n_454), .B (n_649), .Y (n_716));
-  TM_NOR2 g7061(.A (n_453), .B (n_650), .Y (n_715));
-  TM_NOR2 g7062(.A (n_647), .B (n_649), .Y (n_714));
-  TM_NAND2 g7063(.A (n_629), .B (n_650), .Y (n_713));
-  TM_NAND2 g7064(.A (n_397), .B (n_674), .Y (n_722));
-  TM_NOR2 g7065(.A (n_454), .B (n_671), .Y (n_712));
-  TM_NOR2 g7066(.A (n_453), .B (n_670), .Y (n_711));
-  TM_NOR2 g7067(.A (n_453), .B (n_672), .Y (n_710));
-  TM_NOR2 g7068(.A (n_454), .B (n_659), .Y (n_709));
-  TM_NOR2 g7069(.A (n_453), .B (n_658), .Y (n_708));
-  TM_NOR2 g7070(.A (n_454), .B (n_673), .Y (n_707));
-  TM_NOR2 g7071(.A (n_453), .B (n_653), .Y (n_706));
-  TM_NOR2 g7072(.A (n_454), .B (n_654), .Y (n_705));
-  TM_NOR2 g7073(.A (n_647), .B (n_671), .Y (n_704));
-  TM_NOR2 g7074(.A (n_647), .B (n_673), .Y (n_703));
-  TM_NOR2 g7075(.A (n_647), .B (n_659), .Y (n_702));
-  TM_NOR2 g7076(.A (n_398), .B (n_655), .Y (n_720));
-  TM_NOR2 g7077(.A (n_397), .B (n_655), .Y (n_718));
-  TM_NOR2 g7078(.A (n_454), .B (n_652), .Y (n_701));
-  TM_NOR2 g7079(.A (n_453), .B (n_651), .Y (n_700));
-  TM_NOR2 g7080(.A (n_647), .B (n_654), .Y (n_699));
-  TM_NAND2 g7081(.A (u_cpu_cont_state[0]), .B (n_634), .Y (n_698));
-  TM_NAND2 g7082(.A (n_629), .B (n_670), .Y (n_697));
-  TM_NAND2 g7083(.A (n_629), .B (n_672), .Y (n_696));
-  TM_NAND2 g7084(.A (n_629), .B (n_658), .Y (n_695));
-  TM_NOR2 g7085(.A (n_628), .B (n_654), .Y (n_694));
-  TM_NOR2 g7086(.A (n_647), .B (n_652), .Y (n_693));
-  TM_NOR2 g7087(.A (n_628), .B (n_652), .Y (n_692));
-  TM_INV g7088(.A (n_690), .Y (n_689));
-  TM_INV g7089(.A (n_669), .Y (n_688));
-  TM_INV g7090(.A (n_687), .Y (n_686));
-  TM_INV g7091(.A (n_685), .Y (n_684));
-  TM_INV g7092(.A (n_683), .Y (n_682));
-  TM_INV g7093(.A (n_681), .Y (n_680));
-  TM_INV g7094(.A (n_679), .Y (n_678));
-  TM_INV g7095(.A (n_677), .Y (n_676));
-  TM_INV g7096(.A (n_673), .Y (n_672));
-  TM_INV g7097(.A (n_671), .Y (n_670));
-  TM_NAND2 g7098(.A (n_604), .B (n_626), .Y (n_691));
-  TM_NAND2 g7099(.A (n_593), .B (n_623), .Y (n_690));
-  TM_NAND2 g7100(.A (u_cpu_instr[27]), .B (n_600), .Y (n_669));
-  TM_NAND2 g7101(.A (n_580), .B (n_622), .Y (n_687));
-  TM_NAND2 g7102(.A (n_592), .B (n_621), .Y (n_685));
-  TM_NAND2 g7103(.A (n_589), .B (n_618), .Y (n_683));
-  TM_NAND2 g7104(.A (n_587), .B (n_616), .Y (n_681));
-  TM_NAND2 g7105(.A (n_585), .B (n_615), .Y (n_679));
-  TM_NAND2 g7106(.A (done), .B (n_597), .Y (n_668));
-  TM_NAND2 g7107(.A (n_583), .B (n_613), .Y (n_677));
-  TM_NOR2 g7108(.A (n_396), .B (n_602), .Y (n_667));
-  TM_NAND2 g7109(.A (n_396), .B (n_598), .Y (n_675));
-  TM_NOR2 g7110(.A (n_396), .B (n_599), .Y (n_674));
-  TM_NAND2 g7111(.A (n_627), .B (n_1), .Y (n_666));
-  TM_NOR2 g7112(.A (n_560), .B (n_588), .Y (n_673));
-  TM_NAND2 g7113(.A (n_624), .B (n_1), .Y (n_665));
-  TM_NAND2 g7114(.A (n_607), .B (n_1), .Y (n_664));
-  TM_NAND2 g7115(.A (n_590), .B (n_1), .Y (n_663));
-  TM_NOR2 g7116(.A (n_565), .B (n_581), .Y (n_671));
-  TM_NAND2 g7117(.A (n_579), .B (n_1), .Y (n_662));
-  TM_NAND2 g7118(.A (n_608), .B (n_1), .Y (n_661));
-  TM_NAND2 g7119(.A (n_620), .B (n_1), .Y (n_660));
-  TM_INV g7120(.A (n_659), .Y (n_658));
-  TM_INV g7121(.A (n_657), .Y (n_656));
-  TM_INV g7122(.A (n_654), .Y (n_653));
-  TM_INV g7123(.A (n_652), .Y (n_651));
-  TM_INV g7124(.A (n_650), .Y (n_649));
-  TM_NAND2 g7125(.A (n_619), .B (n_1), .Y (n_645));
-  TM_NAND2 g7126(.A (n_617), .B (n_1), .Y (n_644));
-  TM_NAND2 g7127(.A (n_606), .B (n_1), .Y (n_643));
-  TM_NAND2 g7128(.A (n_610), .B (n_1), .Y (n_642));
-  TM_NAND2 g7129(.A (n_614), .B (n_1), .Y (n_641));
-  TM_NOR2 g7130(.A (n_552), .B (n_584), .Y (n_659));
-  TM_NOR2 g7131(.A (n_568), .B (n_594), .Y (n_657));
-  TM_NAND2 g7132(.A (n_612), .B (n_1), .Y (n_640));
-  TM_NAND2 g7133(.A (n_611), .B (n_1), .Y (n_639));
-  TM_NAND2 g7134(.A (n_609), .B (n_1), .Y (n_638));
-  TM_NAND2 g7135(.A (n_605), .B (n_1), .Y (n_637));
-  TM_NAND2 g7136(.A (n_396), .B (n_603), .Y (n_655));
-  TM_NOR2 g7137(.A (n_525), .B (n_591), .Y (n_654));
-  TM_NAND2 g7138(.A (n_411), .B (n_595), .Y (n_636));
-  TM_NOR2 g7139(.A (n_523), .B (n_586), .Y (n_652));
-  TM_NAND2 g7140(.A (n_403), .B (n_582), .Y (n_650));
-  TM_NAND2 g7141(.A (n_576), .B (n_404), .Y (n_635));
-  TM_NAND2 g7142(.A (n_577), .B (n_601), .Y (n_634));
-  TM_NOR2 g7143(.A (u_cpu_cont_state[0]), .B (n_578), .Y (n_633));
-  TM_NAND2 g7144(.A (n_6), .B (n_596), .Y (n_632));
-  TM_NAND2 g7145(.A (u_cpu_cont_state[1]), .B (n_575), .Y (n_648));
-  TM_NAND2 g7146(.A (n_629), .B (n_631), .Y (n_647));
-  TM_NOR2 g7147(.A (n_631), .B (n_629), .Y (n_646));
-  TM_INV g7148(.A (n_631), .Y (n_630));
-  TM_INV g7149(.A (n_629), .Y (n_628));
-  TM_NAND2 g7150(.A (n_544), .B (n_569), .Y (n_627));
-  TM_NAND2 g7151(.A (u_cpu_dp_pc[0]), .B (n_553), .Y (n_626));
-  TM_NOR2 g7152(.A (n_520), .B (n_524), .Y (n_625));
-  TM_NAND2 g7153(.A (n_543), .B (n_567), .Y (n_624));
-  TM_NAND2 g7154(.A (u_cpu_dp_pc[7]), .B (n_553), .Y (n_623));
-  TM_NAND2 g7155(.A (u_cpu_dp_pc[6]), .B (n_553), .Y (n_622));
-  TM_NAND2 g7156(.A (u_cpu_dp_pc[5]), .B (n_553), .Y (n_621));
-  TM_NAND2 g7157(.A (n_541), .B (n_562), .Y (n_620));
-  TM_NAND2 g7158(.A (n_537), .B (n_548), .Y (n_619));
-  TM_NAND2 g7159(.A (u_cpu_dp_pc[4]), .B (n_553), .Y (n_618));
-  TM_NAND2 g7160(.A (n_530), .B (n_559), .Y (n_617));
-  TM_NAND2 g7161(.A (u_cpu_dp_pc[3]), .B (n_553), .Y (n_616));
-  TM_NAND2 g7162(.A (u_cpu_dp_pc[2]), .B (n_553), .Y (n_615));
-  TM_NAND2 g7163(.A (n_535), .B (n_551), .Y (n_614));
-  TM_NAND2 g7164(.A (u_cpu_dp_pc[1]), .B (n_553), .Y (n_613));
-  TM_NAND2 g7165(.A (n_534), .B (n_549), .Y (n_612));
-  TM_NAND2 g7166(.A (n_532), .B (n_550), .Y (n_611));
-  TM_NAND2 g7167(.A (n_536), .B (n_558), .Y (n_610));
-  TM_NAND2 g7168(.A (n_529), .B (n_547), .Y (n_609));
-  TM_NAND2 g7169(.A (n_538), .B (n_561), .Y (n_608));
-  TM_NAND2 g7170(.A (n_540), .B (n_566), .Y (n_607));
-  TM_NAND2 g7171(.A (n_528), .B (n_570), .Y (n_606));
-  TM_NAND2 g7172(.A (n_527), .B (n_545), .Y (n_605));
-  TM_NAND2 g7173(.A (u_cpu_dp_a[0]), .B (n_554), .Y (n_604));
-  TM_NOR2 g7174(.A (n_428), .B (n_557), .Y (n_631));
-  TM_NOR2 g7175(.A (n_517), .B (n_557), .Y (n_629));
-  TM_INV g7176(.A (n_602), .Y (n_603));
-  TM_INV g7177(.A (n_600), .Y (n_601));
-  TM_INV g7178(.A (n_598), .Y (n_599));
-  TM_INV g7179(.A (n_596), .Y (n_597));
-  TM_NAND2 g7180(.A (cpu_wdata[0]), .B (n_571), .Y (n_595));
-  TM_NOR2 g7181(.A (n_40), .B (n_572), .Y (n_594));
-  TM_NAND2 g7182(.A (u_cpu_dp_a[7]), .B (n_554), .Y (n_593));
-  TM_NAND2 g7183(.A (u_cpu_dp_a[5]), .B (n_554), .Y (n_592));
-  TM_NOR2 g7184(.A (n_34), .B (n_572), .Y (n_591));
-  TM_NAND2 g7185(.A (n_564), .B (n_533), .Y (n_590));
-  TM_NAND2 g7186(.A (u_cpu_dp_a[4]), .B (n_554), .Y (n_589));
-  TM_NOR2 g7187(.A (n_39), .B (n_572), .Y (n_588));
-  TM_NAND2 g7188(.A (u_cpu_dp_a[3]), .B (n_554), .Y (n_587));
-  TM_NOR2 g7189(.A (n_10), .B (n_572), .Y (n_586));
-  TM_NAND2 g7190(.A (u_cpu_dp_a[2]), .B (n_554), .Y (n_585));
-  TM_NOR2 g7191(.A (n_46), .B (n_572), .Y (n_584));
-  TM_NAND2 g7192(.A (u_cpu_dp_a[1]), .B (n_554), .Y (n_583));
-  TM_NAND2 g7193(.A (cpu_wdata[1]), .B (n_571), .Y (n_582));
-  TM_NOR2 g7194(.A (n_45), .B (n_572), .Y (n_581));
-  TM_NAND2 g7195(.A (u_cpu_dp_a[6]), .B (n_554), .Y (n_580));
-  TM_NAND2 g7196(.A (n_563), .B (n_539), .Y (n_579));
-  TM_NOR2 g7197(.A (u_cpu_instr[31]), .B (n_556), .Y (n_578));
-  TM_NAND2 g7198(.A (n_546), .B (n_1), .Y (n_602));
-  TM_NOR2 g7199(.A (n_402), .B (n_521), .Y (n_577));
-  TM_NAND2 g7200(.A (n_555), .B (n_283), .Y (n_576));
-  TM_NOR2 g7201(.A (u_cpu_instr[28]), .B (n_531), .Y (n_600));
-  TM_NOR2 g7202(.A (u_cpu_cont_state[0]), .B (n_519), .Y (n_575));
-  TM_NOR2 g7203(.A (n_526), .B (n_2), .Y (n_598));
-  TM_NAND2 g7204(.A (n_127), .B (n_522), .Y (n_574));
-  TM_NOR2 g7205(.A (n_518), .B (n_284), .Y (n_573));
-  TM_NAND2 g7206(.A (n_6), .B (n_542), .Y (n_596));
-  TM_INV g7207(.A (n_572), .Y (n_571));
-  TM_NOR2 g7231(.A (n_485), .B (n_510), .Y (n_570));
-  TM_NOR2 g7232(.A (n_479), .B (n_489), .Y (n_569));
-  TM_NAND2 g7233(.A (n_291), .B (n_438), .Y (n_572));
-  TM_NAND2 g7234(.A (n_416), .B (n_425), .Y (n_568));
-  TM_NOR2 g7235(.A (n_509), .B (n_511), .Y (n_567));
-  TM_NOR2 g7236(.A (n_506), .B (n_507), .Y (n_566));
-  TM_NAND2 g7237(.A (n_418), .B (n_424), .Y (n_565));
-  TM_NOR2 g7238(.A (n_503), .B (n_469), .Y (n_564));
-  TM_NOR2 g7239(.A (n_501), .B (n_482), .Y (n_563));
-  TM_NOR2 g7240(.A (n_450), .B (n_500), .Y (n_562));
-  TM_NOR2 g7241(.A (n_492), .B (n_495), .Y (n_561));
-  TM_NAND2 g7242(.A (n_415), .B (n_410), .Y (n_560));
-  TM_NOR2 g7243(.A (n_493), .B (n_448), .Y (n_559));
-  TM_NOR2 g7244(.A (n_491), .B (n_468), .Y (n_558));
-  TM_INV g7245(.A (n_555), .Y (n_556));
-  TM_INV g7246(.A (n_554), .Y (n_553));
-  TM_NAND2 g7247(.A (n_417), .B (n_409), .Y (n_552));
-  TM_NOR2 g7248(.A (n_488), .B (n_486), .Y (n_551));
-  TM_NOR2 g7249(.A (n_478), .B (n_481), .Y (n_550));
-  TM_NOR2 g7250(.A (n_465), .B (n_476), .Y (n_549));
-  TM_NOR2 g7251(.A (n_496), .B (n_497), .Y (n_548));
-  TM_NOR2 g7252(.A (n_441), .B (n_443), .Y (n_547));
-  TM_NOR2 g7253(.A (n_451), .B (n_395), .Y (n_546));
-  TM_NOR2 g7254(.A (n_430), .B (n_429), .Y (n_545));
-  TM_NOR2 g7255(.A (n_260), .B (n_515), .Y (n_544));
-  TM_NAND2 g7256(.A (n_423), .B (n_182), .Y (n_557));
-  TM_NOR2 g7257(.A (n_250), .B (n_480), .Y (n_543));
-  TM_NAND2 g7258(.A (run), .B (n_516), .Y (n_542));
-  TM_NOR2 g7259(.A (n_211), .B (n_467), .Y (n_541));
-  TM_NOR2 g7260(.A (n_215), .B (n_508), .Y (n_540));
-  TM_NOR2 g7261(.A (n_399), .B (n_502), .Y (n_539));
-  TM_NOR2 g7262(.A (n_220), .B (n_499), .Y (n_538));
-  TM_NOR2 g7263(.A (n_219), .B (n_498), .Y (n_537));
-  TM_NOR2 g7264(.A (n_247), .B (n_472), .Y (n_536));
-  TM_NOR2 g7265(.A (n_246), .B (n_490), .Y (n_535));
-  TM_NOR2 g7266(.A (n_232), .B (n_484), .Y (n_534));
-  TM_NOR2 g7267(.A (n_400), .B (n_504), .Y (n_533));
-  TM_NOR2 g7268(.A (n_237), .B (n_483), .Y (n_532));
-  TM_NAND2 g7269(.A (n_78), .B (n_455), .Y (n_531));
-  TM_NOR2 g7270(.A (n_226), .B (n_494), .Y (n_530));
-  TM_NOR2 g7271(.A (n_218), .B (n_447), .Y (n_529));
-  TM_NOR2 g7272(.A (n_231), .B (n_477), .Y (n_528));
-  TM_NOR2 g7273(.A (n_440), .B (n_33), .Y (n_555));
-  TM_NOR2 g7274(.A (n_210), .B (n_432), .Y (n_527));
-  TM_NAND2 g7275(.A (n_452), .B (n_395), .Y (n_526));
-  TM_NAND2 g7276(.A (n_414), .B (n_408), .Y (n_525));
-  TM_NAND2 g7277(.A (n_412), .B (n_195), .Y (n_524));
-  TM_NAND2 g7278(.A (n_413), .B (n_405), .Y (n_523));
-  TM_NOR2 g7279(.A (n_22), .B (n_456), .Y (n_522));
-  TM_NOR2 g7280(.A (n_128), .B (n_456), .Y (n_521));
-  TM_NOR2 g7281(.A (n_293), .B (n_419), .Y (n_520));
-  TM_NAND2 g7282(.A (n_407), .B (n_283), .Y (n_519));
-  TM_NOR2 g7283(.A (n_426), .B (n_27), .Y (n_518));
-  TM_NAND2 g7284(.A (n_173), .B (n_406), .Y (n_554));
-  TM_INV g7285(.A (n_513), .Y (n_517));
-  TM_INV g7286(.A (n_487), .Y (n_516));
-  TM_NAND2 g7295(.A (n_386), .B (n_390), .Y (n_515));
-  TM_NAND2 g7296(.A (n_300), .B (n_249), .Y (n_514));
-  TM_NAND2 g7297(.A (u_cpu_instr[1]), .B (n_401), .Y (n_513));
-  TM_NAND2 g7298(.A (n_196), .B (n_213), .Y (n_512));
-  TM_NAND2 g7299(.A (n_349), .B (n_335), .Y (n_511));
-  TM_NAND2 g7300(.A (n_252), .B (n_266), .Y (n_510));
-  TM_NAND2 g7301(.A (n_376), .B (n_345), .Y (n_509));
-  TM_NAND2 g7302(.A (n_217), .B (n_224), .Y (n_508));
-  TM_NAND2 g7303(.A (n_355), .B (n_356), .Y (n_507));
-  TM_NAND2 g7304(.A (n_307), .B (n_351), .Y (n_506));
-  TM_NAND2 g7305(.A (n_256), .B (n_316), .Y (n_505));
-  TM_NAND2 g7306(.A (n_372), .B (n_359), .Y (n_504));
-  TM_NAND2 g7307(.A (n_311), .B (n_251), .Y (n_503));
-  TM_NAND2 g7308(.A (n_357), .B (n_308), .Y (n_502));
-  TM_NAND2 g7309(.A (n_322), .B (n_216), .Y (n_501));
-  TM_NAND2 g7310(.A (n_369), .B (n_371), .Y (n_500));
-  TM_NAND2 g7311(.A (n_365), .B (n_331), .Y (n_499));
-  TM_NAND2 g7312(.A (n_214), .B (n_241), .Y (n_498));
-  TM_NAND2 g7313(.A (n_306), .B (n_379), .Y (n_497));
-  TM_NAND2 g7314(.A (n_367), .B (n_350), .Y (n_496));
-  TM_NAND2 g7315(.A (n_257), .B (n_225), .Y (n_495));
-  TM_NAND2 g7316(.A (n_222), .B (n_223), .Y (n_494));
-  TM_NAND2 g7317(.A (n_318), .B (n_321), .Y (n_493));
-  TM_NAND2 g7318(.A (n_330), .B (n_377), .Y (n_492));
-  TM_NAND2 g7319(.A (n_320), .B (n_366), .Y (n_491));
-  TM_NAND2 g7320(.A (n_362), .B (n_361), .Y (n_490));
-  TM_NAND2 g7321(.A (n_238), .B (n_255), .Y (n_489));
-  TM_NAND2 g7322(.A (n_242), .B (n_303), .Y (n_488));
-  TM_NAND2 g7323(.A (n_163), .B (n_234), .Y (n_487));
-  TM_NAND2 g7324(.A (n_358), .B (n_240), .Y (n_486));
-  TM_NAND2 g7325(.A (n_374), .B (n_310), .Y (n_485));
-  TM_NAND2 g7326(.A (n_354), .B (n_348), .Y (n_484));
-  TM_NAND2 g7327(.A (n_352), .B (n_347), .Y (n_483));
-  TM_NAND2 g7328(.A (n_236), .B (n_262), .Y (n_482));
-  TM_NAND2 g7329(.A (n_233), .B (n_235), .Y (n_481));
-  TM_NAND2 g7330(.A (n_228), .B (n_229), .Y (n_480));
-  TM_NAND2 g7331(.A (n_375), .B (n_380), .Y (n_479));
-  TM_NAND2 g7332(.A (n_346), .B (n_344), .Y (n_478));
-  TM_NAND2 g7333(.A (n_339), .B (n_336), .Y (n_477));
-  TM_NAND2 g7334(.A (n_227), .B (n_230), .Y (n_476));
-  TM_NAND2 g7335(.A (n_191), .B (n_337), .Y (n_475));
-  TM_NAND2 g7336(.A (n_184), .B (n_388), .Y (n_474));
-  TM_NAND2 g7337(.A (n_192), .B (n_333), .Y (n_473));
-  TM_NAND2 g7338(.A (n_264), .B (n_244), .Y (n_472));
-  TM_NAND2 g7339(.A (n_186), .B (n_328), .Y (n_471));
-  TM_NAND2 g7340(.A (n_188), .B (n_326), .Y (n_470));
-  TM_NAND2 g7341(.A (n_254), .B (n_239), .Y (n_469));
-  TM_NAND2 g7342(.A (n_299), .B (n_314), .Y (n_468));
-  TM_NAND2 g7343(.A (n_275), .B (n_212), .Y (n_467));
-  TM_NAND2 g7344(.A (n_221), .B (n_319), .Y (n_466));
-  TM_NAND2 g7345(.A (n_363), .B (n_329), .Y (n_465));
-  TM_INV g7346(.A (n_456), .Y (n_455));
-  TM_INV g7347(.A (n_454), .Y (n_453));
-  TM_INV g7348(.A (n_451), .Y (n_452));
-  TM_NAND2 g7349(.A (n_385), .B (n_360), .Y (n_450));
-  TM_NAND2 g7350(.A (n_315), .B (n_205), .Y (n_449));
-  TM_NAND2 g7351(.A (n_281), .B (n_325), .Y (n_448));
-  TM_NAND2 g7352(.A (n_394), .B (n_343), .Y (n_447));
-  TM_NAND2 g7353(.A (n_312), .B (n_271), .Y (n_446));
-  TM_NAND2 g7354(.A (n_309), .B (n_190), .Y (n_445));
-  TM_NAND2 g7355(.A (n_200), .B (n_273), .Y (n_444));
-  TM_NAND2 g7356(.A (n_276), .B (n_253), .Y (n_443));
-  TM_NAND2 g7357(.A (n_199), .B (n_274), .Y (n_442));
-  TM_NAND2 g7358(.A (n_364), .B (n_373), .Y (n_441));
-  TM_NAND2 g7359(.A (n_305), .B (n_245), .Y (n_464));
-  TM_NAND2 g7360(.A (u_cpu_instr[29]), .B (n_290), .Y (n_440));
-  TM_NAND2 g7361(.A (n_201), .B (n_243), .Y (n_439));
-  TM_NAND2 g7362(.A (n_304), .B (n_208), .Y (n_463));
-  TM_NOR2 g7363(.A (n_294), .B (u_cpu_dp_src2mux_n_102), .Y (n_438));
-  TM_NAND2 g7364(.A (n_368), .B (n_259), .Y (n_462));
-  TM_NAND2 g7365(.A (n_203), .B (n_258), .Y (n_437));
-  TM_NAND2 g7366(.A (n_301), .B (n_261), .Y (n_461));
-  TM_NAND2 g7367(.A (n_298), .B (n_269), .Y (n_460));
-  TM_NAND2 g7368(.A (n_297), .B (n_207), .Y (n_436));
-  TM_NAND2 g7369(.A (n_382), .B (n_267), .Y (n_459));
-  TM_NAND2 g7370(.A (n_202), .B (n_268), .Y (n_435));
-  TM_NAND2 g7371(.A (n_296), .B (n_265), .Y (n_458));
-  TM_NAND2 g7372(.A (n_384), .B (n_193), .Y (n_434));
-  TM_NAND2 g7373(.A (n_295), .B (n_272), .Y (n_433));
-  TM_NAND2 g7374(.A (n_387), .B (n_389), .Y (n_432));
-  TM_NAND2 g7375(.A (n_391), .B (n_209), .Y (n_431));
-  TM_NAND2 g7376(.A (n_263), .B (n_282), .Y (n_430));
-  TM_NAND2 g7377(.A (n_279), .B (n_206), .Y (n_429));
-  TM_NAND2 g7378(.A (n_278), .B (n_248), .Y (n_457));
-  TM_NOR2 g7379(.A (u_cpu_instr[1]), .B (n_338), .Y (n_428));
-  TM_NOR2 g7380(.A (n_8), .B (n_285), .Y (n_427));
-  TM_NOR2 g7381(.A (n_80), .B (n_289), .Y (n_426));
-  TM_NAND2 g7382(.A (u_cpu_dp_n_59), .B (n_292), .Y (n_425));
-  TM_NAND2 g7383(.A (u_cpu_dp_n_58), .B (n_292), .Y (n_424));
-  TM_NAND2 g7384(.A (n_80), .B (n_283), .Y (n_456));
-  TM_NAND2 g7385(.A (n_35), .B (n_401), .Y (n_423));
-  TM_NAND2 g7386(.A (n_189), .B (n_198), .Y (n_422));
-  TM_NAND2 g7387(.A (n_197), .B (n_187), .Y (n_421));
-  TM_NAND2 g7388(.A (n_204), .B (n_173), .Y (n_454));
-  TM_NOR2 g7389(.A (n_194), .B (u_cpu_cont_state[1]), .Y (n_420));
-  TM_NAND2 g7390(.A (n_290), .B (n_114), .Y (n_419));
-  TM_NAND2 g7391(.A (u_cpu_instr[4]), .B (n_294), .Y (n_418));
-  TM_NAND2 g7392(.A (u_cpu_instr[0]), .B (n_294), .Y (n_417));
-  TM_NAND2 g7393(.A (u_cpu_instr[5]), .B (n_294), .Y (n_416));
-  TM_NAND2 g7394(.A (u_cpu_instr[2]), .B (n_294), .Y (n_415));
-  TM_NAND2 g7395(.A (u_cpu_instr[3]), .B (n_294), .Y (n_414));
-  TM_NAND2 g7396(.A (u_cpu_instr[1]), .B (n_294), .Y (n_413));
-  TM_NAND2 g7397(.A (n_270), .B (n_286), .Y (n_412));
-  TM_NOR2 g7398(.A (n_171), .B (n_183), .Y (n_451));
-  TM_NAND2 g7399(.A (u_cpu_instr[0]), .B (n_292), .Y (n_411));
-  TM_NAND2 g7400(.A (u_cpu_instr[4]), .B (n_292), .Y (n_410));
-  TM_NAND2 g7401(.A (u_cpu_instr[2]), .B (n_292), .Y (n_409));
-  TM_NAND2 g7402(.A (u_cpu_instr[5]), .B (n_292), .Y (n_408));
-  TM_NOR2 g7403(.A (n_154), .B (n_289), .Y (n_407));
-  TM_NOR2 g7404(.A (n_292), .B (n_182), .Y (n_406));
-  TM_NAND2 g7405(.A (u_cpu_instr[3]), .B (n_292), .Y (n_405));
-  TM_NAND2 g7406(.A (n_182), .B (n_286), .Y (n_404));
-  TM_NAND2 g7407(.A (u_cpu_instr[1]), .B (n_292), .Y (n_403));
-  TM_NOR2 g7408(.A (n_33), .B (n_284), .Y (n_402));
-  TM_INV g7409(.A (n_353), .Y (n_400));
-  TM_INV g7410(.A (n_327), .Y (n_399));
-  TM_INV g7411(.A (n_398), .Y (n_397));
-  TM_NAND2 g7414(.A (\u_cpu_dp_rf_RAM[7] [1]), .B (n_126), .Y (n_394));
-  TM_NAND2 g7415(.A (n_161), .B (n_142), .Y (n_393));
-  TM_NAND2 g7416(.A (n_153), .B (n_147), .Y (n_392));
-  TM_NAND2 g7417(.A (u_cpu_instr[31]), .B (n_167), .Y (n_391));
-  TM_NAND2 g7418(.A (\u_cpu_dp_rf_RAM[4] [3]), .B (n_124), .Y (n_390));
-  TM_NAND2 g7419(.A (\u_cpu_dp_rf_RAM[2] [2]), .B (n_123), .Y (n_389));
-  TM_NAND2 g7420(.A (sram_dout[1]), .B (n_130), .Y (n_388));
-  TM_NAND2 g7421(.A (\u_cpu_dp_rf_RAM[6] [2]), .B (n_180), .Y (n_387));
-  TM_NAND2 g7422(.A (\u_cpu_dp_rf_RAM[7] [3]), .B (n_126), .Y (n_386));
-  TM_NAND2 g7423(.A (\u_cpu_dp_rf_RAM[3] [4]), .B (n_175), .Y (n_385));
-  TM_NAND2 g7424(.A (u_cpu_instr[29]), .B (n_167), .Y (n_384));
-  TM_NAND2 g7425(.A (n_146), .B (n_97), .Y (n_383));
-  TM_NAND2 g7426(.A (u_cpu_dp_md[6]), .B (n_171), .Y (n_382));
-  TM_NAND2 g7427(.A (n_155), .B (n_136), .Y (n_381));
-  TM_NAND2 g7428(.A (\u_cpu_dp_rf_RAM[2] [3]), .B (n_123), .Y (n_380));
-  TM_NAND2 g7429(.A (\u_cpu_dp_rf_RAM[2] [5]), .B (n_119), .Y (n_379));
-  TM_NAND2 g7430(.A (n_145), .B (n_96), .Y (n_378));
-  TM_NAND2 g7431(.A (\u_cpu_dp_rf_RAM[2] [5]), .B (n_123), .Y (n_377));
-  TM_NAND2 g7432(.A (\u_cpu_dp_rf_RAM[3] [0]), .B (n_175), .Y (n_376));
-  TM_NAND2 g7433(.A (\u_cpu_dp_rf_RAM[6] [3]), .B (n_180), .Y (n_375));
-  TM_NAND2 g7434(.A (\u_cpu_dp_rf_RAM[6] [4]), .B (n_180), .Y (n_374));
-  TM_NAND2 g7435(.A (\u_cpu_dp_rf_RAM[2] [1]), .B (n_123), .Y (n_373));
-  TM_NAND2 g7436(.A (\u_cpu_dp_rf_RAM[7] [2]), .B (n_125), .Y (n_372));
-  TM_NAND2 g7437(.A (\u_cpu_dp_rf_RAM[2] [4]), .B (n_119), .Y (n_371));
-  TM_NOR2 g7438(.A (n_37), .B (n_173), .Y (n_370));
-  TM_NAND2 g7439(.A (\u_cpu_dp_rf_RAM[7] [4]), .B (n_125), .Y (n_369));
-  TM_NAND2 g7440(.A (u_cpu_dp_md[2]), .B (n_171), .Y (n_368));
-  TM_NAND2 g7441(.A (\u_cpu_dp_rf_RAM[3] [5]), .B (n_175), .Y (n_367));
-  TM_NAND2 g7442(.A (\u_cpu_dp_rf_RAM[1] [7]), .B (n_115), .Y (n_366));
-  TM_NAND2 g7443(.A (\u_cpu_dp_rf_RAM[7] [5]), .B (n_126), .Y (n_365));
-  TM_NAND2 g7444(.A (\u_cpu_dp_rf_RAM[6] [1]), .B (n_180), .Y (n_364));
-  TM_NAND2 g7445(.A (\u_cpu_dp_rf_RAM[6] [0]), .B (n_180), .Y (n_363));
-  TM_NAND2 g7446(.A (\u_cpu_dp_rf_RAM[6] [6]), .B (n_180), .Y (n_362));
-  TM_NAND2 g7447(.A (\u_cpu_dp_rf_RAM[2] [6]), .B (n_123), .Y (n_361));
-  TM_NOR2 g7448(.A (u_cpu_instr[2]), .B (n_178), .Y (n_401));
-  TM_NAND2 g7449(.A (\u_cpu_dp_rf_RAM[1] [4]), .B (n_115), .Y (n_360));
-  TM_NAND2 g7450(.A (\u_cpu_dp_rf_RAM[2] [2]), .B (n_119), .Y (n_359));
-  TM_NAND2 g7451(.A (\u_cpu_dp_rf_RAM[4] [6]), .B (n_124), .Y (n_358));
-  TM_NAND2 g7452(.A (\u_cpu_dp_rf_RAM[7] [3]), .B (n_125), .Y (n_357));
-  TM_NAND2 g7453(.A (\u_cpu_dp_rf_RAM[2] [1]), .B (n_119), .Y (n_356));
-  TM_NAND2 g7454(.A (\u_cpu_dp_rf_RAM[7] [1]), .B (n_125), .Y (n_355));
-  TM_NAND2 g7455(.A (\u_cpu_dp_rf_RAM[7] [0]), .B (n_126), .Y (n_354));
-  TM_NAND2 g7456(.A (\u_cpu_dp_rf_RAM[1] [2]), .B (n_115), .Y (n_353));
-  TM_NAND2 g7457(.A (\u_cpu_dp_rf_RAM[7] [7]), .B (n_126), .Y (n_352));
-  TM_NAND2 g7458(.A (\u_cpu_dp_rf_RAM[1] [1]), .B (n_115), .Y (n_351));
-  TM_NAND2 g7459(.A (\u_cpu_dp_rf_RAM[1] [5]), .B (n_115), .Y (n_350));
-  TM_NAND2 g7460(.A (\u_cpu_dp_rf_RAM[7] [0]), .B (n_125), .Y (n_349));
-  TM_NAND2 g7461(.A (\u_cpu_dp_rf_RAM[4] [0]), .B (n_124), .Y (n_348));
-  TM_NAND2 g7462(.A (\u_cpu_dp_rf_RAM[4] [7]), .B (n_124), .Y (n_347));
-  TM_NAND2 g7463(.A (\u_cpu_dp_rf_RAM[6] [7]), .B (n_180), .Y (n_346));
-  TM_NAND2 g7464(.A (\u_cpu_dp_rf_RAM[1] [0]), .B (n_115), .Y (n_345));
-  TM_NAND2 g7465(.A (\u_cpu_dp_rf_RAM[2] [7]), .B (n_123), .Y (n_344));
-  TM_NAND2 g7466(.A (\u_cpu_dp_rf_RAM[4] [1]), .B (n_124), .Y (n_343));
-  TM_NOR2 g7467(.A (n_19), .B (n_173), .Y (n_342));
-  TM_NAND2 g7468(.A (u_cpu_cont_state[2]), .B (n_113), .Y (n_341));
-  TM_NAND2 g7469(.A (u_cpu_dp_aluout[2]), .B (n_174), .Y (n_340));
-  TM_NAND2 g7470(.A (\u_cpu_dp_rf_RAM[7] [4]), .B (n_126), .Y (n_339));
-  TM_NAND2 g7471(.A (n_35), .B (n_179), .Y (n_338));
-  TM_NAND2 g7472(.A (sram_dout[0]), .B (n_130), .Y (n_337));
-  TM_NAND2 g7473(.A (\u_cpu_dp_rf_RAM[4] [4]), .B (n_124), .Y (n_336));
-  TM_NAND2 g7474(.A (\u_cpu_dp_rf_RAM[2] [0]), .B (n_119), .Y (n_335));
-  TM_NOR2 g7475(.A (n_16), .B (n_173), .Y (n_334));
-  TM_NAND2 g7476(.A (sram_dout[2]), .B (n_130), .Y (n_333));
-  TM_NAND2 g7477(.A (u_cpu_dp_aluout[1]), .B (n_174), .Y (n_332));
-  TM_NAND2 g7478(.A (\u_cpu_dp_rf_RAM[4] [5]), .B (n_124), .Y (n_331));
-  TM_NAND2 g7479(.A (\u_cpu_dp_rf_RAM[6] [5]), .B (n_180), .Y (n_330));
-  TM_NAND2 g7480(.A (\u_cpu_dp_rf_RAM[2] [0]), .B (n_123), .Y (n_329));
-  TM_NAND2 g7481(.A (sram_dout[3]), .B (n_130), .Y (n_328));
-  TM_NAND2 g7482(.A (\u_cpu_dp_rf_RAM[1] [3]), .B (n_115), .Y (n_327));
-  TM_NAND2 g7483(.A (sram_dout[4]), .B (n_130), .Y (n_326));
-  TM_NAND2 g7484(.A (\u_cpu_dp_rf_RAM[2] [6]), .B (n_119), .Y (n_325));
-  TM_NAND2 g7485(.A (u_cpu_cont_state[3]), .B (n_113), .Y (n_324));
-  TM_NAND2 g7486(.A (u_cpu_dp_aluout[4]), .B (n_174), .Y (n_323));
-  TM_NAND2 g7487(.A (\u_cpu_dp_rf_RAM[3] [3]), .B (n_175), .Y (n_322));
-  TM_NAND2 g7488(.A (\u_cpu_dp_rf_RAM[1] [6]), .B (n_115), .Y (n_321));
-  TM_NAND2 g7489(.A (\u_cpu_dp_rf_RAM[3] [7]), .B (n_175), .Y (n_320));
-  TM_NAND2 g7490(.A (sram_dout[6]), .B (n_130), .Y (n_319));
-  TM_NAND2 g7491(.A (\u_cpu_dp_rf_RAM[3] [6]), .B (n_175), .Y (n_318));
-  TM_NAND2 g7492(.A (u_cpu_dp_aluout[6]), .B (n_174), .Y (n_317));
-  TM_NAND2 g7493(.A (sram_dout[7]), .B (n_130), .Y (n_316));
-  TM_NAND2 g7494(.A (u_cpu_dp_n_22), .B (n_165), .Y (n_315));
-  TM_NAND2 g7495(.A (\u_cpu_dp_rf_RAM[2] [7]), .B (n_119), .Y (n_314));
-  TM_NOR2 g7496(.A (n_14), .B (n_173), .Y (n_313));
-  TM_NAND2 g7497(.A (u_cpu_dp_n_23), .B (n_165), .Y (n_312));
-  TM_NAND2 g7498(.A (\u_cpu_dp_rf_RAM[3] [2]), .B (n_175), .Y (n_311));
-  TM_NAND2 g7499(.A (\u_cpu_dp_rf_RAM[2] [4]), .B (n_123), .Y (n_310));
-  TM_NAND2 g7500(.A (u_cpu_dp_n_24), .B (n_165), .Y (n_309));
-  TM_NAND2 g7501(.A (\u_cpu_dp_rf_RAM[2] [3]), .B (n_119), .Y (n_308));
-  TM_NAND2 g7502(.A (\u_cpu_dp_rf_RAM[3] [1]), .B (n_175), .Y (n_307));
-  TM_NAND2 g7503(.A (\u_cpu_dp_rf_RAM[7] [5]), .B (n_125), .Y (n_306));
-  TM_NAND2 g7504(.A (n_90), .B (n_132), .Y (n_398));
-  TM_NAND2 g7505(.A (n_89), .B (n_106), .Y (n_396));
-  TM_NAND2 g7506(.A (n_86), .B (n_150), .Y (n_395));
-  TM_NAND2 g7507(.A (u_cpu_dp_md[0]), .B (n_171), .Y (n_305));
-  TM_NAND2 g7508(.A (u_cpu_dp_md[1]), .B (n_171), .Y (n_304));
-  TM_NAND2 g7509(.A (\u_cpu_dp_rf_RAM[7] [6]), .B (n_126), .Y (n_303));
-  TM_NAND2 g7510(.A (n_94), .B (n_151), .Y (n_302));
-  TM_NAND2 g7511(.A (u_cpu_dp_md[3]), .B (n_171), .Y (n_301));
-  TM_NAND2 g7512(.A (u_cpu_instr[26]), .B (n_167), .Y (n_300));
-  TM_NAND2 g7513(.A (\u_cpu_dp_rf_RAM[7] [7]), .B (n_125), .Y (n_299));
-  TM_NAND2 g7514(.A (u_cpu_dp_md[4]), .B (n_171), .Y (n_298));
-  TM_NAND2 g7515(.A (u_cpu_instr[27]), .B (n_167), .Y (n_297));
-  TM_NAND2 g7516(.A (u_cpu_dp_md[7]), .B (n_171), .Y (n_296));
-  TM_NAND2 g7517(.A (u_cpu_instr[30]), .B (n_167), .Y (n_295));
-  TM_INV g7518(.A (n_294), .Y (n_293));
-  TM_INV g7519(.A (n_291), .Y (n_292));
-  TM_INV g7520(.A (n_290), .Y (n_289));
-  TM_INV g7521(.A (n_288), .Y (n_287));
-  TM_INV g7522(.A (n_285), .Y (n_286));
-  TM_INV g7523(.A (n_284), .Y (n_283));
-  TM_NAND2 g7524(.A (\u_cpu_dp_rf_RAM[7] [2]), .B (n_126), .Y (n_282));
-  TM_NAND2 g7525(.A (\u_cpu_dp_rf_RAM[7] [6]), .B (n_125), .Y (n_281));
-  TM_NAND2 g7526(.A (n_141), .B (n_107), .Y (n_280));
-  TM_NAND2 g7527(.A (\u_cpu_dp_rf_RAM[4] [2]), .B (n_124), .Y (n_279));
-  TM_NAND2 g7528(.A (u_cpu_dp_md[5]), .B (n_171), .Y (n_278));
-  TM_NAND2 g7529(.A (n_135), .B (n_99), .Y (n_277));
-  TM_NAND2 g7530(.A (\u_cpu_dp_rf_RAM[3] [1]), .B (n_121), .Y (n_276));
-  TM_NAND2 g7531(.A (\u_cpu_dp_rf_RAM[4] [4]), .B (n_172), .Y (n_275));
-  TM_NAND2 g7532(.A (sram_dout[1]), .B (n_168), .Y (n_274));
-  TM_NAND2 g7533(.A (sram_dout[0]), .B (n_168), .Y (n_273));
-  TM_NAND2 g7534(.A (sram_dout[6]), .B (n_166), .Y (n_272));
-  TM_NAND2 g7535(.A (sram_dout[4]), .B (n_164), .Y (n_271));
-  TM_NAND2 g7536(.A (n_181), .B (u_cpu_cont_n_1120), .Y (n_270));
-  TM_NAND2 g7537(.A (u_cpu_dp_aluout[4]), .B (n_170), .Y (n_269));
-  TM_NAND2 g7538(.A (sram_dout[4]), .B (n_166), .Y (n_268));
-  TM_NAND2 g7539(.A (u_cpu_dp_aluout[6]), .B (n_170), .Y (n_267));
-  TM_NAND2 g7540(.A (\u_cpu_dp_rf_RAM[5] [4]), .B (n_120), .Y (n_266));
-  TM_NAND2 g7541(.A (u_cpu_dp_aluout[7]), .B (n_170), .Y (n_265));
-  TM_NAND2 g7542(.A (\u_cpu_dp_rf_RAM[4] [7]), .B (n_172), .Y (n_264));
-  TM_NAND2 g7543(.A (\u_cpu_dp_rf_RAM[1] [2]), .B (n_176), .Y (n_263));
-  TM_NAND2 g7544(.A (\u_cpu_dp_rf_RAM[6] [3]), .B (n_116), .Y (n_262));
-  TM_NAND2 g7545(.A (u_cpu_dp_aluout[3]), .B (n_170), .Y (n_261));
-  TM_NOR2 g7546(.A (n_30), .B (n_177), .Y (n_260));
-  TM_NAND2 g7547(.A (u_cpu_dp_aluout[2]), .B (n_170), .Y (n_259));
-  TM_NAND2 g7548(.A (sram_dout[7]), .B (n_168), .Y (n_258));
-  TM_NAND2 g7549(.A (\u_cpu_dp_rf_RAM[3] [5]), .B (n_121), .Y (n_257));
-  TM_NAND2 g7550(.A (u_cpu_dp_n_59), .B (n_129), .Y (n_256));
-  TM_NAND2 g7551(.A (\u_cpu_dp_rf_RAM[5] [3]), .B (n_120), .Y (n_255));
-  TM_NAND2 g7552(.A (\u_cpu_dp_rf_RAM[5] [2]), .B (n_117), .Y (n_254));
-  TM_NAND2 g7553(.A (\u_cpu_dp_rf_RAM[5] [1]), .B (n_120), .Y (n_253));
-  TM_NAND2 g7554(.A (\u_cpu_dp_rf_RAM[3] [4]), .B (n_121), .Y (n_252));
-  TM_NAND2 g7555(.A (\u_cpu_dp_rf_RAM[4] [2]), .B (n_172), .Y (n_251));
-  TM_NOR2 g7556(.A (n_43), .B (n_118), .Y (n_250));
-  TM_NAND2 g7557(.A (sram_dout[2]), .B (n_166), .Y (n_249));
-  TM_NAND2 g7558(.A (u_cpu_dp_aluout[5]), .B (n_170), .Y (n_248));
-  TM_NOR2 g7559(.A (n_44), .B (n_118), .Y (n_247));
-  TM_NOR2 g7560(.A (n_29), .B (n_122), .Y (n_246));
-  TM_NAND2 g7561(.A (u_cpu_dp_aluout[0]), .B (n_170), .Y (n_245));
-  TM_NAND2 g7562(.A (\u_cpu_dp_rf_RAM[6] [7]), .B (n_116), .Y (n_244));
-  TM_NAND2 g7563(.A (sram_dout[6]), .B (n_168), .Y (n_243));
-  TM_NAND2 g7564(.A (\u_cpu_dp_rf_RAM[1] [6]), .B (n_176), .Y (n_242));
-  TM_NAND2 g7565(.A (\u_cpu_dp_rf_RAM[6] [5]), .B (n_116), .Y (n_241));
-  TM_NAND2 g7566(.A (\u_cpu_dp_rf_RAM[5] [6]), .B (n_120), .Y (n_240));
-  TM_NAND2 g7567(.A (\u_cpu_dp_rf_RAM[6] [2]), .B (n_116), .Y (n_239));
-  TM_NAND2 g7568(.A (\u_cpu_dp_rf_RAM[3] [3]), .B (n_121), .Y (n_238));
-  TM_NOR2 g7569(.A (n_15), .B (n_177), .Y (n_237));
-  TM_NAND2 g7570(.A (\u_cpu_dp_rf_RAM[5] [3]), .B (n_117), .Y (n_236));
-  TM_NAND2 g7571(.A (\u_cpu_dp_rf_RAM[5] [7]), .B (n_120), .Y (n_235));
-  TM_NOR2 g7572(.A (n_63), .B (n_105), .Y (n_234));
-  TM_NAND2 g7573(.A (\u_cpu_dp_rf_RAM[3] [7]), .B (n_121), .Y (n_233));
-  TM_NOR2 g7574(.A (n_31), .B (n_177), .Y (n_232));
-  TM_NOR2 g7575(.A (n_25), .B (n_177), .Y (n_231));
-  TM_NAND2 g7576(.A (\u_cpu_dp_rf_RAM[5] [0]), .B (n_120), .Y (n_230));
-  TM_NAND2 g7577(.A (\u_cpu_dp_rf_RAM[6] [0]), .B (n_116), .Y (n_229));
-  TM_NAND2 g7578(.A (\u_cpu_dp_rf_RAM[4] [0]), .B (n_172), .Y (n_228));
-  TM_NAND2 g7579(.A (\u_cpu_dp_rf_RAM[3] [0]), .B (n_121), .Y (n_227));
-  TM_NOR2 g7580(.A (n_20), .B (n_118), .Y (n_226));
-  TM_NAND2 g7581(.A (\u_cpu_dp_rf_RAM[5] [5]), .B (n_120), .Y (n_225));
-  TM_NAND2 g7582(.A (\u_cpu_dp_rf_RAM[6] [1]), .B (n_116), .Y (n_224));
-  TM_NAND2 g7583(.A (\u_cpu_dp_rf_RAM[6] [6]), .B (n_116), .Y (n_223));
-  TM_NAND2 g7584(.A (\u_cpu_dp_rf_RAM[4] [6]), .B (n_172), .Y (n_222));
-  TM_NAND2 g7585(.A (u_cpu_dp_n_58), .B (n_129), .Y (n_221));
-  TM_NOR2 g7586(.A (n_41), .B (n_177), .Y (n_220));
-  TM_NOR2 g7587(.A (n_17), .B (n_118), .Y (n_219));
-  TM_NOR2 g7588(.A (n_26), .B (n_177), .Y (n_218));
-  TM_NAND2 g7589(.A (\u_cpu_dp_rf_RAM[4] [1]), .B (n_172), .Y (n_217));
-  TM_NAND2 g7590(.A (\u_cpu_dp_rf_RAM[4] [3]), .B (n_172), .Y (n_216));
-  TM_NOR2 g7591(.A (n_36), .B (n_118), .Y (n_215));
-  TM_NAND2 g7592(.A (\u_cpu_dp_rf_RAM[4] [5]), .B (n_172), .Y (n_214));
-  TM_NAND2 g7593(.A (sram_dout[2]), .B (n_168), .Y (n_213));
-  TM_NAND2 g7594(.A (\u_cpu_dp_rf_RAM[6] [4]), .B (n_116), .Y (n_212));
-  TM_NOR2 g7595(.A (n_18), .B (n_118), .Y (n_211));
-  TM_NOR2 g7596(.A (n_21), .B (n_122), .Y (n_210));
-  TM_NAND2 g7597(.A (sram_dout[7]), .B (n_166), .Y (n_209));
-  TM_NAND2 g7598(.A (u_cpu_dp_aluout[1]), .B (n_170), .Y (n_208));
-  TM_NAND2 g7599(.A (sram_dout[3]), .B (n_166), .Y (n_207));
-  TM_NAND2 g7600(.A (\u_cpu_dp_rf_RAM[5] [2]), .B (n_120), .Y (n_206));
-  TM_NAND2 g7601(.A (sram_dout[3]), .B (n_164), .Y (n_205));
-  TM_NAND2 g7602(.A (u_cpu_instr[1]), .B (n_182), .Y (n_204));
-  TM_NAND2 g7603(.A (u_cpu_dp_ra1[2]), .B (n_169), .Y (n_203));
-  TM_NAND2 g7604(.A (u_cpu_instr[28]), .B (n_167), .Y (n_202));
-  TM_NAND2 g7605(.A (u_cpu_dp_ra1[1]), .B (n_169), .Y (n_201));
-  TM_NAND2 g7606(.A (u_cpu_dp_n_19), .B (n_169), .Y (n_200));
-  TM_NAND2 g7607(.A (u_cpu_dp_n_20), .B (n_169), .Y (n_199));
-  TM_NAND2 g7608(.A (sram_dout[5]), .B (n_130), .Y (n_198));
-  TM_NOR2 g7609(.A (u_cpu_cont_state[1]), .B (n_83), .Y (n_294));
-  TM_NAND2 g7610(.A (u_cpu_cont_state[1]), .B (n_84), .Y (n_291));
-  TM_NAND2 g7611(.A (u_cpu_dp_ra1[0]), .B (n_169), .Y (n_197));
-  TM_NAND2 g7612(.A (u_cpu_dp_n_21), .B (n_169), .Y (n_196));
-  TM_NAND2 g7613(.A (u_cpu_cont_state[1]), .B (n_113), .Y (n_195));
-  TM_NOR2 g7614(.A (n_109), .B (n_128), .Y (n_194));
-  TM_NAND2 g7615(.A (sram_dout[5]), .B (n_166), .Y (n_193));
-  TM_NAND2 g7616(.A (u_cpu_instr[2]), .B (n_129), .Y (n_192));
-  TM_NAND2 g7617(.A (u_cpu_instr[0]), .B (n_129), .Y (n_191));
-  TM_NAND2 g7618(.A (sram_dout[5]), .B (n_164), .Y (n_190));
-  TM_NAND2 g7619(.A (u_cpu_instr[5]), .B (n_129), .Y (n_189));
-  TM_NAND2 g7620(.A (u_cpu_instr[4]), .B (n_129), .Y (n_188));
-  TM_NAND2 g7621(.A (sram_dout[5]), .B (n_168), .Y (n_187));
-  TM_NOR2 g7622(.A (u_cpu_instr[28]), .B (n_128), .Y (n_290));
-  TM_NAND2 g7623(.A (u_cpu_instr[3]), .B (n_129), .Y (n_186));
-  TM_NAND2 g7625(.A (u_cpu_instr[1]), .B (n_129), .Y (n_184));
-  TM_NAND2 g7626(.A (n_1354), .B (n_75), .Y (n_183));
-  TM_NAND2 g7627(.A (n_1356), .B (n_173), .Y (n_288));
-  TM_NAND2 g7628(.A (n_73), .B (n_114), .Y (n_285));
-  TM_NAND2 g7629(.A (n_74), .B (n_114), .Y (n_284));
-  TM_INV g7630(.A (n_182), .Y (n_181));
-  TM_INV g7631(.A (n_178), .Y (n_179));
-  TM_INV g7632(.A (n_177), .Y (n_176));
-  TM_INV g7633(.A (n_174), .Y (n_173));
-  TM_INV g7634(.A (n_162), .Y (n_172));
-  TM_INV g7635(.A (n_171), .Y (n_170));
-  TM_INV g7636(.A (n_169), .Y (n_168));
-  TM_INV g7637(.A (n_167), .Y (n_166));
-  TM_INV g7638(.A (n_165), .Y (n_164));
-  TM_NOR2 g7640(.A (n_62), .B (u_cpu_cont_n_1091), .Y (n_182));
-  TM_NOR2 g7641(.A (u_cpu_dp_ra1[0]), .B (n_60), .Y (n_180));
-  TM_NAND2 g7642(.A (u_cpu_instr[5]), .B (n_48), .Y (n_178));
-  TM_NOR2 g7643(.A (n_68), .B (n_67), .Y (n_163));
-  TM_NAND2 g7644(.A (u_cpu_dp_ra1[0]), .B (n_49), .Y (n_177));
-  TM_NOR2 g7645(.A (u_cpu_dp_n_21), .B (n_59), .Y (n_175));
-  TM_NOR2 g7646(.A (n_62), .B (u_cpu_cont_n_1384), .Y (n_174));
-  TM_NAND2 g7647(.A (u_cpu_dp_n_21), .B (n_47), .Y (n_162));
-  TM_NOR2 g7648(.A (n_62), .B (u_cpu_cont_n_1087), .Y (n_171));
-  TM_NAND2 g7649(.A (sram_dout[4]), .B (n_1), .Y (n_161));
-  TM_NAND2 g7650(.A (u_cpu_dp_aluout[5]), .B (n_0), .Y (n_160));
-  TM_NAND2 g7651(.A (u_cpu_dp_aluout[3]), .B (n_0), .Y (n_159));
-  TM_NAND2 g7652(.A (u_cpu_dp_aluout[4]), .B (n_0), .Y (n_158));
-  TM_NAND2 g7653(.A (u_cpu_dp_a[4]), .B (n_0), .Y (n_157));
-  TM_NAND2 g7654(.A (u_cpu_irwrite[2]), .B (n_1), .Y (n_169));
-  TM_NAND2 g7655(.A (u_cpu_dp_aluout[2]), .B (n_0), .Y (n_156));
-  TM_NAND2 g7656(.A (sram_dout[7]), .B (n_1), .Y (n_155));
-  TM_NAND2 g7657(.A (n_66), .B (n_79), .Y (n_154));
-  TM_NAND2 g7658(.A (sram_dout[6]), .B (n_1), .Y (n_153));
-  TM_NAND2 g7659(.A (u_cpu_irwrite[3]), .B (n_1), .Y (n_167));
-  TM_NAND2 g7660(.A (u_cpu_dp_a[2]), .B (n_0), .Y (n_152));
-  TM_NAND2 g7661(.A (u_cpu_dp_md[5]), .B (n_0), .Y (n_151));
-  TM_NAND2 g7662(.A (u_cpu_dp_n_24), .B (n_76), .Y (n_150));
-  TM_NAND2 g7663(.A (u_cpu_dp_a[5]), .B (n_0), .Y (n_149));
-  TM_NAND2 g7664(.A (cpu_wdata[1]), .B (n_0), .Y (n_148));
-  TM_NAND2 g7665(.A (u_cpu_dp_md[6]), .B (n_0), .Y (n_147));
-  TM_NAND2 g7666(.A (sram_dout[1]), .B (n_1), .Y (n_146));
-  TM_NAND2 g7667(.A (sram_dout[0]), .B (n_1), .Y (n_145));
-  TM_NAND2 g7668(.A (cpu_wdata[7]), .B (n_0), .Y (n_144));
-  TM_NAND2 g7670(.A (u_cpu_dp_md[4]), .B (n_0), .Y (n_142));
-  TM_NAND2 g7671(.A (sram_dout[2]), .B (n_1), .Y (n_141));
-  TM_NAND2 g7672(.A (u_cpu_dp_a[6]), .B (n_0), .Y (n_140));
-  TM_NAND2 g7673(.A (u_cpu_dp_a[0]), .B (n_0), .Y (n_139));
-  TM_NAND2 g7674(.A (cpu_wdata[6]), .B (n_0), .Y (n_138));
-  TM_NAND2 g7675(.A (u_cpu_dp_a[1]), .B (n_0), .Y (n_137));
-  TM_NAND2 g7676(.A (u_cpu_dp_md[7]), .B (n_0), .Y (n_136));
-  TM_NAND2 g7677(.A (sram_dout[3]), .B (n_1), .Y (n_135));
-  TM_NAND2 g7678(.A (u_cpu_dp_a[7]), .B (n_0), .Y (n_134));
-  TM_NAND2 g7679(.A (cpu_wdata[4]), .B (n_0), .Y (n_133));
-  TM_NAND2 g7680(.A (u_cpu_dp_n_22), .B (n_76), .Y (n_132));
-  TM_NAND2 g7681(.A (u_cpu_dp_aluout[6]), .B (n_0), .Y (n_131));
-  TM_NAND2 g7682(.A (u_cpu_irwrite[1]), .B (n_1), .Y (n_165));
-  TM_INV g7683(.A (n_130), .Y (n_129));
-  TM_INV g7684(.A (n_128), .Y (n_127));
-  TM_INV g7685(.A (n_122), .Y (n_121));
-  TM_INV g7686(.A (n_118), .Y (n_117));
-  TM_NAND2 g7687(.A (cpu_wdata[2]), .B (n_0), .Y (n_112));
-  TM_NOR2 g7688(.A (u_cpu_cont_n_1100), .B (n_2), .Y (n_130));
-  TM_NAND2 g7689(.A (n_69), .B (n_52), .Y (n_111));
-  TM_NAND2 g7690(.A (n_64), .B (n_51), .Y (n_110));
-  TM_NOR2 g7691(.A (n_22), .B (n_80), .Y (n_109));
-  TM_NAND2 g7692(.A (cpu_wdata[5]), .B (n_0), .Y (n_108));
-  TM_NAND2 g7693(.A (u_cpu_dp_md[2]), .B (n_0), .Y (n_107));
-  TM_NAND2 g7694(.A (u_cpu_dp_n_23), .B (n_76), .Y (n_106));
-  TM_NAND2 g7695(.A (cpu_memwrite), .B (n_81), .Y (n_105));
-  TM_NAND2 g7696(.A (cpu_wdata[3]), .B (n_0), .Y (n_104));
-  TM_NAND2 g7697(.A (u_cpu_dp_aluout[1]), .B (n_0), .Y (n_103));
-  TM_NAND2 g7698(.A (u_cpu_dp_aluout[0]), .B (n_0), .Y (n_102));
-  TM_NAND2 g7699(.A (cpu_wdata[0]), .B (n_0), .Y (n_101));
-  TM_NAND2 g7700(.A (u_cpu_dp_a[3]), .B (n_0), .Y (n_100));
-  TM_NAND2 g7701(.A (u_cpu_dp_md[3]), .B (n_0), .Y (n_99));
-  TM_NAND2 g7702(.A (u_cpu_dp_aluout[7]), .B (n_0), .Y (n_98));
-  TM_NAND2 g7703(.A (n_28), .B (n_78), .Y (n_128));
-  TM_NAND2 g7704(.A (u_cpu_dp_md[1]), .B (n_0), .Y (n_97));
-  TM_NAND2 g7705(.A (u_cpu_dp_md[0]), .B (n_0), .Y (n_96));
-  TM_NOR2 g7706(.A (n_23), .B (n_60), .Y (n_126));
-  TM_NOR2 g7707(.A (n_42), .B (n_59), .Y (n_125));
-  TM_NOR2 g7708(.A (n_32), .B (n_1356), .Y (n_95));
-  TM_NAND2 g7709(.A (sram_dout[5]), .B (n_1), .Y (n_94));
-  TM_NOR2 g7710(.A (n_24), .B (n_1356), .Y (n_93));
-  TM_NOR2 g7711(.A (n_12), .B (n_1356), .Y (n_92));
-  TM_NAND2 g7712(.A (u_cpu_instr[5]), .B (n_71), .Y (n_91));
-  TM_NAND2 g7713(.A (u_cpu_dp_n_19), .B (n_75), .Y (n_90));
-  TM_NAND2 g7714(.A (u_cpu_dp_n_20), .B (n_75), .Y (n_89));
-  TM_NAND2 g7715(.A (u_cpu_instr[3]), .B (n_71), .Y (n_88));
-  TM_NAND2 g7716(.A (u_cpu_instr[1]), .B (n_71), .Y (n_87));
-  TM_NOR2 g7717(.A (u_cpu_dp_ra1[0]), .B (n_58), .Y (n_124));
-  TM_NOR2 g7718(.A (u_cpu_dp_ra1[0]), .B (n_57), .Y (n_123));
-  TM_NAND2 g7719(.A (u_cpu_dp_ra1[0]), .B (n_56), .Y (n_122));
-  TM_NOR2 g7720(.A (n_23), .B (n_58), .Y (n_120));
-  TM_NOR2 g7721(.A (u_cpu_dp_n_21), .B (n_55), .Y (n_119));
-  TM_NAND2 g7722(.A (u_cpu_dp_n_21), .B (n_53), .Y (n_118));
-  TM_NOR2 g7723(.A (n_42), .B (n_55), .Y (n_116));
-  TM_NAND2 g7724(.A (u_cpu_dp_n_21), .B (n_75), .Y (n_86));
-  TM_NOR2 g7725(.A (n_27), .B (n_1), .Y (n_85));
-  TM_NOR2 g7726(.A (u_cpu_cont_state[0]), .B (n_73), .Y (n_84));
-  TM_NAND2 g7727(.A (u_cpu_cont_state[0]), .B (n_74), .Y (n_83));
-  TM_NOR2 g7728(.A (u_cpu_dp_n_21), .B (n_54), .Y (n_115));
-  TM_NOR2 g7729(.A (reset), .B (n_2), .Y (n_114));
-  TM_NOR2 g7730(.A (reset), .B (n_1), .Y (n_113));
-  TM_NOR2 g7731(.A (n_74), .B (n_50), .Y (n_82));
-  TM_INV g7732(.A (n_70), .Y (n_81));
-  TM_INV g7733(.A (n_80), .Y (n_79));
-  TM_INV g7734(.A (n_65), .Y (n_77));
-  TM_INV g7735(.A (n_76), .Y (n_75));
-  TM_INV g7736(.A (n_74), .Y (n_73));
-  TM_NAND2 g7738(.A (cpu_adr[7]), .B (cpu_adr[3]), .Y (n_70));
-  TM_NAND2 g7739(.A (u_sram_bank[0]), .B (sram_csb), .Y (n_69));
-  TM_NAND2 g7740(.A (cpu_adr[6]), .B (cpu_adr[5]), .Y (n_68));
-  TM_NAND2 g7741(.A (cpu_adr[1]), .B (cpu_adr[2]), .Y (n_67));
-  TM_NOR2 g7742(.A (u_cpu_instr[29]), .B (u_cpu_instr[31]), .Y (n_80));
-  TM_NAND2 g7743(.A (u_cpu_instr[31]), .B (u_cpu_instr[29]), .Y (n_66));
-  TM_NOR2 g7744(.A (u_cpu_instr[26]), .B (u_cpu_instr[30]), .Y (n_78));
-  TM_NAND2 g7745(.A (run), .B (n_1332), .Y (n_65));
-  TM_NAND2 g7746(.A (u_sram_bank[1]), .B (sram_csb), .Y (n_64));
-  TM_NAND2 g7747(.A (cpu_adr[4]), .B (cpu_adr[0]), .Y (n_63));
-  TM_NOR2 g7748(.A (u_cpu_cont_n_1091), .B (n_3), .Y (n_76));
-  TM_NOR2 g7749(.A (u_cpu_cont_state[3]), .B (n_38), .Y (n_74));
-  TM_INV g7777(.A (n_1), .Y (n_0));
-  TM_INV g7781(.A (n_2), .Y (n_1));
-  TM_INV g7784(.A (n_56), .Y (n_57));
-  TM_INV g7785(.A (n_53), .Y (n_54));
-  TM_NAND2 g7786(.A (sram_addr[6]), .B (n_7), .Y (n_52));
-  TM_NAND2 g7787(.A (sram_addr[7]), .B (n_7), .Y (n_51));
-  TM_NAND2 g7788(.A (u_cpu_cont_n_1100), .B (n_9), .Y (n_50));
-  TM_NAND2 g7789(.A (u_cpu_cont_state[3]), .B (n_27), .Y (n_62));
-  TM_NAND2 g7790(.A (run), .B (n_5), .Y (n_2));
-  TM_NAND2 g7791(.A (u_cpu_dp_ra1[2]), .B (u_cpu_dp_ra1[1]), .Y (n_60));
-  TM_NOR2 g7792(.A (u_cpu_dp_ra1[1]), .B (u_cpu_dp_ra1[2]), .Y (n_49));
-  TM_NOR2 g7793(.A (u_cpu_instr[0]), .B (u_cpu_instr[4]), .Y (n_48));
-  TM_NOR2 g7794(.A (u_cpu_dp_n_19), .B (u_cpu_dp_n_20), .Y (n_47));
-  TM_NAND2 g7795(.A (u_cpu_dp_n_20), .B (u_cpu_dp_n_19), .Y (n_59));
-  TM_NAND2 g7796(.A (u_cpu_dp_ra1[2]), .B (n_13), .Y (n_58));
-  TM_NOR2 g7797(.A (u_cpu_dp_ra1[2]), .B (n_13), .Y (n_56));
-  TM_NAND2 g7798(.A (u_cpu_dp_n_20), .B (n_11), .Y (n_55));
-  TM_NOR2 g7799(.A (n_11), .B (u_cpu_dp_n_20), .Y (n_53));
-  TM_INV g7800(.A (cpu_wdata[2]), .Y (n_46));
-  TM_INV g7801(.A (cpu_wdata[6]), .Y (n_45));
-  TM_INV g7802(.A (\u_cpu_dp_rf_RAM[5] [7]), .Y (n_44));
-  TM_INV g7803(.A (\u_cpu_dp_rf_RAM[5] [0]), .Y (n_43));
-  TM_INV g7804(.A (u_cpu_dp_n_21), .Y (n_42));
-  TM_INV g7805(.A (\u_cpu_dp_rf_RAM[1] [5]), .Y (n_41));
-  TM_INV g7806(.A (cpu_wdata[7]), .Y (n_40));
-  TM_INV g7807(.A (cpu_wdata[4]), .Y (n_39));
-  TM_INV g7809(.A (u_cpu_dp_aluout[5]), .Y (n_37));
-  TM_INV g7810(.A (\u_cpu_dp_rf_RAM[5] [1]), .Y (n_36));
-  TM_INV g7811(.A (u_cpu_instr[3]), .Y (n_35));
-  TM_INV g7812(.A (cpu_wdata[5]), .Y (n_34));
-  TM_INV g7813(.A (u_cpu_cont_state[1]), .Y (n_33));
-  TM_INV g7814(.A (u_cpu_instr[0]), .Y (n_32));
-  TM_INV g7815(.A (\u_cpu_dp_rf_RAM[1] [0]), .Y (n_31));
-  TM_INV g7816(.A (\u_cpu_dp_rf_RAM[1] [3]), .Y (n_30));
-  TM_INV g7817(.A (\u_cpu_dp_rf_RAM[3] [6]), .Y (n_29));
-  TM_INV g7818(.A (u_cpu_instr[27]), .Y (n_28));
-  TM_INV g7819(.A (u_cpu_cont_state[0]), .Y (n_27));
-  TM_INV g7820(.A (\u_cpu_dp_rf_RAM[1] [1]), .Y (n_26));
-  TM_INV g7821(.A (\u_cpu_dp_rf_RAM[1] [4]), .Y (n_25));
-  TM_INV g7822(.A (u_cpu_instr[2]), .Y (n_24));
-  TM_INV g7823(.A (u_cpu_dp_ra1[0]), .Y (n_23));
-  TM_INV g7824(.A (u_cpu_instr[28]), .Y (n_22));
-  TM_INV g7825(.A (\u_cpu_dp_rf_RAM[3] [2]), .Y (n_21));
-  TM_INV g7826(.A (\u_cpu_dp_rf_RAM[5] [6]), .Y (n_20));
-  TM_INV g7827(.A (u_cpu_dp_aluout[3]), .Y (n_19));
-  TM_INV g7828(.A (\u_cpu_dp_rf_RAM[5] [4]), .Y (n_18));
-  TM_INV g7829(.A (\u_cpu_dp_rf_RAM[5] [5]), .Y (n_17));
-  TM_INV g7830(.A (u_cpu_dp_aluout[0]), .Y (n_16));
-  TM_INV g7831(.A (\u_cpu_dp_rf_RAM[1] [7]), .Y (n_15));
-  TM_INV g7832(.A (u_cpu_dp_aluout[7]), .Y (n_14));
-  TM_INV g7833(.A (u_cpu_dp_ra1[1]), .Y (n_13));
-  TM_INV g7834(.A (u_cpu_instr[4]), .Y (n_12));
-  TM_INV g7835(.A (u_cpu_dp_n_19), .Y (n_11));
-  TM_INV g7836(.A (cpu_wdata[3]), .Y (n_10));
-  TM_INV g7837(.A (u_cpu_irwrite[2]), .Y (n_9));
-  TM_INV g7839(.A (sram_csb), .Y (n_7));
-  TM_INV g7840(.A (reset), .Y (n_6));
-  TM_INV g7841(.A (n_1332), .Y (n_5));
-  TM_INV g3(.A (n_1353), .Y (n_1354));
-  TM_NOR2 g2(.A (n_62), .B (n_1221), .Y (n_1353));
-  TM_INV g7845(.A (n_71), .Y (n_1356));
-  TM_NOR2 g7846(.A (n_3), .B (u_cpu_cont_n_1384), .Y (n_71));
+  TM_NOR2 g6571(.A (reset), .B (n_1161), .Y (n_1173));
+  TM_NOR2 g6572(.A (reset), .B (n_1163), .Y (n_1172));
+  TM_NOR2 g6573(.A (reset), .B (n_1159), .Y (n_1171));
+  TM_NOR2 g6574(.A (reset), .B (n_1157), .Y (n_1170));
+  TM_NOR2 g6575(.A (reset), .B (n_1165), .Y (n_1169));
+  TM_NOR2 g6576(.A (reset), .B (n_1155), .Y (n_1168));
+  TM_NOR2 g6577(.A (reset), .B (n_1153), .Y (n_1167));
+  TM_NOR2 g6578(.A (reset), .B (n_1152), .Y (n_1166));
+  TM_INV g6579(.A (n_1164), .Y (n_1165));
+  TM_NAND2 g6580(.A (n_1149), .B (n_1137), .Y (n_1164));
+  TM_INV g6581(.A (n_1162), .Y (n_1163));
+  TM_NAND2 g6582(.A (n_1148), .B (n_1138), .Y (n_1162));
+  TM_INV g6583(.A (n_1160), .Y (n_1161));
+  TM_NAND2 g6584(.A (n_1147), .B (n_1141), .Y (n_1160));
+  TM_INV g6585(.A (n_1158), .Y (n_1159));
+  TM_NAND2 g6586(.A (n_1146), .B (n_1136), .Y (n_1158));
+  TM_INV g6587(.A (n_1156), .Y (n_1157));
+  TM_NAND2 g6588(.A (n_1145), .B (n_1140), .Y (n_1156));
+  TM_INV g6589(.A (n_1154), .Y (n_1155));
+  TM_NAND2 g6590(.A (n_1143), .B (n_1139), .Y (n_1154));
+  TM_NOR2 g6591(.A (n_1151), .B (n_1135), .Y (n_1153));
+  TM_NOR2 g6592(.A (n_1150), .B (n_1134), .Y (n_1152));
+  TM_INV g6593(.A (n_1144), .Y (n_1151));
+  TM_INV g6594(.A (n_1142), .Y (n_1150));
+  TM_NAND2 g6595(.A (u_cpu_dp_pc[0]), .B (n_1133), .Y (n_1149));
+  TM_NAND2 g6596(.A (u_cpu_dp_pc[1]), .B (n_1133), .Y (n_1148));
+  TM_NAND2 g6597(.A (u_cpu_dp_pc[2]), .B (n_1133), .Y (n_1147));
+  TM_NAND2 g6598(.A (u_cpu_dp_pc[3]), .B (n_1133), .Y (n_1146));
+  TM_NAND2 g6599(.A (u_cpu_dp_pc[4]), .B (n_1133), .Y (n_1145));
+  TM_NAND2 g6600(.A (u_cpu_dp_pc[5]), .B (n_1133), .Y (n_1144));
+  TM_NAND2 g6601(.A (u_cpu_dp_pc[6]), .B (n_1133), .Y (n_1143));
+  TM_NAND2 g6602(.A (u_cpu_dp_pc[7]), .B (n_1133), .Y (n_1142));
+  TM_NAND2 g6603(.A (n_1047), .B (n_1132), .Y (n_1141));
+  TM_NAND2 g6604(.A (n_1097), .B (n_1132), .Y (n_1140));
+  TM_NAND2 g6605(.A (n_1119), .B (n_1132), .Y (n_1139));
+  TM_NAND2 g6606(.A (n_1030), .B (n_1132), .Y (n_1138));
+  TM_NAND2 g6607(.A (n_1126), .B (n_1132), .Y (n_1137));
+  TM_NAND2 g6608(.A (n_1083), .B (n_1132), .Y (n_1136));
+  TM_NOR2 g6609(.A (n_1110), .B (n_1133), .Y (n_1135));
+  TM_NOR2 g6610(.A (n_1118), .B (n_1133), .Y (n_1134));
+  TM_INV g6611(.A (n_1133), .Y (n_1132));
+  TM_NAND2 g6612(.A (n_3), .B (n_1131), .Y (n_1133));
+  TM_NAND2 g6613(.A (n_1289), .B (n_1130), .Y (n_1131));
+  TM_NOR2 g6614(.A (u_cpu_dp_src2mux_n_102), .B (n_1129), .Y (n_1130));
+  TM_NOR2 g6615(.A (n_165), .B (n_1128), .Y (n_1129));
+  TM_NAND2 g6616(.A (n_1099), .B (n_1127), .Y (n_1128));
+  TM_NOR2 g6618(.A (n_1022), .B (n_1124), .Y (n_1127));
+  TM_NAND2 g6619(.A (n_325), .B (n_1122), .Y (n_1126));
+  TM_NAND2 g6620(.A (n_98), .B (n_1121), .Y (n_1125));
+  TM_NAND2 g6621(.A (n_1009), .B (n_1123), .Y (n_1124));
+  TM_NOR2 g6622(.A (n_1111), .B (n_1120), .Y (n_1123));
+  TM_NAND2 g6623(.A (n_276), .B (n_1120), .Y (n_1122));
+  TM_NAND2 g6624(.A (n_3), .B (n_1120), .Y (n_1121));
+  TM_NAND2 g6625(.A (n_986), .B (n_1117), .Y (n_1120));
+  TM_NAND2 g6628(.A (n_307), .B (n_1113), .Y (n_1119));
+  TM_NOR2 g6629(.A (n_270), .B (n_1114), .Y (n_1118));
+  TM_NOR2 g6630(.A (n_907), .B (n_1112), .Y (n_1117));
+  TM_NAND2 g6631(.A (n_157), .B (n_1106), .Y (n_1116));
+  TM_NAND2 g6632(.A (n_97), .B (n_1108), .Y (n_1115));
+  TM_NAND2 g6633(.A (n_85), .B (n_1107), .Y (n_1114));
+  TM_NOR2 g6634(.A (n_87), .B (n_1109), .Y (n_1113));
+  TM_NOR2 g6635(.A (n_624), .B (n_1105), .Y (n_1112));
+  TM_NAND2 g6637(.A (n_1096), .B (n_1102), .Y (n_1111));
+  TM_NOR2 g6638(.A (n_361), .B (n_1103), .Y (n_1110));
+  TM_NOR2 g6639(.A (n_277), .B (n_1102), .Y (n_1109));
+  TM_NAND2 g6640(.A (n_3), .B (n_1101), .Y (n_1108));
+  TM_NAND2 g6641(.A (n_276), .B (n_1100), .Y (n_1107));
+  TM_NAND2 g6642(.A (n_3), .B (n_1100), .Y (n_1106));
+  TM_NOR2 g6643(.A (n_895), .B (n_1098), .Y (n_1105));
+  TM_NAND2 g6644(.A (n_133), .B (n_1093), .Y (n_1104));
+  TM_NAND2 g6645(.A (n_83), .B (n_1094), .Y (n_1103));
+  TM_INV g6646(.A (n_1102), .Y (n_1101));
+  TM_NOR2 g6647(.A (n_700), .B (n_1092), .Y (n_1102));
+  TM_INV g6648(.A (n_1100), .Y (n_1099));
+  TM_NOR2 g6649(.A (n_978), .B (n_1091), .Y (n_1100));
+  TM_NOR2 g6650(.A (n_623), .B (n_1095), .Y (n_1098));
+  TM_NAND2 g6652(.A (n_312), .B (n_1087), .Y (n_1097));
+  TM_NOR2 g6653(.A (n_1082), .B (n_1090), .Y (n_1096));
+  TM_NOR2 g6654(.A (n_721), .B (n_1088), .Y (n_1095));
+  TM_NAND2 g6655(.A (n_276), .B (n_1090), .Y (n_1094));
+  TM_NAND2 g6656(.A (n_3), .B (n_1090), .Y (n_1093));
+  TM_NAND2 g6657(.A (n_900), .B (n_1085), .Y (n_1092));
+  TM_NOR2 g6658(.A (n_623), .B (n_1086), .Y (n_1091));
+  TM_NAND2 g6659(.A (n_1076), .B (n_1084), .Y (n_1090));
+  TM_NAND2 g6660(.A (n_156), .B (n_1080), .Y (n_1089));
+  TM_NOR2 g6661(.A (n_714), .B (n_1079), .Y (n_1088));
+  TM_NOR2 g6662(.A (n_88), .B (n_1081), .Y (n_1087));
+  TM_NOR2 g6663(.A (n_625), .B (n_1079), .Y (n_1086));
+  TM_NAND2 g6664(.A (n_642), .B (n_1078), .Y (n_1085));
+  TM_NAND2 g6666(.A (n_681), .B (n_1069), .Y (n_1084));
+  TM_NAND2 g6667(.A (n_315), .B (n_1075), .Y (n_1083));
+  TM_NAND2 g6668(.A (n_1056), .B (n_1074), .Y (n_1082));
+  TM_NOR2 g6669(.A (n_277), .B (n_1074), .Y (n_1081));
+  TM_NAND2 g6670(.A (n_3), .B (n_1073), .Y (n_1080));
+  TM_NOR2 g6671(.A (n_1072), .B (n_1071), .Y (n_1079));
+  TM_NAND2 g6672(.A (n_1068), .B (n_1067), .Y (n_1078));
+  TM_NAND2 g6673(.A (n_128), .B (n_1060), .Y (n_1077));
+  TM_NOR2 g6674(.A (n_696), .B (n_1065), .Y (n_1076));
+  TM_NOR2 g6675(.A (n_80), .B (n_1062), .Y (n_1075));
+  TM_INV g6676(.A (n_1074), .Y (n_1073));
+  TM_NOR2 g6677(.A (n_699), .B (n_1059), .Y (n_1074));
+  TM_NOR2 g6678(.A (n_983), .B (n_1063), .Y (n_1072));
+  TM_INV g6679(.A (n_1070), .Y (n_1071));
+  TM_NAND2 g6680(.A (n_983), .B (n_1063), .Y (n_1070));
+  TM_NAND2 g6681(.A (n_643), .B (n_1061), .Y (n_1069));
+  TM_NAND2 g6682(.A (n_835), .B (n_1058), .Y (n_1068));
+  TM_INV g6683(.A (n_1066), .Y (n_1067));
+  TM_NOR2 g6684(.A (n_835), .B (n_1058), .Y (n_1066));
+  TM_INV g6685(.A (n_1064), .Y (n_1065));
+  TM_NAND2 g6686(.A (n_642), .B (n_1057), .Y (n_1064));
+  TM_NOR2 g6687(.A (n_904), .B (n_1054), .Y (n_1063));
+  TM_NOR2 g6688(.A (n_277), .B (n_1056), .Y (n_1062));
+  TM_NOR2 g6689(.A (n_691), .B (n_1051), .Y (n_1061));
+  TM_NAND2 g6690(.A (n_3), .B (n_1055), .Y (n_1060));
+  TM_NAND2 g6691(.A (n_899), .B (n_1049), .Y (n_1059));
+  TM_NAND2 g6692(.A (n_1053), .B (n_1052), .Y (n_1058));
+  TM_NOR2 g6693(.A (n_681), .B (n_1044), .Y (n_1057));
+  TM_INV g6694(.A (n_1055), .Y (n_1056));
+  TM_NAND2 g6695(.A (n_1041), .B (n_1048), .Y (n_1055));
+  TM_NOR2 g6696(.A (n_903), .B (n_1046), .Y (n_1054));
+  TM_NAND2 g6697(.A (n_682), .B (n_1045), .Y (n_1053));
+  TM_NAND2 g6698(.A (n_683), .B (n_1046), .Y (n_1052));
+  TM_INV g6699(.A (n_1050), .Y (n_1051));
+  TM_NAND2 g6700(.A (n_642), .B (n_1044), .Y (n_1050));
+  TM_NAND2 g6701(.A (n_642), .B (n_1043), .Y (n_1049));
+  TM_NAND2 g6703(.A (n_676), .B (n_1036), .Y (n_1048));
+  TM_NAND2 g6704(.A (n_319), .B (n_1039), .Y (n_1047));
+  TM_INV g6705(.A (n_1045), .Y (n_1046));
+  TM_NAND2 g6706(.A (n_913), .B (n_1042), .Y (n_1045));
+  TM_NOR2 g6707(.A (n_1038), .B (n_1037), .Y (n_1044));
+  TM_NAND2 g6708(.A (n_1035), .B (n_1034), .Y (n_1043));
+  TM_NAND2 g6710(.A (n_912), .B (n_1026), .Y (n_1042));
+  TM_NOR2 g6711(.A (n_690), .B (n_1032), .Y (n_1041));
+  TM_NAND2 g6712(.A (n_127), .B (n_1027), .Y (n_1040));
+  TM_NOR2 g6713(.A (n_86), .B (n_1029), .Y (n_1039));
+  TM_NOR2 g6714(.A (n_828), .B (n_1025), .Y (n_1038));
+  TM_NOR2 g6715(.A (n_829), .B (n_1026), .Y (n_1037));
+  TM_NAND2 g6716(.A (n_643), .B (n_1024), .Y (n_1036));
+  TM_NAND2 g6717(.A (n_833), .B (n_1023), .Y (n_1035));
+  TM_INV g6718(.A (n_1033), .Y (n_1034));
+  TM_NOR2 g6719(.A (n_833), .B (n_1023), .Y (n_1033));
+  TM_INV g6720(.A (n_1031), .Y (n_1032));
+  TM_NAND2 g6721(.A (n_642), .B (n_1020), .Y (n_1031));
+  TM_NAND2 g6722(.A (n_322), .B (n_1016), .Y (n_1030));
+  TM_NOR2 g6723(.A (n_277), .B (n_1021), .Y (n_1029));
+  TM_NAND2 g6724(.A (n_140), .B (n_1015), .Y (n_1028));
+  TM_NAND2 g6725(.A (n_3), .B (n_1022), .Y (n_1027));
+  TM_INV g6726(.A (n_1026), .Y (n_1025));
+  TM_NAND2 g6727(.A (n_902), .B (n_1019), .Y (n_1026));
+  TM_NOR2 g6728(.A (n_689), .B (n_1014), .Y (n_1024));
+  TM_NAND2 g6729(.A (n_1018), .B (n_1017), .Y (n_1023));
+  TM_INV g6730(.A (n_1021), .Y (n_1022));
+  TM_NOR2 g6731(.A (n_701), .B (n_1008), .Y (n_1021));
+  TM_NOR2 g6732(.A (n_676), .B (n_1007), .Y (n_1020));
+  TM_NAND2 g6733(.A (n_901), .B (n_1012), .Y (n_1019));
+  TM_NAND2 g6734(.A (n_677), .B (n_1012), .Y (n_1018));
+  TM_NAND2 g6735(.A (n_678), .B (n_1011), .Y (n_1017));
+  TM_NAND2 g6736(.A (n_276), .B (n_1010), .Y (n_1016));
+  TM_NAND2 g6737(.A (n_3), .B (n_1010), .Y (n_1015));
+  TM_INV g6738(.A (n_1013), .Y (n_1014));
+  TM_NAND2 g6739(.A (n_642), .B (n_1007), .Y (n_1013));
+  TM_INV g6740(.A (n_1012), .Y (n_1011));
+  TM_NAND2 g6741(.A (n_911), .B (n_1005), .Y (n_1012));
+  TM_INV g6742(.A (n_1009), .Y (n_1010));
+  TM_NOR2 g6743(.A (n_723), .B (n_1006), .Y (n_1009));
+  TM_NAND2 g6744(.A (n_908), .B (n_1002), .Y (n_1008));
+  TM_NOR2 g6745(.A (n_1004), .B (n_1003), .Y (n_1007));
+  TM_NAND2 g6746(.A (n_944), .B (n_998), .Y (n_1006));
+  TM_NAND2 g6747(.A (n_910), .B (n_1001), .Y (n_1005));
+  TM_NOR2 g6748(.A (n_826), .B (n_1000), .Y (n_1004));
+  TM_NOR2 g6749(.A (n_827), .B (n_1001), .Y (n_1003));
+  TM_NAND2 g6750(.A (n_642), .B (n_999), .Y (n_1002));
+  TM_INV g6753(.A (n_1001), .Y (n_1000));
+  TM_NAND2 g6754(.A (n_935), .B (n_997), .Y (n_1001));
+  TM_NAND2 g6755(.A (n_995), .B (n_0), .Y (n_999));
+  TM_NAND2 g6756(.A (n_642), .B (n_994), .Y (n_998));
+  TM_NAND2 g6757(.A (n_934), .B (n_991), .Y (n_997));
+  TM_NAND2 g6758(.A (n_7), .B (n_992), .Y (n_996));
+  TM_NAND2 g6760(.A (n_985), .B (n_991), .Y (n_995));
+  TM_NAND2 g6761(.A (n_989), .B (n_988), .Y (n_994));
+  TM_NAND2 g6762(.A (n_644), .B (n_990), .Y (n_993));
+  TM_NOR2 g6763(.A (n_980), .B (n_77), .Y (n_992));
+  TM_NAND2 g6765(.A (n_933), .B (n_979), .Y (n_991));
+  TM_NOR2 g6766(.A (n_418), .B (n_981), .Y (n_990));
+  TM_NAND2 g6767(.A (n_931), .B (n_984), .Y (n_989));
+  TM_INV g6768(.A (n_987), .Y (n_988));
+  TM_NOR2 g6769(.A (n_931), .B (n_984), .Y (n_987));
+  TM_INV g6802(.A (n_982), .Y (n_986));
+  TM_NOR2 g6829(.A (n_906), .B (n_753), .Y (n_982));
+  TM_NAND2 g6830(.A (n_285), .B (n_905), .Y (n_981));
+  TM_NOR2 g6831(.A (n_909), .B (n_2), .Y (n_980));
+  TM_NAND2 g6832(.A (n_931), .B (n_932), .Y (n_979));
+  TM_NAND2 g6833(.A (n_935), .B (n_934), .Y (n_985));
+  TM_NAND2 g6834(.A (n_933), .B (n_932), .Y (n_984));
+  TM_NOR2 g6835(.A (n_898), .B (n_897), .Y (n_983));
+  TM_NOR2 g6836(.A (n_622), .B (n_896), .Y (n_978));
+  TM_INV g6837(.A (n_947), .Y (n_977));
+  TM_NAND2 g6838(.A (n_893), .B (n_790), .Y (n_976));
+  TM_NAND2 g6839(.A (n_894), .B (n_791), .Y (n_975));
+  TM_NAND2 g6840(.A (n_892), .B (n_789), .Y (n_974));
+  TM_NAND2 g6841(.A (n_891), .B (n_788), .Y (n_973));
+  TM_NAND2 g6842(.A (n_890), .B (n_787), .Y (n_972));
+  TM_NAND2 g6843(.A (n_889), .B (n_786), .Y (n_971));
+  TM_NAND2 g6844(.A (n_888), .B (n_785), .Y (n_970));
+  TM_NAND2 g6845(.A (n_887), .B (n_784), .Y (n_969));
+  TM_NAND2 g6846(.A (n_886), .B (n_783), .Y (n_968));
+  TM_NAND2 g6847(.A (n_885), .B (n_777), .Y (n_967));
+  TM_NAND2 g6848(.A (n_884), .B (n_782), .Y (n_966));
+  TM_NAND2 g6849(.A (n_883), .B (n_781), .Y (n_965));
+  TM_NAND2 g6850(.A (n_882), .B (n_780), .Y (n_964));
+  TM_NAND2 g6851(.A (n_881), .B (n_779), .Y (n_963));
+  TM_NAND2 g6852(.A (n_880), .B (n_773), .Y (n_962));
+  TM_NAND2 g6853(.A (n_879), .B (n_778), .Y (n_961));
+  TM_NAND2 g6854(.A (n_859), .B (n_816), .Y (n_960));
+  TM_NAND2 g6855(.A (n_858), .B (n_813), .Y (n_959));
+  TM_NAND2 g6856(.A (n_857), .B (n_811), .Y (n_958));
+  TM_NAND2 g6857(.A (n_856), .B (n_815), .Y (n_957));
+  TM_NAND2 g6858(.A (n_855), .B (n_814), .Y (n_956));
+  TM_NAND2 g6859(.A (n_854), .B (n_818), .Y (n_955));
+  TM_NAND2 g6860(.A (n_853), .B (n_812), .Y (n_954));
+  TM_NAND2 g6861(.A (n_852), .B (n_817), .Y (n_953));
+  TM_NAND2 g6862(.A (n_851), .B (n_810), .Y (n_952));
+  TM_NAND2 g6863(.A (n_848), .B (n_809), .Y (n_951));
+  TM_NAND2 g6864(.A (n_850), .B (n_808), .Y (n_950));
+  TM_NAND2 g6865(.A (n_861), .B (n_806), .Y (n_949));
+  TM_NAND2 g6866(.A (n_860), .B (n_803), .Y (n_948));
+  TM_NOR2 g6867(.A (n_629), .B (n_878), .Y (n_947));
+  TM_NAND2 g6868(.A (n_849), .B (n_805), .Y (n_946));
+  TM_NAND2 g6869(.A (n_845), .B (n_804), .Y (n_945));
+  TM_NAND2 g6870(.A (n_672), .B (n_821), .Y (n_944));
+  TM_NAND2 g6871(.A (n_847), .B (n_807), .Y (n_943));
+  TM_NAND2 g6872(.A (n_877), .B (n_776), .Y (n_942));
+  TM_NAND2 g6873(.A (n_876), .B (n_775), .Y (n_941));
+  TM_NAND2 g6874(.A (n_875), .B (n_774), .Y (n_940));
+  TM_NAND2 g6875(.A (n_874), .B (n_772), .Y (n_939));
+  TM_NAND2 g6876(.A (n_873), .B (n_771), .Y (n_938));
+  TM_NAND2 g6877(.A (n_872), .B (n_770), .Y (n_937));
+  TM_NAND2 g6878(.A (n_871), .B (n_769), .Y (n_936));
+  TM_NAND2 g6879(.A (n_870), .B (n_768), .Y (n_930));
+  TM_NAND2 g6880(.A (n_844), .B (n_800), .Y (n_929));
+  TM_NAND2 g6881(.A (n_843), .B (n_799), .Y (n_928));
+  TM_NAND2 g6882(.A (n_842), .B (n_798), .Y (n_927));
+  TM_NAND2 g6883(.A (n_841), .B (n_797), .Y (n_926));
+  TM_NAND2 g6884(.A (n_840), .B (n_796), .Y (n_925));
+  TM_NAND2 g6885(.A (n_839), .B (n_795), .Y (n_924));
+  TM_NAND2 g6886(.A (n_838), .B (n_794), .Y (n_923));
+  TM_NAND2 g6887(.A (n_823), .B (n_793), .Y (n_922));
+  TM_NAND2 g6888(.A (n_869), .B (n_767), .Y (n_921));
+  TM_NAND2 g6889(.A (n_868), .B (n_766), .Y (n_920));
+  TM_NAND2 g6890(.A (n_867), .B (n_765), .Y (n_919));
+  TM_NAND2 g6891(.A (n_866), .B (n_764), .Y (n_918));
+  TM_NAND2 g6892(.A (n_865), .B (n_763), .Y (n_917));
+  TM_NAND2 g6893(.A (n_864), .B (n_762), .Y (n_916));
+  TM_NAND2 g6894(.A (n_863), .B (n_761), .Y (n_915));
+  TM_NAND2 g6895(.A (n_862), .B (n_792), .Y (n_914));
+  TM_NAND2 g6896(.A (n_681), .B (n_828), .Y (n_913));
+  TM_NAND2 g6897(.A (n_680), .B (n_829), .Y (n_912));
+  TM_NAND2 g6898(.A (n_676), .B (n_826), .Y (n_911));
+  TM_NAND2 g6899(.A (n_675), .B (n_827), .Y (n_910));
+  TM_NAND2 g6900(.A (n_674), .B (n_831), .Y (n_935));
+  TM_NOR2 g6901(.A (n_846), .B (n_75), .Y (n_909));
+  TM_NAND2 g6902(.A (n_673), .B (n_830), .Y (n_934));
+  TM_NAND2 g6903(.A (n_672), .B (n_837), .Y (n_933));
+  TM_NAND2 g6904(.A (n_671), .B (n_836), .Y (n_932));
+  TM_NAND2 g6905(.A (n_674), .B (n_760), .Y (n_908));
+  TM_NOR2 g6906(.A (n_641), .B (n_822), .Y (n_907));
+  TM_NOR2 g6907(.A (n_707), .B (n_757), .Y (n_906));
+  TM_NAND2 g6908(.A (n_13), .B (n_820), .Y (n_905));
+  TM_NAND2 g6909(.A (n_819), .B (n_802), .Y (n_931));
+  TM_NOR2 g6910(.A (n_682), .B (n_835), .Y (n_904));
+  TM_NOR2 g6911(.A (n_683), .B (n_834), .Y (n_903));
+  TM_NAND2 g6912(.A (n_678), .B (n_832), .Y (n_902));
+  TM_NAND2 g6913(.A (n_677), .B (n_833), .Y (n_901));
+  TM_NAND2 g6914(.A (n_683), .B (n_759), .Y (n_900));
+  TM_NAND2 g6915(.A (n_678), .B (n_758), .Y (n_899));
+  TM_NOR2 g6916(.A (n_685), .B (n_824), .Y (n_898));
+  TM_NOR2 g6917(.A (n_684), .B (n_825), .Y (n_897));
+  TM_NOR2 g6918(.A (n_703), .B (n_756), .Y (n_896));
+  TM_NOR2 g6919(.A (n_622), .B (n_801), .Y (n_895));
+  TM_NAND2 g6938(.A (\u_cpu_dp_rf_RAM[4] [0]), .B (n_720), .Y (n_894));
+  TM_NAND2 g6939(.A (\u_cpu_dp_rf_RAM[4] [1]), .B (n_720), .Y (n_893));
+  TM_NAND2 g6940(.A (\u_cpu_dp_rf_RAM[4] [2]), .B (n_720), .Y (n_892));
+  TM_NAND2 g6941(.A (\u_cpu_dp_rf_RAM[4] [3]), .B (n_720), .Y (n_891));
+  TM_NAND2 g6942(.A (\u_cpu_dp_rf_RAM[4] [4]), .B (n_720), .Y (n_890));
+  TM_NAND2 g6943(.A (\u_cpu_dp_rf_RAM[4] [5]), .B (n_720), .Y (n_889));
+  TM_NAND2 g6944(.A (\u_cpu_dp_rf_RAM[4] [6]), .B (n_720), .Y (n_888));
+  TM_NAND2 g6945(.A (\u_cpu_dp_rf_RAM[4] [7]), .B (n_720), .Y (n_887));
+  TM_NAND2 g6946(.A (\u_cpu_dp_rf_RAM[5] [0]), .B (n_747), .Y (n_886));
+  TM_NAND2 g6947(.A (\u_cpu_dp_rf_RAM[5] [1]), .B (n_747), .Y (n_885));
+  TM_NAND2 g6948(.A (\u_cpu_dp_rf_RAM[5] [2]), .B (n_747), .Y (n_884));
+  TM_NAND2 g6949(.A (\u_cpu_dp_rf_RAM[5] [3]), .B (n_747), .Y (n_883));
+  TM_NAND2 g6950(.A (\u_cpu_dp_rf_RAM[5] [4]), .B (n_747), .Y (n_882));
+  TM_NAND2 g6951(.A (\u_cpu_dp_rf_RAM[5] [5]), .B (n_747), .Y (n_881));
+  TM_NAND2 g6952(.A (\u_cpu_dp_rf_RAM[5] [6]), .B (n_747), .Y (n_880));
+  TM_NAND2 g6953(.A (\u_cpu_dp_rf_RAM[5] [7]), .B (n_747), .Y (n_879));
+  TM_NAND2 g6954(.A (n_296), .B (n_695), .Y (n_878));
+  TM_NAND2 g6955(.A (\u_cpu_dp_rf_RAM[1] [0]), .B (n_751), .Y (n_877));
+  TM_NAND2 g6956(.A (\u_cpu_dp_rf_RAM[1] [1]), .B (n_751), .Y (n_876));
+  TM_NAND2 g6957(.A (\u_cpu_dp_rf_RAM[1] [2]), .B (n_751), .Y (n_875));
+  TM_NAND2 g6958(.A (\u_cpu_dp_rf_RAM[1] [3]), .B (n_751), .Y (n_874));
+  TM_NAND2 g6959(.A (\u_cpu_dp_rf_RAM[1] [4]), .B (n_751), .Y (n_873));
+  TM_NAND2 g6960(.A (\u_cpu_dp_rf_RAM[1] [5]), .B (n_751), .Y (n_872));
+  TM_NAND2 g6961(.A (\u_cpu_dp_rf_RAM[1] [6]), .B (n_751), .Y (n_871));
+  TM_NAND2 g6962(.A (\u_cpu_dp_rf_RAM[1] [7]), .B (n_751), .Y (n_870));
+  TM_NAND2 g6963(.A (\u_cpu_dp_rf_RAM[3] [0]), .B (n_715), .Y (n_869));
+  TM_NAND2 g6964(.A (\u_cpu_dp_rf_RAM[3] [1]), .B (n_715), .Y (n_868));
+  TM_NAND2 g6965(.A (\u_cpu_dp_rf_RAM[3] [2]), .B (n_715), .Y (n_867));
+  TM_NAND2 g6966(.A (\u_cpu_dp_rf_RAM[3] [3]), .B (n_715), .Y (n_866));
+  TM_NAND2 g6967(.A (\u_cpu_dp_rf_RAM[3] [4]), .B (n_715), .Y (n_865));
+  TM_NAND2 g6968(.A (\u_cpu_dp_rf_RAM[3] [5]), .B (n_715), .Y (n_864));
+  TM_NAND2 g6969(.A (\u_cpu_dp_rf_RAM[3] [6]), .B (n_715), .Y (n_863));
+  TM_NAND2 g6970(.A (\u_cpu_dp_rf_RAM[3] [7]), .B (n_715), .Y (n_862));
+  TM_NAND2 g6971(.A (\u_cpu_dp_rf_RAM[7] [4]), .B (n_748), .Y (n_861));
+  TM_NAND2 g6972(.A (\u_cpu_dp_rf_RAM[7] [5]), .B (n_748), .Y (n_860));
+  TM_NAND2 g6973(.A (\u_cpu_dp_rf_RAM[6] [0]), .B (n_754), .Y (n_859));
+  TM_NAND2 g6974(.A (\u_cpu_dp_rf_RAM[6] [1]), .B (n_754), .Y (n_858));
+  TM_NAND2 g6975(.A (\u_cpu_dp_rf_RAM[6] [2]), .B (n_754), .Y (n_857));
+  TM_NAND2 g6976(.A (\u_cpu_dp_rf_RAM[6] [3]), .B (n_754), .Y (n_856));
+  TM_NAND2 g6977(.A (\u_cpu_dp_rf_RAM[6] [4]), .B (n_754), .Y (n_855));
+  TM_NAND2 g6978(.A (\u_cpu_dp_rf_RAM[6] [5]), .B (n_754), .Y (n_854));
+  TM_NAND2 g6979(.A (\u_cpu_dp_rf_RAM[6] [6]), .B (n_754), .Y (n_853));
+  TM_NAND2 g6980(.A (\u_cpu_dp_rf_RAM[6] [7]), .B (n_754), .Y (n_852));
+  TM_NAND2 g6981(.A (\u_cpu_dp_rf_RAM[7] [0]), .B (n_748), .Y (n_851));
+  TM_NAND2 g6982(.A (\u_cpu_dp_rf_RAM[7] [2]), .B (n_748), .Y (n_850));
+  TM_NAND2 g6983(.A (\u_cpu_dp_rf_RAM[7] [6]), .B (n_748), .Y (n_849));
+  TM_NAND2 g6984(.A (\u_cpu_dp_rf_RAM[7] [1]), .B (n_748), .Y (n_848));
+  TM_NAND2 g6985(.A (\u_cpu_dp_rf_RAM[7] [3]), .B (n_748), .Y (n_847));
+  TM_NOR2 g6986(.A (n_59), .B (n_733), .Y (n_846));
+  TM_NAND2 g6987(.A (\u_cpu_dp_rf_RAM[7] [7]), .B (n_748), .Y (n_845));
+  TM_NAND2 g6988(.A (\u_cpu_dp_rf_RAM[2] [0]), .B (n_717), .Y (n_844));
+  TM_NAND2 g6989(.A (\u_cpu_dp_rf_RAM[2] [1]), .B (n_717), .Y (n_843));
+  TM_NAND2 g6990(.A (\u_cpu_dp_rf_RAM[2] [2]), .B (n_717), .Y (n_842));
+  TM_NAND2 g6991(.A (\u_cpu_dp_rf_RAM[2] [3]), .B (n_717), .Y (n_841));
+  TM_NAND2 g6992(.A (\u_cpu_dp_rf_RAM[2] [4]), .B (n_717), .Y (n_840));
+  TM_NAND2 g6993(.A (\u_cpu_dp_rf_RAM[2] [5]), .B (n_717), .Y (n_839));
+  TM_NAND2 g6994(.A (\u_cpu_dp_rf_RAM[2] [6]), .B (n_717), .Y (n_838));
+  TM_INV g6995(.A (n_836), .Y (n_837));
+  TM_INV g6996(.A (n_834), .Y (n_835));
+  TM_INV g6997(.A (n_833), .Y (n_832));
+  TM_INV g6998(.A (n_830), .Y (n_831));
+  TM_INV g6999(.A (n_829), .Y (n_828));
+  TM_INV g7000(.A (n_827), .Y (n_826));
+  TM_INV g7001(.A (n_824), .Y (n_825));
+  TM_NAND2 g7002(.A (\u_cpu_dp_rf_RAM[2] [7]), .B (n_717), .Y (n_823));
+  TM_NAND2 g7003(.A (n_670), .B (n_753), .Y (n_822));
+  TM_NAND2 g7004(.A (n_643), .B (n_722), .Y (n_821));
+  TM_NAND2 g7005(.A (n_568), .B (n_727), .Y (n_820));
+  TM_NOR2 g7006(.A (n_724), .B (n_725), .Y (n_836));
+  TM_NAND2 g7007(.A (n_448), .B (n_753), .Y (n_819));
+  TM_NAND2 g7008(.A (n_455), .B (n_755), .Y (n_818));
+  TM_NAND2 g7009(.A (n_452), .B (n_755), .Y (n_817));
+  TM_NAND2 g7010(.A (n_460), .B (n_755), .Y (n_816));
+  TM_NAND2 g7011(.A (n_457), .B (n_755), .Y (n_815));
+  TM_NAND2 g7012(.A (n_456), .B (n_755), .Y (n_814));
+  TM_NAND2 g7013(.A (n_459), .B (n_755), .Y (n_813));
+  TM_NAND2 g7014(.A (n_453), .B (n_755), .Y (n_812));
+  TM_NAND2 g7015(.A (n_458), .B (n_755), .Y (n_811));
+  TM_NAND2 g7016(.A (n_460), .B (n_749), .Y (n_810));
+  TM_NAND2 g7017(.A (n_459), .B (n_749), .Y (n_809));
+  TM_NAND2 g7018(.A (n_458), .B (n_749), .Y (n_808));
+  TM_NAND2 g7019(.A (n_457), .B (n_749), .Y (n_807));
+  TM_NAND2 g7020(.A (n_456), .B (n_749), .Y (n_806));
+  TM_NAND2 g7021(.A (n_453), .B (n_749), .Y (n_805));
+  TM_NAND2 g7022(.A (n_452), .B (n_749), .Y (n_804));
+  TM_NAND2 g7023(.A (n_455), .B (n_749), .Y (n_803));
+  TM_NAND2 g7024(.A (n_713), .B (n_708), .Y (n_834));
+  TM_NOR2 g7025(.A (n_711), .B (n_712), .Y (n_833));
+  TM_NOR2 g7026(.A (n_709), .B (n_710), .Y (n_830));
+  TM_NAND2 g7027(.A (n_670), .B (n_752), .Y (n_802));
+  TM_NOR2 g7028(.A (n_670), .B (n_752), .Y (n_801));
+  TM_NOR2 g7029(.A (n_704), .B (n_705), .Y (n_829));
+  TM_NAND2 g7030(.A (n_460), .B (n_718), .Y (n_800));
+  TM_NAND2 g7031(.A (n_459), .B (n_718), .Y (n_799));
+  TM_NAND2 g7032(.A (n_458), .B (n_718), .Y (n_798));
+  TM_NAND2 g7033(.A (n_457), .B (n_718), .Y (n_797));
+  TM_NAND2 g7034(.A (n_456), .B (n_718), .Y (n_796));
+  TM_NAND2 g7035(.A (n_455), .B (n_718), .Y (n_795));
+  TM_NAND2 g7036(.A (n_453), .B (n_718), .Y (n_794));
+  TM_NAND2 g7037(.A (n_452), .B (n_718), .Y (n_793));
+  TM_NAND2 g7038(.A (n_452), .B (n_716), .Y (n_792));
+  TM_NAND2 g7039(.A (n_460), .B (n_719), .Y (n_791));
+  TM_NAND2 g7040(.A (n_459), .B (n_719), .Y (n_790));
+  TM_NAND2 g7041(.A (n_458), .B (n_719), .Y (n_789));
+  TM_NAND2 g7042(.A (n_457), .B (n_719), .Y (n_788));
+  TM_NAND2 g7043(.A (n_456), .B (n_719), .Y (n_787));
+  TM_NAND2 g7044(.A (n_455), .B (n_719), .Y (n_786));
+  TM_NAND2 g7045(.A (n_453), .B (n_719), .Y (n_785));
+  TM_NAND2 g7046(.A (n_452), .B (n_719), .Y (n_784));
+  TM_NAND2 g7047(.A (n_460), .B (n_746), .Y (n_783));
+  TM_NAND2 g7048(.A (n_458), .B (n_746), .Y (n_782));
+  TM_NAND2 g7049(.A (n_457), .B (n_746), .Y (n_781));
+  TM_NAND2 g7050(.A (n_456), .B (n_746), .Y (n_780));
+  TM_NAND2 g7051(.A (n_455), .B (n_746), .Y (n_779));
+  TM_NAND2 g7052(.A (n_452), .B (n_746), .Y (n_778));
+  TM_NAND2 g7053(.A (n_459), .B (n_746), .Y (n_777));
+  TM_NAND2 g7054(.A (n_460), .B (n_750), .Y (n_776));
+  TM_NAND2 g7055(.A (n_459), .B (n_750), .Y (n_775));
+  TM_NAND2 g7056(.A (n_458), .B (n_750), .Y (n_774));
+  TM_NAND2 g7057(.A (n_453), .B (n_746), .Y (n_773));
+  TM_NAND2 g7058(.A (n_457), .B (n_750), .Y (n_772));
+  TM_NAND2 g7059(.A (n_456), .B (n_750), .Y (n_771));
+  TM_NAND2 g7060(.A (n_455), .B (n_750), .Y (n_770));
+  TM_NAND2 g7061(.A (n_453), .B (n_750), .Y (n_769));
+  TM_NAND2 g7062(.A (n_452), .B (n_750), .Y (n_768));
+  TM_NAND2 g7063(.A (n_460), .B (n_716), .Y (n_767));
+  TM_NAND2 g7064(.A (n_459), .B (n_716), .Y (n_766));
+  TM_NAND2 g7065(.A (n_458), .B (n_716), .Y (n_765));
+  TM_NAND2 g7066(.A (n_457), .B (n_716), .Y (n_764));
+  TM_NAND2 g7067(.A (n_456), .B (n_716), .Y (n_763));
+  TM_NAND2 g7068(.A (n_455), .B (n_716), .Y (n_762));
+  TM_NAND2 g7069(.A (n_453), .B (n_716), .Y (n_761));
+  TM_NOR2 g7070(.A (n_697), .B (n_698), .Y (n_827));
+  TM_NAND2 g7071(.A (n_643), .B (n_694), .Y (n_760));
+  TM_NAND2 g7072(.A (n_643), .B (n_693), .Y (n_759));
+  TM_NAND2 g7073(.A (n_643), .B (n_692), .Y (n_758));
+  TM_NOR2 g7074(.A (n_622), .B (n_706), .Y (n_757));
+  TM_NOR2 g7075(.A (n_625), .B (n_702), .Y (n_756));
+  TM_NOR2 g7076(.A (n_688), .B (n_687), .Y (n_824));
+  TM_INV g7077(.A (n_755), .Y (n_754));
+  TM_INV g7078(.A (n_753), .Y (n_752));
+  TM_INV g7079(.A (n_751), .Y (n_750));
+  TM_INV g7080(.A (n_749), .Y (n_748));
+  TM_INV g7081(.A (n_747), .Y (n_746));
+  TM_NOR2 g7082(.A (n_393), .B (n_686), .Y (n_755));
+  TM_NAND2 g7083(.A (n_659), .B (n_137), .Y (n_745));
+  TM_NAND2 g7084(.A (n_658), .B (n_93), .Y (n_744));
+  TM_NAND2 g7085(.A (n_657), .B (n_101), .Y (n_743));
+  TM_NAND2 g7086(.A (n_633), .B (n_100), .Y (n_742));
+  TM_NAND2 g7087(.A (n_656), .B (n_158), .Y (n_741));
+  TM_NAND2 g7088(.A (n_655), .B (n_142), .Y (n_740));
+  TM_NAND2 g7089(.A (n_654), .B (n_152), .Y (n_739));
+  TM_NAND2 g7090(.A (n_640), .B (n_143), .Y (n_738));
+  TM_NAND2 g7091(.A (n_639), .B (n_141), .Y (n_737));
+  TM_NAND2 g7092(.A (n_635), .B (n_129), .Y (n_736));
+  TM_NAND2 g7093(.A (n_637), .B (n_134), .Y (n_735));
+  TM_NAND2 g7094(.A (n_638), .B (n_99), .Y (n_734));
+  TM_NOR2 g7095(.A (u_cpu_dp_src2mux_n_102), .B (n_630), .Y (n_753));
+  TM_NOR2 g7096(.A (n_414), .B (n_627), .Y (n_733));
+  TM_NAND2 g7097(.A (n_636), .B (n_155), .Y (n_732));
+  TM_NAND2 g7098(.A (n_644), .B (n_602), .Y (n_731));
+  TM_NAND2 g7099(.A (n_634), .B (n_131), .Y (n_730));
+  TM_NAND2 g7100(.A (n_393), .B (n_660), .Y (n_751));
+  TM_NAND2 g7101(.A (n_632), .B (n_154), .Y (n_729));
+  TM_NAND2 g7102(.A (n_631), .B (n_89), .Y (n_728));
+  TM_NOR2 g7103(.A (n_392), .B (n_686), .Y (n_749));
+  TM_NOR2 g7104(.A (n_567), .B (n_679), .Y (n_727));
+  TM_NAND2 g7105(.A (n_626), .B (n_662), .Y (n_726));
+  TM_NAND2 g7106(.A (n_393), .B (n_669), .Y (n_747));
+  TM_NOR2 g7107(.A (n_448), .B (n_645), .Y (n_725));
+  TM_NOR2 g7108(.A (n_447), .B (n_646), .Y (n_724));
+  TM_NOR2 g7109(.A (n_643), .B (n_645), .Y (n_723));
+  TM_NAND2 g7110(.A (n_623), .B (n_646), .Y (n_722));
+  TM_NOR2 g7111(.A (n_684), .B (n_667), .Y (n_721));
+  TM_INV g7112(.A (n_720), .Y (n_719));
+  TM_INV g7113(.A (n_718), .Y (n_717));
+  TM_INV g7114(.A (n_716), .Y (n_715));
+  TM_NOR2 g7115(.A (n_685), .B (n_668), .Y (n_714));
+  TM_NAND2 g7116(.A (n_392), .B (n_669), .Y (n_720));
+  TM_NAND2 g7117(.A (n_447), .B (n_665), .Y (n_713));
+  TM_NOR2 g7118(.A (n_448), .B (n_664), .Y (n_712));
+  TM_NOR2 g7119(.A (n_447), .B (n_663), .Y (n_711));
+  TM_NOR2 g7120(.A (n_448), .B (n_653), .Y (n_710));
+  TM_NOR2 g7121(.A (n_447), .B (n_652), .Y (n_709));
+  TM_NAND2 g7122(.A (n_448), .B (n_666), .Y (n_708));
+  TM_NOR2 g7123(.A (n_670), .B (n_641), .Y (n_707));
+  TM_NAND2 g7124(.A (n_624), .B (n_670), .Y (n_706));
+  TM_NOR2 g7125(.A (n_448), .B (n_650), .Y (n_705));
+  TM_NOR2 g7126(.A (n_447), .B (n_649), .Y (n_704));
+  TM_NOR2 g7127(.A (n_685), .B (n_667), .Y (n_703));
+  TM_NOR2 g7128(.A (n_684), .B (n_668), .Y (n_702));
+  TM_NOR2 g7129(.A (n_643), .B (n_653), .Y (n_701));
+  TM_NOR2 g7130(.A (n_643), .B (n_666), .Y (n_700));
+  TM_NOR2 g7131(.A (n_643), .B (n_664), .Y (n_699));
+  TM_NOR2 g7132(.A (n_393), .B (n_651), .Y (n_718));
+  TM_NOR2 g7133(.A (n_392), .B (n_651), .Y (n_716));
+  TM_NOR2 g7134(.A (n_448), .B (n_648), .Y (n_698));
+  TM_NOR2 g7135(.A (n_447), .B (n_647), .Y (n_697));
+  TM_NOR2 g7136(.A (n_643), .B (n_650), .Y (n_696));
+  TM_NAND2 g7137(.A (u_cpu_cont_state[0]), .B (n_628), .Y (n_695));
+  TM_NAND2 g7138(.A (n_623), .B (n_652), .Y (n_694));
+  TM_NAND2 g7139(.A (n_623), .B (n_665), .Y (n_693));
+  TM_NAND2 g7140(.A (n_623), .B (n_663), .Y (n_692));
+  TM_NOR2 g7141(.A (n_622), .B (n_650), .Y (n_691));
+  TM_NOR2 g7142(.A (n_643), .B (n_648), .Y (n_690));
+  TM_NOR2 g7143(.A (n_622), .B (n_648), .Y (n_689));
+  TM_NOR2 g7144(.A (n_448), .B (n_667), .Y (n_688));
+  TM_NOR2 g7145(.A (n_447), .B (n_668), .Y (n_687));
+  TM_INV g7146(.A (n_685), .Y (n_684));
+  TM_INV g7147(.A (n_683), .Y (n_682));
+  TM_INV g7148(.A (n_681), .Y (n_680));
+  TM_INV g7149(.A (n_661), .Y (n_679));
+  TM_INV g7150(.A (n_678), .Y (n_677));
+  TM_INV g7151(.A (n_676), .Y (n_675));
+  TM_INV g7152(.A (n_674), .Y (n_673));
+  TM_INV g7153(.A (n_672), .Y (n_671));
+  TM_INV g7154(.A (n_668), .Y (n_667));
+  TM_INV g7155(.A (n_666), .Y (n_665));
+  TM_INV g7156(.A (n_664), .Y (n_663));
+  TM_NAND2 g7157(.A (done), .B (n_591), .Y (n_662));
+  TM_NAND2 g7158(.A (n_389), .B (n_592), .Y (n_686));
+  TM_NAND2 g7159(.A (n_599), .B (n_620), .Y (n_685));
+  TM_NAND2 g7160(.A (n_589), .B (n_619), .Y (n_683));
+  TM_NAND2 g7161(.A (n_587), .B (n_618), .Y (n_681));
+  TM_NAND2 g7162(.A (u_cpu_instr[27]), .B (n_594), .Y (n_661));
+  TM_NAND2 g7163(.A (n_601), .B (n_616), .Y (n_678));
+  TM_NAND2 g7164(.A (n_583), .B (n_613), .Y (n_676));
+  TM_NAND2 g7165(.A (n_582), .B (n_612), .Y (n_674));
+  TM_NAND2 g7166(.A (n_580), .B (n_611), .Y (n_672));
+  TM_NAND2 g7167(.A (n_576), .B (n_609), .Y (n_670));
+  TM_NOR2 g7168(.A (n_389), .B (n_596), .Y (n_660));
+  TM_NOR2 g7169(.A (n_389), .B (n_593), .Y (n_669));
+  TM_NOR2 g7170(.A (n_552), .B (n_598), .Y (n_668));
+  TM_NAND2 g7171(.A (n_600), .B (n_3), .Y (n_659));
+  TM_NAND2 g7172(.A (n_608), .B (n_3), .Y (n_658));
+  TM_NOR2 g7173(.A (n_562), .B (n_588), .Y (n_666));
+  TM_NAND2 g7174(.A (n_615), .B (n_3), .Y (n_657));
+  TM_NAND2 g7175(.A (n_617), .B (n_3), .Y (n_656));
+  TM_NAND2 g7176(.A (n_605), .B (n_3), .Y (n_655));
+  TM_NOR2 g7177(.A (n_559), .B (n_584), .Y (n_664));
+  TM_NAND2 g7178(.A (n_614), .B (n_3), .Y (n_654));
+  TM_INV g7179(.A (n_653), .Y (n_652));
+  TM_INV g7180(.A (n_650), .Y (n_649));
+  TM_INV g7181(.A (n_648), .Y (n_647));
+  TM_INV g7182(.A (n_646), .Y (n_645));
+  TM_INV g7183(.A (n_642), .Y (n_641));
+  TM_NAND2 g7184(.A (n_603), .B (n_3), .Y (n_640));
+  TM_NAND2 g7185(.A (n_607), .B (n_3), .Y (n_639));
+  TM_NOR2 g7186(.A (n_554), .B (n_581), .Y (n_653));
+  TM_NAND2 g7187(.A (n_578), .B (n_3), .Y (n_638));
+  TM_NAND2 g7188(.A (n_610), .B (n_3), .Y (n_637));
+  TM_NAND2 g7189(.A (n_575), .B (n_3), .Y (n_636));
+  TM_NAND2 g7190(.A (n_606), .B (n_3), .Y (n_635));
+  TM_NAND2 g7191(.A (n_604), .B (n_3), .Y (n_634));
+  TM_NAND2 g7192(.A (n_585), .B (n_3), .Y (n_633));
+  TM_NAND2 g7193(.A (n_572), .B (n_3), .Y (n_632));
+  TM_NAND2 g7194(.A (n_389), .B (n_597), .Y (n_651));
+  TM_NAND2 g7195(.A (n_621), .B (n_3), .Y (n_631));
+  TM_NOR2 g7196(.A (n_519), .B (n_586), .Y (n_650));
+  TM_NAND2 g7197(.A (n_405), .B (n_577), .Y (n_630));
+  TM_NOR2 g7198(.A (n_517), .B (n_574), .Y (n_648));
+  TM_NAND2 g7199(.A (n_397), .B (n_579), .Y (n_646));
+  TM_NAND2 g7200(.A (n_570), .B (n_400), .Y (n_629));
+  TM_NAND2 g7201(.A (n_571), .B (n_595), .Y (n_628));
+  TM_NOR2 g7202(.A (u_cpu_cont_state[0]), .B (n_573), .Y (n_627));
+  TM_NAND2 g7203(.A (n_7), .B (n_590), .Y (n_626));
+  TM_NAND2 g7204(.A (u_cpu_cont_state[1]), .B (n_569), .Y (n_644));
+  TM_NAND2 g7205(.A (n_625), .B (n_623), .Y (n_643));
+  TM_NOR2 g7206(.A (n_625), .B (n_623), .Y (n_642));
+  TM_INV g7207(.A (n_625), .Y (n_624));
+  TM_INV g7208(.A (n_623), .Y (n_622));
+  TM_NAND2 g7209(.A (n_564), .B (n_538), .Y (n_621));
+  TM_NAND2 g7210(.A (u_cpu_dp_pc[7]), .B (n_547), .Y (n_620));
+  TM_NAND2 g7211(.A (u_cpu_dp_pc[6]), .B (n_547), .Y (n_619));
+  TM_NAND2 g7212(.A (u_cpu_dp_pc[5]), .B (n_547), .Y (n_618));
+  TM_NAND2 g7213(.A (n_527), .B (n_561), .Y (n_617));
+  TM_NAND2 g7214(.A (u_cpu_dp_pc[4]), .B (n_547), .Y (n_616));
+  TM_NAND2 g7215(.A (n_534), .B (n_543), .Y (n_615));
+  TM_NAND2 g7216(.A (n_522), .B (n_557), .Y (n_614));
+  TM_NAND2 g7217(.A (u_cpu_dp_pc[3]), .B (n_547), .Y (n_613));
+  TM_NAND2 g7218(.A (u_cpu_dp_pc[2]), .B (n_547), .Y (n_612));
+  TM_NAND2 g7219(.A (u_cpu_dp_pc[1]), .B (n_547), .Y (n_611));
+  TM_NAND2 g7220(.A (n_546), .B (n_531), .Y (n_610));
+  TM_NAND2 g7221(.A (u_cpu_dp_pc[0]), .B (n_547), .Y (n_609));
+  TM_NAND2 g7222(.A (n_529), .B (n_563), .Y (n_608));
+  TM_NAND2 g7223(.A (n_526), .B (n_555), .Y (n_607));
+  TM_NAND2 g7224(.A (n_532), .B (n_553), .Y (n_606));
+  TM_NAND2 g7225(.A (n_523), .B (n_560), .Y (n_605));
+  TM_NAND2 g7226(.A (n_542), .B (n_524), .Y (n_604));
+  TM_NAND2 g7227(.A (n_525), .B (n_556), .Y (n_603));
+  TM_NOR2 g7228(.A (n_514), .B (n_518), .Y (n_602));
+  TM_NAND2 g7229(.A (u_cpu_dp_a[4]), .B (n_548), .Y (n_601));
+  TM_NOR2 g7230(.A (n_421), .B (n_549), .Y (n_625));
+  TM_NAND2 g7231(.A (n_536), .B (n_541), .Y (n_600));
+  TM_NOR2 g7232(.A (n_451), .B (n_549), .Y (n_623));
+  TM_NAND2 g7233(.A (u_cpu_dp_a[7]), .B (n_548), .Y (n_599));
+  TM_NOR2 g7234(.A (n_39), .B (n_566), .Y (n_598));
+  TM_INV g7235(.A (n_596), .Y (n_597));
+  TM_INV g7236(.A (n_594), .Y (n_595));
+  TM_INV g7237(.A (n_592), .Y (n_593));
+  TM_INV g7238(.A (n_590), .Y (n_591));
+  TM_NAND2 g7239(.A (u_cpu_dp_a[6]), .B (n_548), .Y (n_589));
+  TM_NOR2 g7240(.A (n_40), .B (n_566), .Y (n_588));
+  TM_NAND2 g7241(.A (u_cpu_dp_a[5]), .B (n_548), .Y (n_587));
+  TM_NOR2 g7242(.A (n_11), .B (n_566), .Y (n_586));
+  TM_NAND2 g7243(.A (n_533), .B (n_558), .Y (n_585));
+  TM_NOR2 g7244(.A (n_35), .B (n_566), .Y (n_584));
+  TM_NAND2 g7245(.A (u_cpu_dp_a[3]), .B (n_548), .Y (n_583));
+  TM_NAND2 g7246(.A (u_cpu_dp_a[2]), .B (n_548), .Y (n_582));
+  TM_NOR2 g7247(.A (n_17), .B (n_566), .Y (n_581));
+  TM_NAND2 g7248(.A (u_cpu_dp_a[1]), .B (n_548), .Y (n_580));
+  TM_NAND2 g7249(.A (cpu_wdata[1]), .B (n_565), .Y (n_579));
+  TM_NAND2 g7250(.A (n_530), .B (n_544), .Y (n_578));
+  TM_NAND2 g7251(.A (cpu_wdata[0]), .B (n_565), .Y (n_577));
+  TM_NAND2 g7252(.A (u_cpu_dp_a[0]), .B (n_548), .Y (n_576));
+  TM_NAND2 g7253(.A (n_528), .B (n_545), .Y (n_575));
+  TM_NOR2 g7254(.A (n_30), .B (n_566), .Y (n_574));
+  TM_NOR2 g7255(.A (u_cpu_instr[31]), .B (n_551), .Y (n_573));
+  TM_NAND2 g7256(.A (n_540), .B (n_3), .Y (n_596));
+  TM_NAND2 g7257(.A (n_520), .B (n_539), .Y (n_572));
+  TM_NOR2 g7258(.A (n_396), .B (n_516), .Y (n_571));
+  TM_NAND2 g7259(.A (n_550), .B (n_274), .Y (n_570));
+  TM_NOR2 g7260(.A (u_cpu_instr[28]), .B (n_535), .Y (n_594));
+  TM_NOR2 g7261(.A (u_cpu_cont_state[0]), .B (n_513), .Y (n_569));
+  TM_NOR2 g7262(.A (n_521), .B (n_4), .Y (n_592));
+  TM_NAND2 g7263(.A (n_120), .B (n_515), .Y (n_568));
+  TM_NOR2 g7264(.A (n_512), .B (n_275), .Y (n_567));
+  TM_NAND2 g7265(.A (n_7), .B (n_537), .Y (n_590));
+  TM_INV g7266(.A (n_566), .Y (n_565));
+  TM_NOR2 g7290(.A (n_507), .B (n_509), .Y (n_564));
+  TM_NAND2 g7291(.A (n_282), .B (n_506), .Y (n_566));
+  TM_NOR2 g7292(.A (n_501), .B (n_503), .Y (n_563));
+  TM_NAND2 g7293(.A (n_409), .B (n_420), .Y (n_562));
+  TM_NOR2 g7294(.A (n_471), .B (n_496), .Y (n_561));
+  TM_NOR2 g7295(.A (n_495), .B (n_494), .Y (n_560));
+  TM_NAND2 g7296(.A (n_411), .B (n_402), .Y (n_559));
+  TM_NOR2 g7297(.A (n_490), .B (n_508), .Y (n_558));
+  TM_NOR2 g7298(.A (n_504), .B (n_479), .Y (n_557));
+  TM_NOR2 g7299(.A (n_491), .B (n_492), .Y (n_556));
+  TM_NOR2 g7300(.A (n_488), .B (n_433), .Y (n_555));
+  TM_NAND2 g7301(.A (n_410), .B (n_403), .Y (n_554));
+  TM_NOR2 g7302(.A (n_486), .B (n_485), .Y (n_553));
+  TM_NAND2 g7303(.A (n_412), .B (n_422), .Y (n_552));
+  TM_INV g7304(.A (n_550), .Y (n_551));
+  TM_INV g7305(.A (n_548), .Y (n_547));
+  TM_NOR2 g7306(.A (n_482), .B (n_483), .Y (n_546));
+  TM_NOR2 g7307(.A (n_475), .B (n_477), .Y (n_545));
+  TM_NOR2 g7308(.A (n_466), .B (n_474), .Y (n_544));
+  TM_NOR2 g7309(.A (n_499), .B (n_476), .Y (n_543));
+  TM_NOR2 g7310(.A (n_438), .B (n_440), .Y (n_542));
+  TM_NOR2 g7311(.A (n_502), .B (n_497), .Y (n_541));
+  TM_NOR2 g7312(.A (n_445), .B (n_388), .Y (n_540));
+  TM_NOR2 g7313(.A (n_424), .B (n_425), .Y (n_539));
+  TM_NOR2 g7314(.A (n_242), .B (n_511), .Y (n_538));
+  TM_NAND2 g7315(.A (run), .B (n_454), .Y (n_537));
+  TM_NOR2 g7316(.A (n_395), .B (n_481), .Y (n_536));
+  TM_NAND2 g7317(.A (n_71), .B (n_449), .Y (n_535));
+  TM_NOR2 g7318(.A (n_234), .B (n_500), .Y (n_534));
+  TM_NOR2 g7319(.A (n_390), .B (n_441), .Y (n_533));
+  TM_NOR2 g7320(.A (n_229), .B (n_487), .Y (n_532));
+  TM_NOR2 g7321(.A (n_211), .B (n_484), .Y (n_531));
+  TM_NOR2 g7322(.A (n_394), .B (n_480), .Y (n_530));
+  TM_NOR2 g7323(.A (n_227), .B (n_505), .Y (n_529));
+  TM_NOR2 g7324(.A (n_391), .B (n_478), .Y (n_528));
+  TM_NOR2 g7325(.A (n_247), .B (n_498), .Y (n_527));
+  TM_NOR2 g7326(.A (n_220), .B (n_489), .Y (n_526));
+  TM_NOR2 g7327(.A (n_231), .B (n_493), .Y (n_525));
+  TM_NOR2 g7328(.A (n_196), .B (n_462), .Y (n_524));
+  TM_NOR2 g7329(.A (n_250), .B (n_473), .Y (n_523));
+  TM_NOR2 g7330(.A (n_254), .B (n_464), .Y (n_522));
+  TM_NOR2 g7331(.A (n_443), .B (n_13), .Y (n_550));
+  TM_NAND2 g7332(.A (n_446), .B (n_388), .Y (n_521));
+  TM_NOR2 g7333(.A (n_387), .B (n_430), .Y (n_520));
+  TM_NAND2 g7334(.A (n_417), .B (n_168), .Y (n_549));
+  TM_NAND2 g7335(.A (n_408), .B (n_404), .Y (n_519));
+  TM_NAND2 g7336(.A (n_406), .B (n_186), .Y (n_518));
+  TM_NAND2 g7337(.A (n_407), .B (n_399), .Y (n_517));
+  TM_NOR2 g7338(.A (n_121), .B (n_450), .Y (n_516));
+  TM_NOR2 g7339(.A (n_33), .B (n_450), .Y (n_515));
+  TM_NOR2 g7340(.A (n_280), .B (n_413), .Y (n_514));
+  TM_NAND2 g7341(.A (n_401), .B (n_274), .Y (n_513));
+  TM_NOR2 g7342(.A (n_419), .B (n_22), .Y (n_512));
+  TM_NAND2 g7343(.A (n_165), .B (n_398), .Y (n_548));
+  TM_NAND2 g7352(.A (n_374), .B (n_384), .Y (n_511));
+  TM_NAND2 g7353(.A (n_382), .B (n_204), .Y (n_510));
+  TM_NAND2 g7354(.A (n_329), .B (n_255), .Y (n_509));
+  TM_NAND2 g7355(.A (n_372), .B (n_237), .Y (n_508));
+  TM_NAND2 g7356(.A (n_286), .B (n_232), .Y (n_507));
+  TM_NOR2 g7357(.A (n_281), .B (u_cpu_dp_src2mux_n_102), .Y (n_506));
+  TM_NAND2 g7358(.A (n_363), .B (n_333), .Y (n_505));
+  TM_NAND2 g7359(.A (n_215), .B (n_308), .Y (n_504));
+  TM_NAND2 g7360(.A (n_332), .B (n_248), .Y (n_503));
+  TM_NAND2 g7361(.A (n_336), .B (n_337), .Y (n_502));
+  TM_NAND2 g7362(.A (n_213), .B (n_327), .Y (n_501));
+  TM_NAND2 g7363(.A (n_324), .B (n_222), .Y (n_500));
+  TM_NAND2 g7364(.A (n_226), .B (n_369), .Y (n_499));
+  TM_NAND2 g7365(.A (n_300), .B (n_263), .Y (n_498));
+  TM_NAND2 g7366(.A (n_304), .B (n_219), .Y (n_497));
+  TM_NAND2 g7367(.A (n_371), .B (n_316), .Y (n_496));
+  TM_NAND2 g7368(.A (n_210), .B (n_350), .Y (n_495));
+  TM_NAND2 g7369(.A (n_311), .B (n_335), .Y (n_494));
+  TM_NAND2 g7370(.A (n_349), .B (n_358), .Y (n_493));
+  TM_NAND2 g7371(.A (n_355), .B (n_235), .Y (n_492));
+  TM_NAND2 g7372(.A (n_218), .B (n_362), .Y (n_491));
+  TM_NAND2 g7373(.A (n_313), .B (n_269), .Y (n_490));
+  TM_NAND2 g7374(.A (n_360), .B (n_379), .Y (n_489));
+  TM_NAND2 g7375(.A (n_267), .B (n_330), .Y (n_488));
+  TM_NAND2 g7376(.A (n_314), .B (n_216), .Y (n_487));
+  TM_NAND2 g7377(.A (n_197), .B (n_289), .Y (n_486));
+  TM_NAND2 g7378(.A (n_320), .B (n_302), .Y (n_485));
+  TM_NAND2 g7379(.A (n_352), .B (n_351), .Y (n_484));
+  TM_NAND2 g7380(.A (n_348), .B (n_240), .Y (n_483));
+  TM_NAND2 g7381(.A (n_347), .B (n_238), .Y (n_482));
+  TM_NAND2 g7382(.A (n_221), .B (n_239), .Y (n_481));
+  TM_NAND2 g7383(.A (n_230), .B (n_236), .Y (n_480));
+  TM_NAND2 g7384(.A (n_364), .B (n_233), .Y (n_479));
+  TM_NAND2 g7385(.A (n_228), .B (n_251), .Y (n_478));
+  TM_NAND2 g7386(.A (n_339), .B (n_224), .Y (n_477));
+  TM_NAND2 g7387(.A (n_334), .B (n_367), .Y (n_476));
+  TM_NAND2 g7388(.A (n_338), .B (n_356), .Y (n_475));
+  TM_NAND2 g7389(.A (n_357), .B (n_223), .Y (n_474));
+  TM_NAND2 g7390(.A (n_299), .B (n_253), .Y (n_473));
+  TM_NAND2 g7391(.A (n_178), .B (n_375), .Y (n_472));
+  TM_NAND2 g7392(.A (n_225), .B (n_318), .Y (n_471));
+  TM_NAND2 g7393(.A (n_175), .B (n_331), .Y (n_470));
+  TM_NAND2 g7394(.A (n_180), .B (n_326), .Y (n_469));
+  TM_NAND2 g7395(.A (n_176), .B (n_321), .Y (n_468));
+  TM_NAND2 g7396(.A (n_181), .B (n_344), .Y (n_467));
+  TM_NAND2 g7397(.A (n_328), .B (n_323), .Y (n_466));
+  TM_NAND2 g7398(.A (n_212), .B (n_310), .Y (n_465));
+  TM_NAND2 g7399(.A (n_365), .B (n_298), .Y (n_464));
+  TM_NAND2 g7400(.A (n_246), .B (n_309), .Y (n_463));
+  TM_NAND2 g7401(.A (n_305), .B (n_368), .Y (n_462));
+  TM_NAND2 g7402(.A (n_342), .B (n_199), .Y (n_461));
+  TM_INV g7403(.A (n_427), .Y (n_454));
+  TM_INV g7404(.A (n_423), .Y (n_451));
+  TM_INV g7405(.A (n_450), .Y (n_449));
+  TM_INV g7406(.A (n_448), .Y (n_447));
+  TM_INV g7407(.A (n_445), .Y (n_446));
+  TM_NAND2 g7408(.A (n_303), .B (n_214), .Y (n_444));
+  TM_NAND2 g7409(.A (u_cpu_instr[29]), .B (n_279), .Y (n_443));
+  TM_NAND2 g7410(.A (n_301), .B (n_183), .Y (n_442));
+  TM_NAND2 g7411(.A (n_217), .B (n_260), .Y (n_441));
+  TM_NAND2 g7412(.A (n_297), .B (n_261), .Y (n_440));
+  TM_NAND2 g7413(.A (n_191), .B (n_200), .Y (n_439));
+  TM_NAND2 g7414(.A (n_295), .B (n_208), .Y (n_438));
+  TM_NAND2 g7415(.A (n_190), .B (n_209), .Y (n_437));
+  TM_NAND2 g7416(.A (n_187), .B (n_252), .Y (n_436));
+  TM_NAND2 g7417(.A (n_288), .B (n_245), .Y (n_460));
+  TM_NAND2 g7418(.A (n_193), .B (n_201), .Y (n_435));
+  TM_NAND2 g7419(.A (n_294), .B (n_202), .Y (n_459));
+  TM_NAND2 g7420(.A (n_194), .B (n_249), .Y (n_434));
+  TM_NAND2 g7421(.A (n_317), .B (n_241), .Y (n_433));
+  TM_NAND2 g7422(.A (n_377), .B (n_266), .Y (n_458));
+  TM_NAND2 g7423(.A (n_373), .B (n_207), .Y (n_432));
+  TM_NAND2 g7424(.A (n_293), .B (n_256), .Y (n_457));
+  TM_NAND2 g7425(.A (n_292), .B (n_206), .Y (n_431));
+  TM_NAND2 g7426(.A (n_291), .B (n_203), .Y (n_456));
+  TM_NAND2 g7427(.A (n_258), .B (n_265), .Y (n_430));
+  TM_NAND2 g7428(.A (n_343), .B (n_198), .Y (n_455));
+  TM_NAND2 g7429(.A (n_192), .B (n_205), .Y (n_429));
+  TM_NAND2 g7430(.A (n_380), .B (n_182), .Y (n_428));
+  TM_NAND2 g7431(.A (n_159), .B (n_244), .Y (n_427));
+  TM_NAND2 g7432(.A (n_370), .B (n_257), .Y (n_453));
+  TM_NAND2 g7433(.A (n_290), .B (n_262), .Y (n_452));
+  TM_NAND2 g7434(.A (n_381), .B (n_264), .Y (n_426));
+  TM_NAND2 g7435(.A (n_345), .B (n_243), .Y (n_425));
+  TM_NAND2 g7436(.A (n_271), .B (n_306), .Y (n_424));
+  TM_NAND2 g7437(.A (u_cpu_instr[1]), .B (n_284), .Y (n_423));
+  TM_NAND2 g7438(.A (u_cpu_dp_n_59), .B (n_283), .Y (n_422));
+  TM_NOR2 g7439(.A (u_cpu_instr[1]), .B (n_376), .Y (n_421));
+  TM_NAND2 g7440(.A (u_cpu_dp_n_58), .B (n_283), .Y (n_420));
+  TM_NOR2 g7441(.A (n_74), .B (n_278), .Y (n_419));
+  TM_NAND2 g7442(.A (n_74), .B (n_274), .Y (n_450));
+  TM_NOR2 g7443(.A (n_6), .B (n_272), .Y (n_418));
+  TM_NAND2 g7444(.A (n_12), .B (n_284), .Y (n_417));
+  TM_NAND2 g7445(.A (n_179), .B (n_189), .Y (n_416));
+  TM_NAND2 g7446(.A (n_188), .B (n_184), .Y (n_415));
+  TM_NAND2 g7447(.A (n_195), .B (n_165), .Y (n_448));
+  TM_NOR2 g7448(.A (n_185), .B (u_cpu_cont_state[1]), .Y (n_414));
+  TM_NAND2 g7449(.A (n_279), .B (n_102), .Y (n_413));
+  TM_NAND2 g7450(.A (u_cpu_instr[5]), .B (n_281), .Y (n_412));
+  TM_NAND2 g7451(.A (u_cpu_instr[2]), .B (n_281), .Y (n_411));
+  TM_NAND2 g7452(.A (u_cpu_instr[0]), .B (n_281), .Y (n_410));
+  TM_NAND2 g7453(.A (u_cpu_instr[4]), .B (n_281), .Y (n_409));
+  TM_NAND2 g7454(.A (u_cpu_instr[3]), .B (n_281), .Y (n_408));
+  TM_NAND2 g7455(.A (u_cpu_instr[1]), .B (n_281), .Y (n_407));
+  TM_NAND2 g7456(.A (n_259), .B (n_273), .Y (n_406));
+  TM_NOR2 g7457(.A (n_173), .B (n_174), .Y (n_445));
+  TM_NAND2 g7458(.A (u_cpu_instr[0]), .B (n_283), .Y (n_405));
+  TM_NAND2 g7459(.A (u_cpu_instr[5]), .B (n_283), .Y (n_404));
+  TM_NAND2 g7460(.A (u_cpu_instr[2]), .B (n_283), .Y (n_403));
+  TM_NAND2 g7461(.A (u_cpu_instr[4]), .B (n_283), .Y (n_402));
+  TM_NOR2 g7462(.A (n_126), .B (n_278), .Y (n_401));
+  TM_NAND2 g7463(.A (n_168), .B (n_273), .Y (n_400));
+  TM_NAND2 g7464(.A (u_cpu_instr[3]), .B (n_283), .Y (n_399));
+  TM_NOR2 g7465(.A (n_283), .B (n_168), .Y (n_398));
+  TM_NAND2 g7466(.A (u_cpu_instr[1]), .B (n_283), .Y (n_397));
+  TM_NOR2 g7467(.A (n_13), .B (n_275), .Y (n_396));
+  TM_INV g7468(.A (n_354), .Y (n_395));
+  TM_INV g7469(.A (n_353), .Y (n_394));
+  TM_INV g7470(.A (n_393), .Y (n_392));
+  TM_INV g7471(.A (n_341), .Y (n_391));
+  TM_INV g7472(.A (n_340), .Y (n_390));
+  TM_INV g7473(.A (n_287), .Y (n_387));
+  TM_NAND2 g7474(.A (n_145), .B (n_136), .Y (n_386));
+  TM_NAND2 g7475(.A (n_84), .B (n_92), .Y (n_385));
+  TM_NAND2 g7476(.A (\u_cpu_dp_rf_RAM[4] [3]), .B (n_110), .Y (n_384));
+  TM_NAND2 g7477(.A (n_151), .B (n_148), .Y (n_383));
+  TM_NAND2 g7478(.A (u_cpu_instr[31]), .B (n_117), .Y (n_382));
+  TM_NAND2 g7479(.A (u_cpu_instr[30]), .B (n_117), .Y (n_381));
+  TM_NAND2 g7480(.A (u_cpu_instr[29]), .B (n_117), .Y (n_380));
+  TM_NAND2 g7481(.A (\u_cpu_dp_rf_RAM[2] [6]), .B (n_105), .Y (n_379));
+  TM_NAND2 g7482(.A (n_149), .B (n_95), .Y (n_378));
+  TM_NAND2 g7483(.A (u_cpu_dp_md[2]), .B (n_173), .Y (n_377));
+  TM_NAND2 g7484(.A (n_12), .B (n_162), .Y (n_376));
+  TM_NAND2 g7485(.A (sram_dout[0]), .B (n_119), .Y (n_375));
+  TM_NAND2 g7486(.A (\u_cpu_dp_rf_RAM[7] [3]), .B (n_115), .Y (n_374));
+  TM_NAND2 g7487(.A (u_cpu_instr[26]), .B (n_117), .Y (n_373));
+  TM_NAND2 g7488(.A (\u_cpu_dp_rf_RAM[6] [5]), .B (n_163), .Y (n_372));
+  TM_NAND2 g7489(.A (\u_cpu_dp_rf_RAM[1] [2]), .B (n_104), .Y (n_371));
+  TM_NAND2 g7490(.A (u_cpu_dp_md[6]), .B (n_173), .Y (n_370));
+  TM_NAND2 g7491(.A (\u_cpu_dp_rf_RAM[7] [1]), .B (n_114), .Y (n_369));
+  TM_NAND2 g7492(.A (\u_cpu_dp_rf_RAM[4] [1]), .B (n_110), .Y (n_368));
+  TM_NAND2 g7493(.A (\u_cpu_dp_rf_RAM[2] [1]), .B (n_105), .Y (n_367));
+  TM_NAND2 g7494(.A (n_132), .B (n_91), .Y (n_366));
+  TM_NAND2 g7495(.A (\u_cpu_dp_rf_RAM[7] [4]), .B (n_114), .Y (n_365));
+  TM_NAND2 g7496(.A (\u_cpu_dp_rf_RAM[3] [4]), .B (n_164), .Y (n_364));
+  TM_NAND2 g7497(.A (\u_cpu_dp_rf_RAM[7] [0]), .B (n_114), .Y (n_363));
+  TM_NAND2 g7498(.A (\u_cpu_dp_rf_RAM[1] [5]), .B (n_104), .Y (n_362));
+  TM_NOR2 g7499(.A (n_23), .B (n_165), .Y (n_361));
+  TM_NAND2 g7500(.A (\u_cpu_dp_rf_RAM[7] [6]), .B (n_114), .Y (n_360));
+  TM_NAND2 g7501(.A (n_150), .B (n_90), .Y (n_359));
+  TM_NAND2 g7502(.A (\u_cpu_dp_rf_RAM[2] [5]), .B (n_105), .Y (n_358));
+  TM_NAND2 g7503(.A (\u_cpu_dp_rf_RAM[6] [0]), .B (n_163), .Y (n_357));
+  TM_NAND2 g7504(.A (\u_cpu_dp_rf_RAM[4] [7]), .B (n_110), .Y (n_356));
+  TM_NAND2 g7505(.A (\u_cpu_dp_rf_RAM[3] [5]), .B (n_164), .Y (n_355));
+  TM_NAND2 g7506(.A (\u_cpu_dp_rf_RAM[2] [4]), .B (n_109), .Y (n_354));
+  TM_NAND2 g7507(.A (\u_cpu_dp_rf_RAM[2] [0]), .B (n_109), .Y (n_353));
+  TM_NAND2 g7508(.A (\u_cpu_dp_rf_RAM[7] [6]), .B (n_115), .Y (n_352));
+  TM_NAND2 g7509(.A (\u_cpu_dp_rf_RAM[4] [6]), .B (n_110), .Y (n_351));
+  TM_NAND2 g7510(.A (n_82), .B (n_146), .Y (n_393));
+  TM_NAND2 g7511(.A (\u_cpu_dp_rf_RAM[7] [3]), .B (n_114), .Y (n_350));
+  TM_NAND2 g7512(.A (\u_cpu_dp_rf_RAM[7] [5]), .B (n_114), .Y (n_349));
+  TM_NAND2 g7513(.A (\u_cpu_dp_rf_RAM[2] [6]), .B (n_109), .Y (n_348));
+  TM_NAND2 g7514(.A (\u_cpu_dp_rf_RAM[6] [6]), .B (n_163), .Y (n_347));
+  TM_NAND2 g7515(.A (n_94), .B (n_139), .Y (n_346));
+  TM_NAND2 g7516(.A (\u_cpu_dp_rf_RAM[6] [2]), .B (n_163), .Y (n_345));
+  TM_NAND2 g7517(.A (sram_dout[4]), .B (n_119), .Y (n_344));
+  TM_NAND2 g7518(.A (u_cpu_dp_md[5]), .B (n_173), .Y (n_343));
+  TM_NAND2 g7519(.A (u_cpu_dp_n_22), .B (n_125), .Y (n_342));
+  TM_NAND2 g7520(.A (\u_cpu_dp_rf_RAM[2] [7]), .B (n_109), .Y (n_341));
+  TM_NAND2 g7521(.A (\u_cpu_dp_rf_RAM[2] [5]), .B (n_109), .Y (n_340));
+  TM_NAND2 g7522(.A (\u_cpu_dp_rf_RAM[6] [7]), .B (n_163), .Y (n_339));
+  TM_NAND2 g7523(.A (\u_cpu_dp_rf_RAM[7] [7]), .B (n_115), .Y (n_338));
+  TM_NAND2 g7524(.A (\u_cpu_dp_rf_RAM[4] [4]), .B (n_110), .Y (n_337));
+  TM_NAND2 g7525(.A (\u_cpu_dp_rf_RAM[7] [4]), .B (n_115), .Y (n_336));
+  TM_NAND2 g7526(.A (\u_cpu_dp_rf_RAM[2] [3]), .B (n_105), .Y (n_335));
+  TM_NAND2 g7527(.A (\u_cpu_dp_rf_RAM[1] [1]), .B (n_104), .Y (n_334));
+  TM_NAND2 g7528(.A (\u_cpu_dp_rf_RAM[2] [0]), .B (n_105), .Y (n_333));
+  TM_NAND2 g7529(.A (\u_cpu_dp_rf_RAM[3] [0]), .B (n_164), .Y (n_332));
+  TM_NAND2 g7530(.A (sram_dout[1]), .B (n_119), .Y (n_331));
+  TM_NAND2 g7531(.A (\u_cpu_dp_rf_RAM[1] [6]), .B (n_104), .Y (n_330));
+  TM_NAND2 g7532(.A (\u_cpu_dp_rf_RAM[2] [3]), .B (n_109), .Y (n_329));
+  TM_NAND2 g7533(.A (\u_cpu_dp_rf_RAM[7] [0]), .B (n_115), .Y (n_328));
+  TM_NAND2 g7534(.A (\u_cpu_dp_rf_RAM[1] [0]), .B (n_104), .Y (n_327));
+  TM_NAND2 g7535(.A (sram_dout[2]), .B (n_119), .Y (n_326));
+  TM_NAND2 g7536(.A (u_cpu_dp_aluout[0]), .B (n_166), .Y (n_325));
+  TM_NAND2 g7537(.A (\u_cpu_dp_rf_RAM[3] [1]), .B (n_164), .Y (n_324));
+  TM_NAND2 g7538(.A (\u_cpu_dp_rf_RAM[4] [0]), .B (n_110), .Y (n_323));
+  TM_NAND2 g7539(.A (u_cpu_dp_aluout[1]), .B (n_166), .Y (n_322));
+  TM_NAND2 g7540(.A (sram_dout[3]), .B (n_119), .Y (n_321));
+  TM_NAND2 g7541(.A (\u_cpu_dp_rf_RAM[1] [7]), .B (n_104), .Y (n_320));
+  TM_NAND2 g7542(.A (u_cpu_dp_aluout[2]), .B (n_166), .Y (n_319));
+  TM_NAND2 g7543(.A (\u_cpu_dp_rf_RAM[7] [2]), .B (n_114), .Y (n_318));
+  TM_NAND2 g7544(.A (\u_cpu_dp_rf_RAM[3] [6]), .B (n_164), .Y (n_317));
+  TM_NAND2 g7545(.A (\u_cpu_dp_rf_RAM[2] [2]), .B (n_105), .Y (n_316));
+  TM_NAND2 g7546(.A (u_cpu_dp_aluout[3]), .B (n_166), .Y (n_315));
+  TM_NAND2 g7547(.A (\u_cpu_dp_rf_RAM[3] [7]), .B (n_164), .Y (n_314));
+  TM_NAND2 g7548(.A (\u_cpu_dp_rf_RAM[7] [5]), .B (n_115), .Y (n_313));
+  TM_NAND2 g7549(.A (u_cpu_dp_aluout[4]), .B (n_166), .Y (n_312));
+  TM_NAND2 g7550(.A (\u_cpu_dp_rf_RAM[1] [3]), .B (n_104), .Y (n_311));
+  TM_NAND2 g7551(.A (sram_dout[6]), .B (n_119), .Y (n_310));
+  TM_NAND2 g7552(.A (sram_dout[7]), .B (n_119), .Y (n_309));
+  TM_NAND2 g7553(.A (\u_cpu_dp_rf_RAM[1] [4]), .B (n_104), .Y (n_308));
+  TM_NAND2 g7554(.A (u_cpu_dp_aluout[6]), .B (n_166), .Y (n_307));
+  TM_NAND2 g7555(.A (\u_cpu_dp_rf_RAM[4] [2]), .B (n_110), .Y (n_306));
+  TM_NAND2 g7556(.A (\u_cpu_dp_rf_RAM[7] [1]), .B (n_115), .Y (n_305));
+  TM_NAND2 g7557(.A (\u_cpu_dp_rf_RAM[6] [4]), .B (n_163), .Y (n_304));
+  TM_NAND2 g7558(.A (u_cpu_dp_n_23), .B (n_125), .Y (n_303));
+  TM_NAND2 g7559(.A (\u_cpu_dp_rf_RAM[2] [7]), .B (n_105), .Y (n_302));
+  TM_NAND2 g7560(.A (u_cpu_dp_n_24), .B (n_125), .Y (n_301));
+  TM_NAND2 g7561(.A (\u_cpu_dp_rf_RAM[3] [2]), .B (n_164), .Y (n_300));
+  TM_NAND2 g7562(.A (\u_cpu_dp_rf_RAM[3] [3]), .B (n_164), .Y (n_299));
+  TM_NAND2 g7563(.A (\u_cpu_dp_rf_RAM[2] [4]), .B (n_105), .Y (n_298));
+  TM_NAND2 g7564(.A (\u_cpu_dp_rf_RAM[2] [1]), .B (n_109), .Y (n_297));
+  TM_NAND2 g7565(.A (u_cpu_cont_state[3]), .B (n_103), .Y (n_296));
+  TM_NAND2 g7566(.A (\u_cpu_dp_rf_RAM[6] [1]), .B (n_163), .Y (n_295));
+  TM_NAND2 g7567(.A (n_81), .B (n_130), .Y (n_389));
+  TM_NAND2 g7568(.A (n_76), .B (n_147), .Y (n_388));
+  TM_NAND2 g7569(.A (u_cpu_dp_md[1]), .B (n_173), .Y (n_294));
+  TM_NAND2 g7570(.A (u_cpu_dp_md[3]), .B (n_173), .Y (n_293));
+  TM_NAND2 g7571(.A (u_cpu_instr[27]), .B (n_117), .Y (n_292));
+  TM_NAND2 g7572(.A (u_cpu_dp_md[4]), .B (n_173), .Y (n_291));
+  TM_NAND2 g7573(.A (u_cpu_dp_md[7]), .B (n_173), .Y (n_290));
+  TM_NAND2 g7574(.A (\u_cpu_dp_rf_RAM[7] [7]), .B (n_114), .Y (n_289));
+  TM_NAND2 g7575(.A (u_cpu_dp_md[0]), .B (n_173), .Y (n_288));
+  TM_NAND2 g7576(.A (\u_cpu_dp_rf_RAM[2] [2]), .B (n_109), .Y (n_287));
+  TM_NAND2 g7577(.A (\u_cpu_dp_rf_RAM[6] [3]), .B (n_163), .Y (n_286));
+  TM_NAND2 g7578(.A (u_cpu_cont_state[2]), .B (n_103), .Y (n_285));
+  TM_INV g7579(.A (n_282), .Y (n_283));
+  TM_INV g7580(.A (n_281), .Y (n_280));
+  TM_INV g7581(.A (n_279), .Y (n_278));
+  TM_INV g7582(.A (n_277), .Y (n_276));
+  TM_INV g7583(.A (n_275), .Y (n_274));
+  TM_INV g7584(.A (n_272), .Y (n_273));
+  TM_NAND2 g7585(.A (\u_cpu_dp_rf_RAM[7] [2]), .B (n_115), .Y (n_271));
+  TM_NOR2 g7586(.A (n_42), .B (n_165), .Y (n_270));
+  TM_NOR2 g7587(.A (u_cpu_instr[2]), .B (n_161), .Y (n_284));
+  TM_NAND2 g7588(.A (\u_cpu_dp_rf_RAM[4] [5]), .B (n_110), .Y (n_269));
+  TM_NAND2 g7589(.A (n_153), .B (n_135), .Y (n_268));
+  TM_NAND2 g7590(.A (\u_cpu_dp_rf_RAM[6] [6]), .B (n_106), .Y (n_267));
+  TM_NAND2 g7591(.A (u_cpu_dp_aluout[2]), .B (n_172), .Y (n_266));
+  TM_NAND2 g7592(.A (\u_cpu_dp_rf_RAM[5] [2]), .B (n_113), .Y (n_265));
+  TM_NAND2 g7593(.A (sram_dout[6]), .B (n_116), .Y (n_264));
+  TM_NAND2 g7594(.A (\u_cpu_dp_rf_RAM[5] [2]), .B (n_108), .Y (n_263));
+  TM_NAND2 g7595(.A (u_cpu_dp_aluout[7]), .B (n_172), .Y (n_262));
+  TM_NAND2 g7596(.A (\u_cpu_dp_rf_RAM[5] [1]), .B (n_113), .Y (n_261));
+  TM_NAND2 g7597(.A (\u_cpu_dp_rf_RAM[5] [5]), .B (n_113), .Y (n_260));
+  TM_NAND2 g7598(.A (n_167), .B (u_cpu_cont_n_1120), .Y (n_259));
+  TM_NAND2 g7599(.A (\u_cpu_dp_rf_RAM[1] [2]), .B (n_171), .Y (n_258));
+  TM_NAND2 g7600(.A (u_cpu_dp_aluout[6]), .B (n_172), .Y (n_257));
+  TM_NAND2 g7601(.A (u_cpu_dp_aluout[3]), .B (n_172), .Y (n_256));
+  TM_NAND2 g7602(.A (\u_cpu_dp_rf_RAM[5] [3]), .B (n_113), .Y (n_255));
+  TM_NOR2 g7603(.A (n_16), .B (n_170), .Y (n_254));
+  TM_NAND2 g7604(.A (\u_cpu_dp_rf_RAM[5] [3]), .B (n_108), .Y (n_253));
+  TM_NAND2 g7605(.A (sram_dout[2]), .B (n_122), .Y (n_252));
+  TM_NAND2 g7606(.A (\u_cpu_dp_rf_RAM[5] [7]), .B (n_113), .Y (n_251));
+  TM_NOR2 g7607(.A (n_14), .B (n_107), .Y (n_250));
+  TM_NAND2 g7608(.A (sram_dout[7]), .B (n_122), .Y (n_249));
+  TM_NAND2 g7609(.A (\u_cpu_dp_rf_RAM[5] [0]), .B (n_108), .Y (n_248));
+  TM_NOR2 g7610(.A (n_15), .B (n_107), .Y (n_247));
+  TM_NAND2 g7611(.A (u_cpu_dp_n_59), .B (n_118), .Y (n_246));
+  TM_NAND2 g7612(.A (u_cpu_dp_aluout[0]), .B (n_172), .Y (n_245));
+  TM_NOR2 g7613(.A (n_62), .B (n_96), .Y (n_244));
+  TM_NAND2 g7614(.A (\u_cpu_dp_rf_RAM[3] [2]), .B (n_111), .Y (n_243));
+  TM_NOR2 g7615(.A (n_31), .B (n_112), .Y (n_242));
+  TM_NAND2 g7616(.A (\u_cpu_dp_rf_RAM[5] [6]), .B (n_108), .Y (n_241));
+  TM_NAND2 g7617(.A (\u_cpu_dp_rf_RAM[5] [6]), .B (n_113), .Y (n_240));
+  TM_NAND2 g7618(.A (\u_cpu_dp_rf_RAM[5] [4]), .B (n_113), .Y (n_239));
+  TM_NAND2 g7619(.A (\u_cpu_dp_rf_RAM[1] [6]), .B (n_171), .Y (n_238));
+  TM_NAND2 g7620(.A (\u_cpu_dp_rf_RAM[3] [5]), .B (n_111), .Y (n_237));
+  TM_NAND2 g7621(.A (\u_cpu_dp_rf_RAM[5] [0]), .B (n_113), .Y (n_236));
+  TM_NAND2 g7622(.A (\u_cpu_dp_rf_RAM[5] [5]), .B (n_108), .Y (n_235));
+  TM_NOR2 g7623(.A (n_21), .B (n_107), .Y (n_234));
+  TM_NAND2 g7624(.A (\u_cpu_dp_rf_RAM[5] [4]), .B (n_108), .Y (n_233));
+  TM_NAND2 g7625(.A (\u_cpu_dp_rf_RAM[1] [3]), .B (n_171), .Y (n_232));
+  TM_NOR2 g7626(.A (n_18), .B (n_170), .Y (n_231));
+  TM_NAND2 g7627(.A (\u_cpu_dp_rf_RAM[1] [0]), .B (n_171), .Y (n_230));
+  TM_NOR2 g7628(.A (n_34), .B (n_107), .Y (n_229));
+  TM_NAND2 g7629(.A (\u_cpu_dp_rf_RAM[1] [7]), .B (n_171), .Y (n_228));
+  TM_NOR2 g7630(.A (n_29), .B (n_170), .Y (n_227));
+  TM_NAND2 g7631(.A (\u_cpu_dp_rf_RAM[4] [1]), .B (n_169), .Y (n_226));
+  TM_NAND2 g7632(.A (\u_cpu_dp_rf_RAM[4] [2]), .B (n_169), .Y (n_225));
+  TM_NAND2 g7633(.A (\u_cpu_dp_rf_RAM[3] [7]), .B (n_111), .Y (n_224));
+  TM_NAND2 g7634(.A (\u_cpu_dp_rf_RAM[3] [0]), .B (n_111), .Y (n_223));
+  TM_NAND2 g7635(.A (\u_cpu_dp_rf_RAM[5] [1]), .B (n_108), .Y (n_222));
+  TM_NAND2 g7636(.A (\u_cpu_dp_rf_RAM[1] [4]), .B (n_171), .Y (n_221));
+  TM_NOR2 g7637(.A (n_27), .B (n_170), .Y (n_220));
+  TM_NAND2 g7638(.A (\u_cpu_dp_rf_RAM[3] [4]), .B (n_111), .Y (n_219));
+  TM_NAND2 g7639(.A (\u_cpu_dp_rf_RAM[6] [5]), .B (n_106), .Y (n_218));
+  TM_NAND2 g7640(.A (\u_cpu_dp_rf_RAM[1] [5]), .B (n_171), .Y (n_217));
+  TM_NAND2 g7641(.A (\u_cpu_dp_rf_RAM[5] [7]), .B (n_108), .Y (n_216));
+  TM_NAND2 g7642(.A (\u_cpu_dp_rf_RAM[6] [4]), .B (n_106), .Y (n_215));
+  TM_NAND2 g7643(.A (sram_dout[4]), .B (n_124), .Y (n_214));
+  TM_NAND2 g7644(.A (\u_cpu_dp_rf_RAM[6] [0]), .B (n_106), .Y (n_213));
+  TM_NAND2 g7645(.A (u_cpu_dp_n_58), .B (n_118), .Y (n_212));
+  TM_NOR2 g7646(.A (n_19), .B (n_112), .Y (n_211));
+  TM_NAND2 g7647(.A (\u_cpu_dp_rf_RAM[4] [3]), .B (n_169), .Y (n_210));
+  TM_NAND2 g7648(.A (sram_dout[1]), .B (n_122), .Y (n_209));
+  TM_NAND2 g7649(.A (\u_cpu_dp_rf_RAM[1] [1]), .B (n_171), .Y (n_208));
+  TM_NAND2 g7650(.A (sram_dout[2]), .B (n_116), .Y (n_207));
+  TM_NAND2 g7651(.A (sram_dout[3]), .B (n_116), .Y (n_206));
+  TM_NAND2 g7652(.A (sram_dout[4]), .B (n_116), .Y (n_205));
+  TM_NAND2 g7653(.A (sram_dout[7]), .B (n_116), .Y (n_204));
+  TM_NAND2 g7654(.A (u_cpu_dp_aluout[4]), .B (n_172), .Y (n_203));
+  TM_NAND2 g7655(.A (u_cpu_dp_aluout[1]), .B (n_172), .Y (n_202));
+  TM_NAND2 g7656(.A (sram_dout[6]), .B (n_122), .Y (n_201));
+  TM_NAND2 g7657(.A (sram_dout[0]), .B (n_122), .Y (n_200));
+  TM_NAND2 g7658(.A (sram_dout[3]), .B (n_124), .Y (n_199));
+  TM_NAND2 g7659(.A (u_cpu_dp_aluout[5]), .B (n_172), .Y (n_198));
+  TM_NAND2 g7660(.A (\u_cpu_dp_rf_RAM[4] [7]), .B (n_169), .Y (n_197));
+  TM_NOR2 g7661(.A (n_38), .B (n_112), .Y (n_196));
+  TM_NAND2 g7662(.A (u_cpu_instr[1]), .B (n_168), .Y (n_195));
+  TM_NAND2 g7663(.A (u_cpu_dp_ra1[2]), .B (n_123), .Y (n_194));
+  TM_NAND2 g7664(.A (u_cpu_dp_ra1[1]), .B (n_123), .Y (n_193));
+  TM_NAND2 g7665(.A (u_cpu_instr[28]), .B (n_117), .Y (n_192));
+  TM_NAND2 g7666(.A (u_cpu_dp_n_19), .B (n_123), .Y (n_191));
+  TM_NAND2 g7667(.A (u_cpu_dp_n_20), .B (n_123), .Y (n_190));
+  TM_NAND2 g7668(.A (sram_dout[5]), .B (n_119), .Y (n_189));
+  TM_NAND2 g7669(.A (u_cpu_cont_state[1]), .B (n_78), .Y (n_282));
+  TM_NOR2 g7670(.A (u_cpu_cont_state[1]), .B (n_79), .Y (n_281));
+  TM_NAND2 g7671(.A (u_cpu_dp_ra1[0]), .B (n_123), .Y (n_188));
+  TM_NAND2 g7672(.A (u_cpu_dp_n_21), .B (n_123), .Y (n_187));
+  TM_NAND2 g7673(.A (u_cpu_cont_state[1]), .B (n_103), .Y (n_186));
+  TM_NOR2 g7674(.A (n_138), .B (n_121), .Y (n_185));
+  TM_NAND2 g7675(.A (sram_dout[5]), .B (n_122), .Y (n_184));
+  TM_NOR2 g7676(.A (u_cpu_instr[28]), .B (n_121), .Y (n_279));
+  TM_NAND2 g7677(.A (sram_dout[5]), .B (n_124), .Y (n_183));
+  TM_NAND2 g7678(.A (sram_dout[5]), .B (n_116), .Y (n_182));
+  TM_NAND2 g7679(.A (u_cpu_instr[4]), .B (n_118), .Y (n_181));
+  TM_NAND2 g7680(.A (u_cpu_instr[2]), .B (n_118), .Y (n_180));
+  TM_NAND2 g7681(.A (u_cpu_instr[5]), .B (n_118), .Y (n_179));
+  TM_NAND2 g7682(.A (u_cpu_instr[0]), .B (n_118), .Y (n_178));
+  TM_NAND2 g7684(.A (u_cpu_instr[3]), .B (n_118), .Y (n_176));
+  TM_NAND2 g7685(.A (u_cpu_instr[1]), .B (n_118), .Y (n_175));
+  TM_NAND2 g7686(.A (n_1287), .B (n_56), .Y (n_174));
+  TM_NAND2 g7687(.A (n_1289), .B (n_165), .Y (n_277));
+  TM_NAND2 g7688(.A (n_58), .B (n_102), .Y (n_275));
+  TM_NAND2 g7689(.A (n_59), .B (n_102), .Y (n_272));
+  TM_INV g7690(.A (n_173), .Y (n_172));
+  TM_INV g7691(.A (n_160), .Y (n_171));
+  TM_INV g7692(.A (n_170), .Y (n_169));
+  TM_INV g7693(.A (n_168), .Y (n_167));
+  TM_INV g7694(.A (n_166), .Y (n_165));
+  TM_INV g7695(.A (n_161), .Y (n_162));
+  TM_NOR2 g7697(.A (n_67), .B (u_cpu_cont_n_1087), .Y (n_173));
+  TM_NAND2 g7698(.A (u_cpu_dp_ra1[0]), .B (n_45), .Y (n_160));
+  TM_NAND2 g7699(.A (u_cpu_dp_n_21), .B (n_44), .Y (n_170));
+  TM_NOR2 g7700(.A (n_67), .B (u_cpu_cont_n_1091), .Y (n_168));
+  TM_NOR2 g7701(.A (n_67), .B (u_cpu_cont_n_1384), .Y (n_166));
+  TM_NOR2 g7702(.A (u_cpu_dp_n_21), .B (n_54), .Y (n_164));
+  TM_NOR2 g7703(.A (u_cpu_dp_ra1[0]), .B (n_55), .Y (n_163));
+  TM_NAND2 g7704(.A (u_cpu_instr[5]), .B (n_46), .Y (n_161));
+  TM_NOR2 g7705(.A (n_65), .B (n_63), .Y (n_159));
+  TM_NAND2 g7706(.A (cpu_wdata[2]), .B (n_2), .Y (n_158));
+  TM_NAND2 g7707(.A (u_cpu_dp_aluout[7]), .B (n_2), .Y (n_157));
+  TM_NAND2 g7708(.A (u_cpu_dp_aluout[4]), .B (n_2), .Y (n_156));
+  TM_NAND2 g7709(.A (u_cpu_dp_a[7]), .B (n_2), .Y (n_155));
+  TM_NAND2 g7710(.A (u_cpu_dp_a[2]), .B (n_2), .Y (n_154));
+  TM_NAND2 g7711(.A (sram_dout[4]), .B (n_3), .Y (n_153));
+  TM_NAND2 g7712(.A (cpu_wdata[4]), .B (n_2), .Y (n_152));
+  TM_NAND2 g7713(.A (sram_dout[7]), .B (n_3), .Y (n_151));
+  TM_NAND2 g7714(.A (sram_dout[6]), .B (n_3), .Y (n_150));
+  TM_NAND2 g7715(.A (sram_dout[3]), .B (n_3), .Y (n_149));
+  TM_NAND2 g7716(.A (u_cpu_dp_md[7]), .B (n_2), .Y (n_148));
+  TM_NAND2 g7717(.A (u_cpu_dp_n_24), .B (n_57), .Y (n_147));
+  TM_NAND2 g7718(.A (u_cpu_dp_n_22), .B (n_57), .Y (n_146));
+  TM_NAND2 g7719(.A (sram_dout[1]), .B (n_3), .Y (n_145));
+  TM_NAND2 g7721(.A (cpu_wdata[5]), .B (n_2), .Y (n_143));
+  TM_NAND2 g7722(.A (cpu_wdata[3]), .B (n_2), .Y (n_142));
+  TM_NAND2 g7723(.A (cpu_wdata[6]), .B (n_2), .Y (n_141));
+  TM_NAND2 g7724(.A (u_cpu_dp_aluout[1]), .B (n_2), .Y (n_140));
+  TM_NAND2 g7725(.A (u_cpu_dp_md[0]), .B (n_2), .Y (n_139));
+  TM_NOR2 g7726(.A (n_33), .B (n_74), .Y (n_138));
+  TM_NAND2 g7727(.A (u_cpu_dp_a[4]), .B (n_2), .Y (n_137));
+  TM_NAND2 g7728(.A (u_cpu_dp_md[1]), .B (n_2), .Y (n_136));
+  TM_NAND2 g7729(.A (u_cpu_dp_md[4]), .B (n_2), .Y (n_135));
+  TM_NAND2 g7730(.A (u_cpu_dp_a[6]), .B (n_2), .Y (n_134));
+  TM_NAND2 g7731(.A (u_cpu_dp_aluout[5]), .B (n_2), .Y (n_133));
+  TM_NAND2 g7732(.A (sram_dout[2]), .B (n_3), .Y (n_132));
+  TM_NAND2 g7733(.A (u_cpu_dp_a[1]), .B (n_2), .Y (n_131));
+  TM_NAND2 g7734(.A (u_cpu_dp_n_23), .B (n_57), .Y (n_130));
+  TM_NAND2 g7735(.A (cpu_wdata[7]), .B (n_2), .Y (n_129));
+  TM_NAND2 g7736(.A (u_cpu_dp_aluout[3]), .B (n_2), .Y (n_128));
+  TM_NAND2 g7737(.A (u_cpu_dp_aluout[2]), .B (n_2), .Y (n_127));
+  TM_NAND2 g7738(.A (n_64), .B (n_73), .Y (n_126));
+  TM_INV g7739(.A (n_125), .Y (n_124));
+  TM_INV g7740(.A (n_123), .Y (n_122));
+  TM_INV g7741(.A (n_121), .Y (n_120));
+  TM_INV g7742(.A (n_119), .Y (n_118));
+  TM_INV g7743(.A (n_117), .Y (n_116));
+  TM_INV g7744(.A (n_112), .Y (n_111));
+  TM_INV g7745(.A (n_107), .Y (n_106));
+  TM_NAND2 g7746(.A (cpu_wdata[1]), .B (n_2), .Y (n_101));
+  TM_NAND2 g7747(.A (u_cpu_dp_a[5]), .B (n_2), .Y (n_100));
+  TM_NAND2 g7748(.A (u_cpu_dp_a[0]), .B (n_2), .Y (n_99));
+  TM_NAND2 g7749(.A (u_cpu_irwrite[1]), .B (n_3), .Y (n_125));
+  TM_NAND2 g7750(.A (u_cpu_dp_aluout[0]), .B (n_2), .Y (n_98));
+  TM_NAND2 g7751(.A (u_cpu_dp_aluout[6]), .B (n_2), .Y (n_97));
+  TM_NAND2 g7752(.A (u_cpu_irwrite[2]), .B (n_3), .Y (n_123));
+  TM_NAND2 g7753(.A (n_25), .B (n_71), .Y (n_121));
+  TM_NAND2 g7754(.A (cpu_memwrite), .B (n_70), .Y (n_96));
+  TM_NOR2 g7755(.A (u_cpu_cont_n_1100), .B (n_4), .Y (n_119));
+  TM_NAND2 g7756(.A (u_cpu_dp_md[3]), .B (n_2), .Y (n_95));
+  TM_NAND2 g7757(.A (sram_dout[0]), .B (n_3), .Y (n_94));
+  TM_NAND2 g7758(.A (cpu_wdata[0]), .B (n_2), .Y (n_93));
+  TM_NAND2 g7759(.A (u_cpu_irwrite[3]), .B (n_3), .Y (n_117));
+  TM_NAND2 g7760(.A (u_cpu_dp_md[5]), .B (n_2), .Y (n_92));
+  TM_NAND2 g7761(.A (u_cpu_dp_md[2]), .B (n_2), .Y (n_91));
+  TM_NAND2 g7762(.A (u_cpu_dp_md[6]), .B (n_2), .Y (n_90));
+  TM_NAND2 g7763(.A (u_cpu_dp_a[3]), .B (n_2), .Y (n_89));
+  TM_NOR2 g7764(.A (n_24), .B (n_55), .Y (n_115));
+  TM_NOR2 g7765(.A (n_37), .B (n_54), .Y (n_114));
+  TM_NOR2 g7766(.A (n_28), .B (n_1289), .Y (n_88));
+  TM_NOR2 g7767(.A (n_26), .B (n_1289), .Y (n_87));
+  TM_NOR2 g7768(.A (n_20), .B (n_1289), .Y (n_86));
+  TM_NAND2 g7769(.A (u_cpu_instr[5]), .B (n_68), .Y (n_85));
+  TM_NAND2 g7770(.A (sram_dout[5]), .B (n_3), .Y (n_84));
+  TM_NAND2 g7771(.A (u_cpu_instr[3]), .B (n_68), .Y (n_83));
+  TM_NAND2 g7772(.A (u_cpu_dp_n_19), .B (n_56), .Y (n_82));
+  TM_NAND2 g7773(.A (u_cpu_dp_n_20), .B (n_56), .Y (n_81));
+  TM_NOR2 g7774(.A (n_41), .B (n_1289), .Y (n_80));
+  TM_NOR2 g7775(.A (n_24), .B (n_53), .Y (n_113));
+  TM_NAND2 g7776(.A (u_cpu_dp_ra1[0]), .B (n_51), .Y (n_112));
+  TM_NOR2 g7777(.A (u_cpu_dp_ra1[0]), .B (n_53), .Y (n_110));
+  TM_NOR2 g7778(.A (u_cpu_dp_ra1[0]), .B (n_52), .Y (n_109));
+  TM_NAND2 g7779(.A (u_cpu_cont_state[0]), .B (n_58), .Y (n_79));
+  TM_NOR2 g7780(.A (n_37), .B (n_50), .Y (n_108));
+  TM_NOR2 g7781(.A (u_cpu_cont_state[0]), .B (n_59), .Y (n_78));
+  TM_NAND2 g7782(.A (u_cpu_dp_n_21), .B (n_48), .Y (n_107));
+  TM_NOR2 g7783(.A (u_cpu_dp_n_21), .B (n_49), .Y (n_105));
+  TM_NOR2 g7784(.A (n_22), .B (n_3), .Y (n_77));
+  TM_NOR2 g7785(.A (u_cpu_dp_n_21), .B (n_50), .Y (n_104));
+  TM_NAND2 g7786(.A (u_cpu_dp_n_21), .B (n_56), .Y (n_76));
+  TM_NOR2 g7787(.A (reset), .B (n_3), .Y (n_103));
+  TM_NOR2 g7788(.A (reset), .B (n_4), .Y (n_102));
+  TM_NOR2 g7789(.A (n_58), .B (n_47), .Y (n_75));
+  TM_INV g7790(.A (n_74), .Y (n_73));
+  TM_INV g7791(.A (n_61), .Y (n_72));
+  TM_INV g7792(.A (n_60), .Y (n_70));
+  TM_INV g7818(.A (n_3), .Y (n_2));
+  TM_INV g7822(.A (n_4), .Y (n_3));
+  TM_NAND2 g7827(.A (cpu_adr[5]), .B (cpu_adr[6]), .Y (n_65));
+  TM_NAND2 g7828(.A (u_cpu_instr[31]), .B (u_cpu_instr[29]), .Y (n_64));
+  TM_NOR2 g7829(.A (u_cpu_instr[29]), .B (u_cpu_instr[31]), .Y (n_74));
+  TM_NAND2 g7830(.A (cpu_adr[1]), .B (cpu_adr[2]), .Y (n_63));
+  TM_NAND2 g7831(.A (cpu_adr[4]), .B (cpu_adr[0]), .Y (n_62));
+  TM_NAND2 g7832(.A (run), .B (n_1265), .Y (n_61));
+  TM_NOR2 g7833(.A (u_cpu_instr[26]), .B (u_cpu_instr[30]), .Y (n_71));
+  TM_NAND2 g7834(.A (cpu_adr[7]), .B (cpu_adr[3]), .Y (n_60));
+  TM_NAND2 g7835(.A (run), .B (n_8), .Y (n_4));
+  TM_NAND2 g7837(.A (u_cpu_cont_state[3]), .B (n_22), .Y (n_67));
+  TM_INV g7838(.A (n_59), .Y (n_58));
+  TM_INV g7839(.A (n_57), .Y (n_56));
+  TM_INV g7840(.A (n_51), .Y (n_52));
+  TM_INV g7841(.A (n_48), .Y (n_49));
+  TM_NAND2 g7842(.A (u_cpu_cont_n_1100), .B (n_5), .Y (n_47));
+  TM_NAND2 g7843(.A (u_cpu_cont_state[2]), .B (n_36), .Y (n_59));
+  TM_NOR2 g7844(.A (u_cpu_cont_n_1091), .B (n_9), .Y (n_57));
+  TM_NOR2 g7845(.A (u_cpu_instr[0]), .B (u_cpu_instr[4]), .Y (n_46));
+  TM_NAND2 g7846(.A (u_cpu_dp_ra1[2]), .B (u_cpu_dp_ra1[1]), .Y (n_55));
+  TM_NOR2 g7847(.A (u_cpu_dp_ra1[1]), .B (u_cpu_dp_ra1[2]), .Y (n_45));
+  TM_NOR2 g7848(.A (u_cpu_dp_n_19), .B (u_cpu_dp_n_20), .Y (n_44));
+  TM_NAND2 g7849(.A (u_cpu_dp_n_20), .B (u_cpu_dp_n_19), .Y (n_54));
+  TM_NAND2 g7850(.A (u_cpu_dp_ra1[2]), .B (n_32), .Y (n_53));
+  TM_NOR2 g7851(.A (u_cpu_dp_ra1[2]), .B (n_32), .Y (n_51));
+  TM_NAND2 g7852(.A (u_cpu_dp_n_19), .B (n_43), .Y (n_50));
+  TM_NOR2 g7853(.A (n_43), .B (u_cpu_dp_n_19), .Y (n_48));
+  TM_INV g7854(.A (u_cpu_dp_n_20), .Y (n_43));
+  TM_INV g7855(.A (u_cpu_dp_aluout[7]), .Y (n_42));
+  TM_INV g7856(.A (u_cpu_instr[1]), .Y (n_41));
+  TM_INV g7857(.A (cpu_wdata[6]), .Y (n_40));
+  TM_INV g7858(.A (cpu_wdata[7]), .Y (n_39));
+  TM_INV g7859(.A (\u_cpu_dp_rf_RAM[3] [1]), .Y (n_38));
+  TM_INV g7860(.A (u_cpu_dp_n_21), .Y (n_37));
+  TM_INV g7862(.A (cpu_wdata[4]), .Y (n_35));
+  TM_INV g7863(.A (\u_cpu_dp_rf_RAM[6] [7]), .Y (n_34));
+  TM_INV g7864(.A (u_cpu_instr[28]), .Y (n_33));
+  TM_INV g7865(.A (u_cpu_dp_ra1[1]), .Y (n_32));
+  TM_INV g7866(.A (\u_cpu_dp_rf_RAM[3] [3]), .Y (n_31));
+  TM_INV g7867(.A (cpu_wdata[3]), .Y (n_30));
+  TM_INV g7868(.A (\u_cpu_dp_rf_RAM[4] [0]), .Y (n_29));
+  TM_INV g7869(.A (u_cpu_instr[2]), .Y (n_28));
+  TM_INV g7870(.A (\u_cpu_dp_rf_RAM[4] [6]), .Y (n_27));
+  TM_INV g7871(.A (u_cpu_instr[4]), .Y (n_26));
+  TM_INV g7872(.A (u_cpu_instr[27]), .Y (n_25));
+  TM_INV g7873(.A (u_cpu_dp_ra1[0]), .Y (n_24));
+  TM_INV g7874(.A (u_cpu_dp_aluout[5]), .Y (n_23));
+  TM_INV g7875(.A (u_cpu_cont_state[0]), .Y (n_22));
+  TM_INV g7876(.A (\u_cpu_dp_rf_RAM[6] [1]), .Y (n_21));
+  TM_INV g7877(.A (u_cpu_instr[0]), .Y (n_20));
+  TM_INV g7878(.A (\u_cpu_dp_rf_RAM[3] [6]), .Y (n_19));
+  TM_INV g7879(.A (\u_cpu_dp_rf_RAM[4] [5]), .Y (n_18));
+  TM_INV g7880(.A (cpu_wdata[2]), .Y (n_17));
+  TM_INV g7881(.A (\u_cpu_dp_rf_RAM[4] [4]), .Y (n_16));
+  TM_INV g7882(.A (\u_cpu_dp_rf_RAM[6] [2]), .Y (n_15));
+  TM_INV g7883(.A (\u_cpu_dp_rf_RAM[6] [3]), .Y (n_14));
+  TM_INV g7884(.A (u_cpu_cont_state[1]), .Y (n_13));
+  TM_INV g7885(.A (u_cpu_instr[3]), .Y (n_12));
+  TM_INV g7886(.A (cpu_wdata[5]), .Y (n_11));
+  TM_INV g7889(.A (n_1265), .Y (n_8));
+  TM_INV g7890(.A (reset), .Y (n_7));
+  TM_INV g7892(.A (u_cpu_irwrite[2]), .Y (n_5));
+  TM_INV g3(.A (n_1), .Y (n_0));
+  TM_NOR2 g2(.A (n_985), .B (n_991), .Y (n_1));
+  TM_INV g7894(.A (n_1286), .Y (n_1287));
+  TM_NOR2 g7895(.A (n_67), .B (n_1216), .Y (n_1286));
+  TM_INV g7896(.A (n_68), .Y (n_1289));
+  TM_NOR2 g7897(.A (n_9), .B (u_cpu_cont_n_1384), .Y (n_68));
 endmodule
 

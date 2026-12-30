@@ -1,19 +1,22 @@
 {
-  "macro": "OR6_64x8",
-  "rows": 64,
+  "macro": "OR6_256x8_M8",
+  "rows": 256,
   "bits": 8,
-  "width": 542.4,
-  "height": 3400.8,
-  "lvs_instances": 5598,
+  "width": 1944.0,
+  "height": 2022.6,
+  "lvs_instances": 14784,
   "spectre_points": 9,
   "sha256": {
-    "OR6_64x8.gds": "3b440c9003b40ba6217098971c323b6d144b6416527a2dad71b7f2962d4ff5d2",
-    "OR6_64x8.lef": "548a9b76cdc3a1fa065d4f71f1a48946285a1b062b63589e0c9b848f1da3f799",
-    "OR6_64x8.sp": "388888ce25f04474855a306d1e4681bc7a07f3a5302f6048f22f5cfa34c26b3b",
-    "OR6_64x8.lvs.sp": "388888ce25f04474855a306d1e4681bc7a07f3a5302f6048f22f5cfa34c26b3b",
-    "OR6_64x8.v": "5d1a0e2d2bb0c41a3190258593ab02f308f9f757b1923d9a1d8afb6bec4061d2",
-    "OR6_64x8.lib": "6824a1b686104204f9760c33d7ce1b89a97828d621075cafde19271768889a10",
-    "OR6_64x8.json": "3ab97b59a68925f7c243e2502d25df337ef0d4418b4f578bf6c65171d8743013",
-    "OR6_64x8.aperture.json": "a296c7bd58e46fc07b1ca338cddf664c6ad0725633e507fc69d2480a627368fd"
-  }
+    "OR6_256x8_M8.gds": "6d2216d415f9819c5a8fefa7f36491951fc6fdc8d27eb976e4faff516ed27126",
+    "OR6_256x8_M8.lef": "c098b18a48b6ddaa18b0003555de99a13c1ceaa549109faa5f38c2e012136e5b",
+    "OR6_256x8_M8.sp": "a46991e03cd032f9a53af7bc9e677badea95d7a88bb0be244b101210c7b7a713",
+    "OR6_256x8_M8.lvs.sp": "a46991e03cd032f9a53af7bc9e677badea95d7a88bb0be244b101210c7b7a713",
+    "OR6_256x8_M8.v": "51f7063267686ed21866676855ce35c280203f6fc124045b94661e178903412a",
+    "OR6_256x8_M8.lib": "c12d6aef285a80b8d7fcc12edcba43054d820d6e4ca122e74666e0d7c00a66eb",
+    "OR6_256x8_M8.json": "ad372f9651ec1e59d68b0defb233a8de2552aae23bdfc35ad97fd636da56b2d2",
+    "OR6_256x8_M8.aperture.json": "d9b280bb1b074cadb78c1d794e487d194015976b0a231e23c9d1f49b9980e2e3"
+  },
+  "array_rows": 32,
+  "array_cols": 64,
+  "words_per_row": 8
 }

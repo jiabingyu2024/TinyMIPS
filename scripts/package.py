@@ -25,21 +25,19 @@ def validate_import(log):
 def validate_regression():
     extra = Path('results/validation')
     audit = json.loads(read(extra/'audit.json'))
-    check([r['macro'] for r in audit] == ['OR6_%dx8' % n for n in (16,32,64,128,256)], 'Five SRAM depths')
+    check([r['macro'] for r in audit] == ['OR6_256x8_M8'], 'Single MUX8 macro')
     for row in audit:
         name = row['macro']
-        folder = Path('results/openram') if name == 'OR6_64x8' else extra/name
+        folder = Path('results/openram')
         meta = json.loads(read(folder/'summary.json'))
         validate_import(folder/'import.log')
         n = meta['rows']
-        if n == 256:
-            lib = name+'.lib'
-            check(sha(folder/lib) == meta['sha256'][lib], '256-row Liberty snapshot')
+        check((n,meta['array_rows'],meta['array_cols'],meta['words_per_row']) == (256,32,64,8), 'MUX8 organization')
         check((name, row['bitcells'], row['lvs_devices']) ==
               (meta['macro'], 8*n, meta['lvs_instances']), name+' geometry or count')
         check(row['m2_pin_count'] == 21+n.bit_length()-1 and
               row['drc_errors'] == row['size_errors'] == 0, name+' pins or physical checks')
-        check(len(row['waves']) == meta['spectre_points'] == (9 if n == 64 else 1), name+' points')
+        check(len(row['waves']) == meta['spectre_points'] == 9, name+' points')
         check('ALL_ADDRESSES_PASS %d x 8' % n in read(folder/'digital.log'), name+' digital')
         for report in ('drc.log','extract.log'):
             check('Total errors found: 0\n' in read(folder/report), name+' '+report)
@@ -53,25 +51,39 @@ def validate_regression():
             check(wave['q_hex'] == '55 AA 55 AA 55 55 AA AA 55 55 55 55 AA AA AA AA AA AA',
                   name+' read/write/idle')
     check('BANKS_PASS cycles=2049 writes=512 reads=1025 idle=512' in read(extra/'banks.log'),
-          'Four-bank wrapper')
-    check('spectre completes with 0 errors' in read(extra/'neighbor.log'), 'Neighbor simulation')
-    cases = json.loads(read(extra/'neighbor.json'))
-    check(len(cases) == 18 and {r['addr'] for r in cases} == {0,1,31,32,62,63}, 'Adjacent rows')
-    check(all(r['q'] == r['expected'] and r['gclk_high_phase'] == r['en'] == (r['op'] != 'i')
-              and r['write'] == (r['op'] == 'w') for r in cases), 'Wakeup and idle')
+          'MUX8 wrapper')
+    check('spectre completes with 0 errors' in read(folder/'selection.log'), 'Column test')
+    cases = json.loads(read(folder/'selection.json'))
+    check(len(cases) == row['diagnostics']['selection_cycles'] == 39 and
+          {r['addr'] for r in cases if r['op']=='w'} == set(range(120,129)), 'Adjacent words')
+    mem = [0]*256
+    for i,r in enumerate(cases):
+        op,a = r['op'],r['addr']
+        if op=='w':
+            mem[a] = r['din']
+        if op!='i':
+            expected = mem[a]
+        check(r['cycle']==i and r['q']==r['expected']==expected and
+              r['select']==(0 if op=='i' else 1<<(a%8)) and
+              r['wl']==[int(op!='i' and j==a//8) for j in (15,16)] and
+              r['row15']==mem[120:128], 'MUX8 cycle '+str(i))
 
 def validate_layout_runs():
-    for name in ('Tiny', 'trim', 'narrow', 'room', 'balanced'):
+    for name in ('four','tm','compact','margin'):
         folder = Path('results/comparison') / name
         for line in read(folder/'inputs.sha256').splitlines():
             digest, path = line.split()
-            check(sha(path.replace('syn/', 'results/synth/')) == digest, name+' input '+path)
+            if name != 'four' or path.startswith(('inputs/','scripts/')):
+                check(sha(path.replace('syn/', 'results/synth/')) == digest, name+' input '+path)
         check('PASS FF=78 cycles=932' in read(folder/'post5.log'), name+' 5!')
         check('Total errors found: 0\n' in read(folder/'check.log'), name+' DRC')
         check('pass=True' in read(folder/'connectivity.log'), name+' connectivity')
-    chosen = Path('results/comparison/room')
+        check('No DRC violations' in read(folder/'07_eco_drc.rpt') and
+              read(folder/'drv.rpt').count('No Violations found')==2, name+' routing')
+    chosen = Path('results/comparison/margin')
     for source, dest in [('plan.tcl', 'lib/plan.tcl'), ('design.sha256', 'results/checks/design.sha256'),
                          ('exec_power.rpt', 'results/physical/exec_power.rpt'),
+                         ('07_eco_drc.tcl', 'scripts/07_eco_drc.tcl'),
                          ('post5.log', 'results/sim/post_5/run.log'), ('check.log', 'results/checks/drc/tm_chip.log')]:
         check(sha(chosen/source) == sha(dest), 'Selected layout '+dest)
 
@@ -91,10 +103,10 @@ def validate():
     # The DEF changed after re-placement. Check both recorded counts and actual anchors.
     terminals=json.loads(read(checks+'terminals.json'))
     ends=json.loads(read(checks+'ends.json'))
-    check(conn['pass'] and not conn['errors'] and conn['def_check']['terminal_count']==len(terminals)==8823
-          and conn['def_check']['net_count']==conn['def_check']['components']==len({t[0] for t in terminals})==1893,
+    check(conn['pass'] and not conn['errors'] and conn['def_check']['terminal_count']==len(terminals)==8455
+          and conn['def_check']['net_count']==conn['def_check']['components']==len({t[0] for t in terminals})==1815,
           'GDS connectivity')
-    check(len(conn['extra_anchors'])==len(ends)==941 and all(r['ok'] for r in conn['extra_anchors'])
+    check(len(conn['extra_anchors'])==len(ends)==131 and all(r['ok'] for r in conn['extra_anchors'])
           and [r['anchor'] for r in conn['extra_anchors']]==ends, 'Supply endpoints')
     log=read('results/physical/flow.out')
     check('FLOW_COMPLETE' in log and '**ERROR' not in log and ' 0 error(s)' in log,'Innovus')
@@ -111,7 +123,7 @@ def validate():
     check(read('results/sim/post_factorial.log').count('PASS FF=')==6,'post-route cases')
     check(read('results/physical/drv.rpt').count('No Violations found')==2,'Capacitance / slew')
     writes=json.loads(read('results/sim/ports/writes.json'))
-    bounds=json.loads(read('lib/OR6_64x8.aperture.json'))
+    bounds=json.loads(read('lib/OR6_256x8_M8.aperture.json'))
     expected=[0]*256
     for line in read('programs/fact.load').splitlines():
         addr,value=(int(part,16) for part in line.split())
@@ -132,26 +144,26 @@ def validate():
     check(len(json.loads(read('lib/pads.json'))['pads'])==44,'pad count')
     macro='results/openram/'
     summary=json.loads(read(macro+'summary.json'))
-    check(summary['macro']=='OR6_64x8' and summary['lvs_instances']==5598,'OpenRAM configuration')
+    check(summary['macro']=='OR6_256x8_M8' and summary['lvs_instances']==14784,'OpenRAM configuration')
     for name,digest in summary['sha256'].items():
         check(sha('lib/'+name.replace('.lvs.sp','.sp'))==digest,name)
     for speed in ('0.1','0.6','2.4'):
         rows=json.loads(read(macro+'capture_'+speed+'.json'))
         check(len(rows)==112 and all(not r['bad'] for r in rows if r['offset']>=bounds[r['group']+'_'+r['mode']]),'capture sweep')
     pulse=json.loads(read(macro+'pulses.json'))
-    check(len(pulse)==66 and all(r['ok'] for r in pulse if min(r['high'],r['low'])>=16),'pulse sweep')
-    check(sha('lib/OR6_64x8.aperture.json')==sha(macro+'aperture.json'),'timing constraints')
-    check(sha('lib/OR6_64x8.measurements.json')==sha(macro+'measurements.json'),'measurements')
+    check(len(pulse)==30 and all(r['ok'] for r in pulse if min(r['high'],r['low'])>=10),'pulse sweep')
+    check(sha('lib/OR6_256x8_M8.aperture.json')==sha(macro+'aperture.json'),'timing constraints')
+    check(sha('lib/OR6_256x8_M8.measurements.json')==sha(macro+'measurements.json'),'measurements')
     samples=json.loads(read(macro+'measurements.json'))
     check({(r['slew'],r['load']) for r in samples}=={(s,l) for s in (.1,.6,2.4) for l in (.01,.08,.5)},'Spectre grid')
     for r in samples:
         check('spectre completes with 0 errors' in read(macro+'sp_%g_%g.log'%(r['slew'],r['load'])),'Spectre macro')
-    check('ALL_ADDRESSES_PASS 64 x 8' in read(macro+'digital.log'),'Incisive')
+    check('ALL_ADDRESSES_PASS 256 x 8' in read(macro+'digital.log'),'Incisive')
     check('Total errors found: 0\n' in read(macro+'drc.log'),'Macro DRC')
     lvs=read(macro+'lvs.out')
     check('The net-lists match.' in lvs and 'size errors 0 0' in ' '.join(lvs.split()),'Macro LVS')
     for netlist in ('results/synth/tm_soc.v','results/layout/tm_soc_final.v'):
-        check(sum(l.strip().startswith('OR6_64x8 ') for l in read(netlist).splitlines())==4,netlist)
+        check(sum(l.strip().startswith('OR6_256x8_M8 ') for l in read(netlist).splitlines())==1,netlist)
 
 def pack():
     validate()
@@ -168,7 +180,7 @@ def pack():
     hashes={p:sha(p) for p in files}
     manifest.write_bytes(''.join(h+'  ./'+p+'\n' for p,h in hashes.items()).encode())
     hashes[manifest.name]=sha(manifest.name)
-    dest=root.parent/'TinyMIPS_OpenRAM6T_Verified.tar'
+    dest=root.parent/'TinyMIPS_OpenRAM6T_Mux8.tar'
     with tempfile.TemporaryDirectory(dir=root.parent) as wd:
         tmp=Path(wd)/dest.name
         with tarfile.open(tmp,'w') as ar:
