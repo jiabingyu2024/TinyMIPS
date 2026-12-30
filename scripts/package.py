@@ -1,6 +1,7 @@
 """Check the AMI06 evidence, package tracked working files, then reread the TAR."""
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 import tarfile
@@ -15,17 +16,86 @@ def read(p):
 def sha(p):
     return hashlib.sha256((root/p).read_bytes()).hexdigest()
 
+def validate_import(log):
+    report = read(log)
+    check(not re.search(r'XSTRM-(25|36)\)', report)
+          and re.search(r'Rectangles:\s+[1-9]\d*', report)
+          and "Translation completed. '0' error(s)" in report, 'GDS import '+str(log))
+
+def validate_regression():
+    extra = Path('results/validation')
+    audit = json.loads(read(extra/'audit.json'))
+    check([r['macro'] for r in audit] == ['OR6_%dx8' % n for n in (16,32,64,128,256)], 'Five SRAM depths')
+    for row in audit:
+        name = row['macro']
+        folder = Path('results/openram') if name == 'OR6_64x8' else extra/name
+        meta = json.loads(read(folder/'summary.json'))
+        validate_import(folder/'import.log')
+        n = meta['rows']
+        if n == 256:
+            lib = name+'.lib'
+            check(sha(folder/lib) == meta['sha256'][lib], '256-row Liberty snapshot')
+        check((name, row['bitcells'], row['lvs_devices']) ==
+              (meta['macro'], 8*n, meta['lvs_instances']), name+' geometry or count')
+        check(row['m2_pin_count'] == 21+n.bit_length()-1 and
+              row['drc_errors'] == row['size_errors'] == 0, name+' pins or physical checks')
+        check(len(row['waves']) == meta['spectre_points'] == (9 if n == 64 else 1), name+' points')
+        check('ALL_ADDRESSES_PASS %d x 8' % n in read(folder/'digital.log'), name+' digital')
+        for report in ('drc.log','extract.log'):
+            check('Total errors found: 0\n' in read(folder/report), name+' '+report)
+        lvs = ' '.join(read(folder/'lvs.out').split())
+        count = meta['lvs_instances']
+        check('The net-lists match.' in lvs and 'size errors 0 0' in lvs
+              and 'active %d %d' % (count,count) in lvs, name+' LVS')
+        for wave in row['waves']:
+            log = folder/('sp_%g_%g.log' % (wave['slew_ns'], wave['load_pf']))
+            check('spectre completes with 0 errors' in read(log), name+' Spectre')
+            check(wave['q_hex'] == '55 AA 55 AA 55 55 AA AA 55 55 55 55 AA AA AA AA AA AA',
+                  name+' read/write/idle')
+    check('BANKS_PASS cycles=2049 writes=512 reads=1025 idle=512' in read(extra/'banks.log'),
+          'Four-bank wrapper')
+    check('spectre completes with 0 errors' in read(extra/'neighbor.log'), 'Neighbor simulation')
+    cases = json.loads(read(extra/'neighbor.json'))
+    check(len(cases) == 18 and {r['addr'] for r in cases} == {0,1,31,32,62,63}, 'Adjacent rows')
+    check(all(r['q'] == r['expected'] and r['gclk_high_phase'] == r['en'] == (r['op'] != 'i')
+              and r['write'] == (r['op'] == 'w') for r in cases), 'Wakeup and idle')
+
+def validate_layout_runs():
+    for name in ('Tiny', 'trim', 'narrow', 'room', 'balanced'):
+        folder = Path('results/comparison') / name
+        for line in read(folder/'inputs.sha256').splitlines():
+            digest, path = line.split()
+            check(sha(path.replace('syn/', 'results/synth/')) == digest, name+' input '+path)
+        check('PASS FF=78 cycles=932' in read(folder/'post5.log'), name+' 5!')
+        check('Total errors found: 0\n' in read(folder/'check.log'), name+' DRC')
+        check('pass=True' in read(folder/'connectivity.log'), name+' connectivity')
+    chosen = Path('results/comparison/room')
+    for source, dest in [('plan.tcl', 'lib/plan.tcl'), ('design.sha256', 'results/checks/design.sha256'),
+                         ('exec_power.rpt', 'results/physical/exec_power.rpt'),
+                         ('post5.log', 'results/sim/post_5/run.log'), ('check.log', 'results/checks/drc/tm_chip.log')]:
+        check(sha(chosen/source) == sha(dest), 'Selected layout '+dest)
+
 def validate():
+    validate_regression()
+    validate_layout_runs()
     checks='results/checks/'
     check(sha('results/layout/tm_chip.gds')==read(checks+'design.sha256').split()[0],'GDS changed')
     for top,n in [('TM4',6),('tm_chip',1)]:
+        validate_import(checks+'drc/'+top+'.import.log')
         log=read(checks+'drc/'+top+'.log')
         check(log.count('Total errors found: 0\n')==n and log.count('markerShapes=0\n')==n,top)
     for cell in ['INV','BUF','BUF4','NAND2','NOR2','DFF']:
         log=read(checks+'lvs/TM_'+cell+'.out')
         check('The net-lists match.' in log and 'size errors 0 0' in ' '.join(log.split()),cell)
     conn=json.loads(read(checks+'connectivity.json'))
-    check(conn['pass'] and not conn['errors'] and conn['def_check']['terminal_count']==10047 and conn['def_check']['net_count']==conn['def_check']['components']==2199,'GDS connectivity')
+    # The DEF changed after re-placement. Check both recorded counts and actual anchors.
+    terminals=json.loads(read(checks+'terminals.json'))
+    ends=json.loads(read(checks+'ends.json'))
+    check(conn['pass'] and not conn['errors'] and conn['def_check']['terminal_count']==len(terminals)==8823
+          and conn['def_check']['net_count']==conn['def_check']['components']==len({t[0] for t in terminals})==1893,
+          'GDS connectivity')
+    check(len(conn['extra_anchors'])==len(ends)==941 and all(r['ok'] for r in conn['extra_anchors'])
+          and [r['anchor'] for r in conn['extra_anchors']]==ends, 'Supply endpoints')
     log=read('results/physical/flow.out')
     check('FLOW_COMPLETE' in log and '**ERROR' not in log and ' 0 error(s)' in log,'Innovus')
     check('No DRC violations' in read('results/physical/07_eco_drc.rpt'),'Route DRC')
@@ -98,7 +168,7 @@ def pack():
     hashes={p:sha(p) for p in files}
     manifest.write_bytes(''.join(h+'  ./'+p+'\n' for p,h in hashes.items()).encode())
     hashes[manifest.name]=sha(manifest.name)
-    dest=root.parent/'TinyMIPS_OpenRAM6T_Optimized.tar'
+    dest=root.parent/'TinyMIPS_OpenRAM6T_Verified.tar'
     with tempfile.TemporaryDirectory(dir=root.parent) as wd:
         tmp=Path(wd)/dest.name
         with tarfile.open(tmp,'w') as ar:

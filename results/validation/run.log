@@ -1,0 +1,20 @@
++ source ./env
+++ export DISPLAY=:72 XAUTHORITY=/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/xa
+++ DISPLAY=:72
+++ XAUTHORITY=/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/xa
++ cd OpenRAM
++ source technology/ami06/env.sh
+++ unset PYTHONHOME
+++ export PYTHONPATH=/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/deps OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+++ PYTHONPATH=/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/deps
+++ OPENBLAS_NUM_THREADS=1
+++ PYTHONDONTWRITEBYTECODE=1
+++ export OPENRAM_HOME=/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/compiler OPENRAM_TECH=/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/technology
+++ OPENRAM_HOME=/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/compiler
+++ OPENRAM_TECH=/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/technology
++ python3.6 -c 'import numpy,scipy,sklearn,sys; print(sys.version,numpy.__version__,scipy.__version__,sklearn.__version__, __debug__); assert __debug__'
+3.6.15 (default, Nov  7 2026, 21:49:38) 
+[GCC 4.4.7 20120313 (Red Hat 4.4.7-23)] 1.19.5 1.5.4 0.24.2 True
++ date
+Wed Dec 30 11:24:02 Local time zone must be set--see zic manual page 2026
++ bash -x technology/ami06/regress.sh 64

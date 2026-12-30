@@ -1,0 +1,19 @@
+WARNING (XSTRM-25): The layer map file '/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/technology/ami06/in.map' contains an invalid record at line number '1' and will be ignored. This is because the format of the mapping entry in the layer map file '/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/technology/ami06/in.map' is invalid. The valid mapping entry format is: <layerName  purposeName  strmLayer strmType [Material [MaskNumber]] [Qualifier] [PhotomaskColor ColorState]>, where 'PhotomaskColor' and 'ColorState' are valid only when the '-enableColoring' option is set and the permissible range for strmLayer and strmType is 0 - 32767. Now, update the mapping entry and then translate again.
+WARNING (XSTRM-36): The objects in the stream layer-datatype '42:0' are ignored. This is because the stream layer-datatype pair is not specified in the layer map file. Specify the stream layer-datatype pair in the layer map file and try again.
+Summary of Objects Translated:
+	Instances:                              587
+	CustomVias:                             0
+	StandardVias:                           0
+	CdsGenVias:                             0
+	Arrays:                                 0
+	Polygons:                               0
+	Paths:                                  0
+	PathSegs:                               0
+	Rectangles:                             0
+	Text:                                   0
+	Node:                                   0
+	Line:                                   0
+	Cells:                                  77
+
+Elapsed Time: 0.3s   User Time: 0.2s   CPU Time: 0.1s   Peak VM: 79540KB
+INFO (XSTRM-234): Translation completed. '0' error(s) and '31999' warning(s) found.

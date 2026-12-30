@@ -10,7 +10,8 @@ macro=json.loads(P('lib/OR6_64x8.json').read_text())
 mw,mh=macro['width'],macro['height']
 X,Y=3840,4392
 starts=[456,1248,2040,2832]
-my=439.2
+# Move all four macros down four TM4 rows to free space near the top signal pins.
+my=292.8
 stripes=[210,360,1120,1910,2700,3490,3640]
 assert all(x+mw+96<y for x,y in zip(starts,starts[1:]+[X]))
 assert my+mh<Y-200

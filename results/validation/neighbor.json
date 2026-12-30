@@ -1,0 +1,200 @@
+[
+  {
+    "cycle": 0,
+    "op": "w",
+    "addr": 0,
+    "din": 150,
+    "expected": 150,
+    "q": 150,
+    "gclk_high_phase": 1,
+    "en": 1,
+    "write": 1
+  },
+  {
+    "cycle": 1,
+    "op": "w",
+    "addr": 1,
+    "din": 105,
+    "expected": 105,
+    "q": 105,
+    "gclk_high_phase": 1,
+    "en": 1,
+    "write": 1
+  },
+  {
+    "cycle": 2,
+    "op": "r",
+    "addr": 0,
+    "din": 105,
+    "expected": 150,
+    "q": 150,
+    "gclk_high_phase": 1,
+    "en": 1,
+    "write": 0
+  },
+  {
+    "cycle": 3,
+    "op": "r",
+    "addr": 1,
+    "din": 150,
+    "expected": 105,
+    "q": 105,
+    "gclk_high_phase": 1,
+    "en": 1,
+    "write": 0
+  },
+  {
+    "cycle": 4,
+    "op": "w",
+    "addr": 31,
+    "din": 0,
+    "expected": 0,
+    "q": 0,
+    "gclk_high_phase": 1,
+    "en": 1,
+    "write": 1
+  },
+  {
+    "cycle": 5,
+    "op": "w",
+    "addr": 32,
+    "din": 255,
+    "expected": 255,
+    "q": 255,
+    "gclk_high_phase": 1,
+    "en": 1,
+    "write": 1
+  },
+  {
+    "cycle": 6,
+    "op": "i",
+    "addr": 31,
+    "din": 255,
+    "expected": 255,
+    "q": 255,
+    "gclk_high_phase": 0,
+    "en": 0,
+    "write": 0
+  },
+  {
+    "cycle": 7,
+    "op": "i",
+    "addr": 32,
+    "din": 0,
+    "expected": 255,
+    "q": 255,
+    "gclk_high_phase": 0,
+    "en": 0,
+    "write": 0
+  },
+  {
+    "cycle": 8,
+    "op": "r",
+    "addr": 31,
+    "din": 255,
+    "expected": 0,
+    "q": 0,
+    "gclk_high_phase": 1,
+    "en": 1,
+    "write": 0
+  },
+  {
+    "cycle": 9,
+    "op": "r",
+    "addr": 32,
+    "din": 0,
+    "expected": 255,
+    "q": 255,
+    "gclk_high_phase": 1,
+    "en": 1,
+    "write": 0
+  },
+  {
+    "cycle": 10,
+    "op": "w",
+    "addr": 62,
+    "din": 60,
+    "expected": 60,
+    "q": 60,
+    "gclk_high_phase": 1,
+    "en": 1,
+    "write": 1
+  },
+  {
+    "cycle": 11,
+    "op": "w",
+    "addr": 63,
+    "din": 195,
+    "expected": 195,
+    "q": 195,
+    "gclk_high_phase": 1,
+    "en": 1,
+    "write": 1
+  },
+  {
+    "cycle": 12,
+    "op": "i",
+    "addr": 63,
+    "din": 60,
+    "expected": 195,
+    "q": 195,
+    "gclk_high_phase": 0,
+    "en": 0,
+    "write": 0
+  },
+  {
+    "cycle": 13,
+    "op": "w",
+    "addr": 62,
+    "din": 165,
+    "expected": 165,
+    "q": 165,
+    "gclk_high_phase": 1,
+    "en": 1,
+    "write": 1
+  },
+  {
+    "cycle": 14,
+    "op": "r",
+    "addr": 63,
+    "din": 60,
+    "expected": 195,
+    "q": 195,
+    "gclk_high_phase": 1,
+    "en": 1,
+    "write": 0
+  },
+  {
+    "cycle": 15,
+    "op": "r",
+    "addr": 62,
+    "din": 90,
+    "expected": 165,
+    "q": 165,
+    "gclk_high_phase": 1,
+    "en": 1,
+    "write": 0
+  },
+  {
+    "cycle": 16,
+    "op": "r",
+    "addr": 1,
+    "din": 150,
+    "expected": 105,
+    "q": 105,
+    "gclk_high_phase": 1,
+    "en": 1,
+    "write": 0
+  },
+  {
+    "cycle": 17,
+    "op": "r",
+    "addr": 0,
+    "din": 105,
+    "expected": 150,
+    "q": 150,
+    "gclk_high_phase": 1,
+    "en": 1,
+    "write": 0
+  }
+]

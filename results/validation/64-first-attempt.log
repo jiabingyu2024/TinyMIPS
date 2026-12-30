@@ -1,0 +1,360 @@
++ set -euo pipefail
++ source technology/ami06/env.sh
+++ unset PYTHONHOME
+++ export PYTHONPATH=/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/deps OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+++ PYTHONPATH=/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/deps
+++ OPENBLAS_NUM_THREADS=1
+++ PYTHONDONTWRITEBYTECODE=1
+++ export OPENRAM_HOME=/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/compiler OPENRAM_TECH=/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/technology
+++ OPENRAM_HOME=/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/compiler
+++ OPENRAM_TECH=/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/technology
++ export PATH=/opt/EDA/cadence/INCISIVE152/tools/bin:/opt/EDA/cadence/SPECTRE181/tools/bin:/home/undergrad24/u24_yujiabing/IC_CAD/synopsys:/home/undergrad24/u24_yujiabing/IC_CAD/cadence:/opt/EDA/semisight/SSIM/SSIM_V2307:/opt/EDA/synopsys/synplify/J-2015.03-SP1/bin:/opt/EDA/synopsys/tx/O-2018.06-SP5-5/bin:/opt/EDA/synopsys/customdesigner/J-2014.12-SP2/bin:/opt/EDA/synopsys/icvalidator/K-2015.06-SP1/bin/LINUX.64:/opt/EDA/synopsys/customexp/L-2016.06-SP1-1/bin:/opt/EDA/synopsys/verdi/O-2018.09-SP2/bin:/opt/EDA/synopsys/cscope/J-2015.03/ai_bin:/opt/EDA/synopsys/mw/J-2014.09-SP5/bin/AMD.64:/opt/EDA/synopsys/starrc/K-2015.06-SP1/bin:/opt/EDA/synopsys/icc/K-2015.06-SP1/bin:/opt/EDA/synopsys/xa/K-2015.06-SP3/bin:/opt/EDA/synopsys/esp/K-2015.06/bin:/opt/EDA/synopsys/fm/O-2018.06-SP1/bin:/opt/EDA/synopsys/pt/K-2015.06-SP1/bin:/opt/EDA/synopsys/lc/K-2015.12/bin:/opt/EDA/synopsys/syn/O-2018.06-SP5/bin:/bin:/opt/EDA/synopsys/vcs/O-2018.09-SP2/bin:/opt/EDA/synopsys/hsim/K-2015.06-SP1/hsimplus/bin:/opt/EDA/synopsys/hspice/K-2015.06/hspice/bin:/opt/EDA/synopsys/scl/2018.06-SP1/linux64/bin:/opt/EDA/cadence/SPECTRE181/tools/bin:/opt/EDA/cadence/IC618/tools/bin:/opt/EDA/cadence/IC618/tools/dfII/bin:/opt/EDA/empyrean/aether_2023/tools/svrf2pvrs/lnx26_x86.64_20221229/bin:/opt/EDA/empyrean/aether_2023/bin:/opt/EDA/empyrean/aether_2023/pycell_spt/plat_linux_gcc73_64/3rd/bin:/opt/EDA/empyrean/aether_2023/pycell_spt/plat_linux_gcc73_64/3rd/oa/bin/linux_rhel40_gcc73_64/opt:/opt/EDA/empyrean/aether_2023/pycell_spt/plat_linux_gcc73_64/bin:/opt/EDA/empyrean/aether_2023/pycell_spt/bin:/opt/EDA/empyrean/aether_2023/bin:/opt/EDA/empyrean/argus_202306/bin:/opt/EDA/empyrean/rcexplorer_202306/bin:/opt/EDA/empyrean/iwave_2023/bin:/opt/EDA/empyrean/alps_2023/bin:/usr/lib64/qt-3.3/bin:/usr/local/bin:/bin:/usr/bin:/opt/EDA/mentor/calibre2019/aoi_cal_2019.2_14.13/bin:/opt/EDA/mentor/calibre2019/aoi_cal_2019.2_14.13/pkgs/mgls/bin:/opt/EDA/iverilog/bin
++ PATH=/opt/EDA/cadence/INCISIVE152/tools/bin:/opt/EDA/cadence/SPECTRE181/tools/bin:/home/undergrad24/u24_yujiabing/IC_CAD/synopsys:/home/undergrad24/u24_yujiabing/IC_CAD/cadence:/opt/EDA/semisight/SSIM/SSIM_V2307:/opt/EDA/synopsys/synplify/J-2015.03-SP1/bin:/opt/EDA/synopsys/tx/O-2018.06-SP5-5/bin:/opt/EDA/synopsys/customdesigner/J-2014.12-SP2/bin:/opt/EDA/synopsys/icvalidator/K-2015.06-SP1/bin/LINUX.64:/opt/EDA/synopsys/customexp/L-2016.06-SP1-1/bin:/opt/EDA/synopsys/verdi/O-2018.09-SP2/bin:/opt/EDA/synopsys/cscope/J-2015.03/ai_bin:/opt/EDA/synopsys/mw/J-2014.09-SP5/bin/AMD.64:/opt/EDA/synopsys/starrc/K-2015.06-SP1/bin:/opt/EDA/synopsys/icc/K-2015.06-SP1/bin:/opt/EDA/synopsys/xa/K-2015.06-SP3/bin:/opt/EDA/synopsys/esp/K-2015.06/bin:/opt/EDA/synopsys/fm/O-2018.06-SP1/bin:/opt/EDA/synopsys/pt/K-2015.06-SP1/bin:/opt/EDA/synopsys/lc/K-2015.12/bin:/opt/EDA/synopsys/syn/O-2018.06-SP5/bin:/bin:/opt/EDA/synopsys/vcs/O-2018.09-SP2/bin:/opt/EDA/synopsys/hsim/K-2015.06-SP1/hsimplus/bin:/opt/EDA/synopsys/hspice/K-2015.06/hspice/bin:/opt/EDA/synopsys/scl/2018.06-SP1/linux64/bin:/opt/EDA/cadence/SPECTRE181/tools/bin:/opt/EDA/cadence/IC618/tools/bin:/opt/EDA/cadence/IC618/tools/dfII/bin:/opt/EDA/empyrean/aether_2023/tools/svrf2pvrs/lnx26_x86.64_20221229/bin:/opt/EDA/empyrean/aether_2023/bin:/opt/EDA/empyrean/aether_2023/pycell_spt/plat_linux_gcc73_64/3rd/bin:/opt/EDA/empyrean/aether_2023/pycell_spt/plat_linux_gcc73_64/3rd/oa/bin/linux_rhel40_gcc73_64/opt:/opt/EDA/empyrean/aether_2023/pycell_spt/plat_linux_gcc73_64/bin:/opt/EDA/empyrean/aether_2023/pycell_spt/bin:/opt/EDA/empyrean/aether_2023/bin:/opt/EDA/empyrean/argus_202306/bin:/opt/EDA/empyrean/rcexplorer_202306/bin:/opt/EDA/empyrean/iwave_2023/bin:/opt/EDA/empyrean/alps_2023/bin:/usr/lib64/qt-3.3/bin:/usr/local/bin:/bin:/usr/bin:/opt/EDA/mentor/calibre2019/aoi_cal_2019.2_14.13/bin:/opt/EDA/mentor/calibre2019/aoi_cal_2019.2_14.13/pkgs/mgls/bin:/opt/EDA/iverilog/bin
++ export AMI06_OUT=release AMI06_DIVA=1 BITS=8
++ AMI06_OUT=release
++ AMI06_DIVA=1
++ BITS=8
++ : :72
++ for cmd in python3.6 python3 irun spectre tcsh
++ command -v python3.6
+/usr/local/bin/python3.6
++ for cmd in python3.6 python3 irun spectre tcsh
++ command -v python3
+/usr/local/bin/python3
++ for cmd in python3.6 python3 irun spectre tcsh
++ command -v irun
+/opt/EDA/cadence/INCISIVE152/tools/bin/irun
++ for cmd in python3.6 python3 irun spectre tcsh
++ command -v spectre
+/opt/EDA/cadence/SPECTRE181/tools/bin/spectre
++ for cmd in python3.6 python3 irun spectre tcsh
++ command -v tcsh
+/bin/tcsh
++ '[' 1 -eq 0 ']'
++ for d in '"$@"'
++ export DEPTH=64 AMI06_GRID=0
++ DEPTH=64
++ AMI06_GRID=0
++ '[' 64 = 64 ']'
++ export AMI06_GRID=1
++ AMI06_GRID=1
++ python3.6 sram_compiler.py technology/ami06/config.py
+|==============================================================================|
+|=========                      OpenRAM v1.2.50                       =========|
+|=========                                                            =========|
+|=========               VLSI Design and Automation Lab               =========|
+|=========        Computer Science and Engineering Department         =========|
+|=========            University of California Santa Cruz             =========|
+|=========                                                            =========|
+|=========          Usage help: openram-user-group@ucsc.edu           =========|
+|========= Development help: https://github.com/VLSIDA/OpenRAM/issues =========|
+|=========                See LICENSE for license info                =========|
+|==============================================================================|
+** Start: 12/30/2026 11:24:03
+Technology: ami06
+Total size: 512 bits
+Word size: 8
+Words: 64
+Banks: 1
+RW ports: 1
+R-only ports: 0
+W-only ports: 0
+DRC/LVS/PEX is only run on the top-level design to save run-time (inline_lvsdrc=True to do inline checking).
+DRC/LVS/PEX is disabled (check_lvsdrc=True to enable).
+Performing simulation-based characterization with spectre
+Trimming netlist to speed up characterization (trim_netlist=False to disable).
+Words per row: 1
+Output files are: 
+/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/OR6_64x8.lvs
+/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/OR6_64x8.sp
+/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/OR6_64x8.v
+/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/OR6_64x8.lib
+/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/OR6_64x8.py
+/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/OR6_64x8.html
+/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/OR6_64x8.log
+/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/OR6_64x8.lef
+/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/OR6_64x8.gds
+** SRAM creation: 0.4 seconds
+AMI06 layout 542.4 3400.8 instances 512
+w 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 0 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+r 63 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+w 63 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+r 63 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 0 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 0 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+i 0 0 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 63 170 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 0 0 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 85 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+SPECTRE_PASS {'write_pj': 327.76454028854437, 'read_pj': 384.3320210733254, 'fall': 4.346714128355681, 'fall_slew': 0.18504971405309334, 'rise': 4.415185823120434, 'rise_slew': 0.11121427093712555, 'r_recovery_pj': 95.3691257908504, 'idle_pj': 4.192923077300102, 'w_recovery_pj': 97.93302231966767, 'clk0_pf': 0.12090536519142644, 'csb0_pf': 0.021211344143541897, 'web0_pf': 0.01359840058121659, 'addr0_0_pf': 0.013602572983390708, 'din0_0_pf': 0.013601360680862167, 'cycle_pj': [142.09755583693683, 317.7597732218426, 288.02683099137886, 293.30327321343873, 170.30848411200859, 106.71573183007342, 327.76454028854437, 107.00231553377387, 293.1558183597751, 95.3691257908504, 0.9829781846962896, 4.192923077300102, 82.65629992965938, 97.93302231966767, 0.9802731283325724, 18.700256949074404, 91.73320024331773, 0.5399597663353692], 'load': 0.01, 'slew': 0.1, 'period': 100}
+w 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+r 0 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+r 63 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+w 63 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+r 63 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 0 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 0 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+i 0 0 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 63 170 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 0 0 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 85 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+SPECTRE_PASS {'write_pj': 334.3628414589658, 'read_pj': 390.7789838330076, 'fall': 4.714256934984387, 'fall_slew': 0.6164008349006735, 'rise': 4.711429236092765, 'rise_slew': 0.48523983822030914, 'r_recovery_pj': 95.36912570673074, 'idle_pj': 4.192923060840818, 'w_recovery_pj': 97.93271405038642, 'clk0_pf': 0.1209053649862914, 'csb0_pf': 0.021211344136817595, 'web0_pf': 0.01359891924597896, 'addr0_0_pf': 0.013602572983308053, 'din0_0_pf': 0.013601360680773352, 'cycle_pj': [148.99924982313806, 324.47073862293394, 294.47368044071624, 299.7500979372174, 176.90800688058056, 106.71574967513364, 334.3628414589658, 107.003500106681, 299.60278118711767, 95.36912570673074, 0.9829781460094271, 4.192923060840818, 89.25467640241105, 97.93271405038642, 0.9802725784063796, 18.70025681313047, 91.73319713745276, 0.5399598015493096], 'load': 0.08, 'slew': 0.1, 'period': 100}
+w 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+r 63 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+w 63 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+r 63 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 0 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+r 0 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 0 0 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 63 170 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+i 0 0 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 85 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+SPECTRE_PASS {'write_pj': 376.1087277527688, 'read_pj': 432.4274798714272, 'fall': 6.96690461731843, 'fall_slew': 3.752903597456907, 'rise': 6.298004073060478, 'rise_slew': 2.8635285369225585, 'r_recovery_pj': 95.36906555620875, 'idle_pj': 4.192923154471792, 'w_recovery_pj': 97.93295440213814, 'clk0_pf': 0.1209053652312298, 'csb0_pf': 0.021211344171057134, 'web0_pf': 0.013598396891692326, 'addr0_0_pf': 0.01360257296592411, 'din0_0_pf': 0.01360136067486457, 'cycle_pj': [190.8596849289799, 366.2831773315241, 336.12227517127434, 341.4032789077187, 218.65332327503776, 106.71522789799995, 376.1087277527688, 107.00241393722624, 341.2513374696902, 95.36906555620875, 0.9829783314545169, 4.192923154471792, 131.00052211234913, 97.93295440213814, 0.9802731557992324, 18.700256604463096, 91.73319642875828, 0.5399597805549534], 'load': 0.5, 'slew': 0.1, 'period': 100}
+w 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 0 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+r 63 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+w 63 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+r 63 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 0 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 0 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+i 0 0 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 63 170 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 0 0 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 85 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+SPECTRE_PASS {'write_pj': 333.9461968805827, 'read_pj': 389.6269605552223, 'fall': 4.370703730374771, 'fall_slew': 0.18506073676940105, 'rise': 4.439171805341346, 'rise_slew': 0.11121918887124593, 'r_recovery_pj': 98.66952481862279, 'idle_pj': 7.294936754005691, 'w_recovery_pj': 101.9034918181019, 'clk0_pf': 0.12089794597114654, 'csb0_pf': 0.02196299205217452, 'web0_pf': 0.013594947145522385, 'addr0_0_pf': 0.013589932875618807, 'din0_0_pf': 0.013593718959125376, 'cycle_pj': [146.27197456007045, 323.97107704241085, 293.8245071745899, 298.39951182293987, 175.2381305780026, 109.61467867566923, 333.9461968805827, 109.89928636686267, 298.2523724906052, 98.66952481862279, 3.220020743372192, 7.294936754005691, 88.53306533320863, 101.9034918181019, 3.216395110091773, 22.288638196689224, 92.98611959195567, 0.7994026090089176], 'load': 0.01, 'slew': 0.6, 'period': 100}
+w 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+r 0 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+r 63 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+w 63 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+r 63 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 0 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+r 0 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+i 0 0 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 63 170 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+i 0 0 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 85 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+SPECTRE_PASS {'write_pj': 340.5474633170519, 'read_pj': 396.07369030969073, 'fall': 4.738246274540131, 'fall_slew': 0.6168798880996746, 'rise': 4.735414266863245, 'rise_slew': 0.4852404918657385, 'r_recovery_pj': 98.66938292900876, 'idle_pj': 7.294936717570448, 'w_recovery_pj': 101.90349977082404, 'clk0_pf': 0.12089794713556243, 'csb0_pf': 0.021962991868001824, 'web0_pf': 0.013594946995059047, 'addr0_0_pf': 0.013589933005770275, 'din0_0_pf': 0.01359371902740733, 'cycle_pj': [153.17566412616668, 330.6823119517208, 300.26775762161634, 304.8450937068626, 181.83944828693268, 109.61435675231914, 340.5474633170519, 109.89766679518542, 304.69924409825245, 98.66938292900876, 3.2200208207155927, 7.294936717570448, 95.13442421250852, 101.90349977082404, 3.216394938318912, 22.288637897293853, 92.98611881988617, 0.7994028652359549], 'load': 0.08, 'slew': 0.6, 'period': 100}
+w 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+r 63 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+w 63 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+r 63 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 0 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+r 0 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 0 0 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 63 170 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+i 0 0 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 85 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+SPECTRE_PASS {'write_pj': 382.29046017947644, 'read_pj': 437.7231534585562, 'fall': 6.990904193197366, 'fall_slew': 3.752902901564312, 'rise': 6.321870331248533, 'rise_slew': 2.8635290360894032, 'r_recovery_pj': 98.67021921085538, 'idle_pj': 7.294936937782825, 'w_recovery_pj': 101.90469137608541, 'clk0_pf': 0.12089794723617332, 'csb0_pf': 0.021962992052945933, 'web0_pf': 0.013595109587000125, 'addr0_0_pf': 0.013589932875301308, 'din0_0_pf': 0.013593718959127232, 'cycle_pj': [195.03836726026177, 372.49356831456464, 341.91696981168917, 346.49426257824365, 223.58250824830628, 109.61497697184593, 382.29046017947644, 109.89957732286217, 346.3478711854837, 98.67021921085538, 3.220021116747437, 7.294936937782825, 136.87737740145892, 101.90469137608541, 3.216395091695902, 22.28863779753899, 92.98611936414868, 0.7994026090909068], 'load': 0.5, 'slew': 0.6, 'period': 100}
+w 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 0 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+r 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+w 63 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+r 63 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 0 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 0 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+i 0 0 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 63 170 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 0 0 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 85 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+SPECTRE_PASS {'write_pj': 363.3962653694108, 'read_pj': 419.79158706516597, 'fall': 4.62513657026534, 'fall_slew': 0.18519777270705617, 'rise': 4.6936032230016735, 'rise_slew': 0.11119922585851327, 'r_recovery_pj': 113.76915834094306, 'idle_pj': 19.578670361391524, 'w_recovery_pj': 120.57793164550941, 'clk0_pf': 0.12088281591690639, 'csb0_pf': 0.023717992421907426, 'web0_pf': 0.013596098707029403, 'addr0_0_pf': 0.013591881726608015, 'din0_0_pf': 0.013594936371206758, 'cycle_pj': [169.98069653729388, 356.2327638788781, 325.013420437325, 325.74596192171435, 199.5672257930406, 128.87399021610446, 363.3962653694108, 129.12474826074245, 325.6010990856144, 113.76915834094306, 12.390290042283095, 19.578670361391524, 114.57401981242532, 120.57793164550941, 12.387414947026297, 41.25546531836993, 100.22552818691095, 2.078225588537468], 'load': 0.01, 'slew': 2.4, 'period': 100}
+w 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+r 0 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+r 63 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+w 63 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+r 63 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 0 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+r 0 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+i 0 0 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 63 170 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+i 0 0 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 85 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+SPECTRE_PASS {'write_pj': 369.9978312786524, 'read_pj': 426.23820956790973, 'fall': 4.9927054468392384, 'fall_slew': 0.6168473274255462, 'rise': 4.989842049557296, 'rise_slew': 0.48498088927181016, 'r_recovery_pj': 113.76870478931328, 'idle_pj': 19.5786728592312, 'w_recovery_pj': 120.57784971423102, 'clk0_pf': 0.12088285429055032, 'csb0_pf': 0.02371797720696263, 'web0_pf': 0.01359612029796566, 'addr0_0_pf': 0.013591870024998615, 'din0_0_pf': 0.013594936598295743, 'cycle_pj': [176.88299735769453, 362.93610711208123, 331.4615121503945, 332.1904288753172, 206.16919087501455, 128.87531150625705, 369.9978312786524, 129.12468294402987, 332.0481776378276, 113.76870478931328, 12.390387264081582, 19.5786728592312, 121.17649836885737, 120.57784971423102, 12.387278479682692, 41.255465127154714, 100.22553255858486, 2.0782256505001495], 'load': 0.08, 'slew': 2.4, 'period': 100}
+w 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+r 63 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+w 63 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+r 63 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 0 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+r 0 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 85 [5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0]
+i 0 0 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 63 170 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+i 0 85 [5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0]
+w 63 170 [-0.0, 5.0, -0.0, 5.0, -0.0, 5.0, -0.0, 5.0]
+i 0 0 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 85 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+r 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+i 63 170 [0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0]
+SPECTRE_PASS {'write_pj': 411.7442021347304, 'read_pj': 467.8891491613498, 'fall': 7.245396820749136, 'fall_slew': 3.7507666038142133, 'rise': 6.576443990740586, 'rise_slew': 2.8618907728246086, 'r_recovery_pj': 113.7691818937026, 'idle_pj': 19.578671830083774, 'w_recovery_pj': 120.58012323890483, 'clk0_pf': 0.12088286133974788, 'csb0_pf': 0.023717975125264263, 'web0_pf': 0.013596183683151152, 'addr0_0_pf': 0.013591874223040012, 'din0_0_pf': 0.013594936641521149, 'cycle_pj': [218.74785308501063, 404.7471769201542, 373.10828135446246, 373.8426630787695, 247.91552629545163, 128.87392747107884, 411.7442021347304, 129.12458651101204, 373.69863909773096, 113.7691818937026, 12.390285962546052, 19.578671830083774, 162.92286952463039, 120.58012323890483, 12.387327246329065, 41.25546509074887, 100.22553381958132, 2.0782256295423682], 'load': 0.5, 'slew': 2.4, 'period': 100}
+Using setup-NCSU
+Using the setup-cadence script
+Setting up local mods from /opt/EDA/setup/IC_Design_F26
+for the .simrc and .cdsplotinit files... 
+You are now set up to run Cadence with the NCSU packages.
+/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/diva.JWIoA8
+\o    Total errors found: 0
+\o Getting layout propert bagGetting layout propert bagEND_DRC OR6_64x8 markerShapes=0
+\o SCH OR6_64x8 (0 0)
+\o    Total errors found: 0
+WARNING: file globals.py: line 174: Failed to find coverage installation. This can be installed with pip3 install coverage
+word_setup rise 0.1 0
+word_setup fall 0.1 0
+word_hold rise 0.1 0.5
+word_hold fall 0.1 0.5
+select_setup rise 0.1 0.25
+select_setup fall 0.1 0.25
+select_hold rise 0.1 0
+select_hold fall 0.1 0
+word_setup rise 0.6 0
+word_setup fall 0.6 0
+word_hold rise 0.6 0.75
+word_hold fall 0.6 0.5
+select_setup rise 0.6 0.5
+select_setup fall 0.6 0.25
+select_hold rise 0.6 0
+select_hold fall 0.6 0
+word_setup rise 2.4 0
+word_setup fall 2.4 0
+word_hold rise 2.4 0.75
+word_hold fall 2.4 0.75
+select_setup rise 2.4 1.5
+select_setup fall 2.4 0.25
+select_hold rise 2.4 -0.5
+select_hold fall 2.4 0
+high 16 20 0 True
+high 16 20 1 True
+high 12 20 0 True
+high 12 20 1 True
+high 10 20 0 True
+high 10 20 1 True
+high 9 20 0 True
+high 9 20 1 True
+high 8 20 0 True
+high 8 20 1 True
+high 7 20 0 True
+high 7 20 1 True
+high 6 20 0 True
+high 6 20 1 True
+high 5 20 0 True
+high 5 20 1 True
+high 4 20 0 True
+high 4 20 1 True
+high 3 20 0 True
+high 3 20 1 True
+high 2 20 0 True
+high 2 20 1 True
+low 20 16 0 True
+low 20 16 1 True
+low 20 12 0 True
+low 20 12 1 True
+low 20 10 0 True
+low 20 10 1 True
+low 20 9 0 True
+low 20 9 1 True
+low 20 8 0 True
+low 20 8 1 True
+low 20 7 0 True
+low 20 7 1 True
+low 20 6 0 True
+low 20 6 1 True
+low 20 5 0 False
+low 20 5 1 False
+low 20 4 0 False
+low 20 4 1 False
+low 20 3 0 False
+low 20 3 1 True
+low 20 2 0 False
+low 20 2 1 True
+both 16 16 0 True
+both 16 16 1 True
+both 12 12 0 True
+both 12 12 1 True
+both 10 10 0 True
+both 10 10 1 True
+both 9 9 0 True
+both 9 9 1 True
+both 8 8 0 True
+both 8 8 1 True
+both 7 7 0 True
+both 7 7 1 True
+both 6 6 0 False
+both 6 6 1 True
+both 5 5 0 False
+both 5 5 1 True
+both 4 4 0 False
+both 4 4 1 True
+both 3 3 0 False
+both 3 3 1 True
+both 2 2 0 False
+both 2 2 1 True
+Traceback (most recent call last):
+  File "sram_compiler.py", line 76, in <module>
+    s.save()
+  File "/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/compiler/sram.py", line 107, in save
+    return self.s.save_views(OPTS.output_path)
+  File "/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/technology/ami06/custom/bank.py", line 452, in save_views
+    check=True,
+  File "/usr/local/lib/python3.6/subprocess.py", line 438, in run
+    output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['tcsh', '/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/technology/ami06/verify.csh', 'OR6_64x8', '/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/OR6_64x8']' returned non-zero exit status 1.

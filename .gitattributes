@@ -5,3 +5,5 @@ lib/** -text -whitespace
 *.csh text eol=lf
 *.py text eol=lf
 *.tcl text eol=lf
+*.map text eol=lf
+*.patch text eol=lf -whitespace

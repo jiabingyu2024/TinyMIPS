@@ -1,36 +1,36 @@
-\# Program start time:     UTC 2026.12.26 18:14:55.121
-\# Local time: CST (UTC+08:00) 2026.12.26 18:14:55.121
+\# Program start time:     UTC 2026.12.30 11:37:32.244
+\# Local time: CST (UTC+08:00) 2026.12.30 11:37:32.244
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/01/2018 20:02 (ip-172-18-22-57) $
 \o Hierarchy:		/opt/EDA/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.83  (64-bit addresses)
-\# Command line:	/opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/virtuoso -restore /home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/cts4/ami06/drc.il -log check.log
+\# Command line:	/opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/virtuoso -restore /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/room/ami06/drc.il -log check.log
 \# Host name (type):	edu-srv (x86_64)
 \# Operating system:	Linux 2.6.32-754.el6.x86_64 #1 SMP Tue Jun 19 21:26:04 UTC 2018
 \# Linux /etc/issue:	CentOS release 6.10 (Final)
 \# Linux /etc/issue:	Kernel \r on an \m
-\# X display name (WxH):	:72 (1600x1100)
-\# Available geometry:			TL(0:0) BR(1599:1099)
+\# X display name (WxH):	:72 (1600x1000)
+\# Available geometry:			TL(0:0) BR(1599:999)
 \# X server:			The X.Org Foundation
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
 \# X version:		11.0 (vendor release 11704000)
-\# X resource pool:	base 0xc00000, mask 0x1fffff (2097151), shift 0
+\# X resource pool:	base 0xa00000, mask 0x1fffff (2097151), shift 0
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	        501 MB
-\# Available memory:	    307,821 MB
+\# Initial sbrk value:	        485 MB
+\# Available memory:	    310,804 MB
 \# System memory:	    326,715 MB
-\# Maximum memory size:	    326,519 MB
-\# Max mem available:	    308,125 MB
-\# Initial memory used:	        304 MB
-\#        process size:	      1,466 MB
+\# Maximum memory size:	    326,535 MB
+\# Max mem available:	    311,108 MB
+\# Initial memory used:	        305 MB
+\#        process size:	      1,467 MB
 \# Thread usage limits (effective/default):	maxthreads 1024/1024 maxload 64.00/64.00
 \# Qt version:		5.9.1
 \# Window Manager:	gnome (metacity)
 \# User Name:		u24_yujiabing
-\o Working Directory:	edu-srv:/home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/cts4/work/drc.tm_chip.sfxQgz
-\# Process Id:		425348
+\o Working Directory:	edu-srv:/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/room/work/drc.tm_chip.afRoar
+\# Process Id:		232634
 \o 
 \o COPYRIGHT (C) 1992-2018  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2018  UNIX SYSTEMS Laboratories INC.,
@@ -97,12 +97,12 @@
 \o Loading caa.cxt 
 \o Loading amps.cxt 
 \o Loading adexlCore.cxt 
+\# Memory report: using         521 MB, process size 1,774 MB at UTC 2026.12.30 11:37:34.155
 \o Loading adexl.cxt 
 \o Loading lx.cxt 
 \o Loading lce.cxt 
 \o Loading le.cxt 
 \o Loading rte.cxt 
-\# Memory report: using         477 MB, process size 1,731 MB at UTC 2026.12.26 18:14:57.085
 \o Loading te.cxt 
 \o Loading schHDL.cxt 
 \o Loading vdsil.cxt 
@@ -136,7 +136,7 @@
 \o Loading asst.cxt 
 \o Loading simui.cxt 
 \o Loading hsm.cxt 
-\o DRC started at Sat Dec 26 18:15:00 2026
+\o DRC started at Wed Dec 30 11:37:38 2026
 \o 
 \o Validating hierarchy instantiation for:
 \o library: CHECK
@@ -184,17 +184,17 @@
 \o Running layout DRC analysis
 \o Flat mode
 \o Full checking.
-\# Memory report: using         631 MB, process size 1,900 MB at UTC 2026.12.26 18:15:01.550
-\# Available memory:        307,457 MB at UTC 2026.12.26 18:15:05.098
-\# Memory report: Maximum memory size now 308,092 MB at UTC 2026.12.26 18:15:05.098
-\# Thread usage report: 65 active threads, active load 1.00 at UTC 2026.12.26 18:15:05.098
-\o DRC started.......Sat Dec 26 18:15:00 2026
-\o     completed ....Sat Dec 26 18:15:07 2026
-\o     CPU TIME = 00:00:06  TOTAL TIME = 00:00:07
+\# Memory report: using         636 MB, process size 1,905 MB at UTC 2026.12.30 11:37:39.086
+\# Available memory:        310,547 MB at UTC 2026.12.30 11:37:43.091
+\# Memory report: Maximum memory size now 311,186 MB at UTC 2026.12.30 11:37:43.091
+\# Thread usage report: 65 active threads, active load 1.00 at UTC 2026.12.30 11:37:43.091
+\o DRC started.......Wed Dec 30 11:37:38 2026
+\o     completed ....Wed Dec 30 11:37:44 2026
+\o     CPU TIME = 00:00:06  TOTAL TIME = 00:00:06
 \o *********   Summary of rule violations for cell "tm_chip layout"   *********
 \o    Total errors found: 0
 \o 
 \o Getting layout propert bagGetting layout propert bagEND_DRC tm_chip markerShapes=0
 \o Getting layout propert bag
-\# Memory report: on exit            635 MB, process size 1,904 MB at UTC 2026.12.26 18:15:09.768
-\# Memory report: peak usage         635 MB, process size 1,904 MB
+\# Memory report: on exit            639 MB, process size 1,908 MB at UTC 2026.12.30 11:37:46.870
+\# Memory report: peak usage         639 MB, process size 1,908 MB

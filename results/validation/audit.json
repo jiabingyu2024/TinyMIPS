@@ -1,0 +1,138 @@
+[
+  {
+    "macro": "OR6_16x8",
+    "diagnostics": null,
+    "gds_bbox_um": "(1.8,0;519,1602)",
+    "m2_pin_count": 25,
+    "bitcells": 128,
+    "lvs_devices": 1682,
+    "drc_errors": 0,
+    "size_errors": 0,
+    "waves": [
+      {
+        "slew_ns": 0.6,
+        "load_pf": 0.08,
+        "q_hex": "55 AA 55 AA 55 55 AA AA 55 55 55 55 AA AA AA AA AA AA"
+      }
+    ]
+  },
+  {
+    "macro": "OR6_32x8",
+    "diagnostics": null,
+    "gds_bbox_um": "(1.8,0;526.2,2208.6)",
+    "m2_pin_count": 26,
+    "bitcells": 256,
+    "lvs_devices": 3012,
+    "drc_errors": 0,
+    "size_errors": 0,
+    "waves": [
+      {
+        "slew_ns": 0.6,
+        "load_pf": 0.08,
+        "q_hex": "55 AA 55 AA 55 55 AA AA 55 55 55 55 AA AA AA AA AA AA"
+      }
+    ]
+  },
+  {
+    "macro": "OR6_64x8",
+    "diagnostics": {
+      "capture_cases": 336,
+      "capture_failures": 97,
+      "limits_ns": {
+        "word_setup": 0.5,
+        "word_hold": 1.25,
+        "select_setup": 2.0,
+        "select_hold": 0.5
+      },
+      "pulse_cases": 66,
+      "pulse_failures": 11
+    },
+    "gds_bbox_um": "(1.8,0;540.6,3400.8)",
+    "m2_pin_count": 27,
+    "bitcells": 512,
+    "lvs_devices": 5598,
+    "drc_errors": 0,
+    "size_errors": 0,
+    "waves": [
+      {
+        "slew_ns": 0.1,
+        "load_pf": 0.01,
+        "q_hex": "55 AA 55 AA 55 55 AA AA 55 55 55 55 AA AA AA AA AA AA"
+      },
+      {
+        "slew_ns": 0.1,
+        "load_pf": 0.08,
+        "q_hex": "55 AA 55 AA 55 55 AA AA 55 55 55 55 AA AA AA AA AA AA"
+      },
+      {
+        "slew_ns": 0.1,
+        "load_pf": 0.5,
+        "q_hex": "55 AA 55 AA 55 55 AA AA 55 55 55 55 AA AA AA AA AA AA"
+      },
+      {
+        "slew_ns": 0.6,
+        "load_pf": 0.01,
+        "q_hex": "55 AA 55 AA 55 55 AA AA 55 55 55 55 AA AA AA AA AA AA"
+      },
+      {
+        "slew_ns": 0.6,
+        "load_pf": 0.08,
+        "q_hex": "55 AA 55 AA 55 55 AA AA 55 55 55 55 AA AA AA AA AA AA"
+      },
+      {
+        "slew_ns": 0.6,
+        "load_pf": 0.5,
+        "q_hex": "55 AA 55 AA 55 55 AA AA 55 55 55 55 AA AA AA AA AA AA"
+      },
+      {
+        "slew_ns": 2.4,
+        "load_pf": 0.01,
+        "q_hex": "55 AA 55 AA 55 55 AA AA 55 55 55 55 AA AA AA AA AA AA"
+      },
+      {
+        "slew_ns": 2.4,
+        "load_pf": 0.08,
+        "q_hex": "55 AA 55 AA 55 55 AA AA 55 55 55 55 AA AA AA AA AA AA"
+      },
+      {
+        "slew_ns": 2.4,
+        "load_pf": 0.5,
+        "q_hex": "55 AA 55 AA 55 55 AA AA 55 55 55 55 AA AA AA AA AA AA"
+      }
+    ]
+  },
+  {
+    "macro": "OR6_128x8",
+    "diagnostics": null,
+    "gds_bbox_um": "(1.8,0;579,5819.4)",
+    "m2_pin_count": 28,
+    "bitcells": 1024,
+    "lvs_devices": 11392,
+    "drc_errors": 0,
+    "size_errors": 0,
+    "waves": [
+      {
+        "slew_ns": 0.6,
+        "load_pf": 0.08,
+        "q_hex": "55 AA 55 AA 55 55 AA AA 55 55 55 55 AA AA AA AA AA AA"
+      }
+    ]
+  },
+  {
+    "macro": "OR6_256x8",
+    "diagnostics": null,
+    "gds_bbox_um": "(1.8,0;598.2,10525.2)",
+    "m2_pin_count": 29,
+    "bitcells": 2048,
+    "lvs_devices": 22706,
+    "drc_errors": 0,
+    "size_errors": 0,
+    "waves": [
+      {
+        "slew_ns": 0.6,
+        "load_pf": 0.08,
+        "q_hex": "55 AA 55 AA 55 55 AA AA 55 55 55 55 AA AA AA AA AA AA"
+      }
+    ]
+  }
+]

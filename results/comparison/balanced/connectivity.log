@@ -1,0 +1,37 @@
+[verify] conductors: {'active': 70554, 'poly': 18901, 'm1': 35379, 'm2': 29707, 'm3': 11881}; total components=166422
+[verify] cut cc: {'polygons': 86332, 'both_layers_ok': 86332, 'dangling_or_incomplete': 0, 'unions': 86332}
+[verify] cut via1: {'polygons': 36766, 'both_layers_ok': 36766, 'dangling_or_incomplete': 0, 'unions': 35685}
+[verify] cut via2: {'polygons': 31596, 'both_layers_ok': 31596, 'dangling_or_incomplete': 0, 'unions': 31334}
+DEF to GDS {'terminal_count': 9715, 'net_count': 2116, 'components': 2116} errors 0
+[verify] scope=chip pads=44 pad_components=31 cuts=154694 pass=True elapsed=6.57s
+  comp 74486: 1 pad(s) nets=['clk'] pads=['PAD_clk_0']
+  comp 52388: 1 pad(s) nets=['done'] pads=['PAD_done_28']
+  comp 6: 8 pad(s) nets=['gnd'] pads=['PAD_gnd_29', 'PAD_gnd_31', 'PAD_gnd_33', 'PAD_gnd_35', 'PAD_gnd_37', 'PAD_gnd_39', 'PAD_gnd_41', 'PAD_gnd_43']
+  comp 82724: 1 pad(s) nets=['host_addr[0]'] pads=['PAD_host_addr[0]_4']
+  comp 82750: 1 pad(s) nets=['host_addr[1]'] pads=['PAD_host_addr[1]_5']
+  comp 82950: 1 pad(s) nets=['host_addr[2]'] pads=['PAD_host_addr[2]_6']
+  comp 82952: 1 pad(s) nets=['host_addr[3]'] pads=['PAD_host_addr[3]_7']
+  comp 82984: 1 pad(s) nets=['host_addr[4]'] pads=['PAD_host_addr[4]_8']
+  comp 83193: 1 pad(s) nets=['host_addr[5]'] pads=['PAD_host_addr[5]_9']
+  comp 83567: 1 pad(s) nets=['host_addr[6]'] pads=['PAD_host_addr[6]_10']
+  comp 84629: 1 pad(s) nets=['host_addr[7]'] pads=['PAD_host_addr[7]_11']
+  comp 85216: 1 pad(s) nets=['host_din[0]'] pads=['PAD_host_din[0]_12']
+  comp 85911: 1 pad(s) nets=['host_din[1]'] pads=['PAD_host_din[1]_13']
+  comp 86240: 1 pad(s) nets=['host_din[2]'] pads=['PAD_host_din[2]_14']
+  comp 142273: 1 pad(s) nets=['host_din[3]'] pads=['PAD_host_din[3]_15']
+  comp 81508: 1 pad(s) nets=['host_din[4]'] pads=['PAD_host_din[4]_16']
+  comp 81316: 1 pad(s) nets=['host_din[5]'] pads=['PAD_host_din[5]_17']
+  comp 142063: 1 pad(s) nets=['host_din[6]'] pads=['PAD_host_din[6]_18']
+  comp 81698: 1 pad(s) nets=['host_din[7]'] pads=['PAD_host_din[7]_19']
+  comp 23126: 1 pad(s) nets=['host_dout[0]'] pads=['PAD_host_dout[0]_20']
+  comp 29505: 1 pad(s) nets=['host_dout[1]'] pads=['PAD_host_dout[1]_21']
+  comp 33342: 1 pad(s) nets=['host_dout[2]'] pads=['PAD_host_dout[2]_22']
+  comp 40604: 1 pad(s) nets=['host_dout[3]'] pads=['PAD_host_dout[3]_23']
+  comp 41074: 1 pad(s) nets=['host_dout[4]'] pads=['PAD_host_dout[4]_24']
+  comp 44515: 1 pad(s) nets=['host_dout[5]'] pads=['PAD_host_dout[5]_25']
+  comp 46848: 1 pad(s) nets=['host_dout[6]'] pads=['PAD_host_dout[6]_26']
+  comp 50021: 1 pad(s) nets=['host_dout[7]'] pads=['PAD_host_dout[7]_27']
+  comp 82997: 1 pad(s) nets=['host_en'] pads=['PAD_host_en_2']
+  comp 75965: 1 pad(s) nets=['host_we'] pads=['PAD_host_we_3']
+  comp 81840: 1 pad(s) nets=['reset'] pads=['PAD_reset_1']
+  comp 0: 7 pad(s) nets=['vdd'] pads=['PAD_vdd_30', 'PAD_vdd_32', 'PAD_vdd_34', 'PAD_vdd_36', 'PAD_vdd_38', 'PAD_vdd_40', 'PAD_vdd_42']

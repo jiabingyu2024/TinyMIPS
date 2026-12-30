@@ -2,25 +2,25 @@
 Product   : Virtuoso(R) XStream In
 Program   : @(#)$CDS: strmin version 6.1.8-64b 10/01/2018 19:51 (ip-172-18-22-57) $
           : sub-version  IC6.1.8-64b.83 
-Started at: 26-Dec-2026  18:14:54
+Started at: 30-Dec-2026  11:37:31
 User Name : u24_yujiabing
 Host Name : edu-srv
-Directory : /home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/cts4/work/drc.tm_chip.sfxQgz
+Directory : /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/room/work/drc.tm_chip.afRoar
 CADENCE Design Systems, Inc.
 ********************************************************************************
 Info: Cellview Rev Num:99,  Tech Rev Num:59
 
 WARNING (XSTRM-75): Target library 'CHECK' is attached to the technology library 'UofU_TechLib_ami06'. Therefore, the technology file is opened in read-only mode. All the undefined layer-purpose pairs will be dropped.
-INFO (XSTRM-217): Reading the layer map file, /home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/cts4/ami06/in.map
+INFO (XSTRM-217): Reading the layer map file, /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/room/ami06/in.map
 INFO (XSTRM-163): You have not used the viaMap option. If a viaMap file, corresponding techfile or technology library exist, then use the -viaMap option for creating oaVia instances in the Streamed-In library. Using the -viaMap option improves performance and VM usage of applications using the Streamed-In design. For details on the viaMap option, refer to the "Design Data Translator's Reference" guide for XStream.
 
 Summary of Options:
 	library				CHECK
-	strmFile			/home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/cts4/gds/tm_chip.gds
+	strmFile			/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/room/gds/tm_chip.gds
 	logFile				import.log
 	view				layout
 	case				Preserve
-	layerMap			/home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/cts4/ami06/in.map
+	layerMap			/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/room/ami06/in.map
 	propSeparator			,
 	attachTechFileOfLib				UofU_TechLib_ami06
 
@@ -112,19 +112,19 @@ INFO (XSTRM-220): 85. Translating STRUCTURE tm_soc as cellView CHECK/tm_soc/layo
 INFO (XSTRM-220): 86. Translating STRUCTURE tm_chip as cellView CHECK/tm_chip/layout.
 
 Summary of Objects Translated:
-	Instances:                              2738
+	Instances:                              2432
 	CustomVias:                             0
-	StandardVias:                           9830
+	StandardVias:                           8289
 	CdsGenVias:                             0
 	Arrays:                                 0
 	Polygons:                               0
-	Paths:                                  26842
+	Paths:                                  21469
 	PathSegs:                               0
-	Rectangles:                             43616
+	Rectangles:                             43564
 	Text:                                   0
 	Node:                                   0
 	Line:                                   0
 	Cells:                                  86
 
-Elapsed Time: 0.2s   User Time: 0.3s   CPU Time: 0.1s   Peak VM: 81020KB
+Elapsed Time: 0.2s   User Time: 0.2s   CPU Time: 0.1s   Peak VM: 80700KB
 INFO (XSTRM-234): Translation completed. '0' error(s) and '1' warning(s) found.

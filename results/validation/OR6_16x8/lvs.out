@@ -1,0 +1,110 @@
+@(#)$CDS: LVS version 6.1.8-64b 10/01/2018 19:50 (ip-172-18-22-57) $
+
+Command line: /opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/LVS -dir /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release_other/OR6_16x8/diva.oWCQ95/LVS_OR6_16x8 -l -x/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release_other/OR6_16x8/diva.oWCQ95/LVS_OR6_16x8/xref.out -t /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release_other/OR6_16x8/diva.oWCQ95/LVS_OR6_16x8/layout /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release_other/OR6_16x8/diva.oWCQ95/LVS_OR6_16x8/schematic
+Like matching is enabled.
+Creating cross reference file /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release_other/OR6_16x8/diva.oWCQ95/LVS_OR6_16x8/xref.out.
+Using terminal names as correspondence points.
+Compiling Diva LVS rules...
+
+    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release_other/OR6_16x8/diva.oWCQ95/LVS_OR6_16x8/layout/netlist
+       count
+        636             nets
+        25              terminals
+        713             pmos
+        969             nmos
+
+    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release_other/OR6_16x8/diva.oWCQ95/LVS_OR6_16x8/schematic/netlist
+       count
+        636             nets
+        25              terminals
+        713             pmos
+        969             nmos
+
+
+    Terminal correspondence points
+    N619      N21       addr0_0
+    N617      N20       addr0_1
+    N615      N19       addr0_2
+    N613      N18       addr0_3
+    N635      N24       clk0
+    N625      N23       csb0
+    N623      N17       din0_0
+    N622      N16       din0_1
+    N621      N15       din0_2
+    N620      N14       din0_3
+    N618      N13       din0_4
+    N616      N12       din0_5
+    N614      N11       din0_6
+    N612      N10       din0_7
+    N634      N9        dout0_0
+    N633      N8        dout0_1
+    N632      N7        dout0_2
+    N631      N6        dout0_3
+    N630      N5        dout0_4
+    N629      N4        dout0_5
+    N628      N3        dout0_6
+    N627      N2        dout0_7
+    N611      N1        gnd!
+    N624      N0        vdd!
+    N626      N22       web0
+
+Devices in the rules but not in the netlist:
+        cap nfet pfet nmos4 pmos4
+
+The net-lists match.
+
+                             layout  schematic
+                                instances
+        un-matched              0       0      
+        rewired                 0       0      
+        size errors             0       0      
+        pruned                  0       0      
+        active                  1682    1682   
+        total                   1682    1682   
+
+                                  nets
+        un-matched              0       0      
+        merged                  0       0      
+        pruned                  0       0      
+        active                  636     636    
+        total                   636     636    
+
+                                terminals
+        un-matched              0       0      
+        matched but
+        different type          0       0      
+        total                   25      25     
+
+
+Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release_other/OR6_16x8/diva.oWCQ95/LVS_OR6_16x8/schematic
+
+devbad.out:
+
+netbad.out:
+
+mergenet.out:
+
+termbad.out:
+
+prunenet.out:
+
+prunedev.out:
+
+audit.out:
+
+
+Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release_other/OR6_16x8/diva.oWCQ95/LVS_OR6_16x8/layout
+
+devbad.out:
+
+netbad.out:
+
+mergenet.out:
+
+termbad.out:
+
+prunenet.out:
+
+prunedev.out:
+
+audit.out:

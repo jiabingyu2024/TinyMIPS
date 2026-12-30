@@ -1,19 +1,19 @@
 @(#)$CDS: LVS version 6.1.8-64b 10/01/2018 19:50 (ip-172-18-22-57) $
 
-Command line: /opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/LVS -dir /home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/a/OR6_64x8/diva.CGyDRZ/LVS_OR6_64x8 -l -x/home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/a/OR6_64x8/diva.CGyDRZ/LVS_OR6_64x8/xref.out -t /home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/a/OR6_64x8/diva.CGyDRZ/LVS_OR6_64x8/layout /home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/a/OR6_64x8/diva.CGyDRZ/LVS_OR6_64x8/schematic
+Command line: /opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/LVS -dir /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/diva.TY1YUr/LVS_OR6_64x8 -l -x/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/diva.TY1YUr/LVS_OR6_64x8/xref.out -t /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/diva.TY1YUr/LVS_OR6_64x8/layout /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/diva.TY1YUr/LVS_OR6_64x8/schematic
 Like matching is enabled.
-Creating cross reference file /home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/a/OR6_64x8/diva.CGyDRZ/LVS_OR6_64x8/xref.out.
+Creating cross reference file /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/diva.TY1YUr/LVS_OR6_64x8/xref.out.
 Using terminal names as correspondence points.
 Compiling Diva LVS rules...
 
-    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/a/OR6_64x8/diva.CGyDRZ/LVS_OR6_64x8/layout/netlist
+    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/diva.TY1YUr/LVS_OR6_64x8/layout/netlist
        count
         2206            nets
         27              terminals
         2287            pmos
         3311            nmos
 
-    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/a/OR6_64x8/diva.CGyDRZ/LVS_OR6_64x8/schematic/netlist
+    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/diva.TY1YUr/LVS_OR6_64x8/schematic/netlist
        count
         2206            nets
         27              terminals
@@ -78,7 +78,7 @@ The net-lists match.
         total                   27      27     
 
 
-Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/a/OR6_64x8/diva.CGyDRZ/LVS_OR6_64x8/schematic
+Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/diva.TY1YUr/LVS_OR6_64x8/schematic
 
 devbad.out:
 
@@ -95,7 +95,7 @@ prunedev.out:
 audit.out:
 
 
-Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/or6/opt/a/OR6_64x8/diva.CGyDRZ/LVS_OR6_64x8/layout
+Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/OpenRAM/release/OR6_64x8/diva.TY1YUr/LVS_OR6_64x8/layout
 
 devbad.out:
 

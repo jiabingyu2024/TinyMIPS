@@ -383,9 +383,9 @@
     {
       "name": "PAD_vdd_38",
       "net": "vdd",
-      "cx": 900.0,
+      "cx": 903.6,
       "cy": 4842,
-      "anchor_x": 900.0,
+      "anchor_x": 903.6,
       "anchor_y": 4600.2,
       "side": "N",
       "side_index": 38
@@ -393,9 +393,9 @@
     {
       "name": "PAD_gnd_39",
       "net": "gnd",
-      "cx": 1210.8,
+      "cx": 1230.0,
       "cy": 4842,
-      "anchor_x": 1210.8,
+      "anchor_x": 1230.0,
       "anchor_y": 4611,
       "side": "N",
       "side_index": 39
@@ -423,9 +423,9 @@
     {
       "name": "PAD_vdd_42",
       "net": "vdd",
-      "cx": 1868.4,
+      "cx": 1860.0,
       "cy": 4842,
-      "anchor_x": 1868.4,
+      "anchor_x": 1860.0,
       "anchor_y": 4600.2,
       "side": "N",
       "side_index": 42
@@ -433,9 +433,9 @@
     {
       "name": "PAD_gnd_43",
       "net": "gnd",
-      "cx": 2187.6,
+      "cx": 2190.0,
       "cy": 4842,
-      "anchor_x": 2187.6,
+      "anchor_x": 2190.0,
       "anchor_y": 4611,
       "side": "N",
       "side_index": 43

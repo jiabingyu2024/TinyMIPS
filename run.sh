@@ -16,6 +16,11 @@ ulimit -c 0
 export TM_ROOT=$PWD
 export PATH=/opt/EDA/cadence/INCISIVE152/tools/bin:/opt/EDA/cadence/INNOVUS191/bin:/opt/EDA/cadence/RC142/bin:$PATH
 case "$1" in
+  banks)
+    mkdir -p sim/banks
+    cd sim/banks
+    irun -64bit -clean -top tb_sram ../../lib/OR6_64x8.v ../../rtl/tm_sram.v ../../tb/tb_sram.v >run.log 2>&1
+    grep '^BANKS_PASS cycles=2049 writes=512 reads=1025 idle=512$' run.log ;;
   ports) exec bash scripts/ports.sh ;;
   power)
     bash scripts/activity.sh
@@ -35,5 +40,5 @@ case "$1" in
     if grep -q '^\*\*ERROR' logs/flow.out; then echo 'Review Innovus errors in logs/flow.out'; exit 1; fi ;;
   assemble) python3 ami06/assemble.py ;;
   rtl|gate|post) bash scripts/sim.sh "$@" ;;
-  *) echo "cells | lvs | verify | drc TM4|tm_chip | asm | rtl | synth | gate | pnr | ports | power | post | assemble";exit 1;;
+  *) echo "cells | lvs | verify | drc TM4|tm_chip | banks | asm | rtl | synth | gate | pnr | ports | power | post | assemble";exit 1;;
 esac

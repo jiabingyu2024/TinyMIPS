@@ -1,0 +1,14 @@
++ source ./env
+++ export DISPLAY=:72 XAUTHORITY=/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/xa
+++ DISPLAY=:72
+++ XAUTHORITY=/home/undergrad24/u24_yujiabing/IC_CAD/or6_return_1230_1123/xa
++ date
+Wed Dec 30 11:48:00 Local time zone must be set--see zic manual page 2026
++ bash resume
++ date
+Wed Dec 30 11:48:43 Local time zone must be set--see zic manual page 2026
++ cd OpenRAM
++ AMI06_OUT=release_other
++ bash -x technology/ami06/regress.sh 16 32 128 256
++ date
+Wed Dec 30 11:55:54 Local time zone must be set--see zic manual page 2026
