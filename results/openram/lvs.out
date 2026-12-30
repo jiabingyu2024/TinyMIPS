@@ -1,56 +1,56 @@
 @(#)$CDS: LVS version 6.1.8-64b 10/01/2018 19:50 (ip-172-18-22-57) $
 
-Command line: /opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/LVS -dir /home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/OpenRAM/build/OR6_256x8_M8/diva.K4hNlB/LVS_OR6_256x8_M8 -l -x/home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/OpenRAM/build/OR6_256x8_M8/diva.K4hNlB/LVS_OR6_256x8_M8/xref.out -t /home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/OpenRAM/build/OR6_256x8_M8/diva.K4hNlB/LVS_OR6_256x8_M8/layout /home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/OpenRAM/build/OR6_256x8_M8/diva.K4hNlB/LVS_OR6_256x8_M8/schematic
+Command line: /opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/LVS -dir /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8 -l -x/home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8/xref.out -t /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8/layout /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8/schematic
 Like matching is enabled.
-Creating cross reference file /home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/OpenRAM/build/OR6_256x8_M8/diva.K4hNlB/LVS_OR6_256x8_M8/xref.out.
+Creating cross reference file /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8/xref.out.
 Using terminal names as correspondence points.
 Compiling Diva LVS rules...
 
-    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/OpenRAM/build/OR6_256x8_M8/diva.K4hNlB/LVS_OR6_256x8_M8/layout/netlist
+    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8/layout/netlist
        count
-        4989            nets
+        5772            nets
         29              terminals
-        5344            pmos
-        9440            nmos
+        6157            pmos
+        10253           nmos
 
-    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/OpenRAM/build/OR6_256x8_M8/diva.K4hNlB/LVS_OR6_256x8_M8/schematic/netlist
+    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8/schematic/netlist
        count
-        4989            nets
+        5772            nets
         29              terminals
-        5344            pmos
-        9440            nmos
+        6157            pmos
+        10253           nmos
 
 
     Terminal correspondence points
-    N4972     N25       addr0_0
-    N4970     N24       addr0_1
-    N4968     N23       addr0_2
-    N4966     N22       addr0_3
-    N4964     N21       addr0_4
-    N4963     N20       addr0_5
-    N4962     N19       addr0_6
-    N4961     N18       addr0_7
-    N4988     N28       clk0
-    N4978     N27       csb0
-    N4976     N17       din0_0
-    N4975     N16       din0_1
-    N4974     N15       din0_2
-    N4973     N14       din0_3
-    N4971     N13       din0_4
-    N4969     N12       din0_5
-    N4967     N11       din0_6
-    N4965     N10       din0_7
-    N4987     N9        dout0_0
-    N4986     N8        dout0_1
-    N4985     N7        dout0_2
-    N4984     N6        dout0_3
-    N4983     N5        dout0_4
-    N4982     N4        dout0_5
-    N4981     N3        dout0_6
-    N4980     N2        dout0_7
-    N4960     N1        gnd!
-    N4977     N0        vdd!
-    N4979     N26       web0
+    N5755     N25       addr0_0
+    N5753     N24       addr0_1
+    N5751     N23       addr0_2
+    N5749     N22       addr0_3
+    N5747     N21       addr0_4
+    N5746     N20       addr0_5
+    N5745     N19       addr0_6
+    N5744     N18       addr0_7
+    N5771     N28       clk0
+    N5761     N27       csb0
+    N5759     N17       din0_0
+    N5758     N16       din0_1
+    N5757     N15       din0_2
+    N5756     N14       din0_3
+    N5754     N13       din0_4
+    N5752     N12       din0_5
+    N5750     N11       din0_6
+    N5748     N10       din0_7
+    N5770     N9        dout0_0
+    N5769     N8        dout0_1
+    N5768     N7        dout0_2
+    N5767     N6        dout0_3
+    N5766     N5        dout0_4
+    N5765     N4        dout0_5
+    N5764     N3        dout0_6
+    N5763     N2        dout0_7
+    N5743     N1        gnd!
+    N5760     N0        vdd!
+    N5762     N26       web0
 
 Devices in the rules but not in the netlist:
         cap nfet pfet nmos4 pmos4
@@ -63,15 +63,15 @@ The net-lists match.
         rewired                 0       0      
         size errors             0       0      
         pruned                  0       0      
-        active                  14784   14784  
-        total                   14784   14784  
+        active                  16410   16410  
+        total                   16410   16410  
 
                                   nets
         un-matched              0       0      
         merged                  0       0      
         pruned                  0       0      
-        active                  4989    4989   
-        total                   4989    4989   
+        active                  5772    5772   
+        total                   5772    5772   
 
                                 terminals
         un-matched              0       0      
@@ -80,7 +80,7 @@ The net-lists match.
         total                   29      29     
 
 
-Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/OpenRAM/build/OR6_256x8_M8/diva.K4hNlB/LVS_OR6_256x8_M8/schematic
+Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8/schematic
 
 devbad.out:
 
@@ -97,7 +97,7 @@ prunedev.out:
 audit.out:
 
 
-Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/OpenRAM/build/OR6_256x8_M8/diva.K4hNlB/LVS_OR6_256x8_M8/layout
+Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8/layout
 
 devbad.out:
 

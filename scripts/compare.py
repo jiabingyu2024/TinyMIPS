@@ -5,16 +5,16 @@ import re
 
 root = Path(__file__).resolve().parents[1]
 results = root / 'results'
-four = results / 'comparison/four'
+comparison = results / "comparison"
 
 
-def metrics(old):
-    folder = four if old else results / 'physical'
-    macro = four if old else results / 'openram'
+def metrics(baseline=None):
+    folder = comparison/baseline if baseline else results/'physical'
+    macro = folder if baseline in ('four','unsegmented') else results/'openram'
     def report(name):
         return (folder/name).read_text(errors='replace')
 
-    plan = (four/'plan.tcl' if old else root/'lib/plan.tcl').read_text()
+    plan = (folder/'plan.tcl' if baseline else root/'lib/plan.tcl').read_text()
     x,y = map(float,re.search(r'set X ([\d.]+);set Y ([\d.]+)',plan).groups())
     count = len(re.search(r'set starts \{([^}]+)',plan)[1].split())
     summary = json.loads((macro/'summary.json').read_text())
@@ -27,7 +27,7 @@ def metrics(old):
                    if 'Slack Time' in l)
     skew = next(l.split('explicit')[1].split()[1] for l in report('final_ccopt_skew.rpt').splitlines()
                 if 'explicit' in l)
-    wire = re.findall(r'#Total wire length = (\d+) um',report('wire.log' if old else 'flow.out'))[-1]
+    wire = re.findall(r'#Total wire length = (\d+) um',report('wire.log' if baseline else 'flow.out'))[-1]
     return {
         'macros': count,
         'macro_devices': count*summary['lvs_instances'],
@@ -50,7 +50,12 @@ def metrics(old):
 
 
 if __name__ == '__main__':
-    a,b = metrics(True),metrics(False)
-    print('%-24s %12s %12s %10s' % ('metric','4x64','1x256','change'))
+    a,b,c = metrics('four'),metrics('unsegmented'),metrics()
+    print('%-24s %12s %12s %12s %10s %10s' % ('metric','4x64','1x256','1x256-LP','vs 4x64','vs 1x256'))
     for k in a:
-        print('%-24s %12.5f %12.5f %+9.2f%%' % (k,a[k],b[k],100*(b[k]/a[k]-1)))
+        print('%-24s %12.5f %12.5f %12.5f %+9.2f%% %+9.2f%%' %
+              (k,a[k],b[k],c[k],100*(c[k]/a[k]-1),100*(c[k]/b[k]-1)))
+    for variant in ('before','after'):
+        trace = json.loads((results/'validation'/variant/'replay.json').read_text())
+        print('42-cycle Spectre replay (%s) %.3f pJ, %.4f mW' %
+              (variant, trace['energy_pj'], trace['power_mw']))

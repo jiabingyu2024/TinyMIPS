@@ -5,14 +5,14 @@ from pathlib import Path
 import shutil
 import sys
 
-name = "OR6_256x8_M8"
+name = "OR6_256x8_LP_M8"
 root = Path(__file__).resolve().parents[1]
 release = Path(sys.argv[1]).resolve()
 src, proof = release / name, release / "proof" / name
 summary = json.loads((proof / "summary.json").read_text())
 if (summary["macro"], summary["spectre_points"]) != (name, 9):
-    raise ValueError("Run the 256x8 MUX8 regression with AMI06_GRID=1")
-if (summary["array_rows"], summary["array_cols"], summary["words_per_row"]) != (32,64,8):
+    raise ValueError("Run the 256x8 MUX8 regression with AMI06_WPR=8")
+if (summary["array_rows"], summary["array_cols"], summary["words_per_row"], summary["local_word_bits"]) != (32,64,8,8):
     raise ValueError("Wrong physical organization")
 files = []
 for suffix in (".gds", ".lef", ".sp", ".lib", ".v", ".json", ".aperture.json"):

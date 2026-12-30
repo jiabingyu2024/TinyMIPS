@@ -14,21 +14,31 @@
 
 在服务器新目录复跑。仓库已带通过验证的单宏和 TM4，可直接从第三步开始。更换宏后请重新跑完所有后续步骤。
 
-1. 使用同级 OpenRAM-mux8 仓库的 ami06-mux8 分支（f9f1a7e）。也可在 [OpenRAM fork 的 2b31e12](https://github.com/jiabingyu2024/OpenRAM/tree/2b31e120921b9875ee364fb0fb23b50723e355db) 干净副本上执行 `git apply ../TinyMIPS-mux8/scripts/openram-mux8.patch`，包含导入检查与列复用实现。按 technology/ami06/README.md 安装依赖。确认 in.map 及脚本使用 LF。使用新输出目录、已授权的 X11 会话和开启断言的 Python。
+1. 使用同级 OpenRAM-mux8-lp 仓库的 ami06-mux8-lp 分支（a5accde）。也可在 [OpenRAM fork 的 2b31e12](https://github.com/jiabingyu2024/OpenRAM/tree/2b31e120921b9875ee364fb0fb23b50723e355db) 干净副本上执行 `git apply ../TinyMIPS-mux8-lp/scripts/openram-mux8.patch`，包含导入检查与列复用实现。按 technology/ami06/README.md 安装依赖。Windows 上从 2b31e12 导出的 in.map 可能已经是 CRLF，新加的 Git 属性不会立即重写现有文件。在 OpenRAM 根目录用以下命令统一换行。使用新输出目录、已授权的 X11 会话和开启断言的 Python。
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+f = Path('technology/ami06/in.map')
+f.write_bytes(f.read_bytes().replace(b'\r\n', b'\n'))
+PY
+```
+
+以下命令在 TinyMIPS-mux8-lp 根目录执行。
 
 ```bash
 set -e
-(cd ../OpenRAM-mux8 && AMI06_WPR=8 AMI06_OUT=release8 bash technology/ami06/regress.sh 256)
+(cd ../OpenRAM-mux8-lp && AMI06_WPR=8 AMI06_OUT=release8 bash technology/ami06/regress.sh 256)
 (
   export K=$HOME/IC_CAD/tm_verify
   export LD_LIBRARY_PATH="$K/usr/lib64:$K/usr/lib64/klayout"
-  python3 verify/or6_audit.py ../OpenRAM-mux8/release8/OR6_256x8_M8 > audit.json
+  python3 verify/or6_audit.py ../OpenRAM-mux8-lp/release8/OR6_256x8_LP_M8 > audit.json
 )
-python3 scripts/import_macro.py ../OpenRAM-mux8/release8
+python3 scripts/import_macro.py ../OpenRAM-mux8-lp/release8
 bash run.sh banks
 ```
 
-单宏模式自动跑 Diva、九点 Spectre、同一行列选择、建立和保持、脉宽与数字全地址测试。检查 import.log 的矩形数和丢层告警，避免空版图产生假通过。本轮在同一份版图和网表上分阶段执行上述测试，随后生成 Liberty 并收集证据。独立审计需原始 PSF ASCII。已有宏只复测封装可直接执行 `bash run.sh banks`。
+单宏模式自动跑 Diva、九点 Spectre、同一行列选择、建立和保持、脉宽与数字全地址测试。检查 import.log 的矩形数和丢层告警，避免空版图产生假通过。本轮从标准入口执行完整回归并收集证据。独立审计需原始 PSF ASCII。已有宏只复测封装可直接执行 `bash run.sh banks`。
 
 2. 如需重做 TM4，依次执行 `bash run.sh cells`、`bash run.sh drc TM4`、`bash run.sh lvs`。保留六个门的逐项比对报告。本次沿用 12 月 26 日已验证的 TM4 视图及 results/checks/lvs 和 results/spectre 中的原始证据。
 
@@ -55,7 +65,19 @@ bash run.sh verify
 
 ## 补充证据
 
-保存 audit.json 和 sim/banks/run.log 为 results/validation 下的 audit.json 和 banks.log。宏证据由导入脚本写入 results/openram。服务器保留完整原始波形。运行 `python scripts/compare.py` 可从快照读取四宏和单宏统计。候选布局的 plan.tcl 与保持修复脚本见 [comparison](../results/comparison/)，复跑时在 ami06/floor.py 代入规划参数，再使用对应的 scripts/07_eco_drc.tcl，从 pnr 开始。打包前核对各轮输入哈希、选中布局和 DEF 端点数。
+保存 audit.json 和 sim/banks/run.log 为 results/validation 下的 audit.json 和 banks.log。宏证据由导入脚本写入 results/openram。服务器保留完整原始波形。运行 `python scripts/compare.py` 可从快照读取四宏和单宏统计。候选布局见 [comparison](../results/comparison/)。用同一份综合结果在独立目录中分别设置 TM_PLAN=guard、strip 或 band（默认 guard），导出该环境变量，从 pnr 一直保持到 assemble 和 verify。guard 在布线前设置一小块 M3 禁布区，避开 PC 第 2 位触发器内部过孔。更换网表或放置后按实际坐标复核。打包前核对各轮输入哈希、选中布局和 DEF 端点数。
+
+## 重放同一段 5! 后仿活动
+
+[workload.py](../verify/workload.py) 按每颗宏自己的时钟上升沿还原请求。三版共用 102705 至 195905 ns 窗口，按周期对齐后核对操作、有效地址和写入值，再检查所有有效读取的输出。用包内的 results/comparison/unsegmented/ports.vcd 抽出第一段完整内循环，在旧版 f9f1a7e 和低功耗版各自的完整 OpenRAM 输出目录上执行以下命令。需要原始的 sp_0.6_0.08/job.scs、Spectre 和 Python 3.6 以上，保留断言，输出目录应不存在。
+
+```bash
+vcd=results/comparison/unsegmented/ports.vcd
+python3 verify/replay.py ../OpenRAM-mux8/release8/OR6_256x8_M8 "$vcd" programs/fact.load before
+python3 verify/replay.py ../OpenRAM-mux8-lp/release8/OR6_256x8_LP_M8 "$vcd" programs/fact.load after
+```
+
+脚本用宏内节点初始条件载入程序，先预热五拍，再积分 42 拍。额外保存全部 128 条局部位线。结果和日志见 results/validation 下的 before 与 after。采用分段线性激励重建逻辑值，未复制布线后的毛刺。
 
 ## 本地验收
 

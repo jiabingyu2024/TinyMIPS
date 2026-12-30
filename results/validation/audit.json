@@ -1,6 +1,6 @@
 [
   {
-    "macro": "OR6_256x8_M8",
+    "macro": "OR6_256x8_LP_M8",
     "diagnostics": {
       "capture_cases": 336,
       "capture_failures": 97,
@@ -11,13 +11,14 @@
         "select_hold": 0.5
       },
       "pulse_cases": 30,
-      "pulse_failures": 4,
+      "pulse_failures": 2,
+      "local_word_drivers": 256,
       "selection_cycles": 39
     },
-    "gds_bbox_um": "(1.8,0;1942.2,2022.6)",
+    "gds_bbox_um": "(1.8,0;2134.2,2064.6)",
     "m2_pin_count": 29,
     "bitcells": 2048,
-    "lvs_devices": 14784,
+    "lvs_devices": 16410,
     "drc_errors": 0,
     "size_errors": 0,
     "waves": [

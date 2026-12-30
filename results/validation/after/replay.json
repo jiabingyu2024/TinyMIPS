@@ -1,0 +1,305 @@
+{
+  "macro": "OR6_256x8_LP_M8",
+  "sp_sha256": "9d27d44fe49c807d4d20f88a06b68eb0a47c72f6161a7945aa7fec6d05fb349b",
+  "first_cycle": 95,
+  "clocks": 42,
+  "warmup": 5,
+  "energy_pj": 2984.616993580056,
+  "power_mw": 0.7106230937095371,
+  "samples": [
+    {
+      "op": "read",
+      "addr": 32,
+      "din": 0,
+      "q": 32,
+      "discharged_pairs": 8
+    },
+    {
+      "op": "idle",
+      "addr": 32,
+      "din": 0,
+      "q": 32,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "read",
+      "addr": 33,
+      "din": 0,
+      "q": 48,
+      "discharged_pairs": 8
+    },
+    {
+      "op": "idle",
+      "addr": 33,
+      "din": 0,
+      "q": 48,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "read",
+      "addr": 34,
+      "din": 0,
+      "q": 195,
+      "discharged_pairs": 8
+    },
+    {
+      "op": "idle",
+      "addr": 34,
+      "din": 0,
+      "q": 195,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "read",
+      "addr": 35,
+      "din": 0,
+      "q": 0,
+      "discharged_pairs": 8
+    },
+    {
+      "op": "idle",
+      "addr": 35,
+      "din": 0,
+      "q": 0,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "idle",
+      "addr": 36,
+      "din": 1,
+      "q": 0,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "idle",
+      "addr": 36,
+      "din": 1,
+      "q": 0,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "idle",
+      "addr": 36,
+      "din": 1,
+      "q": 0,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "read",
+      "addr": 36,
+      "din": 1,
+      "q": 34,
+      "discharged_pairs": 8
+    },
+    {
+      "op": "idle",
+      "addr": 36,
+      "din": 1,
+      "q": 34,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "read",
+      "addr": 37,
+      "din": 1,
+      "q": 40,
+      "discharged_pairs": 8
+    },
+    {
+      "op": "idle",
+      "addr": 37,
+      "din": 1,
+      "q": 40,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "read",
+      "addr": 38,
+      "din": 1,
+      "q": 162,
+      "discharged_pairs": 8
+    },
+    {
+      "op": "idle",
+      "addr": 38,
+      "din": 1,
+      "q": 162,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "read",
+      "addr": 39,
+      "din": 1,
+      "q": 0,
+      "discharged_pairs": 8
+    },
+    {
+      "op": "idle",
+      "addr": 39,
+      "din": 1,
+      "q": 0,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "idle",
+      "addr": 40,
+      "din": 1,
+      "q": 0,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "idle",
+      "addr": 40,
+      "din": 1,
+      "q": 0,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "idle",
+      "addr": 40,
+      "din": 1,
+      "q": 0,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "read",
+      "addr": 40,
+      "din": 1,
+      "q": 1,
+      "discharged_pairs": 8
+    },
+    {
+      "op": "idle",
+      "addr": 40,
+      "din": 1,
+      "q": 1,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "read",
+      "addr": 41,
+      "din": 1,
+      "q": 0,
+      "discharged_pairs": 8
+    },
+    {
+      "op": "idle",
+      "addr": 41,
+      "din": 1,
+      "q": 0,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "read",
+      "addr": 42,
+      "din": 1,
+      "q": 160,
+      "discharged_pairs": 8
+    },
+    {
+      "op": "idle",
+      "addr": 42,
+      "din": 1,
+      "q": 160,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "read",
+      "addr": 43,
+      "din": 1,
+      "q": 16,
+      "discharged_pairs": 8
+    },
+    {
+      "op": "idle",
+      "addr": 43,
+      "din": 1,
+      "q": 16,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "idle",
+      "addr": 44,
+      "din": 0,
+      "q": 16,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "idle",
+      "addr": 44,
+      "din": 0,
+      "q": 16,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "read",
+      "addr": 44,
+      "din": 0,
+      "q": 8,
+      "discharged_pairs": 8
+    },
+    {
+      "op": "idle",
+      "addr": 44,
+      "din": 0,
+      "q": 8,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "read",
+      "addr": 45,
+      "din": 0,
+      "q": 0,
+      "discharged_pairs": 8
+    },
+    {
+      "op": "idle",
+      "addr": 45,
+      "din": 0,
+      "q": 0,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "read",
+      "addr": 46,
+      "din": 0,
+      "q": 0,
+      "discharged_pairs": 8
+    },
+    {
+      "op": "idle",
+      "addr": 46,
+      "din": 0,
+      "q": 0,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "read",
+      "addr": 47,
+      "din": 0,
+      "q": 8,
+      "discharged_pairs": 8
+    },
+    {
+      "op": "idle",
+      "addr": 47,
+      "din": 0,
+      "q": 8,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "idle",
+      "addr": 48,
+      "din": 0,
+      "q": 8,
+      "discharged_pairs": 0
+    },
+    {
+      "op": "idle",
+      "addr": 48,
+      "din": 0,
+      "q": 8,
+      "discharged_pairs": 0
+    }
+  ]
+}

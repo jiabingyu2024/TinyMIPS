@@ -16,7 +16,7 @@
 
 这是 [Innovus 布线窗口原图](../report/fig/innovus.png)。读图时先看下面三处。
 
-- **中央的固定宏** `u_sram_b0` 引用预先画好的存储宏 `OR6_256x8_M8`。Innovus 能看见它的边界、引脚和禁止走线的区域。想看内部，打开 [Virtuoso 回读的单块版图](../report/fig/layout_OR6_256x8_M8.png)。
+- **中央的固定宏** `u_sram_b0` 引用预先画好的存储宏 `OR6_256x8_LP_M8`。Innovus 能看见它的边界、引脚和禁止走线的区域。想看内部，打开 [Virtuoso 回读的单块版图](../report/fig/layout_OR6_256x8_LP_M8.png)。
 - **长方形之间和上方**有大片标准单元放置区。自动布局工具把反相器、与非门、触发器等小单元排成行。芯片上需要哪些门，取决于综合和后端优化选用了哪个单元库。
 - **右侧 Layer 列表**有 `metal1 / via / metal2 / via2 / metal3`。金属层用来走线，过孔用来连接上下两层。允许使用哪些层、线有多宽、相邻线留多大间距，由工艺技术数据约束。
 
@@ -60,7 +60,7 @@ assert 'MACRO ' not in tech and 'LAYER metal3' in tech
 |---|---:|---:|---|
 | 金属层、过孔和过孔生成规则 | 有 | 保留 | UofU 技术定义 |
 | `SITE` 放置位置定义 | 4 个 | 0 个 | [TM4.lef](../lib/TM4.lef) 定义的 `TM_SITE` |
-| `MACRO` 单元外形定义 | 37 个 | 0 个 | TM4 的六种门和 [OR6_256x8_M8.lef](../lib/OR6_256x8_M8.lef) 的一个存储宏类型 |
+| `MACRO` 单元外形定义 | 37 个 | 0 个 | TM4 的六种门和 [OR6_256x8_LP_M8.lef](../lib/OR6_256x8_LP_M8.lef) 的一个存储宏类型 |
 
 LEF 里的 `MACRO` 是单元定义的通用关键字，既能描述小反相器，也能描述大存储块。这里的 37 个定义不代表 37 块 SRAM。
 
@@ -72,7 +72,7 @@ LEF 里的 `MACRO` 是单元定义的通用关键字，既能描述小反相器�
 | M2 | 垂直 | 2.4 μm | 0.9 μm | 0.9 μm | SRAM 列线、纵向供电条带 |
 | M3 | 水平 | 3.0 μm | 1.5 μm | 0.9 μm | SRAM 行控制线、电源环上下两边 |
 
-[初始化脚本](../scripts/01_init.tcl) 把 `tech.lef`、`TM4.lef`、`OR6_256x8_M8.lef` 一起读进 Innovus。[布局脚本](../scripts/02_floorplan.tcl) 指定 `TM_SITE`，[布线脚本](../scripts/06_route.tcl) 指定第 1 至第 3 层。仓库里找不到 `lib/tech.lef` 是因为它在服务器执行 `bash run.sh pnr` 时生成，仓库不分发这份 PDK 衍生文件。
+[初始化脚本](../scripts/01_init.tcl) 把 `tech.lef`、`TM4.lef`、`OR6_256x8_LP_M8.lef` 一起读进 Innovus。[布局脚本](../scripts/02_floorplan.tcl) 指定 `TM_SITE`，[布线脚本](../scripts/06_route.tcl) 指定第 1 至第 3 层。仓库里找不到 `lib/tech.lef` 是因为它在服务器执行 `bash run.sh pnr` 时生成，仓库不分发这份 PDK 衍生文件。
 
 **如果删掉 UofU 数字库目录会怎样？** 已有 TM4 和存储宏的 Liberty 文件时，综合仍有可用的库。现有布局布线脚本会在读取原始 LEF 时失败。若再移去 `UofU_TechLib_ami06`，Virtuoso 的技术绑定与 Diva 规则路径也会失效。这是两处各自独立的依赖。
 
@@ -106,14 +106,14 @@ TM_INV g1337(.A (n_1225), .Y (n_1224));
 
 | 实例类型 | 综合后 | 布线后 |
 |---|---:|---:|
-| TM_INV | 164 | 289 |
+| TM_INV | 164 | 197 |
 | TM_NAND2 | 863 | 863 |
 | TM_NOR2 | 269 | 269 |
 | TM_DFF | 125 | 125 |
-| TM_BUF | 0 | 199 |
-| TM_BUF4 | 0 | 40 |
-| OR6_256x8_M8 | 1 | 1 |
-| **合计** | **1422** | **1786** |
+| TM_BUF | 0 | 112 |
+| TM_BUF4 | 0 | 20 |
+| OR6_256x8_LP_M8 | 1 | 1 |
+| **合计** | **1422** | **1587** |
 
 两列已覆盖全部核心实例。后端为驱动负载、分配时钟和修复电气违规会增加门。[时钟树脚本](../scripts/05_cts.tcl) 允许使用 TM_BUF 和 TM_BUF4。表中统计的是全核心缓冲器，不能把它们全部算作时钟树。
 

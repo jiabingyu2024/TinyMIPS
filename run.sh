@@ -19,7 +19,7 @@ case "$1" in
   banks)
     mkdir -p sim/banks
     cd sim/banks
-    irun -64bit -clean -top tb_sram ../../lib/OR6_256x8_M8.v ../../rtl/tm_sram.v ../../tb/tb_sram.v >run.log 2>&1
+    irun -64bit -clean -top tb_sram ../../lib/OR6_256x8_LP_M8.v ../../rtl/tm_sram.v ../../tb/tb_sram.v >run.log 2>&1
     grep '^BANKS_PASS cycles=2049 writes=512 reads=1025 idle=512$' run.log ;;
   ports) exec bash scripts/ports.sh ;;
   power)
@@ -31,7 +31,7 @@ case "$1" in
   synth)
     (cd syn && taskset -c "${TM_SLOT:-0}" rc -64 -files ../scripts/synth.tcl) > logs/synth.log 2>&1
     grep '^SYNTH_DONE' logs/synth.log
-    test "$(grep -c '^ *OR6_256x8_M8 ' syn/tm_soc.v)" = 1 ;;
+    test "$(grep -c '^ *OR6_256x8_LP_M8 ' syn/tm_soc.v)" = 1 ;;
   asm) python3 scripts/asm.py programs/fact.asm -o syn/fact && cp syn/fact.load programs/fact.load ;;
   pnr)
     python3 ami06/floor.py

@@ -1,0 +1,98 @@
+*----------------------------------------------------------------------------------------
+*	Innovus 19.16-s053_1 (64bit) 08/31/2020 13:16 (Linux 2.6.32-431.11.2.el6.x86_64)
+*	
+*
+* 	Date & Time:	2026-Dec-30 18:17:18 (2026-Dec-30 18:17:18 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: tm_soc
+*
+*	Liberty Libraries used: 
+*	        VIEW_TYP: /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/band2/lib/TM4.lib
+*	        VIEW_TYP: /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/band2/lib/OR6_256x8_LP_M8.lib
+*
+*	Power Domain used: 
+*              Rail:        vdd      Voltage:          5 
+*
+*       Power View : VIEW_TYP
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: 0.200000
+*
+*       Primary Input Activity: 0.200000
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs 
+*
+*       report_power -outfile /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/band2/pnr/reports/final_power.rpt
+*
+-----------------------------------------------------------------------------------------
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Internal Power:        3.25816653 	   49.6590%
+Total Switching Power:       3.30285105 	   50.3401%
+Total Leakage Power:         0.00006092 	    0.0009%
+Total Power:                 6.56107839 
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                        0.3534      0.3039     1.6e-05      0.6572       10.02 
+Macro                              2.024     0.04922           0       2.073        31.6 
+IO                                     0           0           0           0           0 
+Combinational                     0.5691       1.567   4.198e-05       2.136       32.56 
+Clock (Combinational)              0.312       1.382   2.936e-06       1.694       25.83 
+Clock (Sequential)                     0           0           0           0           0 
+-----------------------------------------------------------------------------------------
+Total                              3.258       3.303   6.092e-05       6.561         100 
+-----------------------------------------------------------------------------------------
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+vdd                         5      3.258       3.303   6.092e-05       6.561         100 
+
+
+Clock                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+clk                                0.312       1.382   2.936e-06       1.694       25.83 
+-----------------------------------------------------------------------------------------
+Total (excluding duplicates)       0.312       1.382   2.936e-06       1.694       25.83 
+-----------------------------------------------------------------------------------------
+Clock: clk
+Clock Period: 0.100000 usec 
+Clock Toggle Rate:    20.0000 Mhz 
+Clock Static Probability:  0.5000
+
+
+
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*                Highest Average Power:                 u_sram_b0 (OR6_256x8_LP_M8):            2.073 
+*                Highest Leakage Power:                done_r_reg (TM_DFF):         1.28e-07 
+*          Total Cap:      8.36516e-11 F
+*          Total instances in design:  1589
+*          Total instances in design with no power:     0
+*          Total instances in design with no activity:     0
+*          Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+

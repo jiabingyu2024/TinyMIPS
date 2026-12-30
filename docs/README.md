@@ -5,7 +5,7 @@
 | 想了解什么 | 从哪里看 | 能拿到的结果 |
 |---|---|---|
 | [工艺、UofU 与 EDA 文件](07-technology.md) | `ami06/floor.py`、`lib/` | 看明白层、器件、单元与宏之间的关系 |
-| [OpenRAM 如何生成一颗 SRAM](01-openram.md) | 独立 fork 的 `technology/ami06` | 一套经过验证的 OR6_256x8_M8 视图和 [宏级日志](../results/openram/) |
+| [OpenRAM 如何生成一颗 SRAM](01-openram.md) | 独立 fork 的 `technology/ami06` | 一套经过验证的 OR6_256x8_LP_M8 视图和 [宏级日志](../results/openram/) |
 | [自研标准单元库](02-tm4.md) | `ami06/layout.py`、`char.py`、`models.py` | 六种门和 [TM4 手册](../report/TM4.pdf) |
 | [处理器与测试](03-cpu.md) | `reference/` 对照教材，`rtl/` 实际综合，`tb/` 和 `programs/` 施加激励 | `results/sim/` 中的日志、VCD 与 SHM |
 | [后端和版图](04-physical.md) | `inputs/` 存放约束和门模型，`scripts/` 控制工具，`verify/` 检查网络 | `results/synth/`、`physical/`、`layout/`、`checks/` |

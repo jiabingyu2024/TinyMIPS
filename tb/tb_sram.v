@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// Exercise the MUX8 wrapper with the generated event model.
+// Exercise the segmented MUX8 wrapper with the generated event model.
 module tb_sram;
   reg clk, csb, web;
   reg [7:0] addr, din;

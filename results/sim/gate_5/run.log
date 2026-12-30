@@ -16,8 +16,8 @@ file: ../../inputs/cells/TM4.v
 file: ../../syn/tm_soc.v
 	module worklib.tm_soc:v
 		errors: 0, warnings: 0
-file: ../../lib/OR6_256x8_M8.v
-	module worklib.OR6_256x8_M8:v
+file: ../../lib/OR6_256x8_LP_M8.v
+	module worklib.OR6_256x8_LP_M8:v
 		errors: 0, warnings: 0
 file: ../../tb/tb.v
 	module worklib.tb:v
@@ -28,7 +28,7 @@ file: ../../tb/tb.v
 		tb
 	Building instance overlay tables: .................... Done
 	Generating native compiled code:
-		worklib.OR6_256x8_M8:v <0x24760217>
+		worklib.OR6_256x8_LP_M8:v <0x4f5531fa>
 			streams:   9, words:  3480
 		worklib.TM_DFF:v <0x5c2f6103>
 			streams:   2, words:   302
@@ -73,5 +73,5 @@ Created probe 3
 ncsim> run
 PASS FF=78 cycles=932
 Simulation complete via $finish(1) at time 196336 NS + 0
-/home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/tm/tb/tb.v:73     #100; $finish;
+/home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/matched/tb/tb.v:73     #100; $finish;
 ncsim> exit

@@ -1,7 +1,7 @@
 irun(64): 15.20-p001: (c) Copyright 1995-2016 Cadence Design Systems, Inc.
 irun: *N,CLEAN: Removing existing directory ./INCA_libs.
-file: /home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/OpenRAM/build/OR6_256x8_M8/OR6_256x8_M8.v
-	module worklib.OR6_256x8_M8:v
+file: /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/OR6_256x8_LP_M8.v
+	module worklib.OR6_256x8_LP_M8:v
 		errors: 0, warnings: 0
 file: check.v
 	module worklib.check:v
@@ -12,7 +12,7 @@ file: check.v
 		check
 	Building instance overlay tables: .................... Done
 	Generating native compiled code:
-		worklib.OR6_256x8_M8:v <0x5e9ae3d5>
+		worklib.OR6_256x8_LP_M8:v <0x35b9d038>
 			streams:   9, words:  3331
 		worklib.check:v <0x208a8109>
 			streams:   2, words:  8146

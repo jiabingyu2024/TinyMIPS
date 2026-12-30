@@ -23,6 +23,11 @@ for raw in open("ports.vcd"):
     elif line and line[0] in "01zx" and line[1:] in names:
         for k in names[line[1:]]:
             events[k].append((now,line[0]))
+# Activity at the routed macro pins must agree with the five-factorial run.
+import sys
+sys.path.insert(0,str(Path("../../verify").resolve()))
+from workload import workload
+workload("ports.vcd")
 records=[]
 pins=["addr0_"+str(i) for i in range(8)]+["din0_"+str(i) for i in range(8)]+["csb0","web0"]
 for t,edge in events["clk0"]:
@@ -50,7 +55,7 @@ image[144]=5
 assert [r["value"] for r in records]==image+[120]
 result=dict(count=len(records),min_setup=min(r["setup"] for r in records),min_hold=min(r["hold"] for r in records))
 print(result)
-bounds=json.loads(Path("../../lib/OR6_256x8_M8.aperture.json").read_text())
+bounds=json.loads(Path("../../lib/OR6_256x8_LP_M8.aperture.json").read_text())
 for mode in ("setup","hold"):
     assert result["min_"+mode]>=max(bounds[g+"_"+mode] for g in ("word","select"))
 result["writes"]=records

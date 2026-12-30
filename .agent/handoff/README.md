@@ -1,9 +1,9 @@
-# TinyMIPS 交接入口 · ami06-openram-mux8
+# TinyMIPS 交接入口 · ami06-openram-mux8-lp
 
-**2026-12-30 单宏 256×8**　从[本轮记录](rounds/2026-12-30-1709-mux8.md)进入。使用同级 TinyMIPS-mux8 和 OpenRAM-mux8 两个工作树。原[四宏记录](rounds/2026-12-30-1155-openram-verified.md)及旧工作树保留。
+**2026-12-30 低功耗单宏**　从[本轮记录](rounds/2026-12-30-1829-mux8-lp.md)进入。工作树 TinyMIPS-mux8-lp 和 OpenRAM-mux8-lp 独立于[上版单宏](rounds/2026-12-30-1709-mux8.md)与[四宏](rounds/2026-12-30-1155-openram-verified.md)。
 
-- [列复用](../../docs/01-openram.md) · [单宏和四宏对照](../../docs/06-optimization.md) · [实验步骤](../../docs/05-lab.md) · [报告](../../report/main.pdf)
-- 包为 ../TinyMIPS_OpenRAM6T_Mux8.tar。保持作者信息空白。使用课程服务器和真实 Cadence 截图，不分发 PDK 和凭据。未推送或提交课程平台。
+- [分段字线](../../docs/01-openram.md) · [三版对照](../../docs/06-optimization.md) · [实验步骤](../../docs/05-lab.md) · [报告](../../report/main.pdf)
+- 新包为 ../TinyMIPS_OpenRAM6T_Mux8_LP.tar。作者留白，真实 Cadence 截图，不分发 PDK 或凭据，未推送或提交课程平台。
 
 ## 多人如何追加
 

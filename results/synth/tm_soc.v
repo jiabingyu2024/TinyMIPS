@@ -195,7 +195,7 @@ module tm_soc(clk, reset, host_en, host_we, host_addr, host_din,
        u_cpu_dp_n_20, u_cpu_dp_n_21;
   wire u_cpu_dp_n_22, u_cpu_dp_n_23, u_cpu_dp_n_24, u_cpu_dp_n_58,
        u_cpu_dp_n_59, u_cpu_dp_src2mux_n_102;
-  OR6_256x8_M8 u_sram_b0(.clk0 (clk), .csb0 (sram_csb), .web0
+  OR6_256x8_LP_M8 u_sram_b0(.clk0 (clk), .csb0 (sram_csb), .web0
        (sram_web), .addr0_0 (sram_addr[0]), .addr0_1 (sram_addr[1]),
        .addr0_2 (sram_addr[2]), .addr0_3 (sram_addr[3]), .addr0_4
        (sram_addr[4]), .addr0_5 (sram_addr[5]), .addr0_6
@@ -289,28 +289,28 @@ module tm_soc(clk, reset, host_en, host_we, host_addr, host_din,
   TM_NOR2 g1357(.A (u_cpu_cont_n_1091), .B (n_1201), .Y
        (u_cpu_irwrite[2]));
   TM_NAND2 g1359(.A (host_en), .B (host_addr[1]), .Y (n_1215));
-  TM_NOR2 g1360(.A (n_1185), .B (n_1180), .Y (host_dout[0]));
+  TM_NOR2 g1360(.A (n_1180), .B (n_1185), .Y (host_dout[0]));
   TM_NAND2 g1361(.A (host_en), .B (host_din[7]), .Y (n_1214));
   TM_NAND2 g1362(.A (host_en), .B (host_addr[6]), .Y (n_1213));
   TM_NAND2 g1363(.A (host_en), .B (host_din[6]), .Y (n_1212));
-  TM_NOR2 g1364(.A (n_1184), .B (n_1180), .Y (host_dout[4]));
+  TM_NOR2 g1364(.A (n_1180), .B (n_1184), .Y (host_dout[4]));
   TM_NAND2 g1365(.A (host_en), .B (host_din[5]), .Y (n_1211));
-  TM_NOR2 g1366(.A (n_1178), .B (n_1180), .Y (host_dout[7]));
+  TM_NOR2 g1366(.A (n_1180), .B (n_1178), .Y (host_dout[7]));
   TM_NAND2 g1367(.A (u_cpu_cont_state[2]), .B (u_cpu_cont_state[1]), .Y
        (n_1216));
   TM_NAND2 g1368(.A (host_en), .B (host_addr[5]), .Y (n_1210));
   TM_NAND2 g1369(.A (host_en), .B (host_din[3]), .Y (n_1209));
   TM_NAND2 g1370(.A (host_en), .B (host_din[2]), .Y (n_1208));
   TM_NAND2 g1371(.A (host_en), .B (host_din[1]), .Y (n_1207));
-  TM_NOR2 g1372(.A (n_1181), .B (n_1180), .Y (host_dout[3]));
+  TM_NOR2 g1372(.A (n_1180), .B (n_1181), .Y (host_dout[3]));
   TM_NAND2 g1373(.A (host_en), .B (host_addr[4]), .Y (n_1206));
   TM_NOR2 g1374(.A (reset), .B (done), .Y (n_1205));
   TM_NAND2 g1375(.A (host_en), .B (host_din[4]), .Y (n_1204));
   TM_NAND2 g1376(.A (host_en), .B (host_addr[3]), .Y (n_1203));
-  TM_NOR2 g1377(.A (n_1175), .B (n_1180), .Y (host_dout[5]));
-  TM_NOR2 g1378(.A (n_1179), .B (n_1180), .Y (host_dout[6]));
+  TM_NOR2 g1377(.A (n_1180), .B (n_1175), .Y (host_dout[5]));
+  TM_NOR2 g1378(.A (n_1180), .B (n_1179), .Y (host_dout[6]));
   TM_INV g1380(.A (n_1197), .Y (u_cpu_cont_n_1087));
-  TM_NOR2 g1381(.A (n_1176), .B (n_1180), .Y (host_dout[2]));
+  TM_NOR2 g1381(.A (n_1180), .B (n_1176), .Y (host_dout[2]));
   TM_NAND2 g1382(.A (host_en), .B (host_addr[2]), .Y (n_1200));
   TM_NAND2 g1383(.A (u_cpu_cont_state[0]), .B (u_cpu_cont_state[3]), .Y
        (n_9));
@@ -318,7 +318,7 @@ module tm_soc(clk, reset, host_en, host_we, host_addr, host_din,
   TM_NAND2 g1385(.A (host_en), .B (host_addr[7]), .Y (n_1198));
   TM_NOR2 g1386(.A (u_cpu_cont_state[1]), .B (u_cpu_cont_state[2]), .Y
        (n_1197));
-  TM_NOR2 g1387(.A (n_1174), .B (n_1180), .Y (host_dout[1]));
+  TM_NOR2 g1387(.A (n_1180), .B (n_1174), .Y (host_dout[1]));
   TM_NAND2 g1388(.A (host_en), .B (host_addr[0]), .Y (n_1196));
   TM_NAND2 g1389(.A (n_1180), .B (cpu_wdata[6]), .Y (n_1195));
   TM_NAND2 g1390(.A (n_1180), .B (cpu_wdata[5]), .Y (n_1194));

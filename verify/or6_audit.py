@@ -31,6 +31,8 @@ def check_geometry(base, m, lef):
     bits = sum(inst.na * inst.nb if inst.is_regular_array() else 1
                for inst in top.each_inst() if inst.cell.name == "A6_BIT")
     assert bits == 8 * m["rows"]
+    assert sum(inst.cell.name=="A6_LOCAL_WL" for inst in top.each_inst()) == 256
+    assert m["local_word_bits"] == 8
     w, h = m["width"], m["height"]
     box = top.dbbox()
     assert box.left >= 0 and box.bottom >= 0 and box.right <= w + 1e-6 and box.top <= h + 1e-6
@@ -104,6 +106,10 @@ def check_lib(base, m, samples):
     assert [(r["slew"], r["load"]) for r in samples] == [(s, l) for s in ss for l in ll]
     for i, values in enumerate((ss, ll), 1):
         assert 'index_%d ("%s")' % (i, ",".join(map(str, values))) in lib
+    center, = [r for r in samples if (r["slew"],r["load"]) == (.6,.08)]
+    energy = dict(re.findall(r'internal_power\(\) \{ when : "([^"]+)"; rise_power\(scalar\) \{ values\("([\d.]+)"\)',lib))
+    for cond,op in [("csb0","idle"),("!csb0 & !web0","write"),("!csb0 & web0","read")]:
+        assert math.isclose(float(energy[cond]),center[op+"_pj"],rel_tol=1e-6)
     for mode in ("setup", "hold"):
         assert lib.count('related_pin : "clk0"; timing_type : %s_rising' % mode) == len(m["inputs"]) - 1
     bounds = json.loads(read(base.with_suffix(".aperture.json"))) if m.get("words_per_row") == 8 else None
@@ -174,7 +180,7 @@ def audit(folder):
     summary = json.loads(read(proof / "summary.json"))
     m = json.loads(read(base.with_suffix(".json")))
     n = m["rows"]
-    assert m["bits"] == 8 and name == m["name"] == summary["macro"] == "OR6_256x8_M8"
+    assert m["bits"] == 8 and name == m["name"] == summary["macro"] == "OR6_256x8_LP_M8"
     assert (n,m["array_rows"],m["array_cols"],m["words_per_row"]) == (256,32,64,8)
     for key in ("rows", "bits", "width", "height"):
         assert m[key] == summary[key]
@@ -191,7 +197,10 @@ def audit(folder):
     assert ".subckt %s %s\n" % (name, " ".join(pins)) in sp
     assert sp.count("\nXbit_") == 8 * n
     devices = sp.count("\nM") + 6 * (8 * n - 1)
-    assert devices == summary["lvs_instances"]
+    assert devices == summary["lvs_instances"] == 16410
+    cells = set(re.findall(r"^Xbit_.*$",sp,re.M))
+    assert cells == {"Xbit_r%d_c%d bl%d br%d lw%d_%d vdd gnd A6_BIT" % (r,c,c,c,r,c//8)
+                     for r in range(32) for c in range(64)}
     v = read(base.with_suffix(".v"))
     assert "module %s(input %s,output %s);" % (name, ",".join(ins), ",".join(outs)) in v
     assert "always @(posedge clk0)" in v and "cs <= !csb0; wr <= !web0;" in v
@@ -234,7 +243,9 @@ def audit(folder):
         assert r["cycle"] == i and r["expected"] == r["q"] == expected
         assert r["select"] == (0 if op == "i" else 1 << (a%8))
         assert r["wl"] == [int(op!="i" and a//8 == j) for j in (15,16)]
+        assert r["local"] == ([] if op=="i" else [a])
         assert r["row15"] == mem[120:128]
+    diagnostics["local_word_drivers"] = 256
     diagnostics["selection_cycles"] = len(cases)
     return dict(macro=name, diagnostics=diagnostics, gds_bbox_um=bbox, m2_pin_count=len(pins), bitcells=n*8,
                 lvs_devices=devices, drc_errors=0, size_errors=0, waves=waves)

@@ -1,6 +1,6 @@
 # 10T 历史操作说明
 
-**当前任务是 6T。** 先读[交接入口](README.md)与[本轮交接](rounds/2026-12-30-1709-mux8.md)。当前 6T 复跑请用[课程实验步骤](../../docs/05-lab.md)，尤其注意 in.map 换行、导入矩形计数和单宏九点审计。以下 10T 旧说明仅供历史追溯，文件链接如需匹配当时的数据，请打开[历史快照](https://github.com/jiabingyu2024/TinyMIPS/blob/ad63f96/.agent/handoff/operations.md)。
+**当前任务是 6T。** 先读[交接入口](README.md)与[本轮交接](rounds/2026-12-30-1829-mux8-lp.md)。当前 6T 复跑请用[课程实验步骤](../../docs/05-lab.md)，尤其注意 in.map 换行、导入矩形计数和单宏九点审计。以下 10T 旧说明仅供历史追溯，文件链接如需匹配当时的数据，请打开[历史快照](https://github.com/jiabingyu2024/TinyMIPS/blob/ad63f96/.agent/handoff/operations.md)。
 
 ---
 

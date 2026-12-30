@@ -1,15 +1,15 @@
-\# Program start time:     UTC 2026.12.30 15:42:06.424
-\# Local time: CST (UTC+08:00) 2026.12.30 15:42:06.424
+\# Program start time:     UTC 2026.12.30 18:01:33.071
+\# Local time: CST (UTC+08:00) 2026.12.30 18:01:33.071
 \o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/01/2018 20:02 (ip-172-18-22-57) $
 \o Hierarchy:		/opt/EDA/cadence/IC618/tools.lnx86/dfII/
 \o Sub version:		sub-version  IC6.1.8-64b.83  (64-bit addresses)
-\# Command line:	/opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/virtuoso -restore /home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/OpenRAM/technology/ami06/drc.il -log drc.log
+\# Command line:	/opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/virtuoso -restore /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/technology/ami06/drc.il -log drc.log
 \# Host name (type):	edu-srv (x86_64)
 \# Operating system:	Linux 2.6.32-754.el6.x86_64 #1 SMP Tue Jun 19 21:26:04 UTC 2018
 \# Linux /etc/issue:	CentOS release 6.10 (Final)
 \# Linux /etc/issue:	Kernel \r on an \m
-\# X display name (WxH):	:73 (1600x1000)
-\# Available geometry:			TL(0:0) BR(1599:999)
+\# X display name (WxH):	:73 (1440x1000)
+\# Available geometry:			TL(0:0) BR(1439:999)
 \# X server:			The X.Org Foundation
 \# Depth of Visual (Root):	24 (24)
 \# Number of Planes Used:	24
@@ -18,19 +18,19 @@
 \# 			current id 0x0, current max 0x1ffffa (2097146)
 \# Max data seg size:	     unlimited
 \# Max process size:	     unlimited
-\# Initial sbrk value:	        495 MB
-\# Available memory:	    308,057 MB
+\# Initial sbrk value:	        496 MB
+\# Available memory:	    306,407 MB
 \# System memory:	    326,715 MB
 \# Maximum memory size:	    326,524 MB
-\# Max mem available:	    308,362 MB
+\# Max mem available:	    306,712 MB
 \# Initial memory used:	        305 MB
 \#        process size:	      1,467 MB
 \# Thread usage limits (effective/default):	maxthreads 1024/1024 maxload 64.00/64.00
 \# Qt version:		5.9.1
 \# Window Manager:	gnome (metacity)
 \# User Name:		u24_yujiabing
-\o Working Directory:	edu-srv:/home/undergrad24/u24_yujiabing/IC_CAD/mux8_1230/OpenRAM/build/OR6_256x8_M8/diva.K4hNlB
-\# Process Id:		380430
+\o Working Directory:	edu-srv:/home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV
+\# Process Id:		41487
 \o 
 \o COPYRIGHT (C) 1992-2018  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
 \o           (C) 1992-2018  UNIX SYSTEMS Laboratories INC.,
@@ -58,7 +58,7 @@
 \o Loading ams.cxt 
 \o Loading cli.cxt 
 \o Loading cle.cxt 
-\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.04s.
+\o Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.03s.
 \o Loading NCSU CDK 1.6beta.utah customizations...
 \o setting graphic drfPath to /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/display.drf
 \o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool adle
@@ -79,7 +79,6 @@
 \o loading vars from /opt/EDA/setup/IC_Design_F26/cadence/.cdsenv for tool layout
 \o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool spectre
 \o loading vars from /opt/EDA/setup/IC_Design_F26/cadence/.cdsenv for tool spectre
-\# Memory report: using         422 MB, process size 1,598 MB at UTC 2026.12.30 15:42:08.040
 \o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool spectreVerilog
 \o loading vars from /opt/EDA/setup/IC_Design_F26/cadence/.cdsenv for tool spectreVerilog
 \o loading vars from /opt/PDK/ncsu-cdk-1.6.0.beta/cdssetup/cdsenv for tool conn2sch
@@ -102,6 +101,7 @@
 \o Loading lx.cxt 
 \o Loading lce.cxt 
 \o Loading le.cxt 
+\# Memory report: using         471 MB, process size 1,724 MB at UTC 2026.12.30 18:01:35.044
 \o Loading rte.cxt 
 \o Loading te.cxt 
 \o Loading schHDL.cxt 
@@ -124,7 +124,7 @@
 \o Loading pe.cxt 
 \a _treeSetOpcGUI(t)
 \r t
-\o BEGIN_DRC OR6_256x8_M8
+\o BEGIN_DRC OR6_256x8_LP_M8
 \o Loading drdEdit.cxt 
 \o Loading soi.cxt 
 \o Getting layout propert bagLoading wsp.cxt 
@@ -135,13 +135,12 @@
 \o Loading treeAssistant.cxt 
 \o Loading asst.cxt 
 \o Loading simui.cxt 
-\# Memory report: using         575 MB, process size 1,842 MB at UTC 2026.12.30 15:42:13.520
 \o Loading hsm.cxt 
-\o DRC started at Wed Dec 30 15:42:13 2026
+\o DRC started at Wed Dec 30 18:01:39 2026
 \o 
 \o Validating hierarchy instantiation for:
 \o library: CHECK
-\o cell:    OR6_256x8_M8
+\o cell:    OR6_256x8_LP_M8
 \o view:    layout
 \o Rules source is a simple file.
 \o Rules path is /opt/PDK/ncsu-cdk-1.6.0.beta/lib/UofU_TechLib_ami06/divaDRC.rul.
@@ -185,16 +184,16 @@
 \o Running layout DRC analysis
 \o Flat mode
 \o Full checking.
-\o DRC started.......Wed Dec 30 15:42:13 2026
-\o     completed ....Wed Dec 30 15:42:16 2026
-\o     CPU TIME = 00:00:02  TOTAL TIME = 00:00:03
-\o *********   Summary of rule violations for cell "OR6_256x8_M8 layout"   *********
+\# Available memory:        306,102 MB at UTC 2026.12.30 18:01:43.022
+\# Memory report: Maximum memory size now 306,661 MB at UTC 2026.12.30 18:01:43.029
+\# Thread usage report: 65 active threads, active load 1.00 at UTC 2026.12.30 18:01:43.029
+\o DRC started.......Wed Dec 30 18:01:39 2026
+\o     completed ....Wed Dec 30 18:01:43 2026
+\o     CPU TIME = 00:00:03  TOTAL TIME = 00:00:04
+\o *********   Summary of rule violations for cell "OR6_256x8_LP_M8 layout"   *********
 \o    Total errors found: 0
 \o 
-\o Getting layout propert bagGetting layout propert bagEND_DRC OR6_256x8_M8 markerShapes=0
-\# Available memory:        307,776 MB at UTC 2026.12.30 15:42:17.070
-\# Memory report: Maximum memory size now 308,415 MB at UTC 2026.12.30 15:42:17.070
-\# Thread usage report: 65 active threads, active load 1.00 at UTC 2026.12.30 15:42:17.070
+\o Getting layout propert bagGetting layout propert bagEND_DRC OR6_256x8_LP_M8 markerShapes=0
 \o Getting layout propert bag
-\# Memory report: on exit            639 MB, process size 1,908 MB at UTC 2026.12.30 15:42:18.815
-\# Memory report: peak usage         639 MB, process size 1,908 MB
+\# Memory report: on exit            559 MB, process size 1,828 MB at UTC 2026.12.30 18:01:45.168
+\# Memory report: peak usage         559 MB, process size 1,828 MB

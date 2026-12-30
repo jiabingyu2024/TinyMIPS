@@ -15,7 +15,7 @@ esac
 dir=sim/${stage}_$testname
 mkdir -p "$dir"
 cd "$dir"
-irun -clean -64bit -neg_tchk -timescale 1ns/1ps -access +r -top tb -input ../../tb/waves.tcl "${sources[@]}" ../../lib/OR6_256x8_M8.v ../../tb/tb.v "$arg" > run.log 2>&1
+irun -clean -64bit -neg_tchk -timescale 1ns/1ps -access +r -top tb -input ../../tb/waves.tcl "${sources[@]}" ../../lib/OR6_256x8_LP_M8.v ../../tb/tb.v "$arg" > run.log 2>&1
 grep '^PASS ' run.log
 if [ "$stage" = post ]; then
   grep -E 'Annotation completed successfully|Annotation completed with 0 Errors' run.log

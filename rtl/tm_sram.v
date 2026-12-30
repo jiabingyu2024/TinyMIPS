@@ -1,6 +1,6 @@
-// Single 32 x 64 array. The macro decodes addr0[2:0] internally.
+// Single 32 x 64 array. addr0[2:0] enables one eight-bit local wordline.
 module tm_sram(input clk0,csb0,web0,input [7:0] addr0,din0,output [7:0] dout0);
-OR6_256x8_M8 b0 (.clk0(clk0), .csb0(csb0), .web0(web0),
+OR6_256x8_LP_M8 b0 (.clk0(clk0), .csb0(csb0), .web0(web0),
   .addr0_0(addr0[0]),
   .addr0_1(addr0[1]),
   .addr0_2(addr0[2]),
