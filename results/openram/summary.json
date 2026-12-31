@@ -1,0 +1,23 @@
+{
+  "macro": "OR6_256x8_LP_M8",
+  "rows": 256,
+  "bits": 8,
+  "width": 2136.0,
+  "height": 2064.6,
+  "lvs_instances": 16410,
+  "spectre_points": 9,
+  "sha256": {
+    "OR6_256x8_LP_M8.gds": "9b1a06d071b243384ab9bb37c6ffbff5431b6fca06dac3b5a7ab27ca449dff61",
+    "OR6_256x8_LP_M8.lef": "e24b40836d69e9b0d019a484179fc0e90dbcbb2f81344eb25d047fe0640c7b1d",
+    "OR6_256x8_LP_M8.sp": "9d27d44fe49c807d4d20f88a06b68eb0a47c72f6161a7945aa7fec6d05fb349b",
+    "OR6_256x8_LP_M8.lvs.sp": "9d27d44fe49c807d4d20f88a06b68eb0a47c72f6161a7945aa7fec6d05fb349b",
+    "OR6_256x8_LP_M8.v": "6cb0fa14e29cddb2d897607e279331845ddb98e8c1f238159013d57872e4d7ab",
+    "OR6_256x8_LP_M8.lib": "70d8fbbbc9ef73892786ad8e0af624729667f9038b2fbb85c57055e7c82666a9",
+    "OR6_256x8_LP_M8.json": "bd63e69de8d8f66123295b20fef2f11766f6db5c0cc778f3ab756291660a4079",
+    "OR6_256x8_LP_M8.aperture.json": "d9b280bb1b074cadb78c1d794e487d194015976b0a231e23c9d1f49b9980e2e3"
+  },
+  "array_rows": 32,
+  "array_cols": 64,
+  "words_per_row": 8,
+  "local_word_bits": 8
+}

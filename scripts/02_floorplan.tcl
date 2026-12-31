@@ -14,3 +14,7 @@ applyGlobalNets
 puts "FP_DIE_BOX=[dbGet top.fPlan.box]"
 puts "FP_CORE_BOX=[dbGet top.fPlan.coreBox]"
 saveDesign $OUT/db/01_floorplan.enc
+
+if {![info exists ::env(TM_PLAN)] || $::env(TM_PLAN) eq "lanes"} {
+    source $BASE/scripts/lanes.tcl
+}

@@ -1,0 +1,18 @@
+**ERROR: (IMPSP-2021):	Could not legalize <149> instances in the design. Check warning message IMPSP-270, IMPSP-452, IMPSP-2024, IMPSP-2039, IMPSP-2040, IMPSP-2042 or IMPSP-2020 in log file for more details.
+#Total wire length = 16552 um.
+#Total wire length = 16596 um.
+#Total wire length = 17346 um.
+**ERROR: (IMPSP-2021):	Could not legalize <148> instances in the design. Check warning message IMPSP-270, IMPSP-452, IMPSP-2024, IMPSP-2039, IMPSP-2040, IMPSP-2042 or IMPSP-2020 in log file for more details.
+**ERROR: (IMPSP-2021):	Could not legalize <88> instances in the design. Check warning message IMPSP-270, IMPSP-452, IMPSP-2024, IMPSP-2039, IMPSP-2040, IMPSP-2042 or IMPSP-2020 in log file for more details.
+**ERROR: (IMPSP-2021):	Could not legalize <78> instances in the design. Check warning message IMPSP-270, IMPSP-452, IMPSP-2024, IMPSP-2039, IMPSP-2040, IMPSP-2042 or IMPSP-2020 in log file for more details.
+**ERROR: (IMPSP-2021):	Could not legalize <54> instances in the design. Check warning message IMPSP-270, IMPSP-452, IMPSP-2024, IMPSP-2039, IMPSP-2040, IMPSP-2042 or IMPSP-2020 in log file for more details.
+**ERROR: (IMPSP-2021):	Could not legalize <45> instances in the design. Check warning message IMPSP-270, IMPSP-452, IMPSP-2024, IMPSP-2039, IMPSP-2040, IMPSP-2042 or IMPSP-2020 in log file for more details.
+Placement Density:94.99%(1514362/1594296)
+Placement Density:94.99%(1514362/1594296)
+#Total wire length = 16540 um.
+#Total wire length = 16697 um.
+#start 1st optimization iteration ...
+#Total wire length = 15752 um.
+#Total wire length = 15752 um.
+#Total wire length = 2266014 um.
+#Total wire length = 2285111 um.

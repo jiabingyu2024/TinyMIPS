@@ -2,8 +2,6 @@
 import math,struct
 from pathlib import Path
 from collections import defaultdict
-from array_port import compile_bank, BANKS, ROWS
-from bit import *
 P=Path
 def rec(k,d=0,b=b''):
     if len(b)%2:b+=b'\0'
@@ -95,9 +93,7 @@ class Cell:
         self.rect(49,0,0,self.w,1.2,'gnd');self.rect(49,0,H-1.2,self.w,H,'vdd')
 def build(name):
     c=Cell();g=c.gate
-    if name=='TM_BIT':return make_bit(c)
-    if name=='TM_IO':return make_io(c)
-    elif name=='TM_DFF':
+    if name=='TM_DFF':
         g('INV','CLK','CLKB')
         for i,a,b in [('M','D','MID'),('S','MID','Q')]:
             en=('CLKB','CLK') if i=='M' else ('CLK','CLKB')
@@ -123,11 +119,10 @@ def pin(n,dr,rects):
 def library():
     lef='SITE TM_SITE\n  CLASS CORE ;\n  SYMMETRY X Y ;\n  SIZE 2.4 BY 36.6 ;\nEND TM_SITE\n'
     cells={};sp=''
-    for n in names+['TM_IO','TM_BIT']:
+    for n in names:
         c=build(n);cells[n]=c.body
-        io={'TM_DFF':'D CLK Q','TM_BIT':'D DB Q W R RB','TM_IO':'DIN DB D OUT Q'}.get(n,'A B Y' if n.endswith('2') else 'A Y')
+        io={'TM_DFF':'D CLK Q'}.get(n,'A B Y' if n.endswith('2') else 'A Y')
         sp+='.subckt '+n+' '+io+' vdd gnd\n'+'\n'.join(c.sp)+'\n.ends '+n+'\n'
-        if n in ('TM_BIT','TM_IO'):continue
         lef+=head(n,c.w,H)
         ports=io.split()+['vdd','gnd']
         for net in ports:
@@ -139,41 +134,6 @@ def library():
     P('lib/TM4.sp').write_text(sp)
     P('lib/TM4.lef').write_text(lef+'END LIBRARY\n')
     gds('lib/TM4.gds',{n:cells[n] for n in names})
-    bank=compile_bank(c.w,BH);w=round(bank.width,3);top=round(bank.height,3);h=top+H;io=build("TM_IO")
-    body=b'';netlist=[]
-    for (r,col),inst in sorted(bank.cell_inst.items()):
-        body+=ref('TM_BIT',inst.x,inst.y,inst.mirror=='MX')
-        netlist.append('X%s %s TM_BIT'%(inst.name,' '.join(inst.pins)))
-    n='TM_BANK'
-    lef=head(n,w,h,True);ports=[]
-    for col in range(8):
-        body+=ref('TM_IO',col*c.w,top)
-        netlist.append('Xio%d D%d db%d dl%d Q%d bl%d vdd gnd TM_IO'%((col,)*6))
-        for bit in ('D','Q'):
-            x=col*c.w+io.ports['DIN' if bit=='D' else 'OUT'][0][0];p=bit+str(col);ports.append(p)
-            lef+=pin(p,'INPUT' if bit=='D' else 'OUTPUT',shape(2,x-.6,h-3,x+.6,h))
-    for row in range(ROWS):
-        for b,t in [(k,tracks[k]) for k in ('W','R','RB')]:
-            y=row*BH+(BH-t if row%2 else t);p=b+str(row);ports.append(p)
-            lef+=pin(p,'INPUT',shape(3,0,y-.9,3,y+.9))
-    for b,i in [('gnd',0),('vdd',1)]:
-        # One vertical supply strap taps every rail of this polarity.
-        x=12+BW*i
-        body+=box(51,x-.6,0,x+.6,top+2.4)
-        if i:
-            # Jog away from the inverter input at x+1.2 in the top IO row.
-            body+=box(51,x-3,top+1.2,x+.6,top+2.4)
-            body+=box(51,x-3,top+1.2,x-1.8,h)
-        for r in range(i,ROWS+2,2):
-            y=max(.6,min(h-.6,r*BH if r<=ROWS else h-.6))
-            via_x=x-2.4 if r>ROWS else x
-            body+=box(50,via_x-.3,y-.3,via_x+.3,y+.3)
-        lef+=pin(b,'INOUT',shape(2,x-.6,0,x+.6,3))
-    lef+='  OBS\n'+shape(1,0,0,w,h)+shape(2,0,3,w,h-3)+shape(3,3,0,w,h)+'  END\nEND TM_BANK\nEND LIBRARY\n'
-    P('lib/bank.lef').write_text(lef)
-    P('lib/bank.sp').write_text('.subckt TM_BANK '+' '.join(ports)+' vdd gnd\n'+'\n'.join(netlist)+'\n.ends TM_BANK\n')
-    gds('lib/bank.gds',{'TM_BIT':c.body,'TM_IO':io.body,n:body})
-    print('OpenRAM bank',w,h,len(netlist))
 if __name__=='__main__':
     P('lib').mkdir(exist_ok=True)
     library()

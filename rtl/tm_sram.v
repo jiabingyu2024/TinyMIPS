@@ -1,0 +1,28 @@
+// Single 32 x 64 array. addr0[2:0] enables one eight-bit local wordline.
+module tm_sram(input clk0,csb0,web0,input [7:0] addr0,din0,output [7:0] dout0);
+OR6_256x8_LP_M8 b0 (.clk0(clk0), .csb0(csb0), .web0(web0),
+  .addr0_0(addr0[0]),
+  .addr0_1(addr0[1]),
+  .addr0_2(addr0[2]),
+  .addr0_3(addr0[3]),
+  .addr0_4(addr0[4]),
+  .addr0_5(addr0[5]),
+  .addr0_6(addr0[6]),
+  .addr0_7(addr0[7]),
+  .din0_0(din0[0]),
+  .din0_1(din0[1]),
+  .din0_2(din0[2]),
+  .din0_3(din0[3]),
+  .din0_4(din0[4]),
+  .din0_5(din0[5]),
+  .din0_6(din0[6]),
+  .din0_7(din0[7]),
+  .dout0_0(dout0[0]),
+  .dout0_1(dout0[1]),
+  .dout0_2(dout0[2]),
+  .dout0_3(dout0[3]),
+  .dout0_4(dout0[4]),
+  .dout0_5(dout0[5]),
+  .dout0_6(dout0[6]),
+  .dout0_7(dout0[7]));
+endmodule

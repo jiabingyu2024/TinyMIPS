@@ -1,0 +1,444 @@
+{
+  "pads": [
+    {
+      "name": "PAD_clk_0",
+      "net": "clk",
+      "cx": 150,
+      "cy": 541.5,
+      "anchor_x": 301.5,
+      "anchor_y": 541.5,
+      "side": "W",
+      "side_index": 0
+    },
+    {
+      "name": "PAD_reset_1",
+      "net": "reset",
+      "cx": 150,
+      "cy": 730.5,
+      "anchor_x": 301.5,
+      "anchor_y": 730.5,
+      "side": "W",
+      "side_index": 1
+    },
+    {
+      "name": "PAD_host_en_2",
+      "net": "host_en",
+      "cx": 150,
+      "cy": 919.5,
+      "anchor_x": 301.5,
+      "anchor_y": 919.5,
+      "side": "W",
+      "side_index": 2
+    },
+    {
+      "name": "PAD_host_we_3",
+      "net": "host_we",
+      "cx": 150,
+      "cy": 1108.5,
+      "anchor_x": 301.5,
+      "anchor_y": 1108.5,
+      "side": "W",
+      "side_index": 3
+    },
+    {
+      "name": "PAD_host_addr[0]_4",
+      "net": "host_addr[0]",
+      "cx": 150,
+      "cy": 1297.5,
+      "anchor_x": 301.5,
+      "anchor_y": 1297.5,
+      "side": "W",
+      "side_index": 4
+    },
+    {
+      "name": "PAD_host_addr[1]_5",
+      "net": "host_addr[1]",
+      "cx": 150,
+      "cy": 1486.5,
+      "anchor_x": 301.5,
+      "anchor_y": 1486.5,
+      "side": "W",
+      "side_index": 5
+    },
+    {
+      "name": "PAD_host_addr[2]_6",
+      "net": "host_addr[2]",
+      "cx": 150,
+      "cy": 1675.5,
+      "anchor_x": 301.5,
+      "anchor_y": 1675.5,
+      "side": "W",
+      "side_index": 6
+    },
+    {
+      "name": "PAD_host_addr[3]_7",
+      "net": "host_addr[3]",
+      "cx": 150,
+      "cy": 1864.5,
+      "anchor_x": 301.5,
+      "anchor_y": 1864.5,
+      "side": "W",
+      "side_index": 7
+    },
+    {
+      "name": "PAD_host_addr[4]_8",
+      "net": "host_addr[4]",
+      "cx": 150,
+      "cy": 2053.5,
+      "anchor_x": 301.5,
+      "anchor_y": 2053.5,
+      "side": "W",
+      "side_index": 8
+    },
+    {
+      "name": "PAD_host_addr[5]_9",
+      "net": "host_addr[5]",
+      "cx": 150,
+      "cy": 2242.5,
+      "anchor_x": 301.5,
+      "anchor_y": 2242.5,
+      "side": "W",
+      "side_index": 9
+    },
+    {
+      "name": "PAD_host_addr[6]_10",
+      "net": "host_addr[6]",
+      "cx": 150,
+      "cy": 2431.5,
+      "anchor_x": 301.5,
+      "anchor_y": 2431.5,
+      "side": "W",
+      "side_index": 10
+    },
+    {
+      "name": "PAD_host_addr[7]_11",
+      "net": "host_addr[7]",
+      "cx": 150,
+      "cy": 2620.5,
+      "anchor_x": 301.5,
+      "anchor_y": 2620.5,
+      "side": "W",
+      "side_index": 11
+    },
+    {
+      "name": "PAD_host_din[0]_12",
+      "net": "host_din[0]",
+      "cx": 150,
+      "cy": 2809.5,
+      "anchor_x": 301.5,
+      "anchor_y": 2809.5,
+      "side": "W",
+      "side_index": 12
+    },
+    {
+      "name": "PAD_host_din[1]_13",
+      "net": "host_din[1]",
+      "cx": 150,
+      "cy": 2998.5,
+      "anchor_x": 301.5,
+      "anchor_y": 2998.5,
+      "side": "W",
+      "side_index": 13
+    },
+    {
+      "name": "PAD_host_din[2]_14",
+      "net": "host_din[2]",
+      "cx": 150,
+      "cy": 3187.5,
+      "anchor_x": 301.5,
+      "anchor_y": 3187.5,
+      "side": "W",
+      "side_index": 14
+    },
+    {
+      "name": "PAD_host_din[3]_15",
+      "net": "host_din[3]",
+      "cx": 2970,
+      "cy": 541.5,
+      "anchor_x": 2818.5,
+      "anchor_y": 541.5,
+      "side": "E",
+      "side_index": 15
+    },
+    {
+      "name": "PAD_host_din[4]_16",
+      "net": "host_din[4]",
+      "cx": 2970,
+      "cy": 730.5,
+      "anchor_x": 2818.5,
+      "anchor_y": 730.5,
+      "side": "E",
+      "side_index": 16
+    },
+    {
+      "name": "PAD_host_din[5]_17",
+      "net": "host_din[5]",
+      "cx": 2970,
+      "cy": 919.5,
+      "anchor_x": 2818.5,
+      "anchor_y": 919.5,
+      "side": "E",
+      "side_index": 17
+    },
+    {
+      "name": "PAD_host_din[6]_18",
+      "net": "host_din[6]",
+      "cx": 2970,
+      "cy": 1108.5,
+      "anchor_x": 2818.5,
+      "anchor_y": 1108.5,
+      "side": "E",
+      "side_index": 18
+    },
+    {
+      "name": "PAD_host_din[7]_19",
+      "net": "host_din[7]",
+      "cx": 2970,
+      "cy": 1297.5,
+      "anchor_x": 2818.5,
+      "anchor_y": 1297.5,
+      "side": "E",
+      "side_index": 19
+    },
+    {
+      "name": "PAD_host_dout[0]_20",
+      "net": "host_dout[0]",
+      "cx": 2970,
+      "cy": 1486.5,
+      "anchor_x": 2818.5,
+      "anchor_y": 1486.5,
+      "side": "E",
+      "side_index": 20
+    },
+    {
+      "name": "PAD_host_dout[1]_21",
+      "net": "host_dout[1]",
+      "cx": 2970,
+      "cy": 1675.5,
+      "anchor_x": 2818.5,
+      "anchor_y": 1675.5,
+      "side": "E",
+      "side_index": 21
+    },
+    {
+      "name": "PAD_host_dout[2]_22",
+      "net": "host_dout[2]",
+      "cx": 2970,
+      "cy": 1864.5,
+      "anchor_x": 2818.5,
+      "anchor_y": 1864.5,
+      "side": "E",
+      "side_index": 22
+    },
+    {
+      "name": "PAD_host_dout[3]_23",
+      "net": "host_dout[3]",
+      "cx": 2970,
+      "cy": 2053.5,
+      "anchor_x": 2818.5,
+      "anchor_y": 2053.5,
+      "side": "E",
+      "side_index": 23
+    },
+    {
+      "name": "PAD_host_dout[4]_24",
+      "net": "host_dout[4]",
+      "cx": 2970,
+      "cy": 2242.5,
+      "anchor_x": 2818.5,
+      "anchor_y": 2242.5,
+      "side": "E",
+      "side_index": 24
+    },
+    {
+      "name": "PAD_host_dout[5]_25",
+      "net": "host_dout[5]",
+      "cx": 2970,
+      "cy": 2431.5,
+      "anchor_x": 2818.5,
+      "anchor_y": 2431.5,
+      "side": "E",
+      "side_index": 25
+    },
+    {
+      "name": "PAD_host_dout[6]_26",
+      "net": "host_dout[6]",
+      "cx": 2970,
+      "cy": 2620.5,
+      "anchor_x": 2818.5,
+      "anchor_y": 2620.5,
+      "side": "E",
+      "side_index": 26
+    },
+    {
+      "name": "PAD_host_dout[7]_27",
+      "net": "host_dout[7]",
+      "cx": 2970,
+      "cy": 2809.5,
+      "anchor_x": 2818.5,
+      "anchor_y": 2809.5,
+      "side": "E",
+      "side_index": 27
+    },
+    {
+      "name": "PAD_done_28",
+      "net": "done",
+      "cx": 2970,
+      "cy": 2998.5,
+      "anchor_x": 2818.5,
+      "anchor_y": 2998.5,
+      "side": "E",
+      "side_index": 28
+    },
+    {
+      "name": "PAD_gnd_29",
+      "net": "gnd",
+      "cx": 750.0,
+      "cy": 150,
+      "anchor_x": 750.0,
+      "anchor_y": 381,
+      "side": "S",
+      "side_index": 29
+    },
+    {
+      "name": "PAD_vdd_30",
+      "net": "vdd",
+      "cx": 900.0,
+      "cy": 150,
+      "anchor_x": 900.0,
+      "anchor_y": 391.8,
+      "side": "S",
+      "side_index": 30
+    },
+    {
+      "name": "PAD_gnd_31",
+      "net": "gnd",
+      "cx": 1230.0,
+      "cy": 150,
+      "anchor_x": 1230.0,
+      "anchor_y": 381,
+      "side": "S",
+      "side_index": 31
+    },
+    {
+      "name": "PAD_vdd_32",
+      "net": "vdd",
+      "cx": 1380.0,
+      "cy": 150,
+      "anchor_x": 1380.0,
+      "anchor_y": 391.8,
+      "side": "S",
+      "side_index": 32
+    },
+    {
+      "name": "PAD_gnd_33",
+      "net": "gnd",
+      "cx": 1710.0,
+      "cy": 150,
+      "anchor_x": 1710.0,
+      "anchor_y": 381,
+      "side": "S",
+      "side_index": 33
+    },
+    {
+      "name": "PAD_vdd_34",
+      "net": "vdd",
+      "cx": 1860.0,
+      "cy": 150,
+      "anchor_x": 1860.0,
+      "anchor_y": 391.8,
+      "side": "S",
+      "side_index": 34
+    },
+    {
+      "name": "PAD_gnd_35",
+      "net": "gnd",
+      "cx": 2190.0,
+      "cy": 150,
+      "anchor_x": 2190.0,
+      "anchor_y": 381,
+      "side": "S",
+      "side_index": 35
+    },
+    {
+      "name": "PAD_vdd_36",
+      "net": "vdd",
+      "cx": 2340.0,
+      "cy": 150,
+      "anchor_x": 2340.0,
+      "anchor_y": 391.8,
+      "side": "S",
+      "side_index": 36
+    },
+    {
+      "name": "PAD_gnd_37",
+      "net": "gnd",
+      "cx": 750.0,
+      "cy": 3597.6,
+      "anchor_x": 750.0,
+      "anchor_y": 3366.6,
+      "side": "N",
+      "side_index": 37
+    },
+    {
+      "name": "PAD_vdd_38",
+      "net": "vdd",
+      "cx": 900.0,
+      "cy": 3597.6,
+      "anchor_x": 900.0,
+      "anchor_y": 3355.7999999999997,
+      "side": "N",
+      "side_index": 38
+    },
+    {
+      "name": "PAD_gnd_39",
+      "net": "gnd",
+      "cx": 1230.0,
+      "cy": 3597.6,
+      "anchor_x": 1230.0,
+      "anchor_y": 3366.6,
+      "side": "N",
+      "side_index": 39
+    },
+    {
+      "name": "PAD_vdd_40",
+      "net": "vdd",
+      "cx": 1380.0,
+      "cy": 3597.6,
+      "anchor_x": 1380.0,
+      "anchor_y": 3355.7999999999997,
+      "side": "N",
+      "side_index": 40
+    },
+    {
+      "name": "PAD_gnd_41",
+      "net": "gnd",
+      "cx": 1710.0,
+      "cy": 3597.6,
+      "anchor_x": 1710.0,
+      "anchor_y": 3366.6,
+      "side": "N",
+      "side_index": 41
+    },
+    {
+      "name": "PAD_vdd_42",
+      "net": "vdd",
+      "cx": 1860.0,
+      "cy": 3597.6,
+      "anchor_x": 1860.0,
+      "anchor_y": 3355.7999999999997,
+      "side": "N",
+      "side_index": 42
+    },
+    {
+      "name": "PAD_gnd_43",
+      "net": "gnd",
+      "cx": 2190.0,
+      "cy": 3597.6,
+      "anchor_x": 2190.0,
+      "anchor_y": 3366.6,
+      "side": "N",
+      "side_index": 43
+    }
+  ]
+}

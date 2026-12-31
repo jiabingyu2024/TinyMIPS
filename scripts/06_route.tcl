@@ -3,6 +3,7 @@ setMultiCpuUsage -localCpu 1
 set BASE $::env(TM_ROOT)
 set OUT $BASE/pnr
 setNanoRouteMode -routeWithTimingDriven true -routeWithSiDriven true -drouteFixAntenna true -drouteUseMultiCutViaEffort medium -routeTopRoutingLayer 3 -routeBottomRoutingLayer 1
+
 routeDesign
 puts "ROUTE_DESIGN_DONE"
 saveDesign $OUT/db/06_routed_raw.enc

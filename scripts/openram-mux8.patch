@@ -1,0 +1,721 @@
+diff --git a/technology/ami06/.gitattributes b/technology/ami06/.gitattributes
+index 2b2ed16..4571edb 100644
+--- a/technology/ami06/.gitattributes
++++ b/technology/ami06/.gitattributes
+@@ -1,5 +1,6 @@
+ *.sh text eol=lf
+ *.csh text eol=lf
+ *.il text eol=lf
++*.map text eol=lf
+ *.py text eol=lf
+ proof/** -text -whitespace
+diff --git a/technology/ami06/README.md b/technology/ami06/README.md
+index a1a28d7..29558a9 100644
+--- a/technology/ami06/README.md
++++ b/technology/ami06/README.md
+@@ -2,6 +2,16 @@
+ 
+ 这是基于 VLSIDA/OpenRAM 1.2.50 的课程移植。以 AMI06 三层金属、5 V、27 ℃ 为目标，在官方入口下生成**包括存储位和外围电路的单个硬宏**。[TinyMIPS 接入分支](https://github.com/jiabingyu2024/TinyMIPS/tree/ami06-openram) 使用四颗 OR6_64x8。
+ 
++## 单宏 256×8，分段字线与分组预充
++
++在本分支根目录执行 `AMI06_WPR=8 AMI06_OUT=release8 bash technology/ami06/regress.sh 256`。需空输出目录和下述依赖。8:1 仅支持 1RW、8 位整字、256 字。默认 WPR=1 保留原有路径。
++
++[bank.py](custom/bank.py) 生成 OR6_256x8_LP_M8。高五位地址选 32 行之一，低三位选一个字节组。物理列号为 8 × 组号 + 数据位号。每行 8 个 A6_LOCAL_WL，每个由 NAND 和反相器构成，驱动毗邻的 8 位。M3 横向分发行选，M2 纵向分发组选，列节距和局部驱动器宽度均为 24 µm。A6_PRE64 的预充传输门和 A6_MUX8 的双向选通门使用相反的组选极性。高相或取消片选时所有局部位线预充，访问期间只有目标组退出预充。公共读写电路和地址寄存器仍只有一套。旧版未分段电路见 f9f1a7e。
++
++[mux8.py](mux8.py) 调度 Diva、九点 Spectre、输入边界、脉宽和[同行列选测试](selection.py)。回归随后做全地址数字测试与证据收集。局部位线按行高估算，公共线、全局行选、局部字线和组选分别加 0.30、0.24、0.03、0.17 pF 集总电容。未做完整寄生提取。元数据 rows 为逻辑字数，array_rows / array_cols 是位阵列几何，local_word_bits 为每段位数。
++
++[低功耗宏证据](proof/OR6_256x8_LP_M8/)对应 2136 × 2064.6 µm、16410 管。原[整行方案](proof/OR6_256x8_M8/)为 1944 × 2022.6 µm、14784 管。TT、0.6 ns、80 fF 时，计入恢复开销的读能量由 1147.83 降至 393.84 pJ，写能量由 765.78 降至 376.30 pJ。39 拍核对第 15 行全部存储节点、独热列选及第 15、16 行合计 16 条局部字线。336 组捕获和 30 组脉宽诊断保留边界失败。以下五档和 64×8 数据指 WPR=1。
++
+ ## 运行
+ 
+ 在 OpenRAM 根目录下执行。需有课程服务器的 Cadence 许可、有效 X11 会话、tcsh、Python 3.6 和可执行的 python3。脚本使用课程的 NCSU CDK 1.6.0.beta 和 IC_Design_F26 环境，不随仓库分发。移到另一台服务器时同时检查 [verify.csh](verify.csh)、[regress.sh](regress.sh) 的工具路径，以及 AMI06_CDK 模型目录。
+@@ -23,6 +33,10 @@ DEPTH=64 BITS=8 AMI06_GRID=1 python3.6 sram_compiler.py technology/ami06/config.
+ 
+ 单次默认输出到 output/OR6_64x8，回归脚本默认写到 release/ 下。每颗宏包含 GDS、LEF、SPICE、LVS SPICE、Verilog、Liberty、几何元数据和 measurements.json。后两种 SPICE 用同一电路。config.py 关闭上游通用验证调度，独立的 Cadence Diva 阶段默认开启。设置 AMI06_DIVA=0 会跳过物理验证，不能据此认定通过。
+ 
++### 检查 GDS 导入
++
++从 Windows 传输到课程服务器时，确保 in.map 使用 LF 换行。旧版 Git 属性可能将它导出为 CRLF。该环境下 strmin 遇到无效映射时仍可能返回 0，Diva 也可能对没有有效几何的层级报告零错误。检查 import.log 中的 Rectangles 计数以及 XSTRM-25 和 XSTRM-36。当前 AMI06 生成器用矩形构建版图，验证和证据收集均拒绝零矩形或丢层的导入。再核对提取日志和 LVS 的两侧有效器件数。
++
+ ## 哪些部分来自 OpenRAM
+ 
+ [compiler/sram.py](../../compiler/sram.py) 在工艺声明 bank_implementation 时选择专用实现。其余工艺保留原来的 sram_1bank 路径。配置解析、sram_config、factory、pattern 的阵列实例化、连接和排布仍由 OpenRAM 执行。[tech/tech.py](tech/tech.py) 提供层栈、单位、器件映射和所需的规则子集。完整几何检查使用课程 Diva 规则。
+@@ -53,6 +67,8 @@ DEPTH=64 BITS=8 AMI06_GRID=1 python3.6 sram_compiler.py technology/ami06/config.
+ 
+ ## 已验证范围
+ 
++12 月 30 日重跑了下表五档，proof 中保留有效导入日志。与 2b31e12 的旧记录比较，256×8 的 Liberty 哈希已更新。旧库保持估计为 1 ns，当前源码输出 3 ns，建立估计维持 5 ns。该档 SPICE、GDS 与单点测量未变。64×8 的分组实测约束不受影响。
++
+ | 深度 × 位宽 | LVS 器件数 | 延迟表点数 | 记录 |
+ |---|---:|---:|---|
+ | 16 × 8 | 1682 | 1 | [DRC、LVS、仿真及哈希](proof/OR6_16x8/) |
+diff --git a/technology/ami06/aperture.py b/technology/ami06/aperture.py
+index 6f74c3e..91b2e2d 100644
+--- a/technology/ami06/aperture.py
++++ b/technology/ami06/aperture.py
+@@ -1,4 +1,4 @@
+-"""Capture tests on the complete 64x8 transistor netlist, times in ns."""
++"""Capture tests on the complete 64x8 or multiplexed 256x8 transistor netlist, times in ns."""
+ 
+ from pathlib import Path
+ import json, bisect, subprocess, sys
+@@ -15,7 +15,7 @@ def measure(base, slew):
+     deck = raw.split("Vclk0 (")[0]
+     meta = json.loads(base.with_suffix(".json").read_text())
+     groups = {
+-        "word": ["wen"] + ["a%d" % i for i in range(6)] + ["d%d" % i for i in range(8)],
++        "word": ["wen"] + ["a%d" % i for i in range(meta["rows"].bit_length() - 1)] + ["d%d" % i for i in range(8)],
+         "select": ["csn", "gclk"],
+     }
+     samples = []
+diff --git a/technology/ami06/characterize.py b/technology/ami06/characterize.py
+index 9ac97af..2cb1e6f 100644
+--- a/technology/ami06/characterize.py
++++ b/technology/ami06/characterize.py
+@@ -9,6 +9,7 @@ def run(base, load=0.08, slew=0.6, period=100):
+     meta = json.loads(base.with_suffix(".json").read_text())
+     n = meta["bits"]
+     last = meta["rows"] - 1
++    rows, cols = meta.get("array_rows", last + 1), meta.get("array_cols", n)
+     data_mask = (1 << n) - 1
+     a = 0x55 & data_mask
+     b = a ^ data_mask
+@@ -41,9 +42,20 @@ def run(base, load=0.08, slew=0.6, period=100):
+     deck += "simulator lang=spice\n"
+     net = base.with_suffix(".sp").read_text().splitlines()
+     deck += "\n".join(net[:-1]) + "\n"
+-    for j in range(n):
++    for j in range(cols):
+         for k in ("bl", "br"):
+-            deck += "C%s%d %s%d gnd %gp\n" % (k, j, k, j, 0.0001392 * (36.6 * (last + 1) + 300))
++            deck += "C%s%d %s%d gnd %gp\n" % (k, j, k, j, 0.0001392 * (36.6 * rows + 300))
++    if "array_cols" in meta:
++        for j in range(n):
++            for k in ("ml","mr"):
++                deck += "C%s%d %s%d gnd 0.30p\n" % (k,j,k,j)
++        for j in range(rows):
++            deck += "Cwl%d wl%d gnd 0.24p\n" % (j,j)
++            for way in range(8):
++                deck += "Clw%d_%d lw%d_%d gnd 0.03p\n" % (j,way,j,way)
++        # Vertical select taps cross the full array height.
++        for way in range(8):
++            deck += "Cys%d ys%d gnd 0.17p\n" % (way,way)
+     deck += net[-1] + "\nsimulator lang=spectre\n"
+     deck += "opts options temp=27 reltol=1e-4 iabstol=1e-13\nVdd (v 0) vsource dc=5\n"
+     ports = meta["inputs"] + meta["outputs"]
+@@ -76,8 +88,8 @@ def run(base, load=0.08, slew=0.6, period=100):
+         deck += "]\n"
+     for k in meta["outputs"]:
+         deck += "C" + k + " (" + k + " 0) capacitor c=%gp\n" % load
+-    for r in range(last + 1):
+-        for j in range(n):
++    for r in range(rows):
++        for j in range(cols):
+             deck += "ic Xmem.Xbit_r%d_c%d.s=0 Xmem.Xbit_r%d_c%d.sn=5\n" % (r, j, r, j)
+     deck += "tr tran stop=%gn maxstep=1n method=gear2only\n" % (period * len(ops))
+     deck += (
+diff --git a/technology/ami06/config.py b/technology/ami06/config.py
+index e9cd378..cbca21a 100644
+--- a/technology/ami06/config.py
++++ b/technology/ami06/config.py
+@@ -6,7 +6,7 @@ word_size = int(os.environ.get("BITS", "8"))
+ num_banks = 1
+ num_rw_ports = 1
+ num_r_ports = num_w_ports = 0
+-words_per_row = 1
++words_per_row = int(os.environ.get("AMI06_WPR", "1"))
+ use_nix = False
+ check_lvsdrc = False  # separate Cadence Diva stage
+ analytical_delay = False
+@@ -15,4 +15,6 @@ process_corners = ["TT"]
+ temperatures = [27]
+ supply_voltages = [5.0]
+ output_name = "OR6_%dx%d" % (num_words, word_size)
++if words_per_row == 8:
++    output_name += "_LP_M8"
+ output_path = os.environ.get("AMI06_OUT", "output") + "/" + output_name
+diff --git a/technology/ami06/custom/bank.py b/technology/ami06/custom/bank.py
+index 8d4b4a8..3c2e01a 100644
+--- a/technology/ami06/custom/bank.py
++++ b/technology/ami06/custom/bank.py
+@@ -88,9 +88,12 @@ class Bank:
+             or OPTS.num_spare_rows
+         ):
+             raise ValueError("This port characterizes TT at 5 V and 27 C, no spares or PEX")
++        self.mux8 = self.words_per_row == 8
++        if self.mux8 and (self.num_words, self.word_size, self.num_rows, self.num_cols) != (256, 8, 32, 64):
++            raise ValueError("8:1 mux requires a single 256x8 array")
+         if (
+             self.num_banks != 1
+-            or self.words_per_row != 1
++            or self.words_per_row not in (1, 8)
+             or self.num_rows not in (16, 32, 64, 128, 256)
+             or self.word_size not in (2, 4, 8)
+             or self.write_size != self.word_size
+@@ -128,7 +131,8 @@ class Bank:
+         self.insts[-1].pins = pins
+ 
+     def get_bitcell_pins(self, row, col):
+-        return ["bl%d" % col, "br%d" % col, "wl%d" % row, "vdd", "gnd"]
++        wordline = "lw%d_%d" % (row, col//8) if self.mux8 else "wl%d" % row
++        return ["bl%d" % col, "br%d" % col, wordline, "vdd", "gnd"]
+ 
+     def devices(self, c, pre="", local=()):
+         for line in c.sp:
+@@ -143,17 +147,24 @@ class Bank:
+             "core",
+             [[Tile(cell, False)], [Tile(cell, True)]],
+             self.num_rows,
+-            self.word_size,
++            self.num_cols,
+             "bit_r{}_c{}",
+         )
+         self.pattern.connect_array()
+         self.bit = bitcell()
+         self.dec = []
+         for row in range(self.num_rows):
+-            for col in range(self.word_size):
++            for col in range(self.num_cols):
+                 inst = self.cell_inst[row, col]
+                 self.lines.append("X%s %s A6_BIT" % (inst.name, " ".join(inst.pins)))
+             self.dec.append(self.decoder(row))
++            if self.mux8:
++                for way in range(8):
++                    driver = Cell()
++                    suffix = "%d_%d" % (row,way)
++                    driver.gate("NAND", "wl%d" % row, "ln"+suffix, "ys%d" % way)
++                    driver.gate("INV", "ln"+suffix, "lw"+suffix)
++                    self.devices(driver, "seg"+suffix+"_")
+         self.periph = []
+ 
+         def newrow():
+@@ -172,23 +183,24 @@ class Bank:
+                 g("TG", i + "f", i, en[::-1])
+ 
+         for j in range(self.word_size):
+-            if j % 2 == 0:
++            if j % (8 if self.mux8 else 2) == 0:
+                 g = newrow()
+             k = str(j)
+             # Two switched precharge paths, complementary write gates,
+             # full-swing differential sensing into an SR latch.
+-            for bl, data in [("bl" + k, "dp" + k), ("br" + k, "dn" + k)]:
++            bl_l, bl_r = (("ml" + k, "mr" + k) if self.mux8 else ("bl" + k, "br" + k))
++            for bl, data in [(bl_l, "dp" + k), (bl_r, "dn" + k)]:
+                 g("TG", "vdd", bl, ("pre", "preb"))
+                 for _ in range(2):
+                     g("TG", data, bl, ("write", "writeb"))
+             for _ in range(2):
+                 g("INV", "d" + k, "dn" + k)
+                 g("INV", "dn" + k, "dp" + k)
+-            g("NAND", "bl" + k, "qn" + k, "q" + k)
+-            g("NAND", "br" + k, "q" + k, "qn" + k)
++            g("NAND", bl_l, "qn" + k, "q" + k)
++            g("NAND", bl_r, "q" + k, "qn" + k)
+             g("INV", "qn" + k, self.dout[j])
+         for j, d in enumerate(self.din + self.addr + ["csb0", "web0"]):
+-            if j % 4 == 0:
++            if j % (16 if self.mux8 else 4) == 0:
+                 g = newrow()
+             q = (
+                 "d" + d[5:]
+@@ -196,7 +208,8 @@ class Bank:
+                 else "a" + d[6:] if d in self.addr else "csn" if d == "csb0" else "wen"
+             )
+             dff(g, d, q)
+-        g = newrow()
++        if not self.mux8:
++            g = newrow()
+         # Disable write directly from clock, before FF outputs update.
+         # Low-transparent latch holds the selected clock enable through high phase.
+         g("INV", "clk0", "clkb")
+@@ -207,7 +220,8 @@ class Bank:
+         for _ in range(4):
+             g("NAND", "clk0", "gclkb", "sel")
+             g("INV", "gclkb", "gclk")
+-        g = newrow()
++        if not self.mux8:
++            g = newrow()
+         g("NOR", "csn", "canwrite", "wen")
+         g("INV", "canwrite", "nowrite")
+         for _ in range(4):
+@@ -222,38 +236,71 @@ class Bank:
+             g("NOR", "clk0", "en", "csn")
+         for j in range(self.addr_size):
+             g("INV", "a%d" % j, "an%d" % j)
++        if self.mux8:
++            self.make_select(g)
+         for i, c in enumerate(self.periph):
+             self.devices(c, "p%d_" % i)
+ 
++    def make_select(self, g):
++        # Column 8*way + bit. Select only during the active half-cycle.
++        for way in range(8):
++            def rail(i):
++                return ("a" if (way >> i) & 1 else "an") + str(i)
++            pair, third = "pair%d" % way, "third%d" % way
++            s, sb = "ys%d" % way, "ysb%d" % way
++            g("NAND", rail(0), pair, rail(1))
++            g("NAND", rail(2), third, "en")
++            for _ in range(6):
++                g("NOR", pair, s, third)
++                g("INV", s, sb)
++        # Pitch-matched rows of precharge and bidirectional differential switches.
++        self.switches = []
++        for phase in ("charge", "mux"):
++            c = Cell()
++            for col in range(64):
++                way, bit = divmod(col, 8)
++                if bit == 0:
++                    c.w += 24  # reserve one local wordline driver pitch
++                control = ("ys%d" % way, "ysb%d" % way)
++                pre = phase == "charge"
++                c.gate("TG", "bl%d" % col, "vdd" if pre else "ml%d" % bit,
++                       control[::-1] if pre else control)
++                c.gate("TG", "vdd" if pre else "mr%d" % bit, "br%d" % col,
++                       control[::-1] if pre else control)
++            self.devices(c, phase)
++            self.switches.append(c)
++
+     def decoder(self, row):
+         c = Cell()
+         c.bus = {}
+         last = None
+-        for i in range(self.addr_size + 1):
++        for i in range(self.row_addr_size + 1):
++            bit = i + self.col_addr_size
+             name = "r%d_%d" % (row, i)
+-            if i == self.addr_size:
++            if i == self.row_addr_size:
+                 net = "en"
+                 c.bus[net] = c.w + 2.4
+                 y = "wl%d" % row
+             else:
+-                net = ("a" if (row >> i) & 1 else "an") + str(i)
+-                c.bus["a%d" % i] = c.w + 2.4
+-                c.bus["an%d" % i] = c.w + 4.8
++                net = ("a" if (row >> i) & 1 else "an") + str(bit)
++                c.bus["a%d" % bit] = c.w + 2.4
++                c.bus["an%d" % bit] = c.w + 4.8
+                 y = name
+             c.w += 7.2
+             # Alternate complemented partial products, exploiting both address rails.
+-            if i < self.addr_size and i % 2:
+-                comp = ("an" if (row >> i) & 1 else "a") + str(i)
++            if i < self.row_addr_size and i % 2:
++                comp = ("an" if (row >> i) & 1 else "a") + str(bit)
+                 c.gate("NOR", last, y, comp)
+                 last = y
+             else:
+-                if i == self.addr_size and i % 2:
++                if i == self.row_addr_size and i % 2:
+                     c.gate("INV", last, name + "p")
+                     last = name + "p"
+                 c.gate("NAND", last or net, name + "n", net)
+                 last = name + "n"
+-                if i == self.addr_size:
+-                    c.gate("INV", last, y)
++                if i == self.row_addr_size:
++                    for _ in range(4 if self.mux8 else 1):
++                        c.gate("INV", last, y)
+         self.devices(c, "r%d_" % row)
+         return c
+ 
+@@ -297,6 +344,56 @@ class Bank:
+                     self.rect(51, x - 0.6, min(t, a) - 0.6, x + 0.6, max(t, a) + 0.6)
+         return y + 3 * len(tracks) + 3, drops
+ 
++    def route_switches(self, xb, h, y):
++        # M2 bitline spines run through the precharger to the selector.
++        # No global track is allocated for any of the 128 local lines.
++        for idx, c in enumerate(self.switches):
++            pads = defaultdict(list)
++            for name, points in c.ports.items():
++                for x, t in points:
++                    if name == "vdd":
++                        c.rect(49, x - 0.6, t, x + 0.6, H)
++                        continue
++                    c.square(50, x, t, 0.3)
++                    if name.startswith(("bl", "br")):
++                        assert abs(x - (24 * (int(name[2:]) + int(name[2:])//8 + 1) + (2.4 if name[1] == "l" else 21.6))) < 1e-5
++                        if idx:
++                            self.rect(51, xb+x-0.6, h, xb+x+0.6, y+t+0.6)
++                    else:
++                        pads[name].append((xb+x, y+t))
++            if idx == 0:
++                for way in range(8):
++                    pads["ys%d" % way].append((xb + 216*way + 8.4, 0.6))
++            self.strap_row(y)
++            self.strap_row(y, True)
++            key = ("A6_PRE64", "A6_MUX8")[idx]
++            self.cells[key] = c.body
++            self.body.extend(ref(key, xb, y))
++            y, _ = self.channel(pads, y + H + 3.6)
++        return y
++
++    def local_wordlines(self, xb):
++        # Every ninth 24 um slot is a NAND/inverter pair. Its M2 select
++        # traverses all 32 rows. M3 global decode passes below the local WL.
++        c = Cell()
++        c.gate("NAND", "row", "inv", "sel")
++        c.gate("INV", "inv", "local")
++        assert c.w == 24
++        c.wire("row", 5.1, True)
++        c.wire("sel")
++        c.wire("inv", 22.5)
++        c.wire("local", 10.5)
++        c.rect(62, 20.4, 9.6, 24, 11.4)
++        self.cells["A6_LOCAL_WL"] = c.body
++        for r in range(32):
++            y = H*(r + r%2)
++            for way in range(8):
++                self.body.extend(ref("A6_LOCAL_WL", xb + 216*way, y, bool(r%2)))
++            t = y + (-5.1 if r%2 else 5.1)
++            u = y + (-10.5 if r%2 else 10.5)
++            self.rect(62, xb-0.9, min(t,u)-0.9, xb+0.9, max(t,u)+0.9)
++            self.rect(62, xb, t-0.9, xb+216*7+24, t+0.9)
++
+     def create_layout(self):
+         self.pattern.place_array()
+         self.cells["A6_BIT"] = self.bit.body
+@@ -310,15 +407,22 @@ class Bank:
+             | set(self.dec[0].bus)
+             | set("b%s%d" % (a, j) for a in "lr" for j in range(self.word_size))
+         )
++        if self.mux8:
++            extern = set(self.pins) | set(self.dec[0].bus)
++            for c in self.switches:
++                extern.update(n for n in c.ports if not n.startswith(("bl", "br")))
+         crossing = sorted((extern | {n for n, v in uses.items() if v > 1}) - {"vdd", "gnd"})
+         self.bus = {n: 12 + i * 2.4 for i, n in enumerate(crossing)}
+         x0 = 12 + len(crossing) * 2.4
+         xb = x0 + self.dec[0].w
++        if self.mux8:
++            self.width += 8 * 24
++            self.local_wordlines(xb)
+         self.W = (
+             math.ceil((max(x0 + max(c.w for c in self.periph), xb + self.width) + 6) / 2.4) * 2.4
+         )
+         for inst in self.insts:
+-            self.body.extend(ref("A6_BIT", xb + inst.x, inst.y, bool(inst.mirror)))
++            self.body.extend(ref("A6_BIT", xb + inst.x + (24 * (int(round(inst.x/24))//8+1) if self.mux8 else 0), inst.y, bool(inst.mirror)))
+         for r, c in enumerate(self.dec):
+             for n in list(c.ports):
+                 if n in c.bus:
+@@ -346,10 +450,12 @@ class Bank:
+         pads = defaultdict(list)
+         for n, x in self.dec[0].bus.items():
+             pads[n].append((x0 + x, 0.6))
+-        for j in range(self.word_size):
++        for j in range(0 if self.mux8 else self.word_size):
+             pads["bl%d" % j].append((xb + 24 * j + 2.4, h))
+             pads["br%d" % j].append((xb + 24 * j + 21.6, h))
+         y, _ = self.channel(pads, h + 4.2)
++        if self.mux8:
++            y = self.route_switches(xb, h, y)
+         for i, c in enumerate(self.periph):
+             pads = defaultdict(list)
+             for n, points in c.ports.items():
+@@ -386,7 +492,8 @@ class Bank:
+         return dict(
+             name=self.name,
+             ports=self.coords,
+-            rows=self.num_rows,
++            rows=self.num_words,
++            **(dict(array_rows=self.num_rows, array_cols=self.num_cols, words_per_row=8, local_word_bits=8) if self.mux8 else {}),
+             bits=self.word_size,
+             inputs=self.inputs,
+             outputs=self.dout,
+@@ -430,6 +537,9 @@ class Bank:
+ 
+         abstract(meta, base)
+         verilog(meta, base)
++        if self.mux8:
++            from openram.mux8 import qualify
++            return qualify(base, meta, OPTS.openram_tech)
+         if os.environ.get("AMI06_GRID", "0") == "1":
+             sweep = [(l, s) for s in [0.1, 0.6, 2.4] for l in [0.01, 0.08, 0.5]]
+         else:
+diff --git a/technology/ami06/custom/views.py b/technology/ami06/custom/views.py
+index dc92f94..616df71 100644
+--- a/technology/ami06/custom/views.py
++++ b/technology/ami06/custom/views.py
+@@ -147,7 +147,7 @@ def liberty(m, base, records, bounds=None):
+                     % (cond, ref[k + "_pj"])
+                 )
+         else:
+-            # Only 64x8 has measured constraints. Other geometries retain estimates.
++            # Use measured constraints on the 64x8 and segmented 256x8 macros.
+             group = "select" if n == "csb0" else "word"
+             for mode, default in [("setup", 5), ("hold", 3)]:
+                 value = bounds[group + "_" + mode] if bounds else default
+diff --git a/technology/ami06/evidence.py b/technology/ami06/evidence.py
+index 36a2d33..e838941 100644
+--- a/technology/ami06/evidence.py
++++ b/technology/ami06/evidence.py
+@@ -21,6 +21,10 @@ def collect(base, out):
+     cp(digital, "digital.log")
+     folders = sorted(base.parent.glob("diva.*"), key=lambda p: p.stat().st_mtime)
+     run = folders[-1]
++    imported = read(run / "import.log")
++    assert not re.search(r"XSTRM-(25|36)\)", imported)
++    assert re.search(r"Rectangles:\s+[1-9]\d*", imported)
++    cp(run / "import.log", "import.log")
+     drc = read(run / "drc.log")
+     assert "Total errors found: 0\n" in drc and name + " markerShapes=0" in drc
+     assert "SCH " + name + " (0 0)" in read(run / "build.log")
+@@ -42,7 +46,7 @@ def collect(base, out):
+     for ext in [".gds", ".lef", ".sp", ".lvs.sp", ".v", ".lib", ".json"]:
+         p = base.with_suffix(ext)
+         hashes[p.name] = hashlib.sha256(p.read_bytes()).hexdigest()
+-    if name == "OR6_64x8":
++    if name in ("OR6_64x8", "OR6_256x8_LP_M8"):
+         from aperture import collect as capture_bounds, SLEWS
+ 
+         f = base.with_suffix(".aperture.json")
+@@ -52,7 +56,19 @@ def collect(base, out):
+         pulse = base.parent / "pulses"
+         assert "spectre completes with 0 errors" in read(pulse / "log")
+         rows = json.loads(read(pulse / "checks.json"))
+-        assert len(rows) == 66 and all(r["ok"] for r in rows if min(r["high"], r["low"]) >= 16)
++        assert len(rows) == (30 if name.endswith("_M8") else 66)
++        assert all(r["ok"] for r in rows if min(r["high"], r["low"]) >= (10 if name.endswith("_M8") else 16))
++        if name.endswith("_M8"):
++            assert devices == 16410 and re.search(r"active\s+16410\s+16410", lvs)
++            assert (meta["array_rows"], meta["array_cols"], meta["words_per_row"]) == (32,64,8)
++            assert {(r["slew"],r["load"]) for r in metrics} == {
++                (s,l) for s in SLEWS for l in (.01,.08,.5)}
++            sel = base.parent / "selection"
++            checks = json.loads(read(sel/"checks.json"))
++            assert len(checks) == 39 and all(t["q"] == t["expected"] for t in checks)
++            assert "spectre completes with 0 errors" in read(sel/"log")
++            cp(sel/"checks.json", "selection.json")
++            cp(sel/"log", "selection.log")
+         cp(pulse / "checks.json", "pulses.json")
+         cp(pulse / "log", "pulses.log")
+         for slew in SLEWS:
+@@ -71,6 +87,8 @@ def collect(base, out):
+         spectre_points=len(metrics),
+         sha256=hashes,
+     )
++    if name.endswith("_M8"):
++        record.update(array_rows=32, array_cols=64, words_per_row=8, local_word_bits=8)
+     (out / "summary.json").write_text(json.dumps(record, indent=2) + "\n")
+     print(name, devices, len(metrics))
+ 
+@@ -78,5 +96,5 @@ def collect(base, out):
+ if __name__ == "__main__":
+     src, dest = map(Path, sys.argv[1:3])
+     for d in sys.argv[3:] or ("16", "32", "64", "128", "256"):
+-        macro = "OR6_" + d + "x8"
++        macro = "OR6_" + d + "x8" if d.isdigit() else d
+         collect(src / macro / macro, dest / macro)
+diff --git a/technology/ami06/mux8.py b/technology/ami06/mux8.py
+new file mode 100644
+index 0000000..f1cfc4d
+--- /dev/null
++++ b/technology/ami06/mux8.py
+@@ -0,0 +1,30 @@
++"""Qualification flow for 32-row, 64-column single-bank SRAM."""
++import subprocess
++from concurrent.futures import ThreadPoolExecutor
++from openram.characterize import run
++
++
++def qualify(base, meta, tech):
++    from openram.selection import exercise
++    from openram.pulses import test
++    from openram.aperture import measure, collect, SLEWS
++
++    def physical():
++        subprocess.run(["tcsh", tech+"verify.csh", base.name, str(base.resolve())], check=True)
++
++    with ThreadPoolExecutor(max_workers=6) as pool:
++        diva = pool.submit(physical)
++        nominal = run(base)
++        diva.result()
++        samples = {(0.6,0.08): nominal}
++        checks = [pool.submit(exercise, base), pool.submit(test, base)]
++        captures = [pool.submit(measure,base,s) for s in SLEWS]
++        jobs = {(s,l): pool.submit(run, base, l, s) for s in SLEWS for l in (0.01,0.08,0.5)
++                if (s,l) not in samples}
++        for point, job in jobs.items():
++            samples[point] = job.result()
++        for job in captures + checks:
++            job.result()
++    from openram.custom.views import liberty
++    liberty(meta, base, [samples[k] for k in sorted(samples)], collect(base))
++    print("AMI06_VIEWS_COMPLETE", base)
+diff --git a/technology/ami06/pulses.py b/technology/ami06/pulses.py
+index 84bbbe7..f5d8176 100644
+--- a/technology/ami06/pulses.py
++++ b/technology/ami06/pulses.py
+@@ -14,8 +14,11 @@ def test(base):
+     cycles = []
+     t = 15
+     # For each point write complementary words, read both, then reverse data.
++    widths = [16, 12, 10, 9, 8, 7, 6, 5, 4, 3, 2]
++    if meta.get("words_per_row") == 8:
++        widths = [20, 16, 12, 10, 8]
+     for mode in ["high", "low", "both"]:
+-        for width in [16, 12, 10, 9, 8, 7, 6, 5, 4, 3, 2]:
++        for width in widths:
+             high = 20 if mode == "low" else width
+             low = 20 if mode == "high" else width
+             for j in range(4):
+@@ -82,7 +85,7 @@ def test(base):
+         idx = bisect.bisect_left(traces["time"], (time + hi + lo - 0.6) * 1e-9)
+         q = [traces[k][idx] for k in meta["outputs"]]
+         passed = all((v > 4.5 if (value >> i) & 1 else v < 0.5) for i, v in enumerate(q))
+-        checks.append(dict(mode=mode, high=hi, low=lo, addr=63 * addr, value=value, ok=passed, q=q))
++        checks.append(dict(mode=mode, high=hi, low=lo, addr=(meta["rows"] - 1) * addr, value=value, ok=passed, q=q))
+         print(mode, hi, lo, addr, passed)
+     (wd / "checks.json").write_text(json.dumps(checks, indent=1))
+     assert all(c["ok"] for c in checks if min(c["high"], c["low"]) >= 16)
+diff --git a/technology/ami06/regress.sh b/technology/ami06/regress.sh
+index 90d70d3..f4a2962 100644
+--- a/technology/ami06/regress.sh
++++ b/technology/ami06/regress.sh
+@@ -6,6 +6,16 @@ export PATH=/opt/EDA/cadence/INCISIVE152/tools/bin:/opt/EDA/cadence/SPECTRE181/t
+ export AMI06_OUT=${AMI06_OUT:-release} AMI06_DIVA=1 BITS=8
+ : "${DISPLAY:?Virtuoso requires DISPLAY}"
+ for cmd in python3.6 python3 irun spectre tcsh; do command -v "$cmd"; done
++if [ "${AMI06_WPR:-1}" = 8 ]; then
++    if [ "$#" -gt 1 ] || [ "${1:-256}" != 256 ]; then exit 2; fi
++    export DEPTH=256
++    name=OR6_256x8_LP_M8
++    test ! -e "$AMI06_OUT/$name" || { echo "Choose an empty AMI06_OUT"; exit 1; }
++    python3.6 sram_compiler.py technology/ami06/config.py
++    python3.6 technology/ami06/test.py "$AMI06_OUT/$name/$name"
++    python3.6 technology/ami06/evidence.py "$AMI06_OUT" "$AMI06_OUT/proof" "$name"
++    exit
++fi
+ if [ "$#" -eq 0 ]; then set -- 16 32 64 128 256; fi
+ for d in "$@"; do
+     export DEPTH="$d" AMI06_GRID=0
+diff --git a/technology/ami06/selection.py b/technology/ami06/selection.py
+new file mode 100644
+index 0000000..6211d3b
+--- /dev/null
++++ b/technology/ami06/selection.py
+@@ -0,0 +1,103 @@
++"""Exercise every way of a single physical row on the complete transistor netlist."""
++import bisect
++from collections import defaultdict
++import json
++from pathlib import Path
++import subprocess
++import sys
++
++
++def exercise(base):
++    wd = base.parent / "selection"
++    wd.mkdir(exist_ok=True)
++    meta = json.loads(base.with_suffix(".json").read_text())
++    assert (meta["array_rows"], meta["array_cols"], meta["words_per_row"]) == (32,64,8)
++    raw = (base.parent / "sp_0.6_0.08/job.scs").read_text()
++    deck = raw.split("Vclk0 (")[0]
++    # Row 15: overwrite every lane while all seven neighbours share the wordline.
++    # Cross 0x7f/0x80, reverse the read order, and deselect during attempted writes.
++    ops = [("w",128,0xC3)]
++    ops += [("w",120+i,(i*37)^0xA5 if i<7 else 0x69) for i in range(8)]
++    ops += [("r",128,0), ("i",127,0), ("i",123,0xFF)]
++    ops += [("r",120+i,0) for i in reversed(range(8))]
++    ops += [("w",120+i,((i*37)^0x5A)&255 if i<7 else 0x96) for i in [0,7,1,6,2,5,3,4]]
++    ops += [("r",120+i,0) for i in range(8)]
++    ops += [("r",128,0), ("i",128,0), ("r",128,0)]
++    period = 100
++    for pin in meta["inputs"]:
++        wave, last = ["0 0"], 0
++        for i,(op,a,d) in enumerate(ops):
++            if pin == "clk0":
++                edges = [(10,1),(60,0)]
++            elif pin in ("csb0","web0"):
++                edges = [(1,int(op == "i" if pin == "csb0" else op == "r"))]
++            else:
++                v = a if pin.startswith("addr") else d
++                edges = [(1,(v >> int(pin.split("_")[1])) & 1)]
++            for off,val in edges:
++                if val != last:
++                    t = i*period + off
++                    wave.append("%dn %d %dn %d" % (t,last*5,t+1,val*5))
++                    last = val
++        deck += "V%s (%s 0) vsource type=pwl wave=[%s]\n" % (pin,pin," ".join(wave))
++    deck += "Cdout0_0 " + raw.split("Cdout0_0 ")[1].split("tr tran")[0]
++    deck += "tr tran stop=%dn maxstep=1n method=gear2only\n" % (period * len(ops))
++    stored = ["Xmem.Xbit_r15_c%d.s" % j for j in range(64)]
++    controls = ["Xmem.ys%d" % i for i in range(8)] + ["Xmem.wl15","Xmem.wl16","Xmem.write","Xmem.gclk"]
++    local = ["Xmem.lw%d_%d"%(r,w) for r in (15,16) for w in range(8)]
++    controls += local
++    deck += "save " + " ".join(meta["outputs"] + controls + stored) + "\n"
++    (wd/"job.scs").write_text(deck)
++    with (wd/"log").open("w") as out:
++        subprocess.run(["spectre","-64","+aps","+mt=2","job.scs","-format","psfascii","-raw","psf"],
++                       cwd=str(wd), stdout=out, stderr=subprocess.STDOUT, check=True)
++    signals = defaultdict(list)
++    with (wd/"psf/tr.tran.tran").open() as data:
++        for line in data:
++            if line.strip() == "VALUE":
++                break
++        for line in data:
++            if line.startswith('"'):
++                k,v = line.split()[:2]
++                signals[k.strip('"')].append(float(v))
++    def sample(net, t):
++        return signals[net][bisect.bisect_left(signals["time"], t*1e-9)]
++    def logic(net, t):
++        v = sample(net,t)
++        assert v < .5 or v > 4.5, (net,t,v)
++        return int(v>4.5)
++    mem = [0]*256
++    result = []
++    for i,(op,addr,din) in enumerate(ops):
++        t = period*i+98
++        if op == "w":
++            mem[addr] = din
++        if op != "i":
++            expected = mem[addr]
++        q = sum(logic(p,t)<<j for j,p in enumerate(meta["outputs"]))
++        select = sum(logic("Xmem.ys%d"%j,t)<<j for j in range(8))
++        wl = [logic("Xmem.wl%d"%j,t) for j in (15,16)]
++        assert q == expected, (i,addr,q,expected)
++        assert select == (0 if op=="i" else 1 << (addr%8)), (i,select)
++        assert wl == [int(op!="i" and addr//8 == j) for j in (15,16)]
++        fired = [j+120 for j,net in enumerate(local) if logic(net,t)]
++        assert fired == ([] if op=="i" else [addr]), (i,fired)
++        assert not any(logic(net,t-68) for net in local)
++        assert logic("Xmem.write",t) == (op=="w")
++        assert logic("Xmem.gclk",t-68) == (op!="i")
++        assert not any(logic("Xmem.ys%d"%j,t-68) for j in range(8))
++        # A half-selected low node may rise above 0.5 V during a read.
++        # Record the sampled levels separately from full-swing bus tests.
++        values = [sample(net,t) for net in stored]
++        words = [sum(int(values[8*k+j]>2.5)<<j for j in range(8)) for k in range(8)]
++        assert words == mem[120:128], (i,words,mem[120:128])
++        result.append(dict(cycle=i,op=op,addr=addr,din=din,q=q,expected=expected,
++                           select=select,wl=wl,local=fired,row15=words,
++                           max_low=max((v for v in values if v<2.5),default=None),
++                           min_high=min((v for v in values if v>2.5),default=None)))
++    (wd/"checks.json").write_text(json.dumps(result,indent=2)+"\n")
++    print("SELECTION_PASS",len(result),flush=True)
++
++
++if __name__ == "__main__":
++    exercise(Path(sys.argv[1]))
+diff --git a/technology/ami06/verify.csh b/technology/ami06/verify.csh
+index 366a2f2..cee0f7a 100644
+--- a/technology/ami06/verify.csh
++++ b/technology/ami06/verify.csh
+@@ -18,6 +18,11 @@ echo "SOFTINCLUDE $CDK_DIR/cdssetup/cds.lib" >> cds.lib
+ echo "DEFINE UofU_TechLib_ami06 $CDK_DIR/lib/UofU_TechLib_ami06" >> cds.lib
+ strmin -library CHECK -attachTechFileOfLib UofU_TechLib_ami06 -strmFile ../$1.gds -case preserve -layerMap $root/technology/ami06/in.map -logFile import.log > import.out
+ if ($status != 0) exit 1
++# An invalid layer map can leave only empty instances while strmin returns 0.
++grep -Eq 'XSTRM-(25|36)\)' import.log
++if ($status == 0) exit 1
++grep -Eq 'Rectangles:[[:space:]]+[1-9][0-9]*' import.log
++if ($status != 0) exit 1
+ virtuoso -restore $root/technology/ami06/drc.il -log drc.log > drc.out
+ grep -E 'Total errors|MARKER|END_DRC|Error' drc.log | head -15
+ grep -q 'Total errors found: 0$' drc.log || exit 1

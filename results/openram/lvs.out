@@ -1,0 +1,114 @@
+@(#)$CDS: LVS version 6.1.8-64b 10/01/2018 19:50 (ip-172-18-22-57) $
+
+Command line: /opt/EDA/cadence/IC618/tools.lnx86/dfII/bin/64bit/LVS -dir /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8 -l -x/home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8/xref.out -t /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8/layout /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8/schematic
+Like matching is enabled.
+Creating cross reference file /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8/xref.out.
+Using terminal names as correspondence points.
+Compiling Diva LVS rules...
+
+    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8/layout/netlist
+       count
+        5772            nets
+        29              terminals
+        6157            pmos
+        10253           nmos
+
+    Net-list summary for /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8/schematic/netlist
+       count
+        5772            nets
+        29              terminals
+        6157            pmos
+        10253           nmos
+
+
+    Terminal correspondence points
+    N5755     N25       addr0_0
+    N5753     N24       addr0_1
+    N5751     N23       addr0_2
+    N5749     N22       addr0_3
+    N5747     N21       addr0_4
+    N5746     N20       addr0_5
+    N5745     N19       addr0_6
+    N5744     N18       addr0_7
+    N5771     N28       clk0
+    N5761     N27       csb0
+    N5759     N17       din0_0
+    N5758     N16       din0_1
+    N5757     N15       din0_2
+    N5756     N14       din0_3
+    N5754     N13       din0_4
+    N5752     N12       din0_5
+    N5750     N11       din0_6
+    N5748     N10       din0_7
+    N5770     N9        dout0_0
+    N5769     N8        dout0_1
+    N5768     N7        dout0_2
+    N5767     N6        dout0_3
+    N5766     N5        dout0_4
+    N5765     N4        dout0_5
+    N5764     N3        dout0_6
+    N5763     N2        dout0_7
+    N5743     N1        gnd!
+    N5760     N0        vdd!
+    N5762     N26       web0
+
+Devices in the rules but not in the netlist:
+        cap nfet pfet nmos4 pmos4
+
+The net-lists match.
+
+                             layout  schematic
+                                instances
+        un-matched              0       0      
+        rewired                 0       0      
+        size errors             0       0      
+        pruned                  0       0      
+        active                  16410   16410  
+        total                   16410   16410  
+
+                                  nets
+        un-matched              0       0      
+        merged                  0       0      
+        pruned                  0       0      
+        active                  5772    5772   
+        total                   5772    5772   
+
+                                terminals
+        un-matched              0       0      
+        matched but
+        different type          0       0      
+        total                   29      29     
+
+
+Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8/schematic
+
+devbad.out:
+
+netbad.out:
+
+mergenet.out:
+
+termbad.out:
+
+prunenet.out:
+
+prunedev.out:
+
+audit.out:
+
+
+Probe files from /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/OpenRAM/build/OR6_256x8_LP_M8/diva.A6dmkV/LVS_OR6_256x8_LP_M8/layout
+
+devbad.out:
+
+netbad.out:
+
+mergenet.out:
+
+termbad.out:
+
+prunenet.out:
+
+prunedev.out:
+
+audit.out:

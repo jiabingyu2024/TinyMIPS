@@ -10,28 +10,47 @@
 | 工艺 LEF 来源 | `/opt/PDK/UofU-cdk/UofU_Digital_v1_2/UofU_Digital_v1_2.lef` |
 | KLayout Python 绑定 | 默认 `$HOME/IC_CAD/tm_verify`，可用变量 K 指定包含 py 和 usr/lib64 的目录 |
 
-## 先查看归档
+## 复跑顺序
 
-在项目根目录可以直接读 `results/`。启动波形查看器时，脚本优先打开新跑的 `sim/`，找不到时才打开归档。查看五张对应波形可把 STAGE 依次换成 rtl_5、gate_5、post_5、rtl_fib 和 post_fib。
+在服务器新目录复跑。仓库已带通过验证的单宏和 TM4，可直接从第三步开始。更换宏后请重新跑完所有后续步骤。
+
+1. 使用同级 OpenRAM-mux8-lp 仓库的 ami06-mux8-lp 分支（a5accde）。也可在 [OpenRAM fork 的 2b31e12](https://github.com/jiabingyu2024/OpenRAM/tree/2b31e120921b9875ee364fb0fb23b50723e355db) 干净副本上执行 `git apply ../TinyMIPS-mux8-lp/scripts/openram-mux8.patch`，包含导入检查与列复用实现。按 technology/ami06/README.md 安装依赖。Windows 上从 2b31e12 导出的 in.map 可能已经是 CRLF，新加的 Git 属性不会立即重写现有文件。在 OpenRAM 根目录用以下命令统一换行。使用新输出目录、已授权的 X11 会话和开启断言的 Python。
 
 ```bash
-STAGE=post_5 /opt/EDA/cadence/INCISIVE152/tools/bin/simvision -input scripts/simvision.tcl
+python3 - <<'PY'
+from pathlib import Path
+f = Path('technology/ami06/in.map')
+f.write_bytes(f.read_bytes().replace(b'\r\n', b'\n'))
+PY
 ```
 
-## 从头重跑
-
-以下命令在课程服务器的独立工作副本根目录执行。重新生成的库会写回 lib。Diva 脚本为每次运行创建独立目录，在终端打印实际路径，保留这些路径供最后导出。
+以下命令在 TinyMIPS-mux8-lp 根目录执行。
 
 ```bash
 set -e
-bash run.sh cells
-bash run.sh drc TM4
-bash run.sh drc bank
-bash run.sh lvs
+(cd ../OpenRAM-mux8-lp && AMI06_WPR=8 AMI06_OUT=release8 bash technology/ami06/regress.sh 256)
+(
+  export K=$HOME/IC_CAD/tm_verify
+  export LD_LIBRARY_PATH="$K/usr/lib64:$K/usr/lib64/klayout"
+  python3 verify/or6_audit.py ../OpenRAM-mux8-lp/release8/OR6_256x8_LP_M8 > audit.json
+)
+python3 scripts/import_macro.py ../OpenRAM-mux8-lp/release8
+bash run.sh banks
+```
+
+单宏模式自动跑 Diva、九点 Spectre、同一行列选择、建立和保持、脉宽与数字全地址测试。检查 import.log 的矩形数和丢层告警，避免空版图产生假通过。本轮从标准入口执行完整回归并收集证据。独立审计需原始 PSF ASCII。已有宏只复测封装可直接执行 `bash run.sh banks`。
+
+2. 如需重做 TM4，依次执行 `bash run.sh cells`、`bash run.sh drc TM4`、`bash run.sh lvs`。保留六个门的逐项比对报告。本次沿用 12 月 26 日已验证的 TM4 视图及 results/checks/lvs 和 results/spectre 中的原始证据。
+
+3. 在 TinyMIPS 根目录用 Bash 运行。若服务器分配的 CPU 不含 0，可将 TM_SLOT 设为可用核编号。执行 power 时的起止时间针对当前测试台和 5!，改时钟或激励后需同步更新 scripts/power.tcl。
+
+```bash
+set -e
+bash run.sh banks
 bash run.sh asm
 for n in 0 1 2 3 4 5 fib; do bash run.sh rtl "$n"; done
 bash run.sh synth
-bash run.sh gate
+for n in 0 1 2 3 4 5 fib; do bash run.sh gate "$n"; done
 bash run.sh pnr
 for n in 0 1 2 3 4 5 fib; do bash run.sh post "$n"; done
 bash run.sh ports
@@ -41,13 +60,26 @@ bash run.sh drc tm_chip
 bash run.sh verify
 ```
 
-- `cells` 末尾应有 SPECTRE_PASS。`lvs` 要看到七条网表匹配记录。若只想验证现有逻辑，可使用随库提供的 lib 从 asm 开始。
-- `pnr` 需出现 FLOW_COMPLETE，工具错误数为 0。警告与电气限制仍须独立检查。`post` 日志应显示 100% 回标且无时序违例。当前四块方案每次后仿有 8 条 SDFNDP，仿真器把负路径延迟置零。
-- `ports` 检查宏端写入时序。`power` 用 5! 的 SDF 网表再仿真一次，截取从 102705 ns 至 195905 ns 的执行窗口。时钟或测试台变更后须同步调整 `scripts/activity.tcl` 和 `scripts/power.tcl`。`logs/exec_power.rpt` 为执行期功耗，`pnr/reports/final_power.rpt` 保留默认活动率估计。
-- `assemble` 的最终文件是 `gds/tm_chip.gds`。`verify` 是服务器 KLayout 附加连通性检查，几何 DRC 由 Diva 执行。核对 `checks/design.sha256` 和整片 GDS。
-- 需要重新出图时，依次执行 `tcsh ami06/images.csh "$LVS_DIR" cells` 和 `tcsh ami06/images.csh "$CHIP_DIR" chip`，变量取上面 lvs 与整片 drc 实际打印的工作目录。SimVision 通过光标确认地址和值，Innovus 通过 `pnr/db/08_final_signoff.enc` 恢复布线结果，分别更新 report/fig 中的截图。
-- 将三个 DRC 目录按 TM4、bank、tm_chip 排列，最后给出 LVS 目录。`bash ami06/export.sh "$TM4_DIR" "$BANK_DIR" "$CHIP_DIR" "$LVS_DIR"` 会在 work 下生成独立的归档快照。应使用同一轮设计和检查的目录。三组对照和旧版的留档规则见 [优化对照](06-optimization.md)。先核对图和数据，再替换仓库的 lib、results 和 report/fig。
+4. `sim/` 存本轮波形，`pnr/reports/` 存时序与布线报告，`gds/` 存整片和核心，`work/drc.tm_chip.*` 存 Virtuoso 结果。用 `STAGE=post_5 /opt/EDA/cadence/INCISIVE152/tools/bin/simvision -input scripts/simvision.tcl` 查看波形。若 gate_5 或 post_fib 的 SHM 无法打开，可直接用 SimVision 打开同目录的 bus.vcd。
 
-## 课程提交包
+5. 准备好 report/fig 中本轮工具截图后，运行 `bash ami06/export.sh work/drc.tm_chip.本轮编号`，传入实际检查目录。核对新快照，再合入 results/、lib/ 和 report/fig/。导出脚本不会更新 TM4 单元级证据或重写报告。
 
-Windows 主机具备 Python、Tectonic 和中文字体时，在仓库根目录执行 `./package.ps1`。它重新生成手册和报告，检查 GDS 哈希和关键结果，写出 `SHA256SUMS`，在仓库旁生成 `TinyMIPS_AMI06.tar`。它按 Git 跟踪清单打包，新增文件需要先纳入 Git。署名只改 [authors.tex](../report/authors.tex)。
+## 补充证据
+
+保存 audit.json 和 sim/banks/run.log 为 results/validation 下的 audit.json 和 banks.log。宏证据由导入脚本写入 results/openram。服务器保留完整原始波形。运行 `python scripts/compare.py` 可从快照读取四宏和单宏统计。候选布局见 [comparison](../results/comparison/)。默认 TM_PLAN=lanes，保留 strip 与 band 可选。历史 guard 见 cf1556c。使用 [全对齐约束](../scripts/lanes.tcl) 时，整片装配同时统计 FIXED 和 PLACED 两类标准单元。打包前核对各轮输入哈希、选中布局和 DEF 端点数。
+
+## 重放同一段 5! 后仿活动
+
+[workload.py](../verify/workload.py) 按每颗宏自己的时钟上升沿还原请求。三版共用 102705 至 195905 ns 窗口，按周期对齐后核对操作、有效地址和写入值，再检查所有有效读取的输出。用包内的 results/comparison/unsegmented/ports.vcd 抽出第一段完整内循环，在旧版 f9f1a7e 和低功耗版各自的完整 OpenRAM 输出目录上执行以下命令。需要原始的 sp_0.6_0.08/job.scs、Spectre 和 Python 3.6 以上，保留断言，输出目录应不存在。
+
+```bash
+vcd=results/comparison/unsegmented/ports.vcd
+python3 verify/replay.py ../OpenRAM-mux8/release8/OR6_256x8_M8 "$vcd" programs/fact.load before
+python3 verify/replay.py ../OpenRAM-mux8-lp/release8/OR6_256x8_LP_M8 "$vcd" programs/fact.load after
+```
+
+脚本用宏内节点初始条件载入程序，先预热五拍，再积分 42 拍。额外保存全部 128 条局部位线。结果和日志见 results/validation 下的 before 与 after。采用分段线性激励重建逻辑值，未复制布线后的毛刺。
+
+## 本地验收
+
+Windows 下 `package.ps1` 重新编译报告与手册并调用打包器。已有 PDF 时可用 Python 3.9 以上运行 `python scripts/package.py`。在 Git 工作目录中它只收录受版本控制和已暂存的新文件，排除 .agent。包内 SHA256SUMS 可用于逐项校验。姓名、学号和组号在 report/authors.tex 中补充。

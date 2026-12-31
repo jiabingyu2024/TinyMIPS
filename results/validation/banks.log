@@ -1,0 +1,43 @@
+irun(64): 15.20-p001: (c) Copyright 1995-2016 Cadence Design Systems, Inc.
+irun: *N,CLEAN: Removing existing directory ./INCA_libs.
+file: ../../lib/OR6_256x8_LP_M8.v
+	module worklib.OR6_256x8_LP_M8:v
+		errors: 0, warnings: 0
+file: ../../rtl/tm_sram.v
+	module worklib.tm_sram:v
+		errors: 0, warnings: 0
+file: ../../tb/tb_sram.v
+	module worklib.tb_sram:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_sram
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.OR6_256x8_LP_M8:v <0x6e42859c>
+			streams:   9, words:  3331
+		worklib.tb_sram:v <0x2332018e>
+			streams:   2, words:  9989
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 3       3
+		Timing outputs:          8       1
+		Registers:              24      24
+		Scalar wires:           19       -
+		Expanded wires:         16       2
+		Always blocks:           2       2
+		Initial blocks:          1       1
+		Cont. assignments:       1       1
+		Timing checks:          72       -
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_sram:v
+Loading snapshot worklib.tb_sram:v .................... Done
+ncsim> source /opt/EDA/cadence/INCISIVE152/tools/inca/files/ncsimrc
+ncsim> run
+BANKS_PASS cycles=2049 writes=512 reads=1025 idle=512
+Simulation complete via $finish(1) at time 204900 NS + 0
+/home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/cpu31/final/tb/tb_sram.v:68     $finish;
+ncsim> exit

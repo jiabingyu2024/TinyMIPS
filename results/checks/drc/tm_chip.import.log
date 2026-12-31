@@ -2,25 +2,25 @@
 Product   : Virtuoso(R) XStream In
 Program   : @(#)$CDS: strmin version 6.1.8-64b 10/01/2018 19:51 (ip-172-18-22-57) $
           : sub-version  IC6.1.8-64b.83 
-Started at: 24-Dec-2026  10:32:48
+Started at: 31-Dec-2026  10:53:31
 User Name : u24_yujiabing
 Host Name : edu-srv
-Directory : /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/work/drc.tm_chip.XvHJt5
+Directory : /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/cpu31/final/work/drc.tm_chip.J59wVW
 CADENCE Design Systems, Inc.
 ********************************************************************************
 Info: Cellview Rev Num:99,  Tech Rev Num:59
 
 WARNING (XSTRM-75): Target library 'CHECK' is attached to the technology library 'UofU_TechLib_ami06'. Therefore, the technology file is opened in read-only mode. All the undefined layer-purpose pairs will be dropped.
-INFO (XSTRM-217): Reading the layer map file, /home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/ami06/in.map
+INFO (XSTRM-217): Reading the layer map file, /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/cpu31/final/ami06/in.map
 INFO (XSTRM-163): You have not used the viaMap option. If a viaMap file, corresponding techfile or technology library exist, then use the -viaMap option for creating oaVia instances in the Streamed-In library. Using the -viaMap option improves performance and VM usage of applications using the Streamed-In design. For details on the viaMap option, refer to the "Design Data Translator's Reference" guide for XStream.
 
 Summary of Options:
 	library				CHECK
-	strmFile			/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/gds/tm_chip.gds
+	strmFile			/home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/cpu31/final/gds/tm_chip.gds
 	logFile				import.log
 	view				layout
 	case				Preserve
-	layerMap			/home/undergrad24/u24_yujiabing/IC_CAD/TinyMIPS_opt/ami06/in.map
+	layerMap			/home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/cpu31/final/ami06/in.map
 	propSeparator			,
 	attachTechFileOfLib				UofU_TechLib_ami06
 
@@ -28,29 +28,67 @@ INFO (XSTRM-220): 1. Translating STRUCTURE tm_padframe as cellView CHECK/tm_padf
 INFO (XSTRM-220): 2. Translating STRUCTURE TM_BUF as cellView CHECK/TM_BUF/layout.
 INFO (XSTRM-220): 3. Translating STRUCTURE TM_BUF4 as cellView CHECK/TM_BUF4/layout.
 INFO (XSTRM-220): 4. Translating STRUCTURE TM_INV as cellView CHECK/TM_INV/layout.
-INFO (XSTRM-220): 5. Translating STRUCTURE TM_NOR2 as cellView CHECK/TM_NOR2/layout.
-INFO (XSTRM-220): 6. Translating STRUCTURE TM_NAND2 as cellView CHECK/TM_NAND2/layout.
-INFO (XSTRM-220): 7. Translating STRUCTURE TM_BIT as cellView CHECK/TM_BIT/layout.
-INFO (XSTRM-220): 8. Translating STRUCTURE TM_IO as cellView CHECK/TM_IO/layout.
-INFO (XSTRM-220): 9. Translating STRUCTURE TM_BANK as cellView CHECK/TM_BANK/layout.
-INFO (XSTRM-220): 10. Translating STRUCTURE TM_DFF as cellView CHECK/TM_DFF/layout.
-INFO (XSTRM-220): 11. Translating STRUCTURE tm_soc as cellView CHECK/tm_soc/layout.
-INFO (XSTRM-220): 12. Translating STRUCTURE tm_chip as cellView CHECK/tm_chip/layout.
+INFO (XSTRM-220): 5. Translating STRUCTURE A6_BIT as cellView CHECK/A6_BIT/layout.
+INFO (XSTRM-220): 6. Translating STRUCTURE A6_LOCAL_WL as cellView CHECK/A6_LOCAL_WL/layout.
+INFO (XSTRM-220): 7. Translating STRUCTURE A6_DEC0 as cellView CHECK/A6_DEC0/layout.
+INFO (XSTRM-220): 8. Translating STRUCTURE A6_DEC1 as cellView CHECK/A6_DEC1/layout.
+INFO (XSTRM-220): 9. Translating STRUCTURE A6_DEC2 as cellView CHECK/A6_DEC2/layout.
+INFO (XSTRM-220): 10. Translating STRUCTURE A6_DEC3 as cellView CHECK/A6_DEC3/layout.
+INFO (XSTRM-220): 11. Translating STRUCTURE A6_DEC4 as cellView CHECK/A6_DEC4/layout.
+INFO (XSTRM-220): 12. Translating STRUCTURE A6_DEC5 as cellView CHECK/A6_DEC5/layout.
+INFO (XSTRM-220): 13. Translating STRUCTURE A6_DEC6 as cellView CHECK/A6_DEC6/layout.
+INFO (XSTRM-220): 14. Translating STRUCTURE A6_DEC7 as cellView CHECK/A6_DEC7/layout.
+INFO (XSTRM-220): 15. Translating STRUCTURE A6_DEC8 as cellView CHECK/A6_DEC8/layout.
+INFO (XSTRM-220): 16. Translating STRUCTURE A6_DEC9 as cellView CHECK/A6_DEC9/layout.
+INFO (XSTRM-220): 17. Translating STRUCTURE A6_DEC10 as cellView CHECK/A6_DEC10/layout.
+INFO (XSTRM-220): 18. Translating STRUCTURE A6_DEC11 as cellView CHECK/A6_DEC11/layout.
+INFO (XSTRM-220): 19. Translating STRUCTURE A6_DEC12 as cellView CHECK/A6_DEC12/layout.
+INFO (XSTRM-220): 20. Translating STRUCTURE A6_DEC13 as cellView CHECK/A6_DEC13/layout.
+INFO (XSTRM-220): 21. Translating STRUCTURE A6_DEC14 as cellView CHECK/A6_DEC14/layout.
+INFO (XSTRM-220): 22. Translating STRUCTURE A6_DEC15 as cellView CHECK/A6_DEC15/layout.
+INFO (XSTRM-220): 23. Translating STRUCTURE A6_DEC16 as cellView CHECK/A6_DEC16/layout.
+INFO (XSTRM-220): 24. Translating STRUCTURE A6_DEC17 as cellView CHECK/A6_DEC17/layout.
+INFO (XSTRM-220): 25. Translating STRUCTURE A6_DEC18 as cellView CHECK/A6_DEC18/layout.
+INFO (XSTRM-220): 26. Translating STRUCTURE A6_DEC19 as cellView CHECK/A6_DEC19/layout.
+INFO (XSTRM-220): 27. Translating STRUCTURE A6_DEC20 as cellView CHECK/A6_DEC20/layout.
+INFO (XSTRM-220): 28. Translating STRUCTURE A6_DEC21 as cellView CHECK/A6_DEC21/layout.
+INFO (XSTRM-220): 29. Translating STRUCTURE A6_DEC22 as cellView CHECK/A6_DEC22/layout.
+INFO (XSTRM-220): 30. Translating STRUCTURE A6_DEC23 as cellView CHECK/A6_DEC23/layout.
+INFO (XSTRM-220): 31. Translating STRUCTURE A6_DEC24 as cellView CHECK/A6_DEC24/layout.
+INFO (XSTRM-220): 32. Translating STRUCTURE A6_DEC25 as cellView CHECK/A6_DEC25/layout.
+INFO (XSTRM-220): 33. Translating STRUCTURE A6_DEC26 as cellView CHECK/A6_DEC26/layout.
+INFO (XSTRM-220): 34. Translating STRUCTURE A6_DEC27 as cellView CHECK/A6_DEC27/layout.
+INFO (XSTRM-220): 35. Translating STRUCTURE A6_DEC28 as cellView CHECK/A6_DEC28/layout.
+INFO (XSTRM-220): 36. Translating STRUCTURE A6_DEC29 as cellView CHECK/A6_DEC29/layout.
+INFO (XSTRM-220): 37. Translating STRUCTURE A6_DEC30 as cellView CHECK/A6_DEC30/layout.
+INFO (XSTRM-220): 38. Translating STRUCTURE A6_DEC31 as cellView CHECK/A6_DEC31/layout.
+INFO (XSTRM-220): 39. Translating STRUCTURE A6_PRE64 as cellView CHECK/A6_PRE64/layout.
+INFO (XSTRM-220): 40. Translating STRUCTURE A6_MUX8 as cellView CHECK/A6_MUX8/layout.
+INFO (XSTRM-220): 41. Translating STRUCTURE A6_LOGIC0 as cellView CHECK/A6_LOGIC0/layout.
+INFO (XSTRM-220): 42. Translating STRUCTURE A6_LOGIC1 as cellView CHECK/A6_LOGIC1/layout.
+INFO (XSTRM-220): 43. Translating STRUCTURE A6_LOGIC2 as cellView CHECK/A6_LOGIC2/layout.
+INFO (XSTRM-220): 44. Translating STRUCTURE A6_LOGIC3 as cellView CHECK/A6_LOGIC3/layout.
+INFO (XSTRM-220): 45. Translating STRUCTURE OR6_256x8_LP_M8 as cellView CHECK/OR6_256x8_LP_M8/layout.
+INFO (XSTRM-220): 46. Translating STRUCTURE TM_NAND2 as cellView CHECK/TM_NAND2/layout.
+INFO (XSTRM-220): 47. Translating STRUCTURE TM_NOR2 as cellView CHECK/TM_NOR2/layout.
+INFO (XSTRM-220): 48. Translating STRUCTURE TM_DFF as cellView CHECK/TM_DFF/layout.
+INFO (XSTRM-220): 49. Translating STRUCTURE tm_soc as cellView CHECK/tm_soc/layout.
+INFO (XSTRM-220): 50. Translating STRUCTURE tm_chip as cellView CHECK/tm_chip/layout.
 
 Summary of Objects Translated:
-	Instances:                              3979
+	Instances:                              3898
 	CustomVias:                             0
-	StandardVias:                           14349
+	StandardVias:                           5994
 	CdsGenVias:                             0
 	Arrays:                                 0
 	Polygons:                               0
-	Paths:                                  38893
+	Paths:                                  16395
 	PathSegs:                               0
-	Rectangles:                             1947
+	Rectangles:                             49371
 	Text:                                   0
 	Node:                                   0
 	Line:                                   0
-	Cells:                                  12
+	Cells:                                  50
 
-Elapsed Time: 0.2s   User Time: 0.2s   CPU Time: 0.1s   Peak VM: 81280KB
+Elapsed Time: 0.2s   User Time: 0.2s   CPU Time: 0.1s   Peak VM: 80240KB
 INFO (XSTRM-234): Translation completed. '0' error(s) and '1' warning(s) found.

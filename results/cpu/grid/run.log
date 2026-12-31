@@ -1,0 +1,68 @@
++ source ./env
+++ export DISPLAY=:73 XAUTHORITY=/home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/xa
+++ DISPLAY=:73
+++ XAUTHORITY=/home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/xa
++ cd grid
++ date
+Thu Dec 31 10:41:17 Local time zone must be set--see zic manual page 2026
++ '[' layout = all ']'
++ bash run.sh pnr
+FLOW_COMPLETE
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 0
+PASS FF=01 cycles=84
+	Annotation completed with 0 Errors and 4 Warnings
+VCD sampled host_dout=01
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 1
+PASS FF=01 cycles=84
+	Annotation completed with 0 Errors and 4 Warnings
+VCD sampled host_dout=01
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 2
+PASS FF=02 cycles=233
+	Annotation completed with 0 Errors and 4 Warnings
+VCD sampled host_dout=02
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 3
+PASS FF=06 cycles=424
+	Annotation completed with 0 Errors and 4 Warnings
+VCD sampled host_dout=06
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 4
+PASS FF=18 cycles=657
+	Annotation completed with 0 Errors and 4 Warnings
+VCD sampled host_dout=18
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 5
+PASS FF=78 cycles=932
+	Annotation completed with 0 Errors and 4 Warnings
+VCD sampled host_dout=78
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post fib
+PASS FF=0d cycles=478
+	Annotation completed with 0 Errors and 4 Warnings
+VCD sampled host_dout=0D
++ for phase in ports power assemble ''\''drc tm_chip'\''' verify
++ bash run.sh ports
+PASS FF=78 cycles=932
+{'count': 257, 'min_setup': 42.53, 'min_hold': 2.575}
++ for phase in ports power assemble ''\''drc tm_chip'\''' verify
++ bash run.sh power
+PASS FF=78 cycles=932
+	Annotation completed with 0 Errors and 4 Warnings
+EXEC_POWER_DONE
+Total Power:                 4.58014651 
++ for phase in ports power assemble ''\''drc tm_chip'\''' verify
+well bands 10
+55 core cells, 44 pads
+Using setup-NCSU
+Using the setup-cadence script
+Setting up local mods from /opt/EDA/setup/IC_Design_F26
+for the .simrc and .cdsplotinit files... 
+You are now set up to run Cadence with the NCSU packages.
+work/drc.tm_chip.S5AwD6
+\o BEGIN_DRC tm_chip
+\o         1  Total errors found
+\o Getting layout propert bagGetting layout propert bagEND_DRC tm_chip markerShapes=1
+\o MARKER tm_chip ((1217.7 3054.6) (1218.3 3055.2)) "(SCMOS Rule 14.2) via2 spacing: 0.90 um"

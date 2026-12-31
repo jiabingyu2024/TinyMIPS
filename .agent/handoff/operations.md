@@ -1,3 +1,23 @@
+# main · AMI06 6T 全对齐版复核
+
+先读[当前交接](rounds/2026-12-31-1108-lanes-main.md)。在 TinyMIPS 仓库根目录运行以下命令即可复核已保存的证据，无需服务器许可。
+
+```bash
+git status -sb
+git log -1 --oneline
+python -B -X utf8 -c "import scripts.package as p; p.validate(); print('PASS')"
+python -B -X utf8 cpu/check.py
+python -B -X utf8 scripts/compare.py
+```
+
+核对 [SHA256SUMS](../../SHA256SUMS) 可用 `sha256sum -c SHA256SUMS`。全流程按[复现实验](../../docs/05-lab.md)执行。默认 `TM_PLAN=lanes`。已有宏可从封装和整机复跑开始。改动宏时再执行 OpenRAM 表征、导入和审计。使用干净运行目录，保留历史结果。
+
+## 以下为 10T 历史说明
+
+旧方案只用于追溯。文件和命令以[当时的快照](https://github.com/jiabingyu2024/TinyMIPS/blob/ad63f96/.agent/handoff/operations.md)为准。
+
+---
+
 # 接手操作与证据
 
 ## 先确定工作副本

@@ -44,7 +44,7 @@ module tb;
       for(i=2;i<=n;i=i+1) expected=expected*i;
     end
     repeat(3) @(posedge clk);
-    // The AMI06 write latch must close before a different data word launches.
+    // Keep the original host cadence for the 10T versus 6T comparison.
     // Insert an inactive SRAM cycle while the CPU remains in reset.
     for(i=0;i<256;i=i+1) begin
       drive(1,i,image[i]);
