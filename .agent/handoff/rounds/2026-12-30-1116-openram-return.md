@@ -4,14 +4,14 @@
 
 ## 先认清两个仓库
 
-本机从课程目录进入 `work/project`。先在下列两个目录各看 `git status -sb` 和 `git log -3 --oneline`。设计基线按表中提交识别，后续纯文档提交不改变基线。
+本机从课程目录进入 `work/project`。两仓库现在都检出 `main`，下表为本轮历史版本。先在下列两个目录各看 `git status -sb` 和 `git log -3 --oneline`。设计基线按表中提交识别，后续纯文档提交不改变基线。
 
 | 目录 | 分支与设计提交 | 责任 |
 |---|---|---|
-| `TinyMIPS-openram` | [ami06-openram · ae13641](https://github.com/jiabingyu2024/TinyMIPS/tree/ae1364155d9436689d2ca23f6ab43b9d8a1736be) | 当前工作树。CPU、TM4、分块封装、Cadence 后端及报告。上轮 6T 初版为 08eecad |
+| `TinyMIPS` | [ami06-openram · ae13641](https://github.com/jiabingyu2024/TinyMIPS/tree/ae1364155d9436689d2ca23f6ab43b9d8a1736be) | 本轮负责 CPU、TM4、分块封装、Cadence 后端及报告。上轮 6T 初版为 08eecad |
 | `OpenRAM` | [ami06 · 2b31e12](https://github.com/jiabingyu2024/OpenRAM/tree/2b31e120921b9875ee364fb0fb23b50723e355db/technology/ami06) | 基于 VLSIDA/OpenRAM 1.2.50 的独立 fork。首版 fac4c7f，基底 2f7b386。工艺移植和宏优化在这里做 |
 
-同级 `TinyMIPS` 是 main（3b6769c，10T），`TinyMIPS-ami06` 是 ami06（72ce8eb，10T 居中布局）。两者仅作对照，别覆盖或把 10T 的指标、脚本和提交包带到 6T。原 main 已改名为 archive/scn4m（2721cc3）。无需在 main 中执行 checkout。最近一次 [10T 排版试验](https://github.com/jiabingyu2024/TinyMIPS/blob/72ce8eb/.agent/handoff/rounds/2026-12-27-ami06-layout.md) 可参考其候选筛选方法。
+在 `TinyMIPS` 仓库内按提交查看历史 10T 主线（3b6769c）、居中布局（ami06，72ce8eb）和 SCN4M 归档（archive/scn4m，2721cc3）。这些版本只作对照。最近一次 [10T 排版试验](https://github.com/jiabingyu2024/TinyMIPS/blob/72ce8eb/.agent/handoff/rounds/2026-12-27-ami06-layout.md) 可参考其候选筛选方法。
 
 ## 为什么旧版一块，现在四块
 

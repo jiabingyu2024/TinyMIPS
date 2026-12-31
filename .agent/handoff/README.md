@@ -1,6 +1,6 @@
 # TinyMIPS 交接入口 · main
 
-**从 [2026-12-31 全对齐终版与主线切换](rounds/2026-12-31-1108-lanes-main.md) 开始。** 用户指定 AMI06 单宏 6T + CPU 全对齐布局（`lanes`）为新主线。设计与课程报告基线为 `525c088`。本机继续开发请进入 `work/project/TinyMIPS` 的 `main` 工作树。
+**从 [2026-12-31 全对齐终版与主线切换](rounds/2026-12-31-1108-lanes-main.md) 开始。** 用户指定 AMI06 单宏 6T + CPU 全对齐布局（`lanes`）为新主线。设计与课程报告基线为 `525c088`。本机在 `work/project/TinyMIPS` 开发整机，在 `work/project/OpenRAM` 开发存储宏。两个仓库各保留一个 `main` 工作树。参见[目录与历史资料定位](rounds/2026-12-31-1141-local-paths.md)。
 
 - [项目首页](../../README.md) · [课程报告](../../report/main.pdf) · [最终整片 GDS](../../results/layout/tm_chip.gds) · [复现实验](../../docs/05-lab.md)
 - [存储宏迭代](../../docs/06-optimization.md) · [CPU 布局筛选](../../cpu/README.md) · [快速复核与旧操作说明](operations.md)

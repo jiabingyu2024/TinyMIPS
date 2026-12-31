@@ -5,8 +5,8 @@
 接续 [TinyMIPS 全对齐主线交接](2026-12-31-1108-lanes-main.md)。用户要求把配套的独立 OpenRAM 仓库同步到远程。TinyMIPS 设计为 `525c088`，并入 main 的提交为 `1233977`。后续维护以 TinyMIPS 的 main 为准。
 
 - [OpenRAM 发布提交 941cac3](https://github.com/jiabingyu2024/OpenRAM/tree/941cac356df83fa096f255d770a102a5fa3e1009) 已推至用户 fork 的 `main` 和 `ami06-mux8-lp`，并用 `git ls-remote` 回读确认。两分支在发布时相同，后续可能独立变化。复查本批结果请固定 `941cac356df83fa096f255d770a102a5fa3e1009`。
-- 保留 OpenRAM 旧 `ami06`（`2b31e12`）和默认 `stable`（`2f7b386`），上游 VLSIDA 不涉及本次推送。新机器按[复现实验](../../../docs/05-lab.md)显式选择分支。本地 `work/project/OpenRAM-mux8-lp` 工作树跟踪 `origin/ami06-mux8-lp`。本机同级 `OpenRAM` 目录仍为旧工作树。
-- [OpenRAM 交接入口](https://github.com/jiabingyu2024/OpenRAM/blob/941cac356df83fa096f255d770a102a5fa3e1009/.agent/handoff/README.md)和[单宏工艺说明](https://github.com/jiabingyu2024/OpenRAM/tree/941cac356df83fa096f255d770a102a5fa3e1009/technology/ami06)记录了生成参数。在课程环境使用 `AMI06_WPR=8 AMI06_OUT=release8 bash technology/ami06/regress.sh 256`。不设 WPR 会得到另一组织。
+- 发布时保留 OpenRAM 远程分支 `ami06`（`2b31e12`）和 `stable`（`2f7b386`）。两仓库现已默认检出 `main`，本机 `work/project/OpenRAM` 跟踪 `origin/main`。参见[复现实验](../../../docs/05-lab.md)。
+- [OpenRAM 交接入口](https://github.com/jiabingyu2024/OpenRAM/blob/main/.agent/handoff/README.md)和[单宏工艺说明](https://github.com/jiabingyu2024/OpenRAM/tree/941cac356df83fa096f255d770a102a5fa3e1009/technology/ami06)记录了生成参数。在课程环境使用 `AMI06_WPR=8 AMI06_OUT=release8 bash technology/ami06/regress.sh 256`。不设 WPR 会得到另一组织。
 
 ## 一致性检查
 
@@ -16,7 +16,7 @@
 
 ```bash
 git rev-parse 525c088:results/openram
-git -C ../OpenRAM-mux8-lp rev-parse 941cac356df83fa096f255d770a102a5fa3e1009:technology/ami06/proof/OR6_256x8_LP_M8
+git -C ../OpenRAM rev-parse 941cac356df83fa096f255d770a102a5fa3e1009:technology/ami06/proof/OR6_256x8_LP_M8
 ```
 
 本轮未重新运行 Cadence。TinyMIPS 仅更新交接、项目说明、复跑入口和 SHA256SUMS。电路、GDS、报告及原课程提交包保持原样。后续改宏需重新跑表征、审计、导入及 CPU 全流程。

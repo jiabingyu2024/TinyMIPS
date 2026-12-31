@@ -14,14 +14,14 @@
 
 在服务器新目录复跑。仓库已带通过验证的单宏和 TM4，可直接从第三步开始。更换宏后请重新跑完所有后续步骤。
 
-1. 使用 [OpenRAM 的 AMI06 发布快照](https://github.com/jiabingyu2024/OpenRAM/tree/941cac356df83fa096f255d770a102a5fa3e1009/technology/ami06)。两个仓库默认检出 `main`。日常开发跟踪 `main`，仅在复现本次发布时执行下面的 `checkout --detach`。以下命令从 TinyMIPS 根目录执行，适用于还没有同级 OpenRAM-mux8-lp 目录的新环境。
+1. 使用 [OpenRAM 的 AMI06 发布快照](https://github.com/jiabingyu2024/OpenRAM/tree/941cac356df83fa096f255d770a102a5fa3e1009/technology/ami06)。两个仓库默认检出 `main`。日常开发跟踪 `main`，仅在复现本次发布时执行下面的 `checkout --detach`。以下命令从 TinyMIPS 根目录执行，适用于还没有同级 OpenRAM 目录的新环境。
 
 ```bash
-git clone --branch main --single-branch https://github.com/jiabingyu2024/OpenRAM.git ../OpenRAM-mux8-lp
-git -C ../OpenRAM-mux8-lp checkout --detach 941cac356df83fa096f255d770a102a5fa3e1009
+git clone --branch main --single-branch https://github.com/jiabingyu2024/OpenRAM.git ../OpenRAM &&
+  git -C ../OpenRAM checkout --detach 941cac356df83fa096f255d770a102a5fa3e1009
 ```
 
-已有副本可直接核对版本。发布快照 `941cac3` 保留在 `ami06-mux8-lp` 分支，沿用 `a5accde` 的宏生成器，补齐了 LVS 报告。按 [technology/ami06/README.md](https://github.com/jiabingyu2024/OpenRAM/tree/941cac356df83fa096f255d770a102a5fa3e1009/technology/ami06/README.md) 安装依赖。使用新输出目录、已授权的 X11 会话和开启断言的 Python。
+本机已有同级的 `work/project/TinyMIPS` 和 `work/project/OpenRAM`，日常使用跳过上面的克隆和切换命令。发布快照 `941cac3` 保留在 `ami06-mux8-lp` 分支，沿用 `a5accde` 的宏生成器，补齐了 LVS 报告。按 [technology/ami06/README.md](https://github.com/jiabingyu2024/OpenRAM/tree/941cac356df83fa096f255d770a102a5fa3e1009/technology/ami06/README.md) 安装依赖。使用新输出目录、已授权的 X11 会话和开启断言的 Python。
 
 仅在从 [旧版 2b31e12](https://github.com/jiabingyu2024/OpenRAM/tree/2b31e120921b9875ee364fb0fb23b50723e355db) 干净副本恢复源码时，在 OpenRAM 根目录执行 `git apply ../TinyMIPS/scripts/openram-mux8.patch`。已检出发布快照可跳过补丁。旧版 Windows 工作树可能保留 CRLF，可在 OpenRAM 根目录用以下命令将 in.map 恢复为 LF。
 
@@ -37,13 +37,13 @@ PY
 
 ```bash
 set -e
-(cd ../OpenRAM-mux8-lp && AMI06_WPR=8 AMI06_OUT=release8 bash technology/ami06/regress.sh 256)
+(cd ../OpenRAM && AMI06_WPR=8 AMI06_OUT=release8 bash technology/ami06/regress.sh 256)
 (
   export K=$HOME/IC_CAD/tm_verify
   export LD_LIBRARY_PATH="$K/usr/lib64:$K/usr/lib64/klayout"
-  python3 verify/or6_audit.py ../OpenRAM-mux8-lp/release8/OR6_256x8_LP_M8 > audit.json
+  python3 verify/or6_audit.py ../OpenRAM/release8/OR6_256x8_LP_M8 > audit.json
 )
-python3 scripts/import_macro.py ../OpenRAM-mux8-lp/release8
+python3 scripts/import_macro.py ../OpenRAM/release8
 bash run.sh banks
 ```
 
@@ -82,9 +82,10 @@ bash run.sh verify
 [workload.py](../verify/workload.py) 按每颗宏自己的时钟上升沿还原请求。三版共用 102705 至 195905 ns 窗口，按周期对齐后核对操作、有效地址和写入值，再检查所有有效读取的输出。用包内的 results/comparison/unsegmented/ports.vcd 抽出第一段完整内循环，在旧版 f9f1a7e 和低功耗版各自的完整 OpenRAM 输出目录上执行以下命令。需要原始的 sp_0.6_0.08/job.scs、Spectre 和 Python 3.6 以上，保留断言，输出目录应不存在。
 
 ```bash
+: "${OR6_BEFORE:?请将 OR6_BEFORE 设为 f9f1a7e 生成的 OR6_256x8_M8 完整输出目录}"
 vcd=results/comparison/unsegmented/ports.vcd
-python3 verify/replay.py ../OpenRAM-mux8/release8/OR6_256x8_M8 "$vcd" programs/fact.load before
-python3 verify/replay.py ../OpenRAM-mux8-lp/release8/OR6_256x8_LP_M8 "$vcd" programs/fact.load after
+python3 verify/replay.py "$OR6_BEFORE" "$vcd" programs/fact.load before
+python3 verify/replay.py ../OpenRAM/release8/OR6_256x8_LP_M8 "$vcd" programs/fact.load after
 ```
 
 脚本用宏内节点初始条件载入程序，先预热五拍，再积分 42 拍。额外保存全部 128 条局部位线。结果和日志见 results/validation 下的 before 与 after。采用分段线性激励重建逻辑值，未复制布线后的毛刺。
