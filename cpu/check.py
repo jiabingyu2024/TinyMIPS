@@ -59,7 +59,7 @@ def check(folder):
     return not issues
 
 print('plan           mW  wire_mm setup_ns   hold   skew  result')
-m=metrics()
+m=metrics('guard')
 print('guard    %8.5f %8.3f %8.3f %6.3f %6.3f  baseline'%tuple(m[k] for k in ['exec_mw','wire_mm','setup_ns','hold_ns','skew_ns']))
 result={p.name:check(p) for p in sorted((root/'results/cpu').iterdir()) if p.is_dir()}
 assert result['lanes']

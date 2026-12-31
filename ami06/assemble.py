@@ -53,7 +53,7 @@ for j in range(15):
     x+=150 if j%2 else 0
     spans=edge_spans[int(j>=8)]
     # Pad opening half width 45 + M3 half width 60 + 30 um clearance.
-    x=next(x+delta for i in range(31) for delta in (1.2*i,-1.2*i)
+    x=next(x+delta for i in range(101) for delta in (1.2*i,-1.2*i)
            if j in (0,8) or x+delta-pads[-1]['cx']>=135
            if all(x+delta-off<lo-6 or x+delta-off>hi+6 for lo,hi in spans))
     # Keep each M2 pad feed clear of opposite-polarity stripes.

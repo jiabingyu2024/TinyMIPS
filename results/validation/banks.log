@@ -39,5 +39,5 @@ ncsim> source /opt/EDA/cadence/INCISIVE152/tools/inca/files/ncsimrc
 ncsim> run
 BANKS_PASS cycles=2049 writes=512 reads=1025 idle=512
 Simulation complete via $finish(1) at time 204900 NS + 0
-/home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/matched/tb/tb_sram.v:68     $finish;
+/home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/cpu31/final/tb/tb_sram.v:68     $finish;
 ncsim> exit

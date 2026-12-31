@@ -11,12 +11,12 @@ mkdir "$dest/syn"
 cp results/synth/tm_soc.v "$dest/syn/"
 cp results/cpu/"$1"/placement.tcl "$dest/"
 cd "$dest"
-export TM_PLAN=guard
-if [[ "$1" == lanes || "$1" == fold ]]; then
-    sed -i 's/range(31)/range(101)/' ami06/assemble.py
+export TM_PLAN=lanes
+if [[ "$1" != lanes && "$1" != fold ]]; then
+    sed -i 's/range(101)/range(31)/' ami06/assemble.py
 fi
-# The guard workaround was specific to the old PC placement.
-sed -i '/^# Avoid a routed via/,/^}/d' scripts/06_route.tcl
+# Apply only the selected candidate's CPU constraints.
+sed -i '/^if .*TM_PLAN/,$d' scripts/02_floorplan.tcl
 if [[ "$1" == aligned ]]; then
     sed -i '/^routeDesign/i createRouteBlk -name RF_CLEAR_M3 -layer metal3 -box {916.8 2753.4 919.2 2755.2}' scripts/06_route.tcl
 fi

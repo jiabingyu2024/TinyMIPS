@@ -11,4 +11,9 @@ Annotating SDF timing data:
 
 Time units: 1ns
 
-ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/guard/gds/tm_soc_final.sdf, line 18949>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/cpu31/final/gds/tm_soc_final.sdf, line 8250>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/cpu31/final/gds/tm_soc_final.sdf, line 16618>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/cpu31/final/gds/tm_soc_final.sdf, line 16695>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/cpu31/final/gds/tm_soc_final.sdf, line 17998>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/cpu31/final/gds/tm_soc_final.sdf, line 18009>.
+ncelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 </home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/cpu31/final/gds/tm_soc_final.sdf, line 18097>.

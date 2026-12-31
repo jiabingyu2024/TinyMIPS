@@ -13,9 +13,9 @@ mw,mh=macro['width'],macro['height']
 plans = {
     "band":    (2520,84,6,[144]),
     "strip":   (2472,84,5,[132]),
-    "guard":   (2520,86,6,[144]),
+    "lanes":   (2520,86,6,[144]),
 }
-plan = os.environ.get('TM_PLAN','guard')
+plan = os.environ.get('TM_PLAN','lanes')
 X,rows,bottom,left = plans[plan]
 Y,my = round(36.6*rows,1),round(36.6*bottom,1)
 starts = [round((X-mw)/2,1)]

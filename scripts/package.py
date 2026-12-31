@@ -82,7 +82,7 @@ def validate_layout_runs():
         check('pass=True' in read(folder/'connectivity.log'), name+' connectivity')
         check('No DRC violations' in read(folder/'07_eco_drc.rpt') and
               read(folder/'drv.rpt').count('No Violations found')==2, name+' routing')
-    chosen = Path('results/comparison/guard')
+    chosen = Path('results/cpu/lanes')
     for name in ('four','unsegmented'):
         folder=Path('results/comparison')/name
         check(any('Total annotation coverage' in l and '= 100%' in l for l in
@@ -91,10 +91,7 @@ def validate_layout_runs():
         check(sha(folder/'measurements.json')==dict((line.split()[1],line.split()[0]) for line in
               read(folder/'inputs.sha256').splitlines())['lib/'+info['macro']+'.measurements.json'],
               name+' input energy')
-    for source, dest in [('plan.tcl', 'lib/plan.tcl'), ('design.sha256', 'results/checks/design.sha256'),
-                         ('exec_power.rpt', 'results/physical/exec_power.rpt'),
-                         ('07_eco_drc.tcl', 'scripts/07_eco_drc.tcl'),
-                         ('post5.log', 'results/sim/post_5/run.log'), ('check.log', 'results/checks/drc/tm_chip.log')]:
+    for source, dest in [('plan.tcl', 'lib/plan.tcl'), ('placement.tcl','scripts/lanes.tcl')]:
         check(sha(chosen/source) == sha(dest), 'Selected layout '+dest)
 
 def validate_replay():
@@ -144,10 +141,10 @@ def validate():
     # The DEF changed after re-placement. Check both recorded counts and actual anchors.
     terminals=json.loads(read(checks+'terminals.json'))
     ends=json.loads(read(checks+'ends.json'))
-    check(conn['pass'] and not conn['errors'] and conn['def_check']['terminal_count']==len(terminals)==7659
-          and conn['def_check']['net_count']==conn['def_check']['components']==len({t[0] for t in terminals})==1616,
+    check(conn['pass'] and not conn['errors'] and conn['def_check']['terminal_count']==len(terminals)==7527
+          and conn['def_check']['net_count']==conn['def_check']['components']==len({t[0] for t in terminals})==1583,
           'GDS connectivity')
-    check(len(conn['extra_anchors'])==len(ends)==145 and all(r['ok'] for r in conn['extra_anchors'])
+    check(len(conn['extra_anchors'])==len(ends)==33 and all(r['ok'] for r in conn['extra_anchors'])
           and [r['anchor'] for r in conn['extra_anchors']]==ends, 'Supply endpoints')
     log=read('results/physical/flow.out')
     check('FLOW_COMPLETE' in log and '**ERROR' not in log and ' 0 error(s)' in log,'Innovus')
@@ -159,6 +156,12 @@ def validate():
         check('PASS FF='+v in log.upper() and 'FAIL ' not in log and 'host_dout='+v in read(p+'sample.log'),sim)
         if sim.startswith('post'):
             check(('Annotation completed with 0 Errors' in log or 'Annotation completed successfully' in log) and log.count('Annotated = 100.00%')>=2,sim)
+    for stage in ('rtl','gate','post'):
+        for n,value,cycles in zip(('0','1','2','3','4','5','fib'),('01','01','02','06','18','78','0D'),(84,84,233,424,657,932,478)):
+            case=read('results/sim/regression/'+stage+'_'+n+'.log')
+            check('PASS FF=%s CYCLES=%s'%(value,cycles) in case.upper() and 'FAIL ' not in case,stage+n)
+            if stage=='post':
+                check(case.count('Annotated = 100.00%')>=2 and not re.search(r'SDFNEP|SDFNET|SDFNSB|Timing violation|\*E,',case),stage+n+' SDF')
     check(read('results/sim/factorial.log').count('PASS FF=')==6,'RTL cases')
 
     check(read('results/sim/post_factorial.log').count('PASS FF=')==6,'post-route cases')
@@ -178,8 +181,27 @@ def validate():
         report=read(phys+'final_'+mode+'_paths.rpt')
         check(min(float(l.split()[-1]) for l in report.splitlines() if 'Slack Time' in l)>=0,mode)
     skew=float(next(l for l in read(phys+'final_ccopt_skew.rpt').splitlines() if 'explicit' in l).split('explicit')[1].split()[1])
-    if skew>.2:
-        print('WARNING: clock skew',skew,'ns exceeds 0.20 ns design goal')
+    check(skew<=.2,'Clock skew')
+    import struct
+    def normalized_gds(path):
+        data=bytearray((root/path).read_bytes())
+        i=0
+        while i<len(data):
+            size,kind=struct.unpack_from('>HB',data,i)
+            check(4<=size<=len(data)-i,'Malformed GDS record')
+            if kind in (1,5):  # BGNLIB and BGNSTR contain timestamps
+                check(size==28,'GDS timestamp record')
+                data[i+4:i+size]=bytes(24)
+            i+=size
+        return data
+    check(normalized_gds('results/layout/tm_chip.gds')==
+          normalized_gds('results/cpu/lanes/gds/tm_chip.gds'),'Selected GDS geometry')
+    def placements(path):
+        return re.findall(r'^- .*?\+ (?:FIXED|PLACED) .*$',read(path),re.M)
+    actual=placements('results/layout/tm_soc_final.def')
+    check(len(actual)>=1554 and actual==placements('results/cpu/lanes/gds/tm_soc_final.def'),'Final lanes placement')
+    check(read('results/sim/post_5/run.log').count('SDFNDP')==6,'SDF warning count')
+    check('1581/1581 = 100%' in read(phys+'power.out'),'Activity coverage')
     check(any('Total annotation coverage' in l and '= 100%' in l for l in read(phys+'power.out').splitlines()),'power')
     check('SPECTRE_PASS' in read('results/spectre/char.log'),'Spectre')
     check(len(json.loads(read('lib/pads.json'))['pads'])==44,'pad count')
@@ -222,7 +244,7 @@ def pack():
     hashes={p:sha(p) for p in files}
     manifest.write_bytes(''.join(h+'  ./'+p+'\n' for p,h in hashes.items()).encode())
     hashes[manifest.name]=sha(manifest.name)
-    dest=root.parent/'TinyMIPS_CPU_layout.tar'
+    dest=root.parent/'TinyMIPS_Lanes_Final.tar'
     with tempfile.TemporaryDirectory(dir=root.parent) as wd:
         tmp=Path(wd)/dest.name
         with tarfile.open(tmp,'w') as ar:

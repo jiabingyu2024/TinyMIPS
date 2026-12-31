@@ -19,7 +19,7 @@ for i,s in enumerate(['寄存器堆','其他触发器','缓冲器','组合逻辑
     d.rectangle((x,51,x+44,95),colors[i])
     label(x+65,39,s,46)
 label(2310,40,'DEF 单元布局   /   同比例',45)
-for i,(path,title) in enumerate([(base.parent/'results/layout/tm_soc_final.def','原版'),(base.parent/'results/cpu'/sys.argv[1]/'gds/tm_soc_final.def','整理后')]):
+for i,(path,title) in enumerate([(base.parent/'results/comparison/guard/tm_soc_final.def','原版'),(base.parent/'results/cpu'/sys.argv[1]/'gds/tm_soc_final.def','整理后')]):
     a=list(cells(path))
     assert sum(k==0 for k,*_ in a)==56
     t=152+i*1025
@@ -29,4 +29,14 @@ for i,(path,title) in enumerate([(base.parent/'results/layout/tm_soc_final.def',
         u=90+(x-96)*1.295
         v=t+100+(3001.2-y)*1.295
         d.rectangle((u,v,u+w*1.295-2,v+44),colors[k])
+if sys.argv[1]=='lanes':
+    # Draw only the final 18 rows for the one-column course report.
+    panel=Image.new('RGB',(3020,856),'white')
+    draw=ImageDraw.Draw(panel)
+    for k,x,y,w in cells(base.parent/'results/layout/tm_soc_final.def'):
+        assert y>=2379
+        u=(x-96)*1.295
+        v=(3001.2-y)*1.295
+        draw.rectangle((u,v,u+w*1.295-2,v+44),colors[k])
+    panel.resize((1510,428),Image.Resampling.LANCZOS).save(base.parent/'report/fig/cpu_rows.png')
 im.resize((1600,1115),Image.Resampling.LANCZOS).save(base/(sys.argv[1]+'.png'))

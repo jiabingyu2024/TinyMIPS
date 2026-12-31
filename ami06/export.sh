@@ -6,6 +6,13 @@ out=$(mktemp -d work/release.XXXXXX)
 mkdir -p "$out"/{lib,report,results/{sim,physical,synth,layout,checks/drc}}
 cp lib/{OR6_256x8_LP_M8.gds,OR6_256x8_LP_M8.lib,OR6_256x8_LP_M8.json,OR6_256x8_LP_M8.lef,OR6_256x8_LP_M8.sp,OR6_256x8_LP_M8.v,OR6_256x8_LP_M8.measurements.json,OR6_256x8_LP_M8.aperture.json,pads.json,padframe.gds,pins.tcl,plan.tcl} "$out/lib/"
 cp -r report/fig "$out/report/"
+mkdir -p "$out/results/sim/regression" "$out/results/validation"
+cp sim/banks/run.log "$out/results/validation/banks.log"
+for stage in rtl gate post;do
+  for n in 0 1 2 3 4 5 fib;do
+    cp "sim/${stage}_$n/run.log" "$out/results/sim/regression/${stage}_$n.log"
+  done
+done
 r="$out/results"
 grep -q 'Total errors found: 0$' "$chip/check.log"
 cp "$chip/check.log" "$r/checks/drc/tm_chip.log"

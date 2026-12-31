@@ -1,6 +1,6 @@
 # TinyMIPS CPU 布局对照
 
-推荐 [aligned 整片 GDS](../results/cpu/aligned/gds/tm_chip.gds)。若希望 PC 和 MDR 也逐位对齐，或需固定所有焊盘坐标，选 [lanes 整片 GDS](../results/cpu/lanes/gds/tm_chip.gds)。两者沿用 guard 的综合网表、时钟约束、SRAM 宏、宏位置和方向、供电条及 11.693 mm² 外框。改动在 CPU 标准单元的布置和由此产生的布线。aligned 为避开边缘布线将上侧 PAD_vdd_42 向右移了 13.2 µm，lanes 的焊盘坐标不变。
+最终选定 **lanes 全对齐版**。[最终复跑的 GDS](../results/layout/tm_chip.gds) 与 [课程报告](../report/main.pdf) 使用相同布局。以下保留筛选阶段的 [aligned](../results/cpu/aligned/gds/tm_chip.gds) 和 [lanes](../results/cpu/lanes/gds/tm_chip.gds)。两者沿用 guard 的综合网表、时钟约束、SRAM 宏、宏位置和方向、供电条及 11.693 mm² 外框。改动在 CPU 标准单元的布置和由此产生的布线。aligned 为避开边缘布线将上侧 PAD_vdd_42 向右移了 13.2 µm，lanes 的焊盘坐标不变。
 
 ## 实际单元位置
 
@@ -34,4 +34,4 @@
 
 在工程根目录运行 `python -X utf8 cpu/check.py` 核对原始报告、访存序列、单元坐标和 GDS 摘要。运行 `python -X utf8 cpu/plot.py aligned` 或替换为 lanes 重绘，需要 Pillow 和中文字体，可设置 CJK 指向字体文件。
 
-在[课程环境](../docs/05-lab.md)执行 `bash cpu/reproduce.sh aligned` 或 `bash cpu/reproduce.sh lanes`，输出到新的 work/cpu-方案名 目录。实验使用 ribbon 外框，复跑脚本采用本地同尺寸 guard 并移除原 PC 专用禁布区。原始执行脚本和日志见 [aligned](../results/cpu/aligned/) 与 [lanes](../results/cpu/lanes/)。根目录报告仍对应 guard。
+在[课程环境](../docs/05-lab.md)执行 `bash cpu/reproduce.sh aligned` 或 `bash cpu/reproduce.sh lanes`，输出到新的 work/cpu-方案名 目录。实验使用 ribbon 外框，复跑脚本采用本地同尺寸 guard 并移除原 PC 专用禁布区。原始执行脚本和日志见 [aligned](../results/cpu/aligned/) 与 [lanes](../results/cpu/lanes/)。根目录默认流程使用 lanes，guard 为历史基线。

@@ -1,7 +1,7 @@
 Checking out license 'RTL_Compiler_Ultra'... (0 seconds elapsed)
 License 'RTL_Compiler_Ultra' (main version: 14.2, alternate version: 14.2) checkout failed.
 Checking out license 'Genus_Synthesis'... (0 seconds elapsed)
-Finished loading tool scripts (5 seconds elapsed)
+Finished loading tool scripts (7 seconds elapsed)
 
                        Cadence Encounter(R) RTL Compiler
           Version RC14.25 - v14.20-s046_1 (64-bit), built Aug 11 2015
@@ -10,7 +10,7 @@ Finished loading tool scripts (5 seconds elapsed)
 Copyright notice: Copyright 1997-2015 Cadence Design Systems, Inc. All rights 
 reserved worldwide. 
 
-WARNING: This version of RC is 4159 days old.
+WARNING: This version of RC is 4160 days old.
          Visit downloads.cadence.com for the latest release of RC.
 
 
@@ -123,37 +123,37 @@ called '~/.cadence/.synth_init'.
 Send us feedback at rc_feedback@cadence.com.
 ================================================================================
 
-Sourcing '../scripts/synth.tcl' (Wed Dec 30 18:12:40 +0000 2026)...
+Sourcing '../scripts/synth.tcl' (Thu Dec 31 10:51:27 +0000 2026)...
 
-  Message Summary for Library /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/matched/lib/TM4.lib:
-  ***************************************************************************************************
+  Message Summary for Library /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/cpu31/final/lib/TM4.lib:
+  *******************************************************************************************************
   Could not find an attribute in the library. [LBR-436]: 15
   Missing library level attribute. [LBR-516]: 1
-  ***************************************************************************************************
+  *******************************************************************************************************
  
 Warning : Missing sequential block in the sequential cell. [LBR-526]
         : (OR6_256x8_LP_M8.lib, block starting at: 27) Sequential block (ff/ff_bank/latch/latch_bank) missing in cell(s) (OR6_256x8_LP_M8). This may cause potential problems with results of downstream tools
 
-  Message Summary for Library /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/matched/lib/OR6_256x8_LP_M8.lib:
-  ***************************************************************************************************************
+  Message Summary for Library /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/cpu31/final/lib/OR6_256x8_LP_M8.lib:
+  *******************************************************************************************************************
   Could not find an attribute in the library. [LBR-436]: 27
   Missing sequential block in the sequential cell. [LBR-526]: 1
   Missing a function attribute in the output pin definition. [LBR-518]: 8
   Missing library level attribute. [LBR-516]: 1
-  ***************************************************************************************************************
+  *******************************************************************************************************************
  
 Info    : Created nominal operating condition. [LBR-412]
         : Operating condition '_nominal_' was created for the PVT values (1.000000, 5.000000, 27.000000) in library 'TM4.lib'.
         : The nominal operating condition represents either the nominal PVT values if specified in the library source, or the default PVT values (1.0, 1.0, 1.0).
 Info    : Created nominal operating condition. [LBR-412]
         : Operating condition '_nominal_' was created for the PVT values (1.000000, 5.000000, 27.000000) in library 'OR6_256x8_LP_M8.lib'.
-  Setting attribute of root '/': 'library' = /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/matched/lib/TM4.lib /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/matched/lib/OR6_256x8_LP_M8.lib
+  Setting attribute of root '/': 'library' = /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/cpu31/final/lib/TM4.lib /home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/cpu31/final/lib/OR6_256x8_LP_M8.lib
 Info    : Found unusable library cells. [LBR-415]
         : Library: 'OR6_256x8_LP_M8.lib', Total cells: 1, Unusable cells: 1.
 	List of unusable cells: 'OR6_256x8_LP_M8 .'
         : For more information, refer to 'Cells Identified as Unusable' in the RC User Guide. The number of unusable cells that is listed depends on the setting of the 'information_level' root attribute. If set to a value less than 6, the list is limited to 10 unusable cells. If set to a value equal to or higher than 6, all unusable cells are listed.
 Info    : Elaborating Design. [ELAB-1]
-        : Elaborating top-level block 'tm_soc' from file '/home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/matched/rtl/tm_soc.v'.
+        : Elaborating top-level block 'tm_soc' from file '/home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/cpu31/final/rtl/tm_soc.v'.
 Warning : Using default parameter value for module elaboration. [CDFG-818]
         : Elaborating block 'mips' with default parameters value.
 Warning : Using default parameter value for module elaboration. [CDFG-818]

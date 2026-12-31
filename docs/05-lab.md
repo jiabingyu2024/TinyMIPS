@@ -46,10 +46,11 @@ bash run.sh banks
 
 ```bash
 set -e
+bash run.sh banks
 bash run.sh asm
 for n in 0 1 2 3 4 5 fib; do bash run.sh rtl "$n"; done
 bash run.sh synth
-bash run.sh gate 5
+for n in 0 1 2 3 4 5 fib; do bash run.sh gate "$n"; done
 bash run.sh pnr
 for n in 0 1 2 3 4 5 fib; do bash run.sh post "$n"; done
 bash run.sh ports
@@ -65,7 +66,7 @@ bash run.sh verify
 
 ## 补充证据
 
-保存 audit.json 和 sim/banks/run.log 为 results/validation 下的 audit.json 和 banks.log。宏证据由导入脚本写入 results/openram。服务器保留完整原始波形。运行 `python scripts/compare.py` 可从快照读取四宏和单宏统计。候选布局见 [comparison](../results/comparison/)。用同一份综合结果在独立目录中分别设置 TM_PLAN=guard、strip 或 band（默认 guard），导出该环境变量，从 pnr 一直保持到 assemble 和 verify。guard 在布线前设置一小块 M3 禁布区，避开 PC 第 2 位触发器内部过孔。更换网表或放置后按实际坐标复核。打包前核对各轮输入哈希、选中布局和 DEF 端点数。
+保存 audit.json 和 sim/banks/run.log 为 results/validation 下的 audit.json 和 banks.log。宏证据由导入脚本写入 results/openram。服务器保留完整原始波形。运行 `python scripts/compare.py` 可从快照读取四宏和单宏统计。候选布局见 [comparison](../results/comparison/)。默认 TM_PLAN=lanes，保留 strip 与 band 可选。历史 guard 见 cf1556c。使用 [全对齐约束](../scripts/lanes.tcl) 时，整片装配同时统计 FIXED 和 PLACED 两类标准单元。打包前核对各轮输入哈希、选中布局和 DEF 端点数。
 
 ## 重放同一段 5! 后仿活动
 
