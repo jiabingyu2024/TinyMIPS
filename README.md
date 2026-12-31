@@ -18,4 +18,4 @@
 | [建立](results/physical/final_setup_paths.rpt)、[保持](results/physical/final_hold_paths.rpt) | +24.774 / +0.233 ns，时钟偏斜 0.196 ns |
 | [整片 GDS](results/layout/tm_chip.gds)、[Diva](results/checks/drc/tm_chip.log)、[KLayout](results/checks/connectivity.log) | 整片 DRC 0 错误，44 个焊盘和 7527 个端点通过导通检查 |
 
-当前 `main` 采用全对齐版（设计提交 `525c088`），使用 OpenRAM 的 ami06-mux8-lp（a5accde）。典型角 5 V、27 ℃，未完成宏内全寄生提取、多角、整片晶体管级 LVS 或 ESD 验证。运行 `python scripts/compare.py` 可复算，运行 `python scripts/package.py` 可检查证据并生成 TinyMIPS_Lanes_Final.tar。报告署名留白。
+当前 `main` 采用全对齐版（设计提交 `525c088`），配套 [OpenRAM main](https://github.com/jiabingyu2024/OpenRAM/tree/main) 的[发布快照 941cac3](https://github.com/jiabingyu2024/OpenRAM/tree/941cac356df83fa096f255d770a102a5fa3e1009)，宏生成代码为 `a5accde`。典型角 5 V、27 ℃，未完成宏内全寄生提取、多角、整片晶体管级 LVS 或 ESD 验证。运行 `python scripts/compare.py` 可复算，运行 `python scripts/package.py` 可检查证据并生成 TinyMIPS_Lanes_Final.tar。报告署名留白。

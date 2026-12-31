@@ -6,6 +6,10 @@
 - [存储宏迭代](../../docs/06-optimization.md) · [CPU 布局筛选](../../cpu/README.md) · [快速复核与旧操作说明](operations.md)
 - 提交包为 `../TinyMIPS_Lanes_Final.tar`，原始报告保留组号、姓名、学号空白。GitHub 推送与课程平台提交是两件事。
 
+## 配套 OpenRAM 已发布
+
+[两仓库配对记录](rounds/2026-12-31-1118-openram-publish.md) · [OpenRAM 交接入口](https://github.com/jiabingyu2024/OpenRAM/blob/941cac356df83fa096f255d770a102a5fa3e1009/.agent/handoff/README.md)。TinyMIPS `525c088` 对应 OpenRAM `941cac3`（生成代码 `a5accde`）。OpenRAM 默认分支仍为 `stable`，请显式检出 `main` 或固定发布提交。上一轮关于独立仓库尚未推送的描述只对应当时的状态。
+
 ## 多人如何追加
 
 - 每轮在 `rounds/` 新建 `YYYY-MM-DD-HHMM-任务名.md`，可复制 [模板](template.md)。同轮并行任务使用不同文件名，注明各自负责的路径和基线。旧记录保留，纠错时链接到被更正的记录。

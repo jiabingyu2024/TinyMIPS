@@ -1,6 +1,6 @@
 # main · AMI06 6T 全对齐版复核
 
-先读[当前交接](rounds/2026-12-31-1108-lanes-main.md)。在 TinyMIPS 仓库根目录运行以下命令即可复核已保存的证据，无需服务器许可。
+先读[设计交接](rounds/2026-12-31-1108-lanes-main.md)和[配套 OpenRAM 发布记录](rounds/2026-12-31-1118-openram-publish.md)。在 TinyMIPS 仓库根目录运行以下命令即可复核已保存的证据，无需服务器许可。
 
 ```bash
 git status -sb

@@ -14,7 +14,16 @@
 
 在服务器新目录复跑。仓库已带通过验证的单宏和 TM4，可直接从第三步开始。更换宏后请重新跑完所有后续步骤。
 
-1. 使用同级 OpenRAM-mux8-lp 仓库的 ami06-mux8-lp 分支（a5accde）。也可在 [OpenRAM fork 的 2b31e12](https://github.com/jiabingyu2024/OpenRAM/tree/2b31e120921b9875ee364fb0fb23b50723e355db) 干净副本上执行 `git apply ../TinyMIPS-mux8-lp/scripts/openram-mux8.patch`，包含导入检查与列复用实现。按 technology/ami06/README.md 安装依赖。Windows 上从 2b31e12 导出的 in.map 可能已经是 CRLF，新加的 Git 属性不会立即重写现有文件。在 OpenRAM 根目录用以下命令统一换行。使用新输出目录、已授权的 X11 会话和开启断言的 Python。
+1. 使用 [OpenRAM 的 AMI06 发布快照](https://github.com/jiabingyu2024/OpenRAM/tree/941cac356df83fa096f255d770a102a5fa3e1009/technology/ami06)。OpenRAM 仓库默认检出 `stable`，需要显式选择 `main`。以下命令从 TinyMIPS 根目录执行，适用于还没有同级 OpenRAM-mux8-lp 目录的新环境。
+
+```bash
+git clone --branch main --single-branch https://github.com/jiabingyu2024/OpenRAM.git ../OpenRAM-mux8-lp
+git -C ../OpenRAM-mux8-lp checkout --detach 941cac356df83fa096f255d770a102a5fa3e1009
+```
+
+已有副本可直接核对版本。此次发布的 `main` 和 `ami06-mux8-lp` 均指向 `941cac3`，沿用 `a5accde` 的宏生成器，补齐了 LVS 报告。按 [technology/ami06/README.md](https://github.com/jiabingyu2024/OpenRAM/tree/941cac356df83fa096f255d770a102a5fa3e1009/technology/ami06/README.md) 安装依赖。使用新输出目录、已授权的 X11 会话和开启断言的 Python。
+
+仅在从 [旧版 2b31e12](https://github.com/jiabingyu2024/OpenRAM/tree/2b31e120921b9875ee364fb0fb23b50723e355db) 干净副本恢复源码时，在 OpenRAM 根目录执行 `git apply ../TinyMIPS/scripts/openram-mux8.patch`。已检出发布快照可跳过补丁。旧版 Windows 工作树可能保留 CRLF，可在 OpenRAM 根目录用以下命令将 in.map 恢复为 LF。
 
 ```bash
 python3 - <<'PY'
@@ -24,7 +33,7 @@ f.write_bytes(f.read_bytes().replace(b'\r\n', b'\n'))
 PY
 ```
 
-以下命令在 TinyMIPS-mux8-lp 根目录执行。
+回到 TinyMIPS 根目录执行以下命令。
 
 ```bash
 set -e
