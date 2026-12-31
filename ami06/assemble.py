@@ -72,7 +72,7 @@ bands=defaultdict(list)
 widths={n:round(build(n).w*1000) for n in names}
 xs=[round(x*1000) for x in starts]
 ylo,yhi=round(my*1000),round((my+mh)*1000)
-for n,x,y,o in re.findall(r'^- \S+ (TM_\w+) .*?\+ PLACED \( (\d+) (\d+) \) (\w+)',d,re.M):
+for n,x,y,o in re.findall(r'^- \S+ (TM_\w+) .*?\+ (?:PLACED|FIXED) \( (\d+) (\d+) \) (\w+)',d,re.M):
     x,y=int(x),int(y)
     assert o in ('N','FN','S','FS')
     edge=y+(36600 if o in ('N','FN') else 0)

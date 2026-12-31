@@ -1,0 +1,112 @@
++ source ./env
+++ export DISPLAY=:73 XAUTHORITY=/home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/xa
+++ DISPLAY=:73
+++ XAUTHORITY=/home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/xa
++ cd fold
++ date
+Thu Dec 31 10:42:21 Local time zone must be set--see zic manual page 2026
++ '[' layout = all ']'
++ bash run.sh pnr
+FLOW_COMPLETE
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 0
+PASS FF=01 cycles=84
+	Annotation completed with 0 Errors and 5 Warnings
+VCD sampled host_dout=01
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 1
+PASS FF=01 cycles=84
+	Annotation completed with 0 Errors and 5 Warnings
+VCD sampled host_dout=01
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 2
+PASS FF=02 cycles=233
+	Annotation completed with 0 Errors and 5 Warnings
+VCD sampled host_dout=02
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 3
+PASS FF=06 cycles=424
+	Annotation completed with 0 Errors and 5 Warnings
+VCD sampled host_dout=06
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 4
+PASS FF=18 cycles=657
+	Annotation completed with 0 Errors and 5 Warnings
+VCD sampled host_dout=18
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 5
+PASS FF=78 cycles=932
+	Annotation completed with 0 Errors and 5 Warnings
+VCD sampled host_dout=78
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post fib
+PASS FF=0d cycles=478
+	Annotation completed with 0 Errors and 5 Warnings
+VCD sampled host_dout=0D
++ for phase in ports power assemble ''\''drc tm_chip'\''' verify
++ bash run.sh ports
+PASS FF=78 cycles=932
+{'count': 257, 'min_setup': 42.326, 'min_hold': 2.122}
++ for phase in ports power assemble ''\''drc tm_chip'\''' verify
++ bash run.sh power
+PASS FF=78 cycles=932
+	Annotation completed with 0 Errors and 5 Warnings
+EXEC_POWER_DONE
+Total Power:                 4.67800295 
++ for phase in ports power assemble ''\''drc tm_chip'\''' verify
++ bash run.sh assemble
+well bands 10
+55 core cells, 44 pads
++ for phase in ports power assemble ''\''drc tm_chip'\''' verify
++ bash run.sh drc tm_chip
+Using setup-NCSU
+Using the setup-cadence script
+Setting up local mods from /opt/EDA/setup/IC_Design_F26
+for the .simrc and .cdsplotinit files... 
+You are now set up to run Cadence with the NCSU packages.
+work/drc.tm_chip.ApSOfR
+\o BEGIN_DRC tm_chip
+\o    Total errors found: 0
+\o Getting layout propert bagGetting layout propert bagEND_DRC tm_chip markerShapes=0
++ for phase in ports power assemble ''\''drc tm_chip'\''' verify
++ bash run.sh verify
+1555 29 7531 34
+[verify] conductors: {'active': 53556, 'poly': 15016, 'm1': 27947, 'm2': 22353, 'm3': 7543}; total components=126415
+[verify] cut cc: {'polygons': 66898, 'both_layers_ok': 66898, 'dangling_or_incomplete': 0, 'unions': 66898}
+[verify] cut via1: {'polygons': 28011, 'both_layers_ok': 28011, 'dangling_or_incomplete': 0, 'unions': 27964}
+[verify] cut via2: {'polygons': 22405, 'both_layers_ok': 22405, 'dangling_or_incomplete': 0, 'unions': 22223}
+DEF to GDS {'terminal_count': 7531, 'net_count': 1584, 'components': 1584} errors 0
+[verify] scope=chip pads=44 pad_components=31 cuts=117314 pass=True elapsed=6.58s
+  comp 64436: 1 pad(s) nets=['clk'] pads=['PAD_clk_0']
+  comp 38110: 1 pad(s) nets=['done'] pads=['PAD_done_28']
+  comp 1373: 8 pad(s) nets=['gnd'] pads=['PAD_gnd_29', 'PAD_gnd_31', 'PAD_gnd_33', 'PAD_gnd_35', 'PAD_gnd_37', 'PAD_gnd_39', 'PAD_gnd_41', 'PAD_gnd_43']
+  comp 64201: 1 pad(s) nets=['host_addr[0]'] pads=['PAD_host_addr[0]_4']
+  comp 64199: 1 pad(s) nets=['host_addr[1]'] pads=['PAD_host_addr[1]_5']
+  comp 64197: 1 pad(s) nets=['host_addr[2]'] pads=['PAD_host_addr[2]_6']
+  comp 64235: 1 pad(s) nets=['host_addr[3]'] pads=['PAD_host_addr[3]_7']
+  comp 64395: 1 pad(s) nets=['host_addr[4]'] pads=['PAD_host_addr[4]_8']
+  comp 64645: 1 pad(s) nets=['host_addr[5]'] pads=['PAD_host_addr[5]_9']
+  comp 64195: 1 pad(s) nets=['host_addr[6]'] pads=['PAD_host_addr[6]_10']
+  comp 64391: 1 pad(s) nets=['host_addr[7]'] pads=['PAD_host_addr[7]_11']
+  comp 64393: 1 pad(s) nets=['host_din[0]'] pads=['PAD_host_din[0]_12']
+  comp 89965: 1 pad(s) nets=['host_din[1]'] pads=['PAD_host_din[1]_13']
+  comp 64387: 1 pad(s) nets=['host_din[2]'] pads=['PAD_host_din[2]_14']
+  comp 112740: 1 pad(s) nets=['host_din[3]'] pads=['PAD_host_din[3]_15']
+  comp 112754: 1 pad(s) nets=['host_din[4]'] pads=['PAD_host_din[4]_16']
+  comp 112746: 1 pad(s) nets=['host_din[5]'] pads=['PAD_host_din[5]_17']
+  comp 112758: 1 pad(s) nets=['host_din[6]'] pads=['PAD_host_din[6]_18']
+  comp 112756: 1 pad(s) nets=['host_din[7]'] pads=['PAD_host_din[7]_19']
+  comp 36067: 1 pad(s) nets=['host_dout[0]'] pads=['PAD_host_dout[0]_20']
+  comp 35149: 1 pad(s) nets=['host_dout[1]'] pads=['PAD_host_dout[1]_21']
+  comp 35136: 1 pad(s) nets=['host_dout[2]'] pads=['PAD_host_dout[2]_22']
+  comp 35132: 1 pad(s) nets=['host_dout[3]'] pads=['PAD_host_dout[3]_23']
+  comp 35143: 1 pad(s) nets=['host_dout[4]'] pads=['PAD_host_dout[4]_24']
+  comp 38198: 1 pad(s) nets=['host_dout[5]'] pads=['PAD_host_dout[5]_25']
+  comp 36058: 1 pad(s) nets=['host_dout[6]'] pads=['PAD_host_dout[6]_26']
+  comp 38195: 1 pad(s) nets=['host_dout[7]'] pads=['PAD_host_dout[7]_27']
+  comp 64394: 1 pad(s) nets=['host_en'] pads=['PAD_host_en_2']
+  comp 64203: 1 pad(s) nets=['host_we'] pads=['PAD_host_we_3']
+  comp 66167: 1 pad(s) nets=['reset'] pads=['PAD_reset_1']
+  comp 2460: 7 pad(s) nets=['vdd'] pads=['PAD_vdd_30', 'PAD_vdd_32', 'PAD_vdd_34', 'PAD_vdd_36', 'PAD_vdd_38', 'PAD_vdd_40', 'PAD_vdd_42']
++ date
+Thu Dec 31 10:44:48 Local time zone must be set--see zic manual page 2026

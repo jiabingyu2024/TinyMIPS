@@ -1,0 +1,105 @@
++ source ./env
+++ export DISPLAY=:73 XAUTHORITY=/home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/xa
+++ DISPLAY=:73
+++ XAUTHORITY=/home/undergrad24/u24_yujiabing/IC_CAD/mux8lp_1230/xa
++ cd clear
++ date
+Thu Dec 31 10:41:17 Local time zone must be set--see zic manual page 2026
++ '[' layout = all ']'
++ bash run.sh pnr
+FLOW_COMPLETE
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 0
+PASS FF=01 cycles=84
+	Annotation completed with 0 Errors and 8 Warnings
+VCD sampled host_dout=01
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 1
+PASS FF=01 cycles=84
+	Annotation completed with 0 Errors and 8 Warnings
+VCD sampled host_dout=01
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 2
+PASS FF=02 cycles=233
+	Annotation completed with 0 Errors and 8 Warnings
+VCD sampled host_dout=02
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 3
+PASS FF=06 cycles=424
+	Annotation completed with 0 Errors and 8 Warnings
+VCD sampled host_dout=06
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 4
+PASS FF=18 cycles=657
+	Annotation completed with 0 Errors and 8 Warnings
+VCD sampled host_dout=18
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post 5
+PASS FF=78 cycles=932
+	Annotation completed with 0 Errors and 8 Warnings
+VCD sampled host_dout=78
++ for n in 0 1 2 3 4 5 fib
++ bash run.sh post fib
+PASS FF=0d cycles=478
+	Annotation completed with 0 Errors and 8 Warnings
+VCD sampled host_dout=0D
++ for phase in ports power assemble ''\''drc tm_chip'\''' verify
++ bash run.sh ports
+PASS FF=78 cycles=932
+{'count': 257, 'min_setup': 42.836, 'min_hold': 2.058}
++ for phase in ports power assemble ''\''drc tm_chip'\''' verify
++ bash run.sh power
+PASS FF=78 cycles=932
+	Annotation completed with 0 Errors and 8 Warnings
+EXEC_POWER_DONE
+Total Power:                 4.70444138 
++ for phase in ports power assemble ''\''drc tm_chip'\''' verify
+well bands 10
+55 core cells, 44 pads
+Using setup-NCSU
+Using the setup-cadence script
+Setting up local mods from /opt/EDA/setup/IC_Design_F26
+for the .simrc and .cdsplotinit files... 
+You are now set up to run Cadence with the NCSU packages.
+work/drc.tm_chip.GWC8b3
+\o BEGIN_DRC tm_chip
+\o    Total errors found: 0
+\o Getting layout propert bagGetting layout propert bagEND_DRC tm_chip markerShapes=0
+1555 29 7531 27
+[verify] conductors: {'active': 53406, 'poly': 14991, 'm1': 27883, 'm2': 22298, 'm3': 7453}; total components=126031
+[verify] cut cc: {'polygons': 66723, 'both_layers_ok': 66723, 'dangling_or_incomplete': 0, 'unions': 66723}
+[verify] cut via1: {'polygons': 27901, 'both_layers_ok': 27901, 'dangling_or_incomplete': 0, 'unions': 27846}
+[verify] cut via2: {'polygons': 22324, 'both_layers_ok': 22324, 'dangling_or_incomplete': 0, 'unions': 22142}
+DEF to GDS {'terminal_count': 7531, 'net_count': 1584, 'components': 1584} errors 0
+[verify] scope=chip pads=44 pad_components=31 cuts=116948 pass=True elapsed=6.4s
+  comp 64324: 1 pad(s) nets=['clk'] pads=['PAD_clk_0']
+  comp 43301: 1 pad(s) nets=['done'] pads=['PAD_done_28']
+  comp 1373: 8 pad(s) nets=['gnd'] pads=['PAD_gnd_29', 'PAD_gnd_31', 'PAD_gnd_33', 'PAD_gnd_35', 'PAD_gnd_37', 'PAD_gnd_39', 'PAD_gnd_41', 'PAD_gnd_43']
+  comp 64051: 1 pad(s) nets=['host_addr[0]'] pads=['PAD_host_addr[0]_4']
+  comp 64283: 1 pad(s) nets=['host_addr[1]'] pads=['PAD_host_addr[1]_5']
+  comp 64055: 1 pad(s) nets=['host_addr[2]'] pads=['PAD_host_addr[2]_6']
+  comp 64047: 1 pad(s) nets=['host_addr[3]'] pads=['PAD_host_addr[3]_7']
+  comp 64053: 1 pad(s) nets=['host_addr[4]'] pads=['PAD_host_addr[4]_8']
+  comp 64285: 1 pad(s) nets=['host_addr[5]'] pads=['PAD_host_addr[5]_9']
+  comp 64049: 1 pad(s) nets=['host_addr[6]'] pads=['PAD_host_addr[6]_10']
+  comp 64045: 1 pad(s) nets=['host_addr[7]'] pads=['PAD_host_addr[7]_11']
+  comp 64767: 1 pad(s) nets=['host_din[0]'] pads=['PAD_host_din[0]_12']
+  comp 64531: 1 pad(s) nets=['host_din[1]'] pads=['PAD_host_din[1]_13']
+  comp 90267: 1 pad(s) nets=['host_din[2]'] pads=['PAD_host_din[2]_14']
+  comp 112504: 1 pad(s) nets=['host_din[3]'] pads=['PAD_host_din[3]_15']
+  comp 112528: 1 pad(s) nets=['host_din[4]'] pads=['PAD_host_din[4]_16']
+  comp 112519: 1 pad(s) nets=['host_din[5]'] pads=['PAD_host_din[5]_17']
+  comp 112527: 1 pad(s) nets=['host_din[6]'] pads=['PAD_host_din[6]_18']
+  comp 112509: 1 pad(s) nets=['host_din[7]'] pads=['PAD_host_din[7]_19']
+  comp 36217: 1 pad(s) nets=['host_dout[0]'] pads=['PAD_host_dout[0]_20']
+  comp 35219: 1 pad(s) nets=['host_dout[1]'] pads=['PAD_host_dout[1]_21']
+  comp 35211: 1 pad(s) nets=['host_dout[2]'] pads=['PAD_host_dout[2]_22']
+  comp 36225: 1 pad(s) nets=['host_dout[3]'] pads=['PAD_host_dout[3]_23']
+  comp 35207: 1 pad(s) nets=['host_dout[4]'] pads=['PAD_host_dout[4]_24']
+  comp 35192: 1 pad(s) nets=['host_dout[5]'] pads=['PAD_host_dout[5]_25']
+  comp 35201: 1 pad(s) nets=['host_dout[6]'] pads=['PAD_host_dout[6]_26']
+  comp 35200: 1 pad(s) nets=['host_dout[7]'] pads=['PAD_host_dout[7]_27']
+  comp 64151: 1 pad(s) nets=['host_en'] pads=['PAD_host_en_2']
+  comp 64072: 1 pad(s) nets=['host_we'] pads=['PAD_host_we_3']
+  comp 66210: 1 pad(s) nets=['reset'] pads=['PAD_reset_1']
+  comp 2460: 7 pad(s) nets=['vdd'] pads=['PAD_vdd_30', 'PAD_vdd_32', 'PAD_vdd_34', 'PAD_vdd_36', 'PAD_vdd_38', 'PAD_vdd_40', 'PAD_vdd_42']

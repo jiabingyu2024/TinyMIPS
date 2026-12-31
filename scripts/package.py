@@ -208,6 +208,7 @@ def validate():
 
 def pack():
     validate()
+    subprocess.run([sys.executable, '-B', str(root/'cpu/check.py')], check=True)
     manifest=root/'SHA256SUMS'
     if (root/'.git').exists():
         files=subprocess.check_output(['git','ls-files','-z'],cwd=root).decode().strip('\0').split('\0')
@@ -221,7 +222,7 @@ def pack():
     hashes={p:sha(p) for p in files}
     manifest.write_bytes(''.join(h+'  ./'+p+'\n' for p,h in hashes.items()).encode())
     hashes[manifest.name]=sha(manifest.name)
-    dest=root.parent/'TinyMIPS_OpenRAM6T_Mux8_LP.tar'
+    dest=root.parent/'TinyMIPS_CPU_layout.tar'
     with tempfile.TemporaryDirectory(dir=root.parent) as wd:
         tmp=Path(wd)/dest.name
         with tarfile.open(tmp,'w') as ar:

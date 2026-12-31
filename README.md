@@ -1,3 +1,5 @@
+> **CPU 布局实验**　请先看 [布局对照和新版 GDS](cpu/README.md)。下方原报告、results/layout 和默认 run.sh 保留 guard 基线。CPU 新版单独放在 results/cpu 下，复跑入口为 cpu/reproduce.sh。
+
 # TinyMIPS · AMI06 单宏 256×8 低功耗版
 
 采用一颗 32 行 × 64 列的 6T SRAM，保留 8:1 列复用。每次只激活一个字节，其余七组保持预充。CPU 逻辑集中在宏上方，供电条位于两侧。
