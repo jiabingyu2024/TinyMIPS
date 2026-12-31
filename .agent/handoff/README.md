@@ -8,7 +8,7 @@
 
 ## 配套 OpenRAM 已发布
 
-[两仓库配对记录](rounds/2026-12-31-1118-openram-publish.md) · [OpenRAM 交接入口](https://github.com/jiabingyu2024/OpenRAM/blob/941cac356df83fa096f255d770a102a5fa3e1009/.agent/handoff/README.md)。TinyMIPS `525c088` 对应 OpenRAM `941cac3`（生成代码 `a5accde`）。OpenRAM 默认分支仍为 `stable`，请显式检出 `main` 或固定发布提交。上一轮关于独立仓库尚未推送的描述只对应当时的状态。
+[两仓库配对记录](rounds/2026-12-31-1118-openram-publish.md) · [OpenRAM 交接入口](https://github.com/jiabingyu2024/OpenRAM/blob/main/.agent/handoff/README.md)。TinyMIPS `525c088` 对应 OpenRAM `941cac3`（生成代码 `a5accde`）。[两个仓库均已默认使用 main](rounds/2026-12-31-1132-default-main.md)。日常开发跟踪各自的 `origin/main`，复现实验时固定上述发布快照。
 
 ## 多人如何追加
 
