@@ -31,6 +31,16 @@ ed6968d3ba585359744990a1e1f7b957535750103efca14f66103686d0499eb3  ./docs/05-lab.
 a2672f967b9a76ae008669441aa114544937bd7aa82d2a6368e3376e14cc8135  ./docs/07-technology.md
 6a99b93a04efe1006e501e93f9999b65bd86abb97bccf6296c1da63f33d4a245  ./docs/08-project-walkthrough.md
 83548e3b2319edb0ef0f9f21cf08a8b0f546a2f67044ebf737cda52a4a9ef59b  ./docs/README.md
+26bd3ddf4287a06f21e5d20bda4d600f0aff99ca2a1590d2243c17902070e3c1  ./docs/leader/C10.md
+9bc344075adb449b484a5ac00c4ef8fa79f8ae4c6d96673c98fbb92d5cf4baf5  ./docs/leader/C2.md
+e273b498c90da8d45cc5e3a844acfb442b1bba6f9ef8b26f560239a0dfdd481a  ./docs/leader/C3.md
+3a86834ea1518d879b41badb57331e098ba0e5868d5d88a122e45e4af6881325  ./docs/leader/C4.md
+405b421b67b6b7e3362edc0c8ed97a356b03b176cad5ebed43e6f8a22d6e47b9  ./docs/leader/C5.md
+9468548abdb4a4c78102e59c9cc9979164b1640497ea006408be79aa6e19c14a  ./docs/leader/C6.md
+fb22059f80b6adbeb6d8d4984404ffcdafc08de1a5fd23981e0f896c898e03d2  ./docs/leader/C7.md
+3be7cb84695c294b48dd37a3205d66c8ae39a8adf3a74ee46defc55e78d40061  ./docs/leader/C8.md
+4d6b043121ac41082402326f7f706421f98fa5efc523f85dba5d2af375d300a3  ./docs/leader/C9.md
+91f21099bf7b62e128279339d2f1f803e97b23a1df9a0d9ec43b9388514e9bf9  ./docs/leader/README.md
 57946ac344eed3c9944cc135b7cceb8c4822abe80f4d11df0203507feee2ab90  ./inputs/cells/TM4.v
 cb48509f1bdbb12be11803ebdc938df2fb40ec10b1f592a86d6fcf7e7e90ffeb  ./inputs/constraints/tm_soc.sdc
 d9b280bb1b074cadb78c1d794e487d194015976b0a231e23c9d1f49b9980e2e3  ./lib/OR6_256x8_LP_M8.aperture.json
@@ -86,8 +96,8 @@ fab5eda06aaeba42fa0c25c621b2dc54259ddca98938f21f14770272f761c1af  ./report/fig/l
 fe65728148b5cd338c5481a95bdf0de73f1ff849002fbe461e54c5a4e4f478bf  ./report/fig/schematic_TM_INV.png
 e5f341e4a9f3efddb7d844ba634be2f26597c97bcb7277b8e48713340d7b6cf4  ./report/fig/schematic_TM_NAND2.png
 bda875fa5ca1755966af1802628c21a4ff4ff1c2f902deebc053d360fa5d06ce  ./report/fig/schematic_TM_NOR2.png
-690ca7bbaf2499ea91eea6ded88ff4ae1133e2993d866efd589c28a82070317b  ./report/main.pdf
-64060bbb77c032edec5f608f20206aa2e9b482438916eb928445c0d3c09f5eb7  ./report/main.tex
+2e98e7658b0e3d7d78a54557f4fe7e02e2ae79e2b2eacda4c9f345f4f7b8c2f4  ./report/main.pdf
+ef75907e6067d5464f0db612700bb6a5665a5bf2ee09b642dec35fb272bcad05  ./report/main.tex
 b232d40d61b5f416578fae1a5e39bf968e8a8121bb853fa5807d531a6c93b063  ./report/manual.py
 ae9708744bc6ece927331870f5fef62c02495fe6e1a817c2162442f81bb4e76d  ./results/checks/connectivity.json
 9654c44889a06c3b6a1ed2c2521b57b0be8b92218ec5d066cb1eaeec69c5908d  ./results/checks/connectivity.log
